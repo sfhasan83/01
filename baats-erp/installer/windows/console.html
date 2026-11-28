@@ -378,7 +378,7 @@ Object.assign(after, {
     bindForm('f-books', async (b) => { await api('POST', '/v1/fin/companies', b); S.company = b.unitId; ok('Books set up'); });
     bindForm('f-acct', async (b) => { await api('POST', `/v1/fin/companies/${S.company}/accounts`, b); ok('Account added'); });
     $('#demo-gcc').onclick = async () => { const out = $('#demo-gcc-out'); $('#demo-gcc').disabled = true; try { await loadGccDemo((t) => { out.textContent = t; }); ok('GCC demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-gcc').disabled = false; } };
-    $('#demo-cx').onclick = async () => { const out = $('#demo-cx-out'); $('#demo-cx').disabled = true; try { const r = await loadConnectorsDemo((t) => { out.textContent = t; }); toast('Connectors demo loaded'); out.textContent = 'Loaded. See Sales: online stores, Documents and Other apps (OAuth).'; const pre = $('#demo-cx-link'); pre.style.display = 'block'; pre.textContent = r; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-cx').disabled = false; } };
+    $('#demo-cx').onclick = async () => { const out = $('#demo-cx-out'); $('#demo-cx').disabled = true; try { const r = await loadStoresSigningDemo((t) => { out.textContent = t; }); toast('Connectors demo loaded'); out.textContent = 'Loaded. See Sales: online stores, Documents and Other apps (OAuth).'; const pre = $('#demo-cx-link'); pre.style.display = 'block'; pre.textContent = r; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-cx').disabled = false; } };
     $('#demo-am').onclick = async () => { const out = $('#demo-am-out'); $('#demo-am').disabled = true; try { await loadAmericasOceaniaDemo((t) => { out.textContent = t; }); ok('US, Canada, Australia and New Zealand demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-am').disabled = false; } };
     $('#demo-sa2').onclick = async () => { const out = $('#demo-sa2-out'); $('#demo-sa2').disabled = true; try { await loadSouthAsiaDemo((t) => { out.textContent = t; }); ok('India and Pakistan demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-sa2').disabled = false; } };
     $('#demo-eu').onclick = async () => { const out = $('#demo-eu-out'); $('#demo-eu').disabled = true; try { await loadEuropeDemo((t) => { out.textContent = t; }); ok('UK and Europe demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-eu').disabled = false; } };
@@ -2198,7 +2198,7 @@ async function loadEuropeDemo(step) {
 }
 
 // US, Canada, Australia and New Zealand demo: a company in each, filled through the public API like the main demo.
-async function loadConnectorsDemo(step) {
+async function loadStoresSigningDemo(step) {
   const cs = await companies();
   const co = cs.find((c) => c.country_code === 'AE') || cs[0];
   if (!co) throw new Error('Load the demo data first (the button at the top of this page)');

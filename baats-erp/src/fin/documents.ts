@@ -89,6 +89,9 @@ export async function createInvoice(tx: Tx, ctx: Ctx, input: InvoiceInput) {
     if (!tc) throw new ValidationError(`line ${i + 1}: unknown tax code ${l.taxCode}`);
     if (tc.category === 'reverse_charge' && SALES.has(input.kind)) throw new ValidationError('reverse charge applies to purchases only');
     if (c.country_code === 'IN') checkPlaceOfSupply(c.tax_registration_no, party, tc.code, i + 1);
+    if (c.country_code === 'US' && !SALES.has(input.kind) && Number(tc.rate) > 0) {
+      throw new ValidationError(`line ${i + 1}: US sales tax paid on a purchase is part of its cost; enter the amount with the tax included and code NT`);
+    }
     let accountRef = l.account;
     if (!accountRef && l.itemId) {
       const item = await one(tx, 'SELECT attributes FROM mdm.items WHERE id = $1', [l.itemId]);

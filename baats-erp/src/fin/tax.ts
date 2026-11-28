@@ -7,6 +7,7 @@ import { fiscalYear } from './reports.ts';
 import { companyPack } from './country.ts';
 import { EUROPE_RETURNS, ecSalesRows, mtdBody } from './vat_europe.ts';
 import { indiaGstr1, SOUTH_ASIA_RETURNS } from './gst.ts';
+import { AMERICAS_OCEANIA_RETURNS } from './vat_americas.ts';
 
 /**
  * VAT returns and the corporate tax provision, following the BAATS Accounting
@@ -47,7 +48,7 @@ export async function computeVatReturn(tx: Tx, ctx: Ctx, companyId: string, from
   await authorize(tx, ctx, 'fin.report.read', { unitId: companyId });
   const pack = await companyPack(tx, companyId);
   if (!pack.vatForm) throw new ValidationError(pack.noVat ?? `${pack.name} has no VAT`);
-  const make = ({ AE: uaeVatReturn, SA: saudiVatReturn, BH: bahrainVatReturn, OM: omanVatReturn, ...EUROPE_RETURNS, ...SOUTH_ASIA_RETURNS } as Record<string, (tx: Tx, c: string, f: string, t: string) => Promise<Omit<VatReturn, 'form' | 'formName' | 'authority' | 'from' | 'to'>>>)[pack.country];
+  const make = ({ AE: uaeVatReturn, SA: saudiVatReturn, BH: bahrainVatReturn, OM: omanVatReturn, ...EUROPE_RETURNS, ...SOUTH_ASIA_RETURNS, ...AMERICAS_OCEANIA_RETURNS } as Record<string, (tx: Tx, c: string, f: string, t: string) => Promise<Omit<VatReturn, 'form' | 'formName' | 'authority' | 'from' | 'to'>>>)[pack.country];
   if (!make) throw new ValidationError(`the ${pack.name} VAT return is not available`);
   const r = await make(tx, companyId, from, to);
   return { form: pack.vatForm, formName: pack.vatFormName, authority: pack.taxAuthority, from, to, ...r };

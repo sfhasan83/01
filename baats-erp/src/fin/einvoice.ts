@@ -220,7 +220,7 @@ export async function preview(tx: Tx, ctx: Ctx, invoiceId: string) {
     await authorize(tx, ctx, 'fin.einvoice.manage', { unitId: company });
     return zatcaPreview(tx, invoiceId);
   }
-  if (pack.einvoice === 'peppol' || pack.einvoice === 'xrechnung') {
+  if (pack.einvoice === 'peppol' || pack.einvoice === 'xrechnung' || pack.einvoice === 'pint_anz') {
     await authorize(tx, ctx, 'fin.einvoice.manage', { unitId: company });
     return enPreview(tx, invoiceId, pack.einvoice);
   }
@@ -242,7 +242,7 @@ export async function issue(tx: Tx, ctx: Ctx, invoiceId: string) {
     await authorize(tx, ctx, 'fin.einvoice.manage', { unitId: company });
     return zatcaIssue(tx, ctx, invoiceId);
   }
-  if (pack.einvoice === 'peppol' || pack.einvoice === 'xrechnung') {
+  if (pack.einvoice === 'peppol' || pack.einvoice === 'xrechnung' || pack.einvoice === 'pint_anz') {
     await authorize(tx, ctx, 'fin.einvoice.manage', { unitId: company });
     return enIssue(tx, ctx, invoiceId, pack.einvoice);
   }

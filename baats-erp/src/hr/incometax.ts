@@ -173,3 +173,50 @@ export function annualSlabWithholding(annualTax: (y: number) => number, pay: num
   const yearTax = annualTax(projected);
   return { tax: roundMoney(Math.max(0, (yearTax - taxToDate) / (monthsLeft + 1))), projected: roundMoney(projected), yearTax };
 }
+
+/**
+ * United States federal income tax withholding: IRS Publication 15-T, the annual
+ * percentage method for a Form W-4 from 2020 on with step 2 not checked. The
+ * month's wages are annualised, the adjusted amount found in the table for the
+ * filing status, and the tax divided back over the twelve months. The brackets
+ * already allow for the standard deduction.
+ */
+export const US_FEDERAL_YEAR = 2025;
+export const US_BRACKETS: Record<'S' | 'M' | 'H', Slab[]> = {
+  S: [[0, 0], [6400, 10], [18325, 12], [54875, 22], [109750, 24], [203700, 32], [256925, 35], [632750, 37]],
+  M: [[0, 0], [17100, 10], [40950, 12], [114050, 22], [223800, 24], [411700, 32], [518150, 35], [768700, 37]],
+  H: [[0, 0], [13900, 10], [30900, 12], [78750, 22], [117250, 24], [211200, 32], [264400, 35], [640250, 37]],
+};
+export const usFederalAnnual = (yearly: number, status: string) => roundMoney(slabTax(Math.max(0, yearly), US_BRACKETS[(status as 'S' | 'M' | 'H')] ?? US_BRACKETS.S));
+
+/**
+ * Australia, resident tax rates from 1 July 2024 with the 2% Medicare levy. "T" claims
+ * the tax-free threshold (the first AUD 18,200 untaxed); "N" does not,
+ * and pays 16% from the first dollar as the ATO's scale 1 does.
+ */
+export const AU_SLABS: Slab[] = [[0, 0], [18200, 16], [45000, 30], [135000, 37], [190000, 45]];
+export function australiaAnnual(yearly: number, code: string): number {
+  const y = Math.max(0, yearly);
+  const tax = code === 'N' ? slabTax(y, [[0, 16], [45000, 30], [135000, 37], [190000, 45]]) : slabTax(y, AU_SLABS);
+  // The Medicare levy is shaded in above the low-income threshold (AUD 27,222): 10c for each dollar over it, up to 2%.
+  const medicare = y > 27222 ? Math.min(y * 0.02, (y - 27222) * 0.1) : 0;
+  return roundMoney(tax + medicare);
+}
+
+/**
+ * New Zealand PAYE rates from 31 July 2024. M is the main code; SL adds the 12%
+ * student loan deduction above NZD 24,128 a year; S, SH and ST are secondary codes
+ * at a flat 17.5%, 30% and 33%.
+ */
+export const NZ_SLABS: Slab[] = [[0, 10.5], [15600, 17.5], [53500, 30], [78100, 33], [180000, 39]];
+export const NZ_STUDENT_LOAN_THRESHOLD = 24128;
+export function newZealandAnnual(yearly: number, code: string): number {
+  const y = Math.max(0, yearly);
+  const flat: Record<string, number> = { S: 17.5, SH: 30, ST: 33 };
+  const paye = flat[code] !== undefined ? y * flat[code] / 100 : slabTax(y, NZ_SLABS);
+  const sl = code === 'M SL' ? Math.max(0, y - NZ_STUDENT_LOAN_THRESHOLD) * 0.12 : 0;
+  return roundMoney(paye + sl);
+}
+
+/** Tax withheld this month where the year's tax is worked out on the month's pay as if earned all year. */
+export const annualisedWithholding = (annualTax: (y: number, code: string) => number, pay: number, code: string) => roundMoney(annualTax(pay * 12, code) / 12);

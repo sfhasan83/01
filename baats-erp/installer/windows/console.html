@@ -137,7 +137,7 @@ const pages = {
   async overview() {
     const me = await api('GET', '/v1/me');
     return `<div class="card"><h3>Welcome, ${esc(me.user.display_name)}</h3><p class="muted">Signed in to <b>${esc(S.tenant)}</b> as ${esc(me.user.email)}. MFA: ${me.user.mfa_enabled ? 'on' : 'off'}.</p>
-      <p>This console lets you try what BAATS can do today. Phase 6f: India and Pakistan. India has GST with CGST and SGST inside a state and IGST across states (the invoice is checked against the customer's state), GSTR-3B by head and GSTR-1, IRP e-invoice JSON, EPF, ESI and salary TDS under the new regime, and gratuity; Pakistan has sales tax on goods for the FBR and on services for each province, a return per authority, FBR digital invoices, EOBI, social security and salary tax for the July to June year (try it with Load India and Pakistan demo under Finance: setup). Phase 6e: the United Kingdom, Ireland, Germany, France, the Netherlands, Spain and Italy, each with its chart, VAT codes and VAT return (the HMRC nine boxes with a Making Tax Digital file, the German UStVA, the French CA3 and others), the EC sales list, XRechnung and Peppol e-invoices, corporate tax with its bands, and payroll with UK PAYE and National Insurance, Irish PAYE and USC, social contributions, and SEPA salary files (try it with Load UK and Europe demo under Finance: setup). Phase 7b: subscriptions, encrypted backups with restore drills, and monitoring. Phase 7a, getting ready to go live: Data import brings customers, suppliers, items with their stock, employees with contracts, open invoices and bills and the opening trial balance in from Excel (CSV) or a BAATS Accounting book, each file checked before anything is saved; Backup and restore makes a backup of everything every day and lets you restore one (the data before it is backed up too); My sessions and password shows where you are signed in, changes your password and sets up an authenticator app; sign-ins and the API are limited against password guessing. Phase 6c: BAATS Mobile, a phone app for approvals, leave, payslips and expense claims with a receipt photo (see BAATS Mobile; switch on phone access there to use it on a phone on the same Wi-Fi), expense claims approved by the line manager and posted with their input VAT, and integrations: API keys for other systems and signed webhooks when invoices, payments, payroll, claims, leave and tickets happen. Phase 6b: the rest of the GCC beside the UAE and Saudi Arabia: Oman (5% VAT and its return, 15% income tax, the Social Protection Fund), Bahrain (10% VAT and the NBR return, SIO with the leaving indemnity), Qatar and Kuwait (no VAT; GRSIA and PIFSS), each with its own end-of-service rule, and money in three decimals for the dinar and rial (try it with Load GCC demo under Finance: setup). Phase 6a: an interactive dashboard (pick any period and a comparison, click a KPI to see its trend, breakdowns and the records behind it, and keep your own tiles), and country packs with Saudi Arabia beside the UAE: 15% VAT, the ZATCA VAT return, ZATCA e-invoices chained by hash with QR codes, GOSI and the Saudi end-of-service award (try it with Load Saudi demo under Finance: setup). Phase 5: an AI assistant that answers questions from your books and proposes changes for you to confirm (an administrator turns it on under Assistant settings, with Claude or a model on this computer), an executive dashboard computed live from the books, a report builder over governed datasets with CSV export, a strategy scorecard with KPI targets, ESG emissions and resource use, and anomaly checks on the whole ledger. Phase 4: documents with versions and fingerprints, contracts with approval, obligations and renewals, a risk register with controls, tests and a heat map, the compliance calendar, internal audit, one corrective action list with maker-checker verification, the service desk with SLAs, quality inspections and non-conformances carried into the books, health and safety with LTIFR, and facilities booking. Phase 3: projects (timesheets costed onto projects, time and material or milestone billing, budget against actuals), manufacturing (bills of materials with routing, work orders through work in progress at actual cost, multi-level MRP), maintenance (preventive plans by date or distance, work orders, spare parts) and fleet (vehicles, fuel with reclaimable VAT, trips, expiry alerts). Phase 2: finance (books with the BAATS UAE chart of accounts, invoices, receipts and payments, journals with approval, the UAE VAT return, PINT AE e-invoices, bank reconciliation, fixed assets and reports), inventory, purchasing with approval and three-way match, sales and CRM, and HR and payroll with the UAE WPS file and gratuity. Every module posts to the same ledger. Phase 1: organization structure, people, users and roles, master data with approvals, and a tamper-evident audit trail.</p><p><b>Quickest start:</b> open <b>Finance: setup</b> and press <b>Load demo data</b>, then look at Finance: reports and Finance: VAT return.</p></div>
+      <p>This console lets you try what BAATS can do today. Phase 6g: the United States (sales tax by state, federal income tax by filing status with state tax at each employee's rate, Social Security up to the wage base, Medicare and FUTA), Canada (GST and HST with the GST34, CPP and EI with their yearly maximums), Australia (GST and the BAS with PAYG withholding, superannuation, redundancy pay) and New Zealand (GST101A, PAYE with student loans, ACC and KiwiSaver), with Peppol PINT A-NZ e-invoices (try it with Load US, Canada, Australia and NZ demo under Finance: setup). Phase 6f: India and Pakistan. India has GST with CGST and SGST inside a state and IGST across states (the invoice is checked against the customer's state), GSTR-3B by head and GSTR-1, IRP e-invoice JSON, EPF, ESI and salary TDS under the new regime, and gratuity; Pakistan has sales tax on goods for the FBR and on services for each province, a return per authority, FBR digital invoices, EOBI, social security and salary tax for the July to June year (try it with Load India and Pakistan demo under Finance: setup). Phase 6e: the United Kingdom, Ireland, Germany, France, the Netherlands, Spain and Italy, each with its chart, VAT codes and VAT return (the HMRC nine boxes with a Making Tax Digital file, the German UStVA, the French CA3 and others), the EC sales list, XRechnung and Peppol e-invoices, corporate tax with its bands, and payroll with UK PAYE and National Insurance, Irish PAYE and USC, social contributions, and SEPA salary files (try it with Load UK and Europe demo under Finance: setup). Phase 7b: subscriptions, encrypted backups with restore drills, and monitoring. Phase 7a, getting ready to go live: Data import brings customers, suppliers, items with their stock, employees with contracts, open invoices and bills and the opening trial balance in from Excel (CSV) or a BAATS Accounting book, each file checked before anything is saved; Backup and restore makes a backup of everything every day and lets you restore one (the data before it is backed up too); My sessions and password shows where you are signed in, changes your password and sets up an authenticator app; sign-ins and the API are limited against password guessing. Phase 6c: BAATS Mobile, a phone app for approvals, leave, payslips and expense claims with a receipt photo (see BAATS Mobile; switch on phone access there to use it on a phone on the same Wi-Fi), expense claims approved by the line manager and posted with their input VAT, and integrations: API keys for other systems and signed webhooks when invoices, payments, payroll, claims, leave and tickets happen. Phase 6b: the rest of the GCC beside the UAE and Saudi Arabia: Oman (5% VAT and its return, 15% income tax, the Social Protection Fund), Bahrain (10% VAT and the NBR return, SIO with the leaving indemnity), Qatar and Kuwait (no VAT; GRSIA and PIFSS), each with its own end-of-service rule, and money in three decimals for the dinar and rial (try it with Load GCC demo under Finance: setup). Phase 6a: an interactive dashboard (pick any period and a comparison, click a KPI to see its trend, breakdowns and the records behind it, and keep your own tiles), and country packs with Saudi Arabia beside the UAE: 15% VAT, the ZATCA VAT return, ZATCA e-invoices chained by hash with QR codes, GOSI and the Saudi end-of-service award (try it with Load Saudi demo under Finance: setup). Phase 5: an AI assistant that answers questions from your books and proposes changes for you to confirm (an administrator turns it on under Assistant settings, with Claude or a model on this computer), an executive dashboard computed live from the books, a report builder over governed datasets with CSV export, a strategy scorecard with KPI targets, ESG emissions and resource use, and anomaly checks on the whole ledger. Phase 4: documents with versions and fingerprints, contracts with approval, obligations and renewals, a risk register with controls, tests and a heat map, the compliance calendar, internal audit, one corrective action list with maker-checker verification, the service desk with SLAs, quality inspections and non-conformances carried into the books, health and safety with LTIFR, and facilities booking. Phase 3: projects (timesheets costed onto projects, time and material or milestone billing, budget against actuals), manufacturing (bills of materials with routing, work orders through work in progress at actual cost, multi-level MRP), maintenance (preventive plans by date or distance, work orders, spare parts) and fleet (vehicles, fuel with reclaimable VAT, trips, expiry alerts). Phase 2: finance (books with the BAATS UAE chart of accounts, invoices, receipts and payments, journals with approval, the UAE VAT return, PINT AE e-invoices, bank reconciliation, fixed assets and reports), inventory, purchasing with approval and three-way match, sales and CRM, and HR and payroll with the UAE WPS file and gratuity. Every module posts to the same ledger. Phase 1: organization structure, people, users and roles, master data with approvals, and a tamper-evident audit trail.</p><p><b>Quickest start:</b> open <b>Finance: setup</b> and press <b>Load demo data</b>, then look at Finance: reports and Finance: VAT return.</p></div>
       <div class="card"><h3>Your approvals waiting (${me.inbox.length})</h3>${table(me.inbox)}</div>
       <div class="card"><h3>Your permissions (${me.permissions.length})</h3>${me.permissions.map((p) => `<span class="pill">${esc(typeof p === 'string' ? p : p.permission || JSON.stringify(p))}</span>`).join('')}</div>`;
   },
@@ -262,17 +262,17 @@ async function companies() {
   return out;
 }
 const company = () => (cache.companies || []).find((c) => c.id === S.company);
-const PACK_COUNTRIES = ['AE', 'SA', 'OM', 'BH', 'QA', 'KW', 'GB', 'IE', 'DE', 'FR', 'NL', 'ES', 'IT', 'IN', 'PK'];
+const PACK_COUNTRIES = ['AE', 'SA', 'OM', 'BH', 'QA', 'KW', 'GB', 'IE', 'DE', 'FR', 'NL', 'ES', 'IT', 'IN', 'PK', 'US', 'CA', 'AU', 'NZ'];
 const isSA = () => company()?.country_code === 'SA';
 const countryOf = () => company()?.country_code || 'AE';
 const noVat = () => ['QA', 'KW'].includes(countryOf());
-const defaultTax = () => (noVat() ? 'NV' : countryOf() === 'IN' ? 'G18' : countryOf() === 'PK' ? 'ST18' : 'SR');
+const defaultTax = () => (noVat() ? 'NV' : countryOf() === 'IN' ? 'G18' : countryOf() === 'PK' ? 'ST18' : countryOf() === 'US' ? 'NT' : ['CA', 'AU', 'NZ'].includes(countryOf()) ? 'GST' : 'SR');
 // What each country calls its VAT return and its social insurance.
 const VAT_TITLE = { AE: 'UAE VAT return (VAT 201)', SA: 'Saudi VAT return (ZATCA)', BH: 'Bahrain VAT return (NBR)', OM: 'Oman VAT return (Tax Authority)',
   GB: 'UK VAT return (HMRC, 9 boxes)', IE: 'Irish VAT3 return (Revenue)', DE: 'Umsatzsteuer-Voranmeldung (UStVA)', FR: 'Déclaration de TVA (CA3)',
-  NL: 'Aangifte omzetbelasting', ES: 'Modelo 303 (IVA)', IT: 'Liquidazione periodica IVA (LIPE)', IN: 'GSTR-3B (monthly GST return)', PK: 'Sales tax returns (FBR and provinces)' };
+  NL: 'Aangifte omzetbelasting', ES: 'Modelo 303 (IVA)', IT: 'Liquidazione periodica IVA (LIPE)', IN: 'GSTR-3B (monthly GST return)', PK: 'Sales tax returns (FBR and provinces)', US: 'Sales tax by state', CA: 'GST/HST return (GST34)', AU: 'Business activity statement (BAS)', NZ: 'GST return (GST101A)' };
 const SI_NAME = { SA: 'GOSI', OM: 'Social Protection Fund', BH: 'SIO', QA: 'GRSIA', KW: 'PIFSS', GB: 'National Insurance and pension', IE: 'PRSI',
-  DE: 'Sozialversicherung', FR: 'Cotisations sociales', NL: 'Werknemersverzekeringen', ES: 'Seguridad Social', IT: 'INPS', IN: 'EPF and ESI', PK: 'EOBI and social security' };
+  DE: 'Sozialversicherung', FR: 'Cotisations sociales', NL: 'Werknemersverzekeringen', ES: 'Seguridad Social', IT: 'INPS', IN: 'EPF and ESI', PK: 'EOBI and social security', US: 'FICA and FUTA', CA: 'CPP and EI', AU: 'Superannuation', NZ: 'ACC and KiwiSaver' };
 const EU_PACKS = ['IE', 'DE', 'FR', 'NL', 'ES', 'IT'];
 const inEU = () => EU_PACKS.includes(countryOf());
 const NATIONALS = { SA: 'Saudis', OM: 'Omanis', BH: 'Bahrainis', QA: 'Qataris', KW: 'Kuwaitis', AE: 'UAE nationals' };
@@ -312,6 +312,8 @@ Object.assign(pages, {
       <div class="row"><button class="btn sec" id="demo-eu">Load UK and Europe demo</button><span id="demo-eu-out" class="muted"></span></div></div>
     <div class="card"><h3>Try India and Pakistan</h3><p class="muted">Adds BAATS India (in INR, in Maharashtra) and BAATS Pakistan (in PKR, in Sindh) and fills them: GST sales within the state (CGST and SGST), to another state (IGST) and an export, a reverse-charge bill, GSTR-3B and GSTR-1, IRP e-invoices; in Pakistan sales tax on goods for the FBR and on services for the SRB and PRA, each authority's return and an FBR digital invoice; and payrolls with EPF, ESI and TDS in India, EOBI, social security and salary tax in Pakistan. Run the main demo first. Takes about 40 seconds.</p>
       <div class="row"><button class="btn sec" id="demo-sa2">Load India and Pakistan demo</button><span id="demo-sa2-out" class="muted"></span></div></div>
+    <div class="card"><h3>Try the US, Canada, Australia and New Zealand</h3><p class="muted">Adds BAATS USA (USD), BAATS Canada (CAD), BAATS Australia (AUD) and BAATS New Zealand (NZD) and fills them: state sales tax in California and New York with a resale exemption, HST and GST in Canada, GST with the BAS and the GST101A, Peppol PINT A-NZ e-invoices, and payrolls with federal and state income tax, Social Security, Medicare and FUTA; CPP and EI; PAYG withholding and superannuation; PAYE, a student loan, ACC and KiwiSaver. Run the main demo first. Takes about 60 seconds.</p>
+      <div class="row"><button class="btn sec" id="demo-am">Load US, Canada, Australia and NZ demo</button><span id="demo-am-out" class="muted"></span></div></div>
     ${packs.length ? `<div class="card"><h3>Country packs</h3><div class="tbl"><table><tr><th>country</th><th>currency</th><th>VAT</th><th>VAT return</th><th>e-invoices</th><th>end of service</th><th>social insurance</th><th>corporate tax</th></tr>${packs.map((p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.currency)}${p.decimals === 3 ? ' (3 decimals)' : ''}</td><td>${esc(p.vat)}</td><td>${esc(p.vatForm)}</td><td>${esc(p.einvoice)}</td><td title="${esc(p.endOfService)}">${esc(p.endOfService)}</td><td>${p.contributions.length ? esc(p.contributions.map((c) => c.name).join(', ')) : 'none set'}</td><td>${esc(p.corporateTax)}</td></tr>`).join('')}</table></div></div>` : ''}
     ${cs.length ? companyBar(cs) + `<div class="card"><h3>Chart of accounts: ${esc(company().name)}</h3>${table(company().accounts, ['code', 'name', 'type', 'parent_code', 'is_group', 'control'])}
       <form id="f-acct"><div class="grid">${field('code', 'New account code (3-10 digits)', 'required')}${field('name', 'Name', 'required')}${pick('parentCode', 'Under group', company().accounts.filter((a) => a.is_group).map((a) => [a.code, `${a.code} ${a.name}`]))}</div><div class="row"><button class="btn sec">Add account</button></div></form></div>` : ''}
@@ -374,6 +376,7 @@ Object.assign(after, {
     bindForm('f-books', async (b) => { await api('POST', '/v1/fin/companies', b); S.company = b.unitId; ok('Books set up'); });
     bindForm('f-acct', async (b) => { await api('POST', `/v1/fin/companies/${S.company}/accounts`, b); ok('Account added'); });
     $('#demo-gcc').onclick = async () => { const out = $('#demo-gcc-out'); $('#demo-gcc').disabled = true; try { await loadGccDemo((t) => { out.textContent = t; }); ok('GCC demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-gcc').disabled = false; } };
+    $('#demo-am').onclick = async () => { const out = $('#demo-am-out'); $('#demo-am').disabled = true; try { await loadAmericasOceaniaDemo((t) => { out.textContent = t; }); ok('US, Canada, Australia and New Zealand demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-am').disabled = false; } };
     $('#demo-sa2').onclick = async () => { const out = $('#demo-sa2-out'); $('#demo-sa2').disabled = true; try { await loadSouthAsiaDemo((t) => { out.textContent = t; }); ok('India and Pakistan demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-sa2').disabled = false; } };
     $('#demo-eu').onclick = async () => { const out = $('#demo-eu-out'); $('#demo-eu').disabled = true; try { await loadEuropeDemo((t) => { out.textContent = t; }); ok('UK and Europe demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-eu').disabled = false; } };
     $('#demo-sa').onclick = async () => { const out = $('#demo-sa-out'); $('#demo-sa').disabled = true; try { await loadSaudiDemo((t) => { out.textContent = t; }); ok('Saudi demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-sa').disabled = false; } };
@@ -437,7 +440,7 @@ Object.assign(after, {
     const calc = async (b) => {
       const r = await api('GET', `/v1/fin/companies/${S.company}/vat-return?from=${b.from}&to=${b.to}`);
       const heads = Object.values(r.boxes).some((v) => v.heads);
-      const taxWord = countryOf() === 'IN' ? 'GST' : countryOf() === 'PK' ? 'Sales tax' : 'VAT';
+      const taxWord = ['IN', 'AU', 'NZ'].includes(countryOf()) ? 'GST' : countryOf() === 'CA' ? 'GST/HST' : ['PK', 'US'].includes(countryOf()) ? 'Sales tax' : 'VAT';
       $('#vat-out').innerHTML = report(Object.entries(r.boxes).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })).map(([k, v]) => ({ box: `${heads ? '' : 'Box '}${k}: ${r.labels?.[k] || VAT_BOXES[k] || ''}`, amount: v.amount, vat: v.vat, ...(v.heads || {}) })),
         [['box', heads ? 'Table' : 'Box'], ['amount', `${heads ? 'Taxable value' : 'Amount'} (${ccy()})`, 1], ['vat', `${taxWord} (${ccy()})`, 1], ...(heads ? [['igst', 'IGST', 1], ['cgst', 'CGST', 1], ['sgst', 'SGST', 1]] : [])]) +
         `<p>Output tax <b>${money(r.outputTax)}</b> · Input tax <b>${money(r.inputTax)}</b> · <b>Net ${taxWord} ${r.netPayable >= 0 ? `payable to the ${esc(r.authority || 'FTA')}` : `refundable by the ${esc(r.authority || 'FTA')}`}: ${money(Math.abs(r.netPayable))} ${ccy()}</b></p>${(r.notes || []).map((n) => `<p class="muted">${esc(n)}</p>`).join('')}`;
@@ -570,6 +573,7 @@ Object.assign(pages, {
     const taxFields = itm === 'uk_paye' ? `${field('taxCode', 'Tax code (e.g. 1257L)')}${field('previousPay', 'Pay this tax year before BAATS (P45)', 'type="number" step="any" min="0"')}${field('previousTax', 'Tax on it', 'type="number" step="any"')}`
       : itm === 'ie_paye' ? `${field('taxCredits', 'Yearly tax credits (RPN)', 'type="number" step="any" min="0"')}${field('rateCutOff', 'Yearly standard rate cut-off (RPN)', 'type="number" step="any" min="0"')}${field('previousPay', 'Pay this year before BAATS', 'type="number" step="any" min="0"')}${field('previousTax', 'PAYE on it', 'type="number" step="any"')}${field('previousUsc', 'USC on it', 'type="number" step="any" min="0"')}`
       : itm === 'rate' ? field('withholdingPct', 'Income tax withholding %', 'type="number" step="0.001" min="0" max="100"')
+      : itm === 'annualised' ? `${pick('taxCode', gosi.incomeTax.codes.label[0].toUpperCase() + gosi.incomeTax.codes.label.slice(1), Object.entries(gosi.incomeTax.codes.values).map(([k, v]) => [k, `${k}: ${v}`]))}${gosi.incomeTax.extraRate ? field('withholdingPct', `${gosi.incomeTax.extraRate} %`, 'type="number" step="0.001" min="0" max="100"') : ''}`
       : itm === 'annual_slab' ? `${field('previousPay', `Salary this tax year from a previous employer (${countryOf() === 'IN' ? 'Form 12B' : 'certificate'})`, 'type="number" step="any" min="0"')}${field('previousTax', 'Tax deducted on it', 'type="number" step="any"')}` : '';
     const runAct = (r) => r.status === 'draft' ? `${act('View', 'pr-view', r.id, 1)} ${act('Post to ledger', 'pr-post', r.id)}` : r.status === 'posted' ? `${act('View', 'pr-view', r.id, 1)} ${act(sa ? 'Pay salaries' : 'Pay and make WPS file', 'pr-pay', r.id)}` : act('View', 'pr-view', r.id, 1);
     const ym = today().slice(0, 7);
@@ -580,16 +584,17 @@ Object.assign(pages, {
       <form id="f-k"><div class="grid">${pick('employeeId', 'Employee', emps.filter((e) => !withK.find((k) => k.employee_id === e.id)).map((e) => [e.id, `${e.employee_no} ${e.first_name} ${e.last_name}`]))}${field('startDate', 'Start date', `type="date" required value="${today()}"`)}
         ${field('basic', 'Basic salary', 'type="number" step="any" required min="1"')}${field('housing', 'Housing', 'type="number" step="any" min="0"')}${field('transport', 'Transport', 'type="number" step="any" min="0"')}${field('otherAllowances', 'Other allowances', 'type="number" step="any" min="0"')}
         ${taxFields}${sa ? field('iban', `IBAN (${countryOf()}...)`) : `${field('wpsPersonId', 'WPS personal no. (14 digits)', 'pattern="[0-9]{14}"')}${field('bankRoutingCode', 'Bank routing code (9 digits)', 'pattern="[0-9]{9}"')}${field('iban', 'IBAN (AE...)')}`}</div><div class="row"><button class="btn sec">Add contract</button></div></form>
-      ${withK.length && itm !== 'none' ? `<h4>Tax details</h4><p class="muted">Change these when a new ${itm === 'uk_paye' ? 'tax code notice (P6/P9)' : itm === 'ie_paye' ? 'Revenue Payroll Notification' : itm === 'annual_slab' ? "statement of the previous employer's salary and tax" : 'withholding rate'} arrives; recalculate a draft payroll to use them.</p>
+      ${withK.length && itm !== 'none' ? `<h4>Tax details</h4><p class="muted">Change these when a new ${itm === 'uk_paye' ? 'tax code notice (P6/P9)' : itm === 'ie_paye' ? 'Revenue Payroll Notification' : itm === 'annual_slab' ? "statement of the previous employer's salary and tax" : itm === 'annualised' ? `${gosi.incomeTax.codes.label} form` : 'withholding rate'} arrives; recalculate a draft payroll to use them.</p>
       <form id="f-ktax"><div class="grid">${pick('contractId', 'Contract', withK.map((k) => [k.id, `${k.employee_no} ${k.employee_name}${k.tax_code ? ' (' + k.tax_code + ')' : k.withholding_pct !== null && k.withholding_pct !== undefined ? ' (' + Number(k.withholding_pct) + '%)' : ''}`]))}${taxFields}</div><div class="row"><button class="btn sec">Save tax details</button></div></form>` : ''}
       ${withK.length ? `<h4>End a contract</h4><p class="muted">The end-of-service benefit depends on the reason${sa ? `: ${esc(gosi.endOfService)}` : ''}. Once ended, pay the settlement from the 2500 provision.</p>
       <form id="f-kend"><div class="grid">${pick('contractId', 'Contract', withK.map((k) => [k.id, `${k.employee_no} ${k.employee_name}`]))}${field('endDate', 'Last day', `type="date" required value="${today()}"`)}${pick('reason', 'Reason', [['termination', 'Ended by the employer'], ['resignation', 'Resignation'], ['contract_end', 'Fixed term ended'], ['mutual', 'Mutual agreement'], ['retirement', 'Retirement'], ['death', 'Death']])}</div><div class="row"><button class="btn sec">End contract</button></div></form>` : ''}
       ${contracts.filter((k) => k.status === 'ended').length ? `<div class="row">${contracts.filter((k) => k.status === 'ended').map((k) => act(`Pay end-of-service: ${esc(k.employee_no)}`, 'k-settle', k.id, 1)).join(' ')}</div>` : ''}</div>
     ${gosi.rules.length ? `<div class="card"><h3>Social insurance (${esc(si)})</h3><p class="muted">Rates are kept per company so a change in the law is a change here, not a new release. Payrolls already posted keep the rates they used. Please check these against ${esc(si)}'s current rates for your employees${countryOf() === 'SA' ? ': Saudis who first joined GOSI from July 2024 have annuity rates that step up each year' : ''}. A rate with a step goes up to the later employer rate once the employee has that many years of service.</p>
       ${report(gosi.rules.map((r) => ({ ...r, applies_to: { nationals: NATIONALS[countryOf()] || 'Nationals', non_nationals: 'Everyone else', all: 'Everyone' }[r.applies_to], base: { basic: 'Basic', basic_housing: 'Basic + housing', gross: 'Gross' }[r.base], active: r.active ? 'yes' : 'no',
-        step: r.after_years ? `${r.employer_pct_after}% after ${r.after_years} years` : '', pre_tax: r.pre_tax ? 'before tax' : '', eligible: r.eligible_up_to ? `pay up to ${money(r.eligible_up_to)}` : 'everyone' })),
-        [['code', 'Code'], ['name', 'Contribution'], ['applies_to', 'Applies to'], ['employee_pct', 'Employee %'], ['employer_pct', 'Employer %'], ['step', 'Step'], ['base', 'On'], ['monthly_threshold', 'Monthly threshold', 1], ['monthly_cap', 'Monthly cap', 1], ['eligible', 'Covers'], ['pre_tax', 'Tax'], ['active', 'Active']])}
-      <form id="f-gosi"><div class="grid">${pick('code', 'Rule', gosi.rules.map((r) => [r.code, r.name]))}${field('employeePct', 'Employee %', 'type="number" step="0.001" min="0" max="100" required')}${field('employerPct', 'Employer %', 'type="number" step="0.001" min="0" max="100" required')}${field('monthlyCap', 'Monthly cap', 'type="number" step="any" min="1"')}${field('monthlyThreshold', 'Monthly threshold (earnings below are not charged)', 'type="number" step="any" min="0"')}${field('eligibleUpTo', 'Covers only pay up to (e.g. ESI 21000)', 'type="number" step="any" min="1"')}${field('afterYears', 'Step after years (optional)', 'type="number" step="0.5" min="0.5"')}${field('employerPctAfter', 'Employer % after the step', 'type="number" step="0.001" min="0" max="100"')}</div><div class="row"><button class="btn sec">Change rate</button></div></form></div>` : ''}
+        step: r.after_years ? `${r.employer_pct_after}% after ${r.after_years} years` : '', pre_tax: r.pre_tax ? 'before tax' : '', eligible: r.eligible_up_to ? `pay up to ${money(r.eligible_up_to)}` : 'everyone',
+        yearly: [r.annual_threshold ? `from ${money(r.annual_threshold)}` : '', r.annual_cap ? `up to ${money(r.annual_cap)}` : ''].filter(Boolean).join(' ') })),
+        [['code', 'Code'], ['name', 'Contribution'], ['applies_to', 'Applies to'], ['employee_pct', 'Employee %'], ['employer_pct', 'Employer %'], ['step', 'Step'], ['base', 'On'], ['monthly_threshold', 'Monthly threshold', 1], ['monthly_cap', 'Monthly cap', 1], ['yearly', 'Yearly earnings'], ['eligible', 'Covers'], ['pre_tax', 'Tax'], ['active', 'Active']])}
+      <form id="f-gosi"><div class="grid">${pick('code', 'Rule', gosi.rules.map((r) => [r.code, r.name]))}${field('employeePct', 'Employee %', 'type="number" step="0.001" min="0" max="100" required')}${field('employerPct', 'Employer %', 'type="number" step="0.001" min="0" max="100" required')}${field('monthlyCap', 'Monthly cap', 'type="number" step="any" min="1"')}${field('monthlyThreshold', 'Monthly threshold (earnings below are not charged)', 'type="number" step="any" min="0"')}${field('eligibleUpTo', 'Covers only pay up to (e.g. ESI 21000)', 'type="number" step="any" min="1"')}${field('annualCap', 'Yearly earnings cap (wage base)', 'type="number" step="any" min="1"')}${field('annualThreshold', 'Yearly earnings threshold', 'type="number" step="any" min="0"')}${field('afterYears', 'Step after years (optional)', 'type="number" step="0.5" min="0.5"')}${field('employerPctAfter', 'Employer % after the step', 'type="number" step="0.001" min="0" max="100"')}</div><div class="row"><button class="btn sec">Change rate</button></div></form></div>` : ''}
     <div class="card"><h3>Leave</h3>${report(leave.map((l) => ({ ...l, date_from: d10(l.date_from), date_to: d10(l.date_to) })), [['employee_name', 'Employee'], ['leave_type', 'Type'], ['date_from', 'From'], ['date_to', 'To'], ['days', 'Days'], ['status', 'Status']])}
       <p class="muted">The employee's line manager (or an HR manager) approves under Approvals. Annual leave accrues monthly from the contract start.</p>
       <form id="f-leave"><div class="grid">${pick('employeeId', 'Employee', withK.map((k) => [k.employee_id, `${k.employee_no} ${k.employee_name}`]))}${pick('leaveType', 'Type', [['annual', 'Annual'], ['sick', 'Sick'], ['unpaid', 'Unpaid'], ['maternity', 'Maternity'], ['parental', 'Parental'], ['compassionate', 'Compassionate'], ['hajj', 'Hajj']])}
@@ -677,7 +682,7 @@ Object.assign(after, {
       ...(sa ? [['employee_contributions', `${si} (employee)`, 1], ['employer_contributions', `${si} (employer)`, 1]] : []),
       ...(r.income_tax_total !== undefined && Number(r.income_tax_total) !== 0 ? [['taxable_pay', 'Taxable pay', 1], ['income_tax', 'Income tax', 1]] : []), ['net', 'Net', 1], ['gratuity_balance', sa ? 'End-of-service accrued' : 'Gratuity accrued', 1]]); };
     bindForm('f-kend', async (b) => { const r = await api('POST', `/v1/hr/contracts/${b.contractId}/end`, { endDate: b.endDate, reason: b.reason }); ok(`Contract ended. End-of-service benefit due: ${money(r.finalGratuity)} ${ccy()}`); });
-    bindForm('f-gosi', async (b) => { await api('PUT', `/v1/hr/companies/${c}/contribution-rules`, { code: b.code, employeePct: Number(b.employeePct), employerPct: Number(b.employerPct), ...(b.monthlyCap ? { monthlyCap: Number(b.monthlyCap) } : {}), ...(b.monthlyThreshold ? { monthlyThreshold: Number(b.monthlyThreshold) } : {}), ...(b.eligibleUpTo ? { eligibleUpTo: Number(b.eligibleUpTo) } : {}),
+    bindForm('f-gosi', async (b) => { await api('PUT', `/v1/hr/companies/${c}/contribution-rules`, { code: b.code, employeePct: Number(b.employeePct), employerPct: Number(b.employerPct), ...(b.monthlyCap ? { monthlyCap: Number(b.monthlyCap) } : {}), ...(b.monthlyThreshold ? { monthlyThreshold: Number(b.monthlyThreshold) } : {}), ...(b.eligibleUpTo ? { eligibleUpTo: Number(b.eligibleUpTo) } : {}), ...(b.annualCap ? { annualCap: Number(b.annualCap) } : {}), ...(b.annualThreshold ? { annualThreshold: Number(b.annualThreshold) } : {}),
       ...(b.afterYears || b.employerPctAfter ? { afterYears: Number(b.afterYears), employerPctAfter: Number(b.employerPctAfter) } : {}) }); ok('Rate changed'); });
     const on = (attr, fn) => m.querySelectorAll(`[data-${attr}]`).forEach((el) => el.onclick = async () => { try { await fn(el.getAttribute(`data-${attr}`)); } catch (e) { toast(e.message, false); } });
     on('pr-view', async (id) => showRun(await api('GET', `/v1/hr/payroll/${id}`)));
@@ -754,8 +759,9 @@ Object.assign(pages, {
     }
     if (countryOf() !== 'AE') {
       const pack = (await api('GET', '/v1/fin/country-packs')).find((p) => p.country === countryOf());
-      if (/EN 16931/.test(pack?.einvoice || '')) return companyBar(cs) + `<div class="card"><h3>Seller details for e-invoices</h3><p class="muted">${esc(pack.einvoice)}. The company's address with postal code, VAT number, contact and IBAN are checked before every e-invoice is issued${countryOf() === 'DE' ? ' (XRechnung also needs a phone number and email)' : ''}.</p>
-      <form id="f-seller"><div class="grid">${field('street', 'Street')}${field('city', 'City')}${field('postalCode', 'Postal code')}${field('taxRegistrationNo', 'VAT number')}${field('iban', `IBAN (${countryOf()}...)`)}${field('email', 'Email')}${field('phone', 'Phone')}</div>
+      const anz = ['AU', 'NZ'].includes(countryOf());
+      if (/EN 16931|PINT A-NZ/.test(pack?.einvoice || '')) return companyBar(cs) + `<div class="card"><h3>Seller details for e-invoices</h3><p class="muted">${esc(pack.einvoice)}. The company's address with postal code, ${anz ? (countryOf() === 'AU' ? 'ABN' : 'GST number and NZBN') : 'VAT number'}, contact and ${anz ? 'bank account' : 'IBAN'} are checked before every e-invoice is issued${countryOf() === 'DE' ? ' (XRechnung also needs a phone number and email)' : ''}.</p>
+      <form id="f-seller"><div class="grid">${field('street', 'Street')}${field('city', 'City')}${field('postalCode', 'Postal code')}${field('taxRegistrationNo', countryOf() === 'AU' ? 'ABN (11 digits)' : countryOf() === 'NZ' ? 'GST number' : 'VAT number')}${countryOf() === 'NZ' ? field('tradeLicenceNo', 'NZBN (13 digits, the Peppol address)') : ''}${field('iban', countryOf() === 'AU' ? 'Bank account (BSB-ACCOUNT)' : countryOf() === 'NZ' ? 'Bank account (BB-BBBB-AAAAAAA-SS)' : `IBAN (${countryOf()}...)`)}${field('email', 'Email')}${field('phone', 'Phone')}</div>
       <div class="row"><button class="btn sec">Save details</button></div></form></div>` + docsTable('Sending goes through your Peppol access point');
       return companyBar(cs) + `<div class="card"><h3>E-invoicing</h3><p>${esc(pack?.einvoice || 'No e-invoicing mandate applies to this company.')}.</p><p class="muted">Posted sales invoices are listed under Finance: sales and purchases. When the country's e-invoicing goes live, it is added here as a new standard, the way the UAE (PINT AE) and Saudi Arabia (ZATCA) are.</p></div>`;
     }
@@ -2167,6 +2173,117 @@ async function loadEuropeDemo(step) {
   if (run && run.status === 'posted') await api('POST', `/v1/hr/payroll/${run.id}/pay`, { date: d });
   S.company = uk; cache.companies = null;
   step('Done. Pick BAATS UK, BAATS Deutschland or BAATS Ireland in the company list on any finance or HR page.');
+}
+
+// US, Canada, Australia and New Zealand demo: a company in each, filled through the public API like the main demo.
+async function loadAmericasOceaniaDemo(step) {
+  const us = await units(); const root = us.find((u) => u.depth === 0) || us[0];
+  const pw = 'Approver-Demo-2026', appEmail = `approver@${S.tenant}.demo`;
+  if (!(await api('GET', '/v1/iam/users')).find((u) => u.email === appEmail)) {
+    const approver = await api('POST', '/v1/iam/users', { email: appEmail, displayName: 'Demo Approver', password: pw });
+    const roles = await api('GET', '/v1/iam/roles');
+    await api('POST', '/v1/iam/assignments', { userId: approver.id, roleId: roles.find((r) => r.code === 'TENANT_ADMIN').id, scopeUnitId: root.id, includeDescendants: true });
+  }
+  const approveAll = async (type) => {
+    const l = await api('POST', '/v1/auth/login', { tenant: S.tenant, email: appEmail, password: pw });
+    const saved = S.token; S.token = (l.session || l).token;
+    try { for (const t of await api('GET', '/v1/wf/inbox')) if (t.entity_type === type) await api('POST', `/v1/wf/tasks/${t.task_id}/approve`, { comment: 'Demo approval' }); }
+    finally { await api('POST', '/v1/auth/logout').catch(() => {}); S.token = saved; }
+  };
+  const d = today(), due = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+  const fyStart = (startMonth) => { const y = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)); return `${m >= startMonth ? y : y - 1}-${String(startMonth).padStart(2, '0')}-01`; };
+  const company = async (code, name, country, currency, legal, tax, openFrom) => {
+    let u = (await units()).find((x) => x.code === code);
+    if (!u) { step(`${name}: adding the company...`); u = await api('POST', '/v1/org/units', { typeCode: 'company', parentId: root.id, code, name, countryCode: country, currencyCode: currency }); }
+    if (!(await api('GET', `/v1/fin/companies/${u.id}/accounts`).catch(() => [])).length) {
+      step(`${name}: setting up books...`);
+      await api('POST', '/v1/fin/companies', { unitId: u.id, legalName: legal, taxRegistrationNo: tax, openFrom });
+    }
+    return u.id;
+  };
+  const parties = async (co, currency, list) => {
+    const existing = await api('GET', '/v1/mdm/parties'); const out = {};
+    for (const [key, code, name, ctry, isCustomer, extra] of list) {
+      let p = existing.find((x) => x.code === code);
+      if (!p) p = (await api('POST', '/v1/mdm/parties', { code, name, isCustomer, isSupplier: !isCustomer, countryCode: ctry, currencyCode: currency, ownerUnitId: co, ...(extra || {}) })).party;
+      if (p.status === 'draft') await api('POST', `/v1/mdm/parties/${p.id}/submit`);
+      out[key] = p;
+    }
+    await approveAll('mdm.party');
+    return out;
+  };
+  const inv = async (co, b) => { const x = await api('POST', `/v1/fin/companies/${co}/invoices`, { date: d, ...b }); return api('POST', `/v1/fin/invoices/${x.id}/post`); };
+  const L = (description, unitPrice, taxCode, account) => ({ description, quantity: 1, unitPrice, taxCode, ...(account ? { account } : {}) });
+  const staff = async (co, start, list) => {
+    const emps = await api('GET', '/v1/org/employees'); const ks = await api('GET', `/v1/hr/companies/${co}/contracts`);
+    for (const [no, firstName, lastName, nationality, contract] of list) {
+      const e = emps.find((x) => x.employee_no === no) || await api('POST', '/v1/org/employees', { employeeNo: no, firstName, lastName, unitId: co, nationality });
+      if (!ks.find((k) => k.employee_id === e.id)) await api('POST', '/v1/hr/contracts', { employeeId: e.id, companyId: co, startDate: start, ...contract });
+    }
+    const run = await api('POST', `/v1/hr/companies/${co}/payroll`, { period: d.slice(0, 7) }).catch(() => null);
+    if (run && run.status === 'draft') return api('POST', `/v1/hr/payroll/${run.id}/post`);
+    return run;
+  };
+  const fresh = async (co) => !(await api('GET', `/v1/fin/companies/${co}/invoices`)).length;
+
+  // United States
+  const usa = await company('US-DEMO', 'BAATS USA', 'US', 'USD', 'BAATS USA Inc', '12-3456789', yearStart());
+  step('BAATS USA: customers in California and New York, a reseller, and a supplier...');
+  const usp = await parties(usa, 'USD', [['ca', 'US-C1', 'Golden State Retail LLC', 'US', true], ['ny', 'US-C2', 'Empire Media Inc', 'US', true],
+    ['rs', 'US-C3', 'Midwest Distributors (resale certificate)', 'US', true], ['s', 'US-S1', 'Pacific Office Supply', 'US', false]]);
+  if (await fresh(usa)) {
+    await inv(usa, { kind: 'sales_invoice', partyId: usp.ca.id, dueDate: due, lines: [L('Hardware', 4000, 'ST-CA'), L('Installation service', 800, 'NT')] });
+    await inv(usa, { kind: 'sales_invoice', partyId: usp.ny.id, dueDate: due, lines: [L('Software licence', 2500, 'ST-NY')] });
+    await inv(usa, { kind: 'sales_invoice', partyId: usp.rs.id, dueDate: due, lines: [L('Hardware for resale', 6000, 'EXR')] });
+    await inv(usa, { kind: 'purchase_invoice', partyId: usp.s.id, supplierRef: `US-${Date.now().toString().slice(-5)}`, lines: [L('Office supplies (sales tax included)', 536.25, 'NT', '5500')] });
+  }
+  step('BAATS USA: payroll with federal and state income tax, FICA and FUTA...');
+  await staff(usa, yearStart(), [['US-E1', 'Emily', 'Carter', 'US', { basic: 9000, taxCode: 'S', withholdingPct: 5, iban: '021000021-123456789' }],
+    ['US-E2', 'Michael', 'Nguyen', 'US', { basic: 6500, taxCode: 'M', withholdingPct: 4 }]]);
+
+  // Canada
+  const can = await company('CA-DEMO', 'BAATS Canada', 'CA', 'CAD', 'BAATS Canada Ltd', '123456782RT0001', yearStart());
+  step('BAATS Canada: HST in Ontario, GST in Alberta, a zero-rated sale and a purchase...');
+  const cap = await parties(can, 'CAD', [['on', 'CA-C1', 'Toronto Retail Inc', 'CA', true], ['ab', 'CA-C2', 'Calgary Energy Ltd', 'CA', true], ['s', 'CA-S1', 'Ottawa Supplies Ltd', 'CA', false]]);
+  if (await fresh(can)) {
+    await inv(can, { kind: 'sales_invoice', partyId: cap.on.id, dueDate: due, lines: [L('Consulting', 3000, 'HST13')] });
+    await inv(can, { kind: 'sales_invoice', partyId: cap.ab.id, dueDate: due, lines: [L('Consulting', 2000, 'GST'), L('Groceries for the site', 300, 'ZR')] });
+    await inv(can, { kind: 'purchase_invoice', partyId: cap.s.id, supplierRef: `CA-${Date.now().toString().slice(-5)}`, lines: [L('Office supplies', 600, 'HST13', '5500')] });
+  }
+  step('BAATS Canada: payroll with CPP, EI and income tax...');
+  await staff(can, yearStart(), [['CA-E1', 'Olivia', 'Tremblay', 'CA', { basic: 6000, withholdingPct: 24, iban: '00011-004-1234567' }]]);
+
+  // Australia
+  const aus = await company('AU-DEMO', 'BAATS Australia', 'AU', 'AUD', 'BAATS Australia Pty Ltd', '51824753556', fyStart(7));
+  await api('PATCH', `/v1/fin/companies/${aus}`, { street: '100 Collins Street', city: 'Melbourne', postalCode: '3000', iban: '062000-12345678', email: 'accounts@baats-au.example' });
+  step('BAATS Australia: GST, GST-free and export sales, purchases and a Peppol e-invoice...');
+  const aup = await parties(aus, 'AUD', [['c', 'AU-C1', 'Sydney Traders Pty Ltd', 'AU', true, { taxRegistrationNo: '33000000081', attributes: { street: '1 George Street', city: 'Sydney', postal_code: '2000' } }],
+    ['x', 'AU-C2', 'Singapore Buyer Pte Ltd', 'SG', true], ['s', 'AU-S1', 'Brisbane Supplies Pty Ltd', 'AU', false]]);
+  if (await fresh(aus)) {
+    const sale = await inv(aus, { kind: 'sales_invoice', partyId: aup.c.id, dueDate: due, lines: [L('Consulting', 5000, 'GST'), L('Training course (GST-free)', 1000, 'FRE')] });
+    await inv(aus, { kind: 'sales_invoice', partyId: aup.x.id, dueDate: due, lines: [L('Software support (export)', 2000, 'EXP')] });
+    await inv(aus, { kind: 'purchase_invoice', partyId: aup.s.id, supplierRef: `AU-${Date.now().toString().slice(-5)}`, lines: [L('Office supplies', 800, 'GST', '5500'), L('Laptop (capital)', 2500, 'CAP', '5500')] });
+    await api('POST', `/v1/fin/invoices/${sale.id}/einvoice`).catch(() => {});
+  }
+  step('BAATS Australia: payroll with PAYG withholding and superannuation...');
+  await staff(aus, fyStart(7), [['AU-E1', 'Jack', 'Wilson', 'AU', { basic: 8000, taxCode: 'T', iban: '062000-87654321' }]]);
+
+  // New Zealand
+  const nzl = await company('NZ-DEMO', 'BAATS New Zealand', 'NZ', 'NZD', 'BAATS New Zealand Ltd', '49091850', fyStart(4));
+  await api('PATCH', `/v1/fin/companies/${nzl}`, { street: '1 Queen Street', city: 'Auckland', postalCode: '1010', tradeLicenceNo: '9429041234567', iban: '12-3140-0123456-00' });
+  step('BAATS New Zealand: GST and export sales and a purchase...');
+  const nzp = await parties(nzl, 'NZD', [['c', 'NZ-C1', 'Auckland Retail Ltd', 'NZ', true, { taxRegistrationNo: '51000005', attributes: { street: '5 Ponsonby Road', city: 'Auckland', postal_code: '1011', nzbn: '9429047654321' } }],
+    ['x', 'NZ-C2', 'Sydney Buyer Pty Ltd', 'AU', true], ['s', 'NZ-S1', 'Wellington Supplies Ltd', 'NZ', false]]);
+  if (await fresh(nzl)) {
+    const sale = await inv(nzl, { kind: 'sales_invoice', partyId: nzp.c.id, dueDate: due, lines: [L('Consulting', 4000, 'GST')] });
+    await inv(nzl, { kind: 'sales_invoice', partyId: nzp.x.id, dueDate: due, lines: [L('Consulting (export)', 1500, 'EXP')] });
+    await inv(nzl, { kind: 'purchase_invoice', partyId: nzp.s.id, supplierRef: `NZ-${Date.now().toString().slice(-5)}`, lines: [L('Office supplies', 900, 'GST', '5500')] });
+    await api('POST', `/v1/fin/invoices/${sale.id}/einvoice`).catch(() => {});
+  }
+  step('BAATS New Zealand: payroll with PAYE, a student loan, ACC and KiwiSaver...');
+  await staff(nzl, fyStart(4), [['NZ-E1', 'Aroha', 'Ngata', 'NZ', { basic: 6000, taxCode: 'M SL', iban: '12-3140-0654321-00' }], ['NZ-E2', 'Liam', 'Smith', 'NZ', { basic: 4500, taxCode: 'M' }]]);
+  S.company = usa; cache.companies = null;
+  step('Done. Pick BAATS USA, Canada, Australia or New Zealand in the company list on any finance or HR page.');
 }
 
 // India and Pakistan demo: a company in each, filled through the public API like the main demo.

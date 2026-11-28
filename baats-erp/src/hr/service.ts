@@ -7,7 +7,7 @@ import { insertDefinition, onWorkflowComplete, submit } from '../workflow/engine
 import { company, post, resolveAccount, roundMoney, type PostingLine } from '../fin/ledger.ts';
 import { companyPack, uaeGratuity, type EndReason } from '../fin/country.ts';
 import { ensureRoleAccount } from '../fin/setup.ts';
-import { annualSlabWithholding, fiscalMonth, irelandPaye, parseUkTaxCode, ukPaye, ukTaxMonth } from './incometax.ts';
+import { annualisedWithholding, annualSlabWithholding, fiscalMonth, irelandPaye, parseUkTaxCode, ukPaye, ukTaxMonth } from './incometax.ts';
 import { normalizeIban } from '../fin/bankfiles.ts';
 
 /**
@@ -68,12 +68,15 @@ export interface ContractTax {
 
 function checkContractTax(pack: Awaited<ReturnType<typeof companyPack>>, t: ContractTax) {
   const method = pack.incomeTax?.method ?? 'none';
+  const codes = pack.incomeTax?.codes;
   if (t.taxCode) {
-    if (method !== 'uk_paye') throw new ValidationError('tax codes are used by UK PAYE');
-    parseUkTaxCode(t.taxCode);
+    if (method === 'annualised' && codes) {
+      if (!codes.values[t.taxCode]) throw new ValidationError(`the ${codes.label} is one of ${Object.entries(codes.values).map(([k, v]) => `${k} (${v})`).join(', ')}`);
+    } else if (method !== 'uk_paye') throw new ValidationError('tax codes are used by UK PAYE');
+    else parseUkTaxCode(t.taxCode);
   }
   if ((t.taxCredits != null || t.rateCutOff != null) && method !== 'ie_paye') throw new ValidationError('tax credits and the rate cut-off are used by Irish PAYE');
-  if (t.withholdingPct != null && method !== 'rate') throw new ValidationError(method === 'none' ? `${pack.name} has no income tax on pay` : 'this country works the tax out from the tax code or credits, not a rate');
+  if (t.withholdingPct != null && method !== 'rate' && !(method === 'annualised' && pack.incomeTax?.extraRate)) throw new ValidationError(method === 'none' ? `${pack.name} has no income tax on pay` : 'this country works the tax out from the tax code or credits, not a rate');
   if (t.withholdingPct != null && !(t.withholdingPct >= 0 && t.withholdingPct <= 100)) throw new ValidationError('the withholding rate is 0 to 100 percent');
   if (t.previousUsc && method !== 'ie_paye') throw new ValidationError('USC applies to Irish payrolls');
   for (const k of ['taxCredits', 'rateCutOff', 'previousPay', 'previousUsc'] as const) if (t[k] != null && !(Number(t[k]) >= 0)) throw new ValidationError(`${k} cannot be negative`);
@@ -270,6 +273,8 @@ export async function runPayroll(tx: Tx, ctx: Ctx, input: { companyId: string; p
     const g = roundMoney(basic + allowances + additions);
     // Social insurance on the contractual base, pro-rated like pay, up to the monthly cap.
     const contributions = [];
+    let ytdCache: Map<string, number> | null = null;
+    const yearEarnings = async () => (ytdCache ??= await contributionEarnings(tx, input.companyId, k.employee_id, contributionYearFrom(input.period, pack.incomeTax?.yearStartMonth ?? 1), input.period));
     for (const r of rules) {
       const national = k.nationality === country;
       if (r.applies_to === 'nationals' && !national) continue;
@@ -280,12 +285,21 @@ export async function runPayroll(tx: Tx, ctx: Ctx, input: { companyId: string; p
       const contractGross = Number(k.basic) + Number(k.housing) + Number(k.transport) + Number(k.other_allowances);
       if (r.eligible_up_to !== null && contractGross > Number(r.eligible_up_to)) continue;
       const capped = Math.min(full, r.monthly_cap === null ? Infinity : Number(r.monthly_cap));
-      const base = roundMoney(Math.max(0, capped - (r.monthly_threshold === null ? 0 : Number(r.monthly_threshold))) * share);
+      const earnings = roundMoney(capped * share);
+      let base = roundMoney(Math.max(0, capped - (r.monthly_threshold === null ? 0 : Number(r.monthly_threshold))) * share);
+      // Yearly limits (US Social Security wage base, FUTA, CPP, EI, ACC): only the part of this month's earnings
+      // that brings the year's total between the yearly threshold and the yearly cap is charged.
+      if (r.annual_cap !== null || r.annual_threshold !== null) {
+        const ytd = (await yearEarnings()).get(r.code) ?? 0;
+        const lo = r.annual_threshold === null ? 0 : Number(r.annual_threshold), hi = r.annual_cap === null ? Infinity : Number(r.annual_cap);
+        const clamp = (x: number) => Math.min(Math.max(x, lo), hi);
+        base = roundMoney(Math.max(0, clamp(ytd + earnings) - clamp(ytd) - (r.monthly_threshold === null ? 0 : Number(r.monthly_threshold)) * share));
+      }
       // Some employer rates step up with service (Bahrain's leaving indemnity after three years).
       const served = days(dstr(k.start_date)!, to) / 365.25;
       const employerPct = r.after_years !== null && served >= Number(r.after_years) ? Number(r.employer_pct_after) : Number(r.employer_pct);
       const employee = roundMoney(base * Number(r.employee_pct) / 100), employer = roundMoney(base * employerPct / 100);
-      if (employee || employer) contributions.push({ code: r.code, name: r.name, base, employee, employer, preTax: r.pre_tax === true });
+      if (employee || employer || r.annual_cap !== null || r.annual_threshold !== null) contributions.push({ code: r.code, name: r.name, earnings, base, employee, employer, preTax: r.pre_tax === true });
     }
     const ee = roundMoney(contributions.reduce((x, c) => x + c.employee, 0)), er = roundMoney(contributions.reduce((x, c) => x + c.employer, 0));
     const taxablePay = roundMoney(g - contributions.filter((c) => c.preTax).reduce((x, c) => x + c.employee, 0));
@@ -311,6 +325,21 @@ export async function runPayroll(tx: Tx, ctx: Ctx, input: { companyId: string; p
   return getPayroll(tx, ctx, run.id);
 }
 
+/** The first period of the year that yearly contribution limits count over. */
+function contributionYearFrom(period: string, startMonth: number) {
+  const [y, m] = period.split('-').map(Number);
+  return `${m >= startMonth ? y : y - 1}-${String(startMonth).padStart(2, '0')}`;
+}
+
+/** Earnings already counted this year under each contribution rule (payslips before this run's period). */
+async function contributionEarnings(tx: Tx, companyId: string, employeeId: string, fromPeriod: string, beforePeriod: string): Promise<Map<string, number>> {
+  const rows = await many(tx, `SELECT x->>'code' AS code, sum(coalesce((x->>'earnings')::numeric, (x->>'base')::numeric))::float AS e
+                                 FROM hr.payslips s JOIN hr.payroll_runs r ON r.id = s.run_id, jsonb_array_elements(s.contributions) x
+                                WHERE r.company_id = $1 AND s.employee_id = $2 AND r.period >= $3 AND r.period < $4 GROUP BY 1`,
+    [companyId, employeeId, fromPeriod, beforePeriod]);
+  return new Map(rows.map((r) => [r.code, r.e]));
+}
+
 /** Earlier taxable pay and tax of an employee in this company between two periods (this run's own payslips are gone by now). */
 async function earlier(tx: Tx, companyId: string, employeeId: string, fromPeriod: string, beforePeriod: string) {
   return one(tx, `SELECT coalesce(sum(s.taxable_pay), 0)::float AS pay,
@@ -334,6 +363,14 @@ async function broughtForward(tx: Tx, companyId: string, employeeId: string, yea
 async function incomeTaxFor(tx: Tx, pack: Awaited<ReturnType<typeof companyPack>>, companyId: string, period: string, k: Record<string, any>, pay: number): Promise<{ code: string; name: string; amount: number }[]> {
   const method = pack.incomeTax?.method ?? 'none';
   if (method === 'none') return [];
+  if (method === 'annualised') {
+    const rule = pack.incomeTax!;
+    const code = k.tax_code ?? rule.codes!.default;
+    const out = [{ code: 'TAX', name: `${rule.codes!.label === 'filing status' ? 'Federal income tax' : 'PAYE income tax'} (${rule.codes!.label} ${code})`,
+      amount: annualisedWithholding(rule.annualTax!, pay, code) }];
+    if (rule.extraRate && k.withholding_pct !== null && Number(k.withholding_pct) > 0) out.push({ code: 'STATE', name: `${rule.extraRate} at ${Number(k.withholding_pct)}%`, amount: roundMoney(pay * Number(k.withholding_pct) / 100) });
+    return out;
+  }
   if (method === 'annual_slab') {
     const rule = pack.incomeTax!;
     const fm = fiscalMonth(period, rule.yearStartMonth!);
@@ -349,7 +386,7 @@ async function incomeTaxFor(tx: Tx, pack: Awaited<ReturnType<typeof companyPack>
     const prior = await earlier(tx, companyId, k.employee_id, fm.yearFrom, period);
     const bf = await broughtForward(tx, companyId, k.employee_id, fm.yearFrom);
     const regular = Number(k.basic) + Number(k.housing) + Number(k.transport) + Number(k.other_allowances);
-    const r = annualSlabWithholding(rule.annualTax!, pay, regular, left, prior.pay + (bf ? Number(k.previous_pay) : 0), prior.paye + (bf ? Number(k.previous_tax) : 0));
+    const r = annualSlabWithholding((y) => rule.annualTax!(y, ''), pay, regular, left, prior.pay + (bf ? Number(k.previous_pay) : 0), prior.paye + (bf ? Number(k.previous_tax) : 0));
     const law = pack.country === 'IN' ? 'TDS on salary (section 192)' : 'Income tax deducted from salary (section 149)';
     return [{ code: 'TDS', name: `${law}: estimated year's salary ${r.projected.toLocaleString('en')}, year's tax ${r.yearTax.toLocaleString('en')}`, amount: r.tax }];
   }
@@ -569,7 +606,7 @@ export async function listContributionRules(tx: Tx, ctx: Ctx, companyId: string)
   await authorize(tx, ctx, 'hr.manage', { unitId: companyId });
   const pack = await companyPack(tx, companyId);
   const rules = await many(tx, `SELECT id, code, name, applies_to, employee_pct::float, employer_pct::float, base, monthly_cap::float, active,
-                                         after_years::float, employer_pct_after::float, monthly_threshold::float, pre_tax, eligible_up_to::float
+                                         after_years::float, employer_pct_after::float, monthly_threshold::float, pre_tax, eligible_up_to::float, annual_cap::float, annual_threshold::float
                                   FROM hr.contribution_rules WHERE company_id = $1 ORDER BY code`, [companyId]);
   return { country: pack.country, endOfService: pack.endOfServiceRule, wps: pack.wps, sepa: pack.sepa ?? false, payrollFileGap: pack.payrollFileGap ?? null,
     incomeTax: pack.incomeTax ?? { method: 'none', rule: 'no income tax on pay' }, rules };
@@ -586,6 +623,8 @@ export interface ContributionRuleInput {
   preTax?: boolean;
   /** Only employees whose contract's monthly gross is at most this much are covered; null for everyone. */
   eligibleUpTo?: number | null;
+  /** Yearly limits on the earnings charged (a wage base, a yearly exemption); null for none. */
+  annualCap?: number | null; annualThreshold?: number | null;
 }
 
 /** Add a rule, or change one by its code (rates change by law; payrolls already posted keep the old figures). */
@@ -604,7 +643,12 @@ export async function saveContributionRule(tx: Tx, ctx: Ctx, companyId: string, 
     monthly_threshold: input.monthlyThreshold !== undefined ? input.monthlyThreshold : old?.monthly_threshold ?? null,
     pre_tax: input.preTax ?? old?.pre_tax ?? false,
     eligible_up_to: input.eligibleUpTo !== undefined ? input.eligibleUpTo : old?.eligible_up_to ?? null,
+    annual_cap: input.annualCap !== undefined ? input.annualCap : old?.annual_cap ?? null,
+    annual_threshold: input.annualThreshold !== undefined ? input.annualThreshold : old?.annual_threshold ?? null,
   };
+  if (v.annual_cap !== null && !(Number(v.annual_cap) > 0)) throw new ValidationError('the yearly cap must be more than 0');
+  if (v.annual_threshold !== null && !(Number(v.annual_threshold) >= 0)) throw new ValidationError('the yearly threshold cannot be negative');
+  if (v.annual_cap !== null && v.annual_threshold !== null && Number(v.annual_threshold) >= Number(v.annual_cap)) throw new ValidationError('the yearly threshold must be below the yearly cap');
   if (v.eligible_up_to !== null && !(Number(v.eligible_up_to) > 0)) throw new ValidationError('the pay ceiling for cover must be more than 0');
   if (v.monthly_threshold !== null && !(Number(v.monthly_threshold) >= 0)) throw new ValidationError('the monthly threshold cannot be negative');
   if (v.monthly_threshold !== null && v.monthly_cap !== null && Number(v.monthly_threshold) >= Number(v.monthly_cap)) throw new ValidationError('the monthly threshold must be below the cap');
@@ -613,14 +657,14 @@ export async function saveContributionRule(tx: Tx, ctx: Ctx, companyId: string, 
   if (v.employer_pct_after !== null && !(Number(v.employer_pct_after) >= 0 && Number(v.employer_pct_after) <= 100)) throw new ValidationError('rates are 0 to 100 percent');
   for (const k of ['employee_pct', 'employer_pct'] as const) if (!(Number(v[k]) >= 0 && Number(v[k]) <= 100)) throw new ValidationError('rates are 0 to 100 percent');
   return one(tx, `INSERT INTO hr.contribution_rules (tenant_id, company_id, code, name, applies_to, employee_pct, employer_pct, base, monthly_cap, active,
-                     after_years, employer_pct_after, monthly_threshold, pre_tax, eligible_up_to)
-      VALUES (app.tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+                     after_years, employer_pct_after, monthly_threshold, pre_tax, eligible_up_to, annual_cap, annual_threshold)
+      VALUES (app.tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
       ON CONFLICT (tenant_id, company_id, code) DO UPDATE SET name = EXCLUDED.name, applies_to = EXCLUDED.applies_to, employee_pct = EXCLUDED.employee_pct,
         employer_pct = EXCLUDED.employer_pct, base = EXCLUDED.base, monthly_cap = EXCLUDED.monthly_cap, active = EXCLUDED.active,
         after_years = EXCLUDED.after_years, employer_pct_after = EXCLUDED.employer_pct_after, monthly_threshold = EXCLUDED.monthly_threshold, pre_tax = EXCLUDED.pre_tax,
-        eligible_up_to = EXCLUDED.eligible_up_to
+        eligible_up_to = EXCLUDED.eligible_up_to, annual_cap = EXCLUDED.annual_cap, annual_threshold = EXCLUDED.annual_threshold
       RETURNING id, code, name, applies_to, employee_pct::float, employer_pct::float, base, monthly_cap::float, active, after_years::float, employer_pct_after::float,
-        monthly_threshold::float, pre_tax, eligible_up_to::float`,
+        monthly_threshold::float, pre_tax, eligible_up_to::float, annual_cap::float, annual_threshold::float`,
     [companyId, input.code, v.name, v.applies_to, v.employee_pct, v.employer_pct, v.base, v.monthly_cap, v.active, v.after_years, v.employer_pct_after,
-      v.monthly_threshold, v.pre_tax, v.eligible_up_to]);
+      v.monthly_threshold, v.pre_tax, v.eligible_up_to, v.annual_cap, v.annual_threshold]);
 }

@@ -2258,7 +2258,7 @@ async function loadAmericasOceaniaDemo(step) {
   await api('PATCH', `/v1/fin/companies/${aus}`, { street: '100 Collins Street', city: 'Melbourne', postalCode: '3000', iban: '062000-12345678', email: 'accounts@baats-au.example' });
   step('BAATS Australia: GST, GST-free and export sales, purchases and a Peppol e-invoice...');
   const aup = await parties(aus, 'AUD', [['c', 'AU-C1', 'Sydney Traders Pty Ltd', 'AU', true, { taxRegistrationNo: '33000000081', attributes: { street: '1 George Street', city: 'Sydney', postal_code: '2000' } }],
-    ['x', 'AU-C2', 'Singapore Buyer Pte Ltd', 'SG', true], ['s', 'AU-S1', 'Brisbane Supplies Pty Ltd', 'AU', false]]);
+    ['x', 'AU-C2', 'Singapore Buyer Pte Ltd', 'SG', true, { attributes: { street: '10 Marina Boulevard', city: 'Singapore', postal_code: '018983', peppol_endpoint: '0195:SGUEN201912345A' } }], ['s', 'AU-S1', 'Brisbane Supplies Pty Ltd', 'AU', false]]);
   if (await fresh(aus)) {
     const sale = await inv(aus, { kind: 'sales_invoice', partyId: aup.c.id, dueDate: due, lines: [L('Consulting', 5000, 'GST'), L('Training course (GST-free)', 1000, 'FRE')] });
     await inv(aus, { kind: 'sales_invoice', partyId: aup.x.id, dueDate: due, lines: [L('Software support (export)', 2000, 'EXP')] });
@@ -2273,7 +2273,7 @@ async function loadAmericasOceaniaDemo(step) {
   await api('PATCH', `/v1/fin/companies/${nzl}`, { street: '1 Queen Street', city: 'Auckland', postalCode: '1010', tradeLicenceNo: '9429041234567', iban: '12-3140-0123456-00' });
   step('BAATS New Zealand: GST and export sales and a purchase...');
   const nzp = await parties(nzl, 'NZD', [['c', 'NZ-C1', 'Auckland Retail Ltd', 'NZ', true, { taxRegistrationNo: '51000005', attributes: { street: '5 Ponsonby Road', city: 'Auckland', postal_code: '1011', nzbn: '9429047654321' } }],
-    ['x', 'NZ-C2', 'Sydney Buyer Pty Ltd', 'AU', true], ['s', 'NZ-S1', 'Wellington Supplies Ltd', 'NZ', false]]);
+    ['x', 'NZ-C2', 'Sydney Buyer Pty Ltd', 'AU', true, { taxRegistrationNo: '51824753556', attributes: { street: '200 Pitt Street', city: 'Sydney', postal_code: '2000' } }], ['s', 'NZ-S1', 'Wellington Supplies Ltd', 'NZ', false]]);
   if (await fresh(nzl)) {
     const sale = await inv(nzl, { kind: 'sales_invoice', partyId: nzp.c.id, dueDate: due, lines: [L('Consulting', 4000, 'GST')] });
     await inv(nzl, { kind: 'sales_invoice', partyId: nzp.x.id, dueDate: due, lines: [L('Consulting (export)', 1500, 'EXP')] });

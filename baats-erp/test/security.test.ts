@@ -99,10 +99,13 @@ describe('the API', () => {
     const pub = [...new Set(ROUTES.get(app)!.filter((r) => r.public).map((r) => `${r.method} ${r.url}`))].sort();
     const mobile = (r: string) => /^GET \/m(\/|$)/.test(r);
     assert.deepEqual(pub.filter((r) => !mobile(r)), [
-      'GET /health', 'GET /metrics', 'GET /v1/auth/sso/callback', 'GET /v1/auth/sso/providers', 'GET /v1/auth/sso/start',
+      'GET /.well-known/oauth-authorization-server', 'GET /connect/style.css', 'GET /health', 'GET /metrics', 'GET /oauth/authorize', 'GET /sign', 'GET /sign/',
+      'GET /v1/auth/sso/callback', 'GET /v1/auth/sso/providers', 'GET /v1/auth/sso/start', 'GET /v1/oauth/client',
       'GET /v1/platform/billing/invoices', 'GET /v1/platform/plans', 'GET /v1/platform/tenants',
-      'PATCH /v1/platform/tenants/:id/subscription', 'POST /v1/auth/login', 'POST /v1/pay/stripe/notice',
+      'PATCH /v1/platform/tenants/:id/subscription', 'POST /v1/auth/login', 'POST /v1/oauth/revoke', 'POST /v1/oauth/token',
+      'POST /v1/pay/ngenius/notice', 'POST /v1/pay/paytabs/notice', 'POST /v1/pay/stripe/notice',
       'POST /v1/platform/billing/run', 'POST /v1/platform/billing/sweep', 'POST /v1/platform/tenants', 'POST /v1/platform/tenants/:tenant/invoices/:id/settle',
+      'POST /v1/shop/:tenant/:connection/orders', 'POST /v1/sign/decline', 'POST /v1/sign/file', 'POST /v1/sign/sign', 'POST /v1/sign/view',
       'PUT /v1/platform/plans/:code',
     ]);
     // BAATS Mobile's own files (the app shell; every request it makes needs a session).

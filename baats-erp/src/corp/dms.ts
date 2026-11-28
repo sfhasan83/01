@@ -105,3 +105,16 @@ export async function listDocuments(tx: Tx, ctx: Ctx, f: { entityType?: string; 
                     ORDER BY d.created_at DESC LIMIT 500`,
     [s.param, c.param, f.entityType ?? null, f.entityId ?? null, f.category ?? null]);
 }
+
+/**
+ * A document BAATS itself makes (a signature certificate): no permission is asked,
+ * because the caller has already checked that the person may see the record it
+ * belongs to. It is kept like any upload, with its SHA-256.
+ */
+export async function addSystemDocument(tx: Tx, userId: string, input: Omit<UploadInput, 'confidential' | 'retainUntil'> & { confidential?: boolean }) {
+  const d = await one(tx, `INSERT INTO dms.documents (tenant_id, unit_id, title, category, entity_type, entity_id, confidential, created_by)
+    VALUES (app.tenant(), $1, $2, $3, $4, $5, $6, $7) RETURNING *`,
+    [input.unitId, input.title, input.category ?? 'general', input.entityType ?? null, input.entityId ?? null, input.confidential ?? false, userId]);
+  await writeVersion(tx, { tenantId: '', userId }, d.id, 1, input);
+  return d;
+}

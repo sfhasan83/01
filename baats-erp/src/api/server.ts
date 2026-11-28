@@ -1,5 +1,6 @@
 import Fastify, { type FastifyInstance, type FastifyRequest } from 'fastify';
-import { AppError, TooManyRequestsError, UnauthenticatedError } from '../core/errors.ts';
+import { AppError, ForbiddenError, TooManyRequestsError, UnauthenticatedError } from '../core/errors.ts';
+import { scopeAllows } from '../iam/oauth.ts';
 import { RateLimiter } from '../core/ratelimit.ts';
 import type { Ctx, Db, Tx } from '../core/db.ts';
 import { authorize, decide } from '../iam/authz.ts';
@@ -20,6 +21,7 @@ import { MOBILE_PATHS, registerPhase6 } from './phase6.ts';
 import { registerPhase7 } from './phase7.ts';
 import { CONNECTOR_PUBLIC_PATHS, registerPhase8, type ConnectorOptions } from './phase8.ts';
 import { OPERATOR_PUBLIC_PATHS, keyMatches, registerPhase9 } from './phase9.ts';
+import { CONNECT_PUBLIC_PATHS, registerPhase10 } from './phase10.ts';
 import { WriteGate } from '../platform/billing.ts';
 import { Metrics } from '../platform/metrics.ts';
 import { parseSecretKey } from '../ai/secrets.ts';
@@ -82,7 +84,7 @@ export function buildServer(opts: ServerOptions): FastifyInstance {
 
   app.decorateRequest('ctx', null as unknown as Ctx);
   app.decorateRequest('token', '');
-  const PUBLIC = new Set(['/v1/auth/login', '/v1/platform/tenants', '/health', ...MOBILE_PATHS, ...CONNECTOR_PUBLIC_PATHS, ...OPERATOR_PUBLIC_PATHS]);
+  const PUBLIC = new Set(['/v1/auth/login', '/v1/platform/tenants', '/health', ...MOBILE_PATHS, ...CONNECTOR_PUBLIC_PATHS, ...OPERATOR_PUBLIC_PATHS, ...CONNECT_PUBLIC_PATHS]);
   const gate = new WriteGate(db);
   const metrics = new Metrics();
   // Guessing passwords: failed sign-ins are limited per address and per account (on top of the lockout
@@ -99,6 +101,8 @@ export function buildServer(opts: ServerOptions): FastifyInstance {
     req.token = h.slice(7);
     calls.hit(req.token.slice(-24));
     req.ctx = await auth.authenticate(db, req.token);
+    // An OAuth application reaches only the modules the person agreed to, and never administration.
+    if (req.ctx.scopes && !scopeAllows(req.ctx.scopes, req.method, url)) throw new ForbiddenError('oauth.scope', {}, `this application was not given access to ${url.split('/').slice(0, 3).join('/')} (scopes: ${req.ctx.scopes.join(' ')})`);
     // An ended trial or a suspended subscription: everything can be read and exported, nothing changed.
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !ALLOWED_WHILE_READ_ONLY.has(url)) await gate.check(req.ctx.tenantId);
   });
@@ -275,6 +279,7 @@ export function buildServer(opts: ServerOptions): FastifyInstance {
   registerPhase6(app, run, { secretKey, allowPrivateUrls });
   registerPhase7(app, run);
   registerPhase8(app, run, db, { ...opts.connectors, secretKey });
+  registerPhase10(app, run, db, { ...opts.connectors, secretKey });
   registerPhase9(app, run, db, { platformAdminKey: opts.platformAdminKey, metricsToken: opts.metricsToken, metrics, gate });
 
   return app;

@@ -10,7 +10,7 @@ import { outstanding } from './documents.ts';
  * script are shown in the email body and in the e-invoice, not in this PDF.
  */
 
-const W = 595.28, H = 841.89, M = 42;
+export const W = 595.28, H = 841.89, M = 42;
 
 /** Text in the PDF fonts' encoding (WinAnsi); anything else becomes "?". */
 function pdfText(s: string): string {
@@ -29,7 +29,7 @@ const HELV = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 3
   1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
   333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
 const width = (s: string, size: number, bold = false) => [...s].reduce((w, ch) => { const c = ch.charCodeAt(0); return w + (c >= 32 && c <= 126 ? HELV[c - 32] : 556); }, 0) * size / 1000 * (bold ? 1.06 : 1);
-function wrap(s: string, size: number, maxW: number): string[] {
+export function wrap(s: string, size: number, maxW: number): string[] {
   const words = s.split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let cur = '';
@@ -41,7 +41,7 @@ function wrap(s: string, size: number, maxW: number): string[] {
   return lines.length ? lines : [''];
 }
 
-class Doc {
+export class Doc {
   pages: string[][] = [[]];
   get ops() { return this.pages[this.pages.length - 1]; }
   text(x: number, y: number, s: string, size = 9, bold = false, align: 'l' | 'r' = 'l') {

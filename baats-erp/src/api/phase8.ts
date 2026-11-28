@@ -20,11 +20,11 @@ export interface ConnectorOptions {
   /** Lets an identity provider be http:// (on-premises, tests). */
   ssoAllowHttp?: boolean;
   fetchImpl?: typeof fetch;
-  stripeBase?: string; msLoginBase?: string; graphBase?: string;
+  stripeBase?: string; paytabsBase?: string; ngeniusBase?: string; msLoginBase?: string; graphBase?: string;
 }
 
 /** Routes reached without a session. */
-export const CONNECTOR_PUBLIC_PATHS = ['/v1/auth/sso/providers', '/v1/auth/sso/start', '/v1/auth/sso/callback', '/v1/pay/stripe/notice'];
+export const CONNECTOR_PUBLIC_PATHS = ['/v1/auth/sso/providers', '/v1/auth/sso/start', '/v1/auth/sso/callback', '/v1/pay/stripe/notice', '/v1/pay/paytabs/notice', '/v1/pay/ngenius/notice'];
 
 const str = { type: 'string', minLength: 1 } as const;
 const date = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' } as const;
@@ -34,7 +34,7 @@ const body = (required: string[], properties: Record<string, object>) =>
   ({ body: { type: 'object', required, properties, additionalProperties: false } });
 
 /** Where this server is, as the browser sees it. */
-function baseUrl(req: FastifyRequest, opts: ConnectorOptions): string {
+export function baseUrl(req: FastifyRequest, opts: ConnectorOptions): string {
   if (opts.publicUrl) return opts.publicUrl.replace(/\/$/, '');
   const host = String(req.headers.host ?? '');
   if (!/^[A-Za-z0-9.-]+(:\d+)?$|^\[[0-9a-f:]+\](:\d+)?$/i.test(host)) throw new ValidationError('this request has no usable Host header');
@@ -52,7 +52,7 @@ const decode = (b64: string, max: number) => {
 export function registerPhase8(app: FastifyInstance, run: Run, db: Db, opts: ConnectorOptions): void {
   const ssoOpts = { secretKey: opts.secretKey, allowHttp: opts.ssoAllowHttp, fetchImpl: opts.fetchImpl };
   const mailOpts = { secretKey: opts.secretKey, fetchImpl: opts.fetchImpl, msLoginBase: opts.msLoginBase, graphBase: opts.graphBase };
-  const payOpts = { secretKey: opts.secretKey, fetchImpl: opts.fetchImpl, stripeBase: opts.stripeBase };
+  const payOpts = { secretKey: opts.secretKey, fetchImpl: opts.fetchImpl, stripeBase: opts.stripeBase, paytabsBase: opts.paytabsBase, ngeniusBase: opts.ngeniusBase };
 
   // --- Bank details, statement files and payment files ---
   app.get<{ Params: P }>('/v1/fin/companies/:company/bank-details', async (req) => run(req, (tx, ctx) => bankfiles.listBankDetails(tx, ctx, req.params.company)));
@@ -106,12 +106,14 @@ export function registerPhase8(app: FastifyInstance, run: Run, db: Db, opts: Con
   // --- Card payments ---
   app.get<{ Params: P }>('/v1/fin/companies/:company/payment-gateway', async (req) => run(req, (tx, ctx) => paylinks.getGateway(tx, ctx, req.params.company)));
   app.put<{ Params: P }>('/v1/fin/companies/:company/payment-gateway', {
-    schema: body([], { secretKey: { type: 'string' }, webhookSecret: { type: 'string' }, active: { type: 'boolean' }, clearingAccount: str }),
+    schema: body([], { provider: { enum: ['stripe', 'paytabs', 'ngenius'] }, secretKey: { type: 'string' }, webhookSecret: { type: 'string' }, active: { type: 'boolean' }, clearingAccount: str,
+      profileId: { type: 'string' }, region: { type: 'string' }, outletRef: { type: 'string' }, environment: { enum: ['sandbox', 'live'] } }),
   }, async (req) => run(req, (tx, ctx) => paylinks.setGateway(tx, ctx, payOpts, req.params.company, req.body as B)));
   app.post<{ Params: P }>('/v1/fin/invoices/:id/payment-link', { schema: body([], { returnPath: { type: 'string', pattern: '^/[^/\\\\]' } }) }, async (req, reply) => {
     reply.status(201);
-    const returnUrl = `${baseUrl(req, opts)}${(req.body as B)?.returnPath ?? '/'}`;
-    return run(req, (tx, ctx) => paylinks.createLink(tx, ctx, payOpts, req.params.id, { returnUrl }));
+    const base = baseUrl(req, opts);
+    const returnUrl = `${base}${(req.body as B)?.returnPath ?? '/'}`;
+    return run(req, (tx, ctx) => paylinks.createLink(tx, ctx, payOpts, req.params.id, { returnUrl, noticeBase: base }));
   });
   app.get<{ Params: P }>('/v1/fin/companies/:company/payment-links', async (req) =>
     run(req, (tx, ctx) => paylinks.listLinks(tx, ctx, req.params.company, (req.query as B).invoiceId)));
@@ -122,6 +124,14 @@ export function registerPhase8(app: FastifyInstance, run: Run, db: Db, opts: Con
     raw.addContentTypeParser('application/json', { parseAs: 'string', bodyLimit: 1_048_576 }, (_req, b, done) => done(null, b));
     raw.post('/v1/pay/stripe/notice', async (req: FastifyRequest, reply: FastifyReply) => {
       const r = await paylinks.stripeNotice(db, payOpts, String(req.headers['stripe-signature'] ?? ''), String(req.body ?? ''));
+      return reply.status(200).send({ received: true, ...r });
+    });
+    raw.post('/v1/pay/paytabs/notice', async (req: FastifyRequest, reply: FastifyReply) => {
+      const r = await paylinks.paytabsNotice(db, payOpts, String(req.headers.signature ?? ''), String(req.body ?? ''));
+      return reply.status(200).send({ received: true, ...r });
+    });
+    raw.post('/v1/pay/ngenius/notice', async (req: FastifyRequest, reply: FastifyReply) => {
+      const r = await paylinks.ngeniusNotice(db, payOpts, String(req.headers['x-baats-secret'] ?? ''), String(req.body ?? ''));
       return reply.status(200).send({ received: true, ...r });
     });
   });

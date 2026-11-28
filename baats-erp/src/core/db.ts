@@ -13,6 +13,8 @@ export type Tx = pg.PoolClient;
 export interface Ctx {
   tenantId: string;
   userId: string | null;
+  /** Set when an OAuth app calls: the scopes the user granted it (the user's roles still decide). */
+  scopes?: string[];
 }
 
 export class Db {

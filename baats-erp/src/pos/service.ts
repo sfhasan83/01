@@ -186,15 +186,23 @@ async function moveCost(tx: Tx, ctx: Ctx, r: any, date: string, cost: number, so
 // --- Sales -----------------------------------------------------------------------------------
 export interface SaleLineInput { productId: string; qty: number; discount?: number }
 interface InternalLine extends SaleLineInput { consumedCost?: number; description?: string }
-export interface SaleInput { customerId?: string; lines: SaleLineInput[]; cash?: number; card?: number }
+export interface SaleInput { customerId?: string; lines: SaleLineInput[]; cash?: number; card?: number; reservationId?: string }
 
-async function ringUp(tx: Tx, ctx: Ctx, shiftId: string, input: { customerId?: string; lines: InternalLine[]; cash?: number; card?: number; serviceCharge?: number }) {
+async function ringUp(tx: Tx, ctx: Ctx, shiftId: string, input: { customerId?: string; lines: InternalLine[]; cash?: number; card?: number; serviceCharge?: number; reservationId?: string }) {
   const s = await openShiftOf(tx, shiftId);
   const r = await register(tx, s.register_id);
   await authorize(tx, ctx, 'pos.sell', { unitId: r.company_id });
   if (!input.lines?.length) throw new ValidationError('nothing to sell');
   const acting = actingCtx(r), date = iso(s.date), saleId = crypto.randomUUID();
-  const customerId = input.customerId ?? r.customer_id;
+  let customerId = input.customerId ?? r.customer_id;
+  // Charged to a hotel guest's room: an invoice to whoever pays the guest's bill, paid at check-out.
+  if (input.reservationId) {
+    const g = await one(tx, `SELECT x.party_id, x.status, x.guest_name, h.company_id FROM hot.reservations x JOIN hot.hotels h ON h.id = x.hotel_id WHERE x.id = $1`, [input.reservationId]);
+    if (!g || g.company_id !== r.company_id) throw new ValidationError('the guest is not staying in one of this company\'s hotels');
+    if (g.status !== 'checked_in') throw new ConflictError(`${g.guest_name} is not in house`);
+    if ((input.cash ?? 0) > 0 || (input.card ?? 0) > 0) throw new ValidationError('a bill charged to the room is paid at check-out: take no payment now');
+    customerId = g.party_id;
+  }
   const lines: any[] = [];
   for (const [i, l] of input.lines.entries()) {
     const p = await one(tx, 'SELECT p.*, i.code, i.name FROM pos.products p JOIN mdm.items i ON i.id = p.item_id WHERE p.id = $1', [l.productId]);
@@ -220,8 +228,8 @@ async function ringUp(tx: Tx, ctx: Ctx, shiftId: string, input: { customerId?: s
   const gross = Number(inv.gross_total);
   const card = roundMoney(input.card ?? 0), tendered = roundMoney((input.cash ?? 0) + card);
   if (card > gross + 0.0005) throw new ValidationError(`the card payment is more than the ${gross.toFixed(2)} due`);
-  if (tendered + 0.0005 < gross) throw new ValidationError(`${gross.toFixed(2)} is due; ${tendered.toFixed(2)} was paid`);
-  const change = roundMoney(tendered - gross), cash = roundMoney((input.cash ?? 0) - change);
+  if (tendered + 0.0005 < gross && !input.reservationId) throw new ValidationError(`${gross.toFixed(2)} is due; ${tendered.toFixed(2)} was paid`);
+  const change = input.reservationId ? 0 : roundMoney(tendered - gross), cash = roundMoney((input.cash ?? 0) - change);
   if (cash > 0) await recordPayment(tx, acting, { companyId: r.company_id, kind: 'receipt', partyId: customerId, date, bankAccount: r.cash_account_id, amount: cash,
     reference: `Cash, ${inv.no}`, allocations: [{ invoiceId: inv.id, amount: cash }] });
   if (card > 0) await recordPayment(tx, acting, { companyId: r.company_id, kind: 'receipt', partyId: customerId, date, bankAccount: r.card_account_id, amount: card,
@@ -234,9 +242,9 @@ async function ringUp(tx: Tx, ctx: Ctx, shiftId: string, input: { customerId?: s
   for (const x of lines) if (x.l.consumedCost !== undefined) x.cost = x.l.consumedCost;
   const il = await many(tx, 'SELECT line_no, net_amount, tax_amount FROM fin.invoice_lines WHERE invoice_id = $1 ORDER BY line_no', [inv.id]);
   const totalCost = roundMoney(lines.reduce((t, x) => t + x.cost, 0));
-  await tx.query(`INSERT INTO pos.sales (tenant_id, id, shift_id, register_id, kind, customer_id, invoice_id, net, tax, gross, cash, card, tendered, change, cost, created_by)
-    VALUES (app.tenant(), $1, $2, $3, 'sale', $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
-    [saleId, s.id, r.id, customerId, inv.id, inv.net_total, inv.tax_total, gross, cash, card, tendered, change, totalCost, ctx.userId]);
+  await tx.query(`INSERT INTO pos.sales (tenant_id, id, shift_id, register_id, kind, customer_id, invoice_id, net, tax, gross, cash, card, tendered, change, cost, created_by, reservation_id, charged)
+    VALUES (app.tenant(), $1, $2, $3, 'sale', $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)`,
+    [saleId, s.id, r.id, customerId, inv.id, inv.net_total, inv.tax_total, gross, cash, card, tendered, change, totalCost, ctx.userId, input.reservationId ?? null, input.reservationId ? gross : 0]);
   for (const [i, x] of lines.entries()) {
     await tx.query(`INSERT INTO pos.sale_lines (tenant_id, sale_id, line_no, product_id, description, qty, price, discount, net, tax, cost) VALUES (app.tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
       [saleId, i + 1, x.p.id, x.description, x.l.qty, x.p.price, x.l.discount ?? 0, il[i].net_amount, il[i].tax_amount, x.cost]);
@@ -257,7 +265,8 @@ export async function sell(tx: Tx, ctx: Ctx, shiftId: string, input: SaleInput) 
 /** The receipt: a simplified tax invoice, with the seller's tax number. */
 export async function receipt(tx: Tx, ctx: Ctx, saleId: string) {
   const x = await one(tx, `SELECT s.*, r.code AS register_code, r.name AS register_name, r.company_id, sh.no AS shift_no, i.no AS invoice_no, i.date AS invoice_date,
-      c.name AS customer_name, u.display_name AS cashier, o.refund_no
+      c.name AS customer_name, u.display_name AS cashier, o.refund_no, (SELECT rm.no FROM hot.reservations hr JOIN hot.rooms rm ON rm.id = hr.room_id WHERE hr.id = s.reservation_id) AS room_no,
+      (SELECT hr.guest_name FROM hot.reservations hr WHERE hr.id = s.reservation_id) AS guest_name
     FROM pos.sales s JOIN pos.registers r ON r.id = s.register_id JOIN pos.shifts sh ON sh.id = s.shift_id JOIN fin.invoices i ON i.id = s.invoice_id
     JOIN mdm.parties c ON c.id = s.customer_id JOIN iam.users u ON u.id = s.created_by
     LEFT JOIN LATERAL (SELECT oi.no AS refund_no FROM pos.sales os JOIN fin.invoices oi ON oi.id = os.invoice_id WHERE os.id = s.refund_of) o ON true
@@ -280,6 +289,7 @@ export async function refund(tx: Tx, ctx: Ctx, saleId: string, input: { lines: A
   if (!input.reason?.trim()) throw new ValidationError('give the reason for the refund');
   const shift = await one(tx, `SELECT * FROM pos.shifts WHERE register_id = $1 AND status = 'open'`, [r.id]);
   if (!shift) throw new ConflictError('open a shift on the register to refund');
+  if (orig.reservation_id) throw new ValidationError('the bill was charged to a hotel room: correct it on the guest\'s folio');
   if (input.method === 'card' && !(Number(orig.card) > 0)) throw new ValidationError('the sale was not paid by card: refund it in cash');
   const acting = actingCtx(r), date = iso(shift.date), refundId = crypto.randomUUID();
   const inv = await one(tx, 'SELECT * FROM fin.invoices WHERE id = $1', [orig.invoice_id]);
@@ -338,6 +348,7 @@ export async function shiftReport(tx: Tx, ctx: Ctx, shiftId: string) {
       coalesce(sum(tax) FILTER (WHERE kind = 'sale'), 0)::float - coalesce(sum(tax) FILTER (WHERE kind = 'refund'), 0)::float AS tax,
       coalesce(sum(cash) FILTER (WHERE kind = 'sale'), 0)::float AS cash_sales, coalesce(sum(cash) FILTER (WHERE kind = 'refund'), 0)::float AS cash_refunds,
       coalesce(sum(card) FILTER (WHERE kind = 'sale'), 0)::float AS card_sales, coalesce(sum(card) FILTER (WHERE kind = 'refund'), 0)::float AS card_refunds,
+      coalesce(sum(charged), 0)::float AS charged,
       coalesce(sum(cost) FILTER (WHERE kind = 'sale'), 0)::float - coalesce(sum(cost) FILTER (WHERE kind = 'refund'), 0)::float AS cost
     FROM pos.sales WHERE shift_id = $1`, [shiftId]);
   const byCategory = await many(tx, `SELECT coalesce(p.category, 'Service charge') AS category,
@@ -352,7 +363,7 @@ export async function shiftReport(tx: Tx, ctx: Ctx, shiftId: string) {
   return {
     shift: s, register: { id: r.id, code: r.code, name: r.name, kind: r.kind },
     sales: t.sales, refunds: t.refunds, grossSales: roundMoney(t.gross_sales), grossRefunds: roundMoney(t.gross_refunds), netTakings: roundMoney(t.gross_sales - t.gross_refunds),
-    tax: roundMoney(t.tax), cost: roundMoney(t.cost), cash: roundMoney(t.cash_sales - t.cash_refunds), card: roundMoney(t.card_sales - t.card_refunds),
+    tax: roundMoney(t.tax), cost: roundMoney(t.cost), cash: roundMoney(t.cash_sales - t.cash_refunds), card: roundMoney(t.card_sales - t.card_refunds), chargedToRooms: roundMoney(t.charged),
     byCategory, top, voids: { count: voids.n, value: roundMoney(voids.value), cost: roundMoney(voids.cost) },
     openingFloat: Number(s.opening_float), expectedCash: s.status === 'closed' ? Number(s.expected_cash) : expected,
     countedCash: s.counted_cash === null ? null : Number(s.counted_cash), difference: s.difference === null ? null : Number(s.difference),
@@ -509,14 +520,14 @@ export async function getOrder(tx: Tx, ctx: Ctx, orderId: string) {
 }
 
 /** Settle the bill: the order becomes a sale (with the service charge), paid in cash or by card. */
-export async function settleOrder(tx: Tx, ctx: Ctx, orderId: string, input: { cash?: number; card?: number; customerId?: string; serviceCharge?: boolean }) {
+export async function settleOrder(tx: Tx, ctx: Ctx, orderId: string, input: { cash?: number; card?: number; customerId?: string; serviceCharge?: boolean; reservationId?: string }) {
   const o = await openOrder_(tx, orderId);
   const g = await getOrder(tx, ctx, orderId);
   const live = g.lines.filter((l: any) => l.status !== 'void');
   if (!live.length) throw new ValidationError('the order has nothing on it: cancel it instead');
   const lines: InternalLine[] = live.map((l: any) => ({ productId: l.product_id, qty: Number(l.qty), description: l.note ? `${l.name} (${l.note})` : l.name,
     ...(l.status === 'new' ? {} : { consumedCost: Number(l.cost) }) }));
-  const saleId = await ringUp(tx, ctx, o.shift_id, { customerId: input.customerId, lines, cash: input.cash, card: input.card, serviceCharge: input.serviceCharge === false ? 0 : g.serviceCharge });
+  const saleId = await ringUp(tx, ctx, o.shift_id, { customerId: input.customerId, lines, cash: input.cash, card: input.card, serviceCharge: input.serviceCharge === false ? 0 : g.serviceCharge, reservationId: input.reservationId });
   await tx.query(`UPDATE pos.order_lines SET status = 'sent', sent_at = coalesce(sent_at, now()) WHERE order_id = $1 AND status = 'new'`, [orderId]);
   await tx.query(`UPDATE pos.orders SET status = 'paid', sale_id = $2, closed_at = now() WHERE id = $1`, [orderId, saleId]);
   return receipt(tx, ctx, saleId);

@@ -41,7 +41,7 @@ export function registerPhase12(app: FastifyInstance, run: Run): void {
     async (req) => run(req, (tx, ctx) => pos.closeShift(tx, ctx, req.params.id, req.body as B)));
   app.get<{ Params: P }>('/v1/pos/shifts/:id/sales', async (req) => run(req, (tx, ctx) => pos.listSales(tx, ctx, req.params.id)));
   app.post<{ Params: P }>('/v1/pos/shifts/:id/sales', {
-    schema: body(['lines'], { customerId: uuid, cash: amount, card: amount, lines: { type: 'array', minItems: 1, maxItems: 200, items: saleLine } }),
+    schema: body(['lines'], { customerId: uuid, reservationId: uuid, cash: amount, card: amount, lines: { type: 'array', minItems: 1, maxItems: 200, items: saleLine } }),
   }, async (req, reply) => { reply.status(201); return run(req, (tx, ctx) => pos.sell(tx, ctx, req.params.id, req.body as B)); });
   app.get<{ Params: P }>('/v1/pos/sales/:id', async (req) => run(req, (tx, ctx) => pos.receipt(tx, ctx, req.params.id)));
   app.post<{ Params: P }>('/v1/pos/sales/:id/refunds', {
@@ -64,7 +64,7 @@ export function registerPhase12(app: FastifyInstance, run: Run): void {
   }, async (req) => run(req, (tx, ctx) => pos.addToOrder(tx, ctx, req.params.id, (req.body as B).lines)));
   app.post<{ Params: P }>('/v1/pos/orders/:id/send', async (req) => run(req, (tx, ctx) => pos.sendToKitchen(tx, ctx, req.params.id)));
   app.post<{ Params: P }>('/v1/pos/orders/:id/move', { schema: body(['tableId'], { tableId: uuid }) }, async (req) => run(req, (tx, ctx) => pos.moveOrder(tx, ctx, req.params.id, req.body as B)));
-  app.post<{ Params: P }>('/v1/pos/orders/:id/settle', { schema: body([], { cash: amount, card: amount, customerId: uuid, serviceCharge: { type: 'boolean' } }) },
+  app.post<{ Params: P }>('/v1/pos/orders/:id/settle', { schema: body([], { cash: amount, card: amount, customerId: uuid, reservationId: uuid, serviceCharge: { type: 'boolean' } }) },
     async (req) => run(req, (tx, ctx) => pos.settleOrder(tx, ctx, req.params.id, req.body as B ?? {})));
   app.post<{ Params: P }>('/v1/pos/orders/:id/cancel', async (req) => run(req, (tx, ctx) => pos.cancelOrder(tx, ctx, req.params.id)));
   app.post<{ Params: P }>('/v1/pos/order-lines/:id/ready', async (req) => run(req, (tx, ctx) => pos.markReady(tx, ctx, req.params.id)));

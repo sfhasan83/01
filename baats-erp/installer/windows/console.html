@@ -137,7 +137,7 @@ const pages = {
   async overview() {
     const me = await api('GET', '/v1/me');
     return `<div class="card"><h3>Welcome, ${esc(me.user.display_name)}</h3><p class="muted">Signed in to <b>${esc(S.tenant)}</b> as ${esc(me.user.email)}. MFA: ${me.user.mfa_enabled ? 'on' : 'off'}.</p>
-      <p>This console lets you try what BAATS can do today. Phase 6j, retail and restaurants: a shop till (Point of sale) that rings up sales by tapping products or scanning a barcode, takes cash with change, card or both, prints a simplified tax invoice, refunds back to cash or the card, and closes each shift with a cash count and a Z report, the difference posted to cash over / short; and a restaurant (Restaurant) with a floor of tables, orders sent to the kitchen that use up the ingredients of each dish's recipe from stock, a kitchen screen, dishes voided as wastage, and bills settled with a service charge. Every sale is a tax invoice in the VAT return and the stock and dashboards. Try it with Load retail and restaurant demo under Finance: setup. Phase 6i, industry extensions: contracting, with a bill of quantities and variations, interim payment certificates that bill the work done to date with retention kept back by the client and the advance recovered, subcontractors certified with their own retention, all on the contract's project (Contracting); and property leasing, with properties and units, tenancy contracts paid by post-dated cheques that are deposited on their dates, bounced or handed back, rent invoiced into deferred revenue and earned month by month, security deposits, renewals, early termination and a rent roll with occupancy and arrears (Property leasing). Try it with Load contracting and leasing demo under Finance: setup. Phase 6h, connectors: card payments through PayTabs and Network International (N-Genius) as well as Stripe; Shopify and WooCommerce orders made into sales orders, with the payment taken in the store recorded and set against the invoice (Sales: online stores); electronic signature of documents, signed in turn on a BAATS page with a signature certificate (Documents); and OAuth sign-in for other applications, limited to the modules a person allows (Other apps). Try it with Load connectors demo under Finance: setup. Phase 6g: the United States (sales tax by state, federal income tax by filing status with state tax at each employee's rate, Social Security up to the wage base, Medicare and FUTA), Canada (GST and HST with the GST34, CPP and EI with their yearly maximums), Australia (GST and the BAS with PAYG withholding, superannuation, redundancy pay) and New Zealand (GST101A, PAYE with student loans, ACC and KiwiSaver), with Peppol PINT A-NZ e-invoices (try it with Load US, Canada, Australia and NZ demo under Finance: setup). Phase 6f: India and Pakistan. India has GST with CGST and SGST inside a state and IGST across states (the invoice is checked against the customer's state), GSTR-3B by head and GSTR-1, IRP e-invoice JSON, EPF, ESI and salary TDS under the new regime, and gratuity; Pakistan has sales tax on goods for the FBR and on services for each province, a return per authority, FBR digital invoices, EOBI, social security and salary tax for the July to June year (try it with Load India and Pakistan demo under Finance: setup). Phase 6e: the United Kingdom, Ireland, Germany, France, the Netherlands, Spain and Italy, each with its chart, VAT codes and VAT return (the HMRC nine boxes with a Making Tax Digital file, the German UStVA, the French CA3 and others), the EC sales list, XRechnung and Peppol e-invoices, corporate tax with its bands, and payroll with UK PAYE and National Insurance, Irish PAYE and USC, social contributions, and SEPA salary files (try it with Load UK and Europe demo under Finance: setup). Phase 7b: subscriptions, encrypted backups with restore drills, and monitoring. Phase 7a, getting ready to go live: Data import brings customers, suppliers, items with their stock, employees with contracts, open invoices and bills and the opening trial balance in from Excel (CSV) or a BAATS Accounting book, each file checked before anything is saved; Backup and restore makes a backup of everything every day and lets you restore one (the data before it is backed up too); My sessions and password shows where you are signed in, changes your password and sets up an authenticator app; sign-ins and the API are limited against password guessing. Phase 6c: BAATS Mobile, a phone app for approvals, leave, payslips and expense claims with a receipt photo (see BAATS Mobile; switch on phone access there to use it on a phone on the same Wi-Fi), expense claims approved by the line manager and posted with their input VAT, and integrations: API keys for other systems and signed webhooks when invoices, payments, payroll, claims, leave and tickets happen. Phase 6b: the rest of the GCC beside the UAE and Saudi Arabia: Oman (5% VAT and its return, 15% income tax, the Social Protection Fund), Bahrain (10% VAT and the NBR return, SIO with the leaving indemnity), Qatar and Kuwait (no VAT; GRSIA and PIFSS), each with its own end-of-service rule, and money in three decimals for the dinar and rial (try it with Load GCC demo under Finance: setup). Phase 6a: an interactive dashboard (pick any period and a comparison, click a KPI to see its trend, breakdowns and the records behind it, and keep your own tiles), and country packs with Saudi Arabia beside the UAE: 15% VAT, the ZATCA VAT return, ZATCA e-invoices chained by hash with QR codes, GOSI and the Saudi end-of-service award (try it with Load Saudi demo under Finance: setup). Phase 5: an AI assistant that answers questions from your books and proposes changes for you to confirm (an administrator turns it on under Assistant settings, with Claude or a model on this computer), an executive dashboard computed live from the books, a report builder over governed datasets with CSV export, a strategy scorecard with KPI targets, ESG emissions and resource use, and anomaly checks on the whole ledger. Phase 4: documents with versions and fingerprints, contracts with approval, obligations and renewals, a risk register with controls, tests and a heat map, the compliance calendar, internal audit, one corrective action list with maker-checker verification, the service desk with SLAs, quality inspections and non-conformances carried into the books, health and safety with LTIFR, and facilities booking. Phase 3: projects (timesheets costed onto projects, time and material or milestone billing, budget against actuals), manufacturing (bills of materials with routing, work orders through work in progress at actual cost, multi-level MRP), maintenance (preventive plans by date or distance, work orders, spare parts) and fleet (vehicles, fuel with reclaimable VAT, trips, expiry alerts). Phase 2: finance (books with the BAATS UAE chart of accounts, invoices, receipts and payments, journals with approval, the UAE VAT return, PINT AE e-invoices, bank reconciliation, fixed assets and reports), inventory, purchasing with approval and three-way match, sales and CRM, and HR and payroll with the UAE WPS file and gratuity. Every module posts to the same ledger. Phase 1: organization structure, people, users and roles, master data with approvals, and a tamper-evident audit trail.</p><p><b>Quickest start:</b> open <b>Finance: setup</b> and press <b>Load demo data</b>, then look at Finance: reports and Finance: VAT return.</p></div>
+      <p>This console lets you try what BAATS can do today. Phase 6k, hotels (Hotel front desk): room types with seasonal rates, rooms with their housekeeping status, reservations against availability with a price for each night, deposits, check-in to a clean room, extras and restaurant bills charged to the room, check-out with the folio invoiced and the deposit used (or a company's guest left on its account), cancellations with a fee, and the night audit that earns each night with the service charge, municipality and tourism fees, marks no-shows and reports occupancy, ADR and RevPAR. Try it with Load hotel demo under Finance: setup (load the retail and restaurant demo first to see a restaurant bill charged to a room). Phase 6j, retail and restaurants: a shop till (Point of sale) that rings up sales by tapping products or scanning a barcode, takes cash with change, card or both, prints a simplified tax invoice, refunds back to cash or the card, and closes each shift with a cash count and a Z report, the difference posted to cash over / short; and a restaurant (Restaurant) with a floor of tables, orders sent to the kitchen that use up the ingredients of each dish's recipe from stock, a kitchen screen, dishes voided as wastage, and bills settled with a service charge. Every sale is a tax invoice in the VAT return and the stock and dashboards. Try it with Load retail and restaurant demo under Finance: setup. Phase 6i, industry extensions: contracting, with a bill of quantities and variations, interim payment certificates that bill the work done to date with retention kept back by the client and the advance recovered, subcontractors certified with their own retention, all on the contract's project (Contracting); and property leasing, with properties and units, tenancy contracts paid by post-dated cheques that are deposited on their dates, bounced or handed back, rent invoiced into deferred revenue and earned month by month, security deposits, renewals, early termination and a rent roll with occupancy and arrears (Property leasing). Try it with Load contracting and leasing demo under Finance: setup. Phase 6h, connectors: card payments through PayTabs and Network International (N-Genius) as well as Stripe; Shopify and WooCommerce orders made into sales orders, with the payment taken in the store recorded and set against the invoice (Sales: online stores); electronic signature of documents, signed in turn on a BAATS page with a signature certificate (Documents); and OAuth sign-in for other applications, limited to the modules a person allows (Other apps). Try it with Load connectors demo under Finance: setup. Phase 6g: the United States (sales tax by state, federal income tax by filing status with state tax at each employee's rate, Social Security up to the wage base, Medicare and FUTA), Canada (GST and HST with the GST34, CPP and EI with their yearly maximums), Australia (GST and the BAS with PAYG withholding, superannuation, redundancy pay) and New Zealand (GST101A, PAYE with student loans, ACC and KiwiSaver), with Peppol PINT A-NZ e-invoices (try it with Load US, Canada, Australia and NZ demo under Finance: setup). Phase 6f: India and Pakistan. India has GST with CGST and SGST inside a state and IGST across states (the invoice is checked against the customer's state), GSTR-3B by head and GSTR-1, IRP e-invoice JSON, EPF, ESI and salary TDS under the new regime, and gratuity; Pakistan has sales tax on goods for the FBR and on services for each province, a return per authority, FBR digital invoices, EOBI, social security and salary tax for the July to June year (try it with Load India and Pakistan demo under Finance: setup). Phase 6e: the United Kingdom, Ireland, Germany, France, the Netherlands, Spain and Italy, each with its chart, VAT codes and VAT return (the HMRC nine boxes with a Making Tax Digital file, the German UStVA, the French CA3 and others), the EC sales list, XRechnung and Peppol e-invoices, corporate tax with its bands, and payroll with UK PAYE and National Insurance, Irish PAYE and USC, social contributions, and SEPA salary files (try it with Load UK and Europe demo under Finance: setup). Phase 7b: subscriptions, encrypted backups with restore drills, and monitoring. Phase 7a, getting ready to go live: Data import brings customers, suppliers, items with their stock, employees with contracts, open invoices and bills and the opening trial balance in from Excel (CSV) or a BAATS Accounting book, each file checked before anything is saved; Backup and restore makes a backup of everything every day and lets you restore one (the data before it is backed up too); My sessions and password shows where you are signed in, changes your password and sets up an authenticator app; sign-ins and the API are limited against password guessing. Phase 6c: BAATS Mobile, a phone app for approvals, leave, payslips and expense claims with a receipt photo (see BAATS Mobile; switch on phone access there to use it on a phone on the same Wi-Fi), expense claims approved by the line manager and posted with their input VAT, and integrations: API keys for other systems and signed webhooks when invoices, payments, payroll, claims, leave and tickets happen. Phase 6b: the rest of the GCC beside the UAE and Saudi Arabia: Oman (5% VAT and its return, 15% income tax, the Social Protection Fund), Bahrain (10% VAT and the NBR return, SIO with the leaving indemnity), Qatar and Kuwait (no VAT; GRSIA and PIFSS), each with its own end-of-service rule, and money in three decimals for the dinar and rial (try it with Load GCC demo under Finance: setup). Phase 6a: an interactive dashboard (pick any period and a comparison, click a KPI to see its trend, breakdowns and the records behind it, and keep your own tiles), and country packs with Saudi Arabia beside the UAE: 15% VAT, the ZATCA VAT return, ZATCA e-invoices chained by hash with QR codes, GOSI and the Saudi end-of-service award (try it with Load Saudi demo under Finance: setup). Phase 5: an AI assistant that answers questions from your books and proposes changes for you to confirm (an administrator turns it on under Assistant settings, with Claude or a model on this computer), an executive dashboard computed live from the books, a report builder over governed datasets with CSV export, a strategy scorecard with KPI targets, ESG emissions and resource use, and anomaly checks on the whole ledger. Phase 4: documents with versions and fingerprints, contracts with approval, obligations and renewals, a risk register with controls, tests and a heat map, the compliance calendar, internal audit, one corrective action list with maker-checker verification, the service desk with SLAs, quality inspections and non-conformances carried into the books, health and safety with LTIFR, and facilities booking. Phase 3: projects (timesheets costed onto projects, time and material or milestone billing, budget against actuals), manufacturing (bills of materials with routing, work orders through work in progress at actual cost, multi-level MRP), maintenance (preventive plans by date or distance, work orders, spare parts) and fleet (vehicles, fuel with reclaimable VAT, trips, expiry alerts). Phase 2: finance (books with the BAATS UAE chart of accounts, invoices, receipts and payments, journals with approval, the UAE VAT return, PINT AE e-invoices, bank reconciliation, fixed assets and reports), inventory, purchasing with approval and three-way match, sales and CRM, and HR and payroll with the UAE WPS file and gratuity. Every module posts to the same ledger. Phase 1: organization structure, people, users and roles, master data with approvals, and a tamper-evident audit trail.</p><p><b>Quickest start:</b> open <b>Finance: setup</b> and press <b>Load demo data</b>, then look at Finance: reports and Finance: VAT return.</p></div>
       <div class="card"><h3>Your approvals waiting (${me.inbox.length})</h3>${table(me.inbox)}</div>
       <div class="card"><h3>Your permissions (${me.permissions.length})</h3>${me.permissions.map((p) => `<span class="pill">${esc(typeof p === 'string' ? p : p.permission || JSON.stringify(p))}</span>`).join('')}</div>`;
   },
@@ -202,7 +202,7 @@ const pages = {
       <label style="margin-top:10px">JSON body<textarea name="body"></textarea></label><div class="row"><button class="btn">Send</button></div></form><pre id="api-out"></pre></div>`;
   },
 };
-const MENU = [['overview', 'Overview'], ['assistant', 'AI assistant'], ['analytics', 'Interactive dashboard'], ['dashboard', 'Executive dashboard'], ['reportbuilder', 'Report builder'], ['scorecard', 'Strategy scorecard'], ['esg', 'Sustainability (ESG)'], ['anomalies', 'Anomaly checks'], ['books', 'Finance: setup'], ['invoices', 'Finance: sales and purchases'], ['journals', 'Finance: journals'], ['vat', 'Finance: VAT return'], ['reports', 'Finance: reports'], ['einvoicing', 'Finance: e-invoicing'], ['bank', 'Finance: bank'], ['assets', 'Finance: fixed assets'], ['inventory', 'Inventory'], ['purchasing', 'Purchasing'], ['sales', 'Sales and CRM'], ['shops', 'Sales: online stores'], ['hr', 'HR and payroll'], ['expenses', 'HR: expense claims'], ['projects', 'Projects'], ['contracting', 'Contracting (BOQ, payment certificates)'], ['leasing', 'Property leasing (tenancies, cheques)'], ['pos', 'Point of sale (shop till)'], ['restaurant', 'Restaurant (tables, kitchen)'], ['manufacturing', 'Manufacturing'], ['maintenance', 'Maintenance'], ['fleet', 'Fleet'], ['documents', 'Documents'], ['contracts', 'Legal and contracts'], ['risk', 'Risk and compliance'], ['audit', 'Internal audit'], ['actions', 'Corrective actions'], ['servicedesk', 'Service desk'], ['quality', 'Quality'], ['safety', 'Health and safety'], ['facilities', 'Facilities'], ['organization', 'Organization'], ['employees', 'Employees'], ['access', 'Users and roles'], ['aisettings', 'Assistant settings'], ['integrations', 'Integrations (API keys, webhooks)'], ['oauthapps', 'Other apps (OAuth)'], ['connectors', 'Connectors (email, sign-in, card payments)'], ['mobile', 'BAATS Mobile'], ['import', 'Data import'], ['backup', 'Backup and restore'], ['subscription', 'Subscription'], ['operator', 'Service operator (SaaS)'], ['security', 'My sessions and password'], ['masterdata', 'Master data'], ['approvals', 'Approvals'], ['audittrail', 'Audit trail'], ['apitester', 'API tester']];
+const MENU = [['overview', 'Overview'], ['assistant', 'AI assistant'], ['analytics', 'Interactive dashboard'], ['dashboard', 'Executive dashboard'], ['reportbuilder', 'Report builder'], ['scorecard', 'Strategy scorecard'], ['esg', 'Sustainability (ESG)'], ['anomalies', 'Anomaly checks'], ['books', 'Finance: setup'], ['invoices', 'Finance: sales and purchases'], ['journals', 'Finance: journals'], ['vat', 'Finance: VAT return'], ['reports', 'Finance: reports'], ['einvoicing', 'Finance: e-invoicing'], ['bank', 'Finance: bank'], ['assets', 'Finance: fixed assets'], ['inventory', 'Inventory'], ['purchasing', 'Purchasing'], ['sales', 'Sales and CRM'], ['shops', 'Sales: online stores'], ['hr', 'HR and payroll'], ['expenses', 'HR: expense claims'], ['projects', 'Projects'], ['contracting', 'Contracting (BOQ, payment certificates)'], ['leasing', 'Property leasing (tenancies, cheques)'], ['pos', 'Point of sale (shop till)'], ['restaurant', 'Restaurant (tables, kitchen)'], ['hotel', 'Hotel front desk'], ['manufacturing', 'Manufacturing'], ['maintenance', 'Maintenance'], ['fleet', 'Fleet'], ['documents', 'Documents'], ['contracts', 'Legal and contracts'], ['risk', 'Risk and compliance'], ['audit', 'Internal audit'], ['actions', 'Corrective actions'], ['servicedesk', 'Service desk'], ['quality', 'Quality'], ['safety', 'Health and safety'], ['facilities', 'Facilities'], ['organization', 'Organization'], ['employees', 'Employees'], ['access', 'Users and roles'], ['aisettings', 'Assistant settings'], ['integrations', 'Integrations (API keys, webhooks)'], ['oauthapps', 'Other apps (OAuth)'], ['connectors', 'Connectors (email, sign-in, card payments)'], ['mobile', 'BAATS Mobile'], ['import', 'Data import'], ['backup', 'Backup and restore'], ['subscription', 'Subscription'], ['operator', 'Service operator (SaaS)'], ['security', 'My sessions and password'], ['masterdata', 'Master data'], ['approvals', 'Approvals'], ['audittrail', 'Audit trail'], ['apitester', 'API tester']];
 let current = 'overview';
 const after = {};
 
@@ -317,6 +317,7 @@ Object.assign(pages, {
     <div class="card"><h3>Try the connectors</h3><p class="muted">Uses your head company's books (load the demo data above first): connects a demo Shopify store and sends it two orders through its signed webhook (one becomes a sales order with the payment as an advance, one waits for an item that is missing), sends a contract for electronic signature to two people and gives you the first signing link, and registers a demo application for OAuth sign-in. Card payments through Stripe, PayTabs or N-Genius need your own account with them: see Connectors.</p>
       <div class="row"><button class="btn sec" id="demo-ind">Load contracting and leasing demo</button><span id="demo-ind-out" class="muted"></span></div>
       <div class="row"><button class="btn sec" id="demo-pos">Load retail and restaurant demo</button><span id="demo-pos-out" class="muted"></span></div>
+      <div class="row"><button class="btn sec" id="demo-hotel">Load hotel demo</button><span id="demo-hotel-out" class="muted"></span></div>
       <div class="row"><button class="btn sec" id="demo-cx">Load connectors demo</button><span id="demo-cx-out" class="muted"></span></div><pre id="demo-cx-link" style="display:none;white-space:pre-wrap"></pre></div>
     ${packs.length ? `<div class="card"><h3>Country packs</h3><div class="tbl"><table><tr><th>country</th><th>currency</th><th>VAT</th><th>VAT return</th><th>e-invoices</th><th>end of service</th><th>social insurance</th><th>corporate tax</th></tr>${packs.map((p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.currency)}${p.decimals === 3 ? ' (3 decimals)' : ''}</td><td>${esc(p.vat)}</td><td>${esc(p.vatForm)}</td><td>${esc(p.einvoice)}</td><td title="${esc(p.endOfService)}">${esc(p.endOfService)}</td><td>${p.contributions.length ? esc(p.contributions.map((c) => c.name).join(', ')) : 'none set'}</td><td>${esc(p.corporateTax)}</td></tr>`).join('')}</table></div></div>` : ''}
     ${cs.length ? companyBar(cs) + `<div class="card"><h3>Chart of accounts: ${esc(company().name)}</h3>${table(company().accounts, ['code', 'name', 'type', 'parent_code', 'is_group', 'control'])}
@@ -380,6 +381,7 @@ Object.assign(after, {
     bindForm('f-books', async (b) => { await api('POST', '/v1/fin/companies', b); S.company = b.unitId; ok('Books set up'); });
     bindForm('f-acct', async (b) => { await api('POST', `/v1/fin/companies/${S.company}/accounts`, b); ok('Account added'); });
     $('#demo-gcc').onclick = async () => { const out = $('#demo-gcc-out'); $('#demo-gcc').disabled = true; try { await loadGccDemo((t) => { out.textContent = t; }); ok('GCC demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-gcc').disabled = false; } };
+    $('#demo-hotel').onclick = async () => { const out = $('#demo-hotel-out'); $('#demo-hotel').disabled = true; try { await loadHotelDemo((t) => { out.textContent = t; }); toast('Hotel demo loaded'); out.textContent = 'Loaded. See Hotel front desk.'; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-hotel').disabled = false; } };
     $('#demo-pos').onclick = async () => { const out = $('#demo-pos-out'); $('#demo-pos').disabled = true; try { await loadPosDemo((t) => { out.textContent = t; }); toast('Retail and restaurant demo loaded'); out.textContent = 'Loaded. See Point of sale and Restaurant.'; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-pos').disabled = false; } };
     $('#demo-ind').onclick = async () => { const out = $('#demo-ind-out'); $('#demo-ind').disabled = true; try { await loadIndustryDemo((t) => { out.textContent = t; }); toast('Contracting and leasing demo loaded'); out.textContent = 'Loaded. See Contracting and Property leasing.'; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-ind').disabled = false; } };
     $('#demo-cx').onclick = async () => { const out = $('#demo-cx-out'); $('#demo-cx').disabled = true; try { const r = await loadStoresSigningDemo((t) => { out.textContent = t; }); toast('Connectors demo loaded'); out.textContent = 'Loaded. See Sales: online stores, Documents and Other apps (OAuth).'; const pre = $('#demo-cx-link'); pre.style.display = 'block'; pre.textContent = r; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-cx').disabled = false; } };
@@ -3701,6 +3703,8 @@ fetch('/local/ping').then((r) => r.json()).then((d) => { $('#ver').textContent =
 render();
 // ---------- Point of sale: shop tills and restaurants ----------
 let POS_CART = [];
+const posRoomPick = () => (cache.inHouse || []).length ? pick('reservationId', 'Charge to a hotel room', [['', 'No: paid now'], ...cache.inHouse.map((g) => [g.id, `${g.hotel_code} room ${g.room_no}: ${g.guest_name}`])]) : '';
+const posLoadInHouse = async () => { cache.inHouse = await api('GET', `/v1/hot/companies/${S.company}/in-house`).catch(() => []); };
 const posRegs = async (kind) => (await api('GET', `/v1/pos/companies/${S.company}/registers`)).filter((r) => !kind || r.kind === kind);
 function posReceiptText(r) {
   const w = 40, line = (l, v) => `${l.slice(0, w - 14).padEnd(w - 14)}${String(v).padStart(14)}`;
@@ -3709,7 +3713,8 @@ function posReceiptText(r) {
   const body = r.lines.map((l) => `${Number(l.qty)} x ${l.description}\n${line(`   @ ${money(l.price)}${Number(l.discount) ? ` less ${money(l.discount)}` : ''}`, money(Number(l.net) + Number(l.tax)))}`);
   const taxes = r.taxes.map((t) => line(`${t.code} ${t.rate}% on ${money(t.net)}`, money(t.tax)));
   const pay = [Number(r.cash) || Number(r.tendered) - Number(r.card) > 0 ? line(r.kind === 'refund' ? 'Cash paid back' : 'Cash', money(r.kind === 'refund' ? r.cash : Number(r.tendered) - Number(r.card))) : '',
-    Number(r.card) ? line(r.kind === 'refund' ? 'Back to card' : 'Card', money(r.card)) : '', Number(r.change) ? line('Change', money(r.change)) : ''].filter(Boolean);
+    Number(r.card) ? line(r.kind === 'refund' ? 'Back to card' : 'Card', money(r.card)) : '', Number(r.change) ? line('Change', money(r.change)) : '',
+    Number(r.charged) ? line(`Charged to room ${r.room_no}`, money(r.charged)) : '', Number(r.charged) ? `Guest: ${r.guest_name}   Signature: ________` : ''].filter(Boolean);
   return [...head, '-'.repeat(w), ...body, '-'.repeat(w), line('Total before tax', money(r.net)), ...taxes, line(`TOTAL ${r.currency}`, money(r.gross)), ...pay, '-'.repeat(w), 'Thank you'].join('\n');
 }
 function posPrint(text) {
@@ -3750,7 +3755,7 @@ const posProductGrid = (products, attr) => {
 Object.assign(pages, {
   async pos() {
     const cs = await companies(); if (!cs.length) return noBooks;
-    const [regs, whs, custs, tcs] = await Promise.all([posRegs('retail'), api('GET', `/v1/inv/companies/${S.company}/warehouses`), activeParties('customer'), taxCodes()]);
+    const [regs, whs, custs, tcs] = await Promise.all([posRegs('retail'), api('GET', `/v1/inv/companies/${S.company}/warehouses`), activeParties('customer'), taxCodes(), posLoadInHouse()]);
     if (!regs.find((r) => r.id === S.posReg)) S.posReg = regs[0]?.id;
     const r = regs.find((x) => x.id === S.posReg);
     cache.posReg = r;
@@ -3774,7 +3779,7 @@ Object.assign(pages, {
             <form id="f-pos-scan" class="row" style="margin-top:10px"><label>Barcode or item code<input name="code" autocomplete="off" placeholder="scan or type, then Enter"></label><button class="btn sec">Add</button></form></div>
           <div class="card" style="flex:1;min-width:300px"><h3>Sale</h3><div id="pos-cart"></div>
             <form id="f-pos-pay"><div class="grid">${pick('customerId', 'Customer', [[r.customer_id, `${r.customer_name} (walk-in)`], ...custs.filter((c) => c.id !== r.customer_id).map((c) => [c.id, `${c.code} ${c.name}`])])}
-              ${field('cash', 'Cash tendered', 'type="number" step="any" min="0" id="pos-cash"')}${field('card', 'Card', 'type="number" step="any" min="0" id="pos-card"')}</div>
+              ${field('cash', 'Cash tendered', 'type="number" step="any" min="0" id="pos-cash"')}${field('card', 'Card', 'type="number" step="any" min="0" id="pos-card"')}${posRoomPick()}</div>
               <div class="row"><button type="button" class="btn sec" id="pos-exact">Exact cash</button><button type="button" class="btn sec" id="pos-allcard">All by card</button><button class="btn">Take payment</button><button type="button" class="btn sec" id="pos-clear">Clear</button></div></form>
             <pre id="pos-rcpt" style="display:none;white-space:pre;font-size:12px"></pre><button class="btn sec" id="pos-print" style="display:none">Print receipt</button></div>
         </div>
@@ -3795,7 +3800,7 @@ Object.assign(pages, {
 
   async restaurant() {
     const cs = await companies(); if (!cs.length) return noBooks;
-    const [regs, whs, custs, tcs] = await Promise.all([posRegs('restaurant'), api('GET', `/v1/inv/companies/${S.company}/warehouses`), activeParties('customer'), taxCodes()]);
+    const [regs, whs, custs, tcs] = await Promise.all([posRegs('restaurant'), api('GET', `/v1/inv/companies/${S.company}/warehouses`), activeParties('customer'), taxCodes(), posLoadInHouse()]);
     if (!regs.find((r) => r.id === S.restReg)) S.restReg = regs[0]?.id;
     const r = regs.find((x) => x.id === S.restReg);
     cache.restReg = r;
@@ -3822,7 +3827,7 @@ Object.assign(pages, {
         <div class="row" style="margin-top:8px">${o.lines.some((l) => l.status === 'new') ? act('Send to the kitchen', 'rest-send', o.id) : ''} ${fl.tables.some((t) => !t.order) ? `<label>Move to<select id="rest-move">${fl.tables.filter((t) => !t.order).map((t) => `<option value="${t.id}">${esc(t.code)}</option>`).join('')}</select></label>${act('Move', 'rest-mv', o.id, 1)}` : ''} ${act('Cancel the order', 'rest-cancel', o.id, 1)}</div>
         <h4>Settle the bill</h4><form id="f-rest-pay"><div class="grid">${field('cash', 'Cash tendered', `type="number" step="any" min="0" value="${o.total}"`)}${field('card', 'Card', 'type="number" step="any" min="0" value="0"')}
           ${pick('customerId', 'Customer', [[r.customer_id, `${r.customer_name} (walk-in)`], ...custs.filter((c) => c.id !== r.customer_id).map((c) => [c.id, `${c.code} ${c.name}`])])}
-          ${o.serviceCharge ? `<label><input type="checkbox" name="serviceCharge" checked style="width:auto"> Add the service charge</label>` : ''}</div><div class="row"><button class="btn">Settle and print the bill</button></div></form>
+          ${posRoomPick()}${o.serviceCharge ? `<label><input type="checkbox" name="serviceCharge" checked style="width:auto"> Add the service charge</label>` : ''}</div><div class="row"><button class="btn">Settle and print the bill</button></div></form>
         <pre id="pos-rcpt" style="display:none;white-space:pre;font-size:12px"></pre><button class="btn sec" id="pos-print" style="display:none">Print receipt</button></div>` : '';
       const x = await api('GET', `/v1/pos/shifts/${r.shift_id}/report`);
       body = `<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
@@ -3894,8 +3899,9 @@ Object.assign(after, {
     $('#pos-clear').onclick = () => { POS_CART = []; draw(); };
     bindForm('f-pos-pay', async (b) => {
       if (!POS_CART.length) throw new Error('Add something to the sale first');
-      const rc = await api('POST', `/v1/pos/shifts/${r.shift_id}/sales`, { lines: POS_CART, customerId: b.customerId, ...(b.cash ? { cash: Number(b.cash) } : {}), ...(b.card ? { card: Number(b.card) } : {}) });
-      POS_CART = []; toast(Number(rc.change) ? `Paid. Change ${money(rc.change)}` : 'Paid');
+      const rc = await api('POST', `/v1/pos/shifts/${r.shift_id}/sales`, b.reservationId ? { lines: POS_CART, reservationId: b.reservationId }
+        : { lines: POS_CART, customerId: b.customerId, ...(b.cash ? { cash: Number(b.cash) } : {}), ...(b.card ? { card: Number(b.card) } : {}) });
+      POS_CART = []; toast(Number(rc.charged) ? `Charged to room ${rc.room_no}` : Number(rc.change) ? `Paid. Change ${money(rc.change)}` : 'Paid');
       await show('pos'); posShowReceipt(rc);
     });
     onAct(m, 'pos-rf', async (id) => {
@@ -3951,8 +3957,9 @@ Object.assign(after, {
     onAct(m, 'rest-mv', async (id) => { await api('POST', `/v1/pos/orders/${id}/move`, { tableId: $('#rest-move').value }); ok('Moved'); });
     onAct(m, 'rest-cancel', async (id) => { if (!confirm('Cancel the order?')) return; await api('POST', `/v1/pos/orders/${id}/cancel`); S.order = null; ok('Order cancelled'); });
     bindForm('f-rest-pay', async (b) => {
-      const rc = await api('POST', `/v1/pos/orders/${o.id}/settle`, { cash: Number(b.cash || 0), card: Number(b.card || 0), customerId: b.customerId, serviceCharge: o.serviceCharge ? b.serviceCharge === 'on' : false });
-      S.order = null; toast(Number(rc.change) ? `Settled. Change ${money(rc.change)}` : 'Settled');
+      const sc = o.serviceCharge ? b.serviceCharge === 'on' : false;
+      const rc = await api('POST', `/v1/pos/orders/${o.id}/settle`, b.reservationId ? { reservationId: b.reservationId, serviceCharge: sc } : { cash: Number(b.cash || 0), card: Number(b.card || 0), customerId: b.customerId, serviceCharge: sc });
+      S.order = null; toast(Number(rc.charged) ? `Charged to room ${rc.room_no}` : Number(rc.change) ? `Settled. Change ${money(rc.change)}` : 'Settled');
       cache.posReceipt = rc; await show('restaurant');
       const out = document.createElement('pre'); out.style.whiteSpace = 'pre'; out.style.fontSize = '12px'; out.textContent = posReceiptText(rc);
       const btn = document.createElement('button'); btn.className = 'btn sec'; btn.textContent = 'Print receipt'; btn.onclick = () => posPrint(posReceiptText(rc));
@@ -4023,6 +4030,207 @@ async function loadPosDemo(step) {
     await api('POST', `/v1/pos/orders/${o3.id}/lines`, { lines: [{ productId: latte.id, qty: 2 }] });
     regs = await api('GET', `/v1/pos/companies/${co.id}/registers`);
   }
+  return 'Loaded.';
+}
+// ---------- Hotels: the front desk, reservations, folios and the night audit ----------
+const HK_STYLE = { clean: 'background:#dcfce7;color:#14532d', inspected: 'background:#bbf7d0;color:#14532d', dirty: 'background:#fef3c7;color:#713f12', out_of_order: 'background:#e5e7eb;color:#374151' };
+const hkLabel = (s) => ({ clean: 'clean', inspected: 'inspected', dirty: 'to clean', out_of_order: 'out of order' })[s] || s;
+const resLabel = (s) => ({ booked: 'booked', checked_in: 'in house', checked_out: 'checked out', cancelled: 'cancelled', no_show: 'no-show' })[s] || s;
+function hotelFolioText(g) {
+  const w = 52, line = (l, v) => `${l.slice(0, w - 14).padEnd(w - 14)}${String(v).padStart(14)}`;
+  const r = g.reservation;
+  return [`${g.hotel.name}`, `Guest folio, reservation ${r.no}`, `${r.guest_name}${g.room ? `, room ${g.room.no}` : ''} (${g.roomType.name})`, `${r.arrival} to ${r.departure}, ${g.nights} night(s)`,
+    g.payer.id !== g.hotel.guest_party_id ? `Billed to ${g.payer.name}` : '', '-'.repeat(w),
+    ...g.folio.map((c) => line(`${c.date} ${c.description.replace(/, night of .*/, '')}`, money(c.total))),
+    ...g.restaurant.map((x) => line(`${x.date} ${x.outlet} ${x.invoice_no}`, money(x.amount))), '-'.repeat(w),
+    line('Charges (with tax)', money(g.charged)), ...g.payments.map((p) => line(`${p.date} ${p.kind === 'refund' ? 'Paid back' : p.kind === 'deposit' ? 'Deposit' : 'Paid'} (${p.method}) ${p.payment_no}`, money(p.kind === 'refund' ? Number(p.amount) : -Number(p.amount)))),
+    ...(g.onAccount ? [line(`On ${g.payer.name}'s account`, money(-g.onAccount))] : []), line('Balance', money(g.balance)), g.invoice ? `Tax invoice ${g.invoice.no}` : ''].filter(Boolean).join('\n');
+}
+Object.assign(pages, {
+  async hotel() {
+    const cs = await companies(); if (!cs.length) return noBooks;
+    const [hotels, custs, tcs] = await Promise.all([api('GET', `/v1/hot/companies/${S.company}/hotels`), activeParties('customer'), taxCodes()]);
+    if (!hotels.find((x) => x.id === S.hotel)) S.hotel = hotels[0]?.id;
+    const h = hotels.find((x) => x.id === S.hotel);
+    cache.hotel = h;
+    const newHotel = `<div class="card"><h3>New hotel</h3><form id="f-hotel"><div class="grid">${field('code', 'Code', 'required placeholder="MBH"')}${field('name', 'Name', 'required')}
+      ${pick('guestPartyId', 'Account for guests who pay themselves', custs.map((c) => [c.id, `${c.code} ${c.name}`]))}${pick('taxCode', 'Tax on rooms and extras', [...tcs.filter(([c]) => c === 'SR'), ...tcs.filter(([c]) => c !== 'SR')])}
+      ${field('serviceChargePct', 'Service charge %', 'type="number" step="any" min="0" max="25" value="10"')}${field('cityFeePct', 'Municipality fee % of the room', 'type="number" step="any" min="0" max="25" value="7"')}
+      ${field('tourismFee', 'Tourism fee per room night', 'type="number" step="any" min="0" value="15"')}${pick('tourismFeeTaxCode', 'Tax on the tourism fee', [...tcs.filter(([c]) => c === 'OS'), ...tcs.filter(([c]) => c !== 'OS')])}
+      ${pick('cashAccount', 'Front desk cash account', bankOpts())}${field('businessDate', 'Hotel date (first day of trading)', `type="date" required value="${today()}"`)}</div>
+      <p class="muted">Card payments go to 1046 Card payments clearing. Each night is earned into 4050 Room revenue, 4045 Service charge and 2330 Tourism and municipality fees payable, held in 1106 Unbilled guest charges until the guest checks out and the folio is invoiced.</p>
+      <div class="row"><button class="btn">Add the hotel</button></div></form></div>`;
+    if (!h) return companyBar(cs) + `<div class="card"><h3>Hotel front desk</h3><div class="empty">No hotel yet. Add one below, or press Load hotel demo under Finance: setup.</div></div>` + newHotel;
+    const [fd, types, list] = await Promise.all([api('GET', `/v1/hot/hotels/${h.id}/front-desk`), api('GET', `/v1/hot/hotels/${h.id}/room-types`),
+      api('GET', `/v1/hot/hotels/${h.id}/reservations?from=${h.business_date}`)]);
+    cache.fd = fd; cache.hotelTypes = types;
+    const g = S.resv ? await api('GET', `/v1/hot/reservations/${S.resv}`).catch(() => null) : null;
+    cache.resv = g;
+    const sm = fd.summary;
+    const tile = (label, v, note = '') => `<div class="card" style="flex:1;min-width:130px;margin:0"><div class="muted">${label}</div><div style="font-size:1.3em"><b>${v}</b></div><div class="muted">${note}</div></div>`;
+    const rowsOf = (xs, btn) => xs.length ? '<div class="tbl"><table><tr><th>no</th><th>guest</th><th>type</th><th>room</th><th>stay</th><th>paid by</th><th></th></tr>' + xs.map((x) => `<tr><td>${x.no}</td><td>${esc(x.guest_name)}</td><td>${esc(x.room_type)}</td><td>${esc(x.room_no || '')}</td><td>${x.arrival} to ${x.departure}</td><td>${x.own_account ? 'guest' : esc(x.payer)}</td><td>${act('Open', 'hr-open', x.id, 1)} ${btn(x)}</td></tr>`).join('') + '</table></div>' : '<div class="empty">None.</div>';
+    const rack = fd.rooms.map((rm) => `<div style="border-radius:8px;padding:8px;min-width:120px;${HK_STYLE[rm.housekeeping] || ''};${rm.reservation_id ? 'outline:2px solid #2563eb' : ''}"><b>${esc(rm.no)}</b> <span style="font-size:12px">${esc(rm.room_type)}</span><br>
+      ${rm.reservation_id ? `<a href="#" data-hr-open="${rm.reservation_id}">${esc(rm.guest_name)}</a><br><span style="font-size:12px">until ${rm.departure}</span>` : '<span style="font-size:12px">vacant</span>'}<br>
+      <select data-hk="${rm.id}" style="font-size:12px;margin-top:4px">${['clean', 'inspected', 'dirty', 'out_of_order'].map((k) => `<option value="${k}" ${k === rm.housekeeping ? 'selected' : ''}>${hkLabel(k)}</option>`).join('')}</select></div>`).join('');
+    let detail = '';
+    if (g) {
+      const r = g.reservation, free = fd.rooms.filter((x) => !x.reservation_id && ['clean', 'inspected'].includes(x.housekeeping));
+      detail = `<div class="card"><h3>Reservation ${r.no}: ${esc(r.guest_name)} <span class="pill">${resLabel(r.status)}</span></h3>
+        <p>${esc(g.roomType.name)}${g.room ? `, room <b>${esc(g.room.no)}</b>` : ''} · ${r.arrival} to ${r.departure} (${g.nights} night(s)) · ${r.adults} adult(s)${r.children ? `, ${r.children} child(ren)` : ''}
+          · ${r.rate === null ? 'rate of each night' : `agreed rate ${money(r.rate)}`} · paid by <b>${esc(g.payer.name)}</b>${r.phone ? ` · ${esc(r.phone)}` : ''}${r.source !== 'direct' ? ` · ${esc(r.source)}` : ''}</p>
+        ${g.estimate ? `<p class="muted">The whole stay comes to ${money(g.estimate.total)} with tax and fees (${money(g.estimate.net)} before tax).</p>` : ''}
+        <p>Charged so far <b>${money(g.charged)}</b> · paid <b>${money(g.paid)}</b>${g.onAccount ? ` · on ${esc(g.payer.name)}'s account <b>${money(g.onAccount)}</b>` : ''} · balance <b>${money(g.balance)}</b>${g.invoice ? ` · invoice ${esc(g.invoice.no)}` : ''}</p>
+        <div class="tbl"><table><tr><th>date</th><th>charge</th><th>tax</th><th style="text-align:right">before tax</th><th style="text-align:right">with tax</th></tr>
+          ${g.folio.map((c) => `<tr><td>${c.date}</td><td>${esc(c.description)}</td><td>${esc(c.tax_code)}</td>${tdR(c.net)}${tdR(c.total)}</tr>`).join('')}
+          ${g.restaurant.map((x) => `<tr><td>${x.date}</td><td>${esc(x.outlet)}, bill ${esc(x.invoice_no)}</td><td></td><td></td>${tdR(x.amount)}</tr>`).join('')}
+          ${g.payments.map((p) => `<tr><td>${p.date}</td><td>${p.kind === 'refund' ? 'Paid back' : p.kind === 'deposit' ? 'Deposit / payment' : 'Paid at check-out'} (${p.method}), ${esc(p.payment_no)}</td><td></td><td></td>${tdR(p.kind === 'refund' ? p.amount : -p.amount)}</tr>`).join('')}</table></div>
+        <div class="row"><button class="btn sec" id="hr-print">Print the folio</button></div>
+        ${r.status === 'booked' ? `<h4>Check in</h4><form id="f-hr-in" class="row">${pick('roomId', 'Room', [['', `Any clean ${g.roomType.code} room`], ...free.filter((x) => x.room_type === g.roomType.code).map((x) => [x.id, `${x.no} (${hkLabel(x.housekeeping)})`])])}<button class="btn">Check in</button></form>` : ''}
+        ${['booked', 'checked_in'].includes(r.status) ? `<h4>Take a deposit or payment</h4><form id="f-hr-pay" class="row">${field('amount', 'Amount', 'type="number" step="any" min="0.01" required')}${pick('method', 'How', [['card', 'Card'], ['cash', 'Cash'], ['bank', 'Bank transfer']])}${pick('bankAccount', 'Bank (transfers)', bankOpts())}<button class="btn sec">Take it</button></form>
+          <h4>Change the stay</h4><form id="f-hr-amend" class="row">${r.status === 'booked' ? field('arrival', 'Arrival', `type="date" value="${r.arrival}"`) : ''}${field('departure', 'Departure', `type="date" value="${r.departure}"`)}<button class="btn sec">Change</button></form>` : ''}
+        ${r.status === 'checked_in' ? `<h4>Charge to the folio</h4><form id="f-hr-extra" class="row">${field('description', 'What', 'required placeholder="Minibar"')}${field('amount', 'Amount before tax (negative to correct)', 'type="number" step="any" required')}${pick('taxCode', 'Tax', tcs)}<button class="btn sec">Charge</button></form>
+          <h4>Move room</h4><form id="f-hr-move" class="row">${pick('roomId', 'To room', free.map((x) => [x.id, `${x.no} ${x.room_type} (${hkLabel(x.housekeeping)})`]))}${field('rate', 'New rate (blank to keep)', 'type="number" step="any" min="0"')}<button class="btn sec">Move</button></form>
+          <h4>Check out</h4><p class="muted">The folio is invoiced on the hotel's date (${h.business_date}); deposits are used first; anything not used is paid back.${r.departure > h.business_date ? ' The guest is leaving early: the stay is shortened.' : ''}</p>
+          <form id="f-hr-out" class="row">${field('cash', 'Cash', 'type="number" step="any" min="0"')}${field('card', 'Card', 'type="number" step="any" min="0"')}${g.payer.id !== g.hotel.guest_party_id ? `<label><input type="checkbox" name="leaveOnAccount" checked style="width:auto"> Leave the rest on ${esc(g.payer.name)}'s account</label>` : ''}<button class="btn">Check out</button></form>` : ''}
+        ${r.status === 'booked' ? `<h4>Cancel</h4><form id="f-hr-cancel" class="row">${field('reason', 'Reason', 'required')}${field('fee', 'Cancellation fee before tax', 'type="number" step="any" min="0" value="0"')}<button class="btn sec">Cancel the booking</button></form>` : ''}
+        <pre id="hr-folio" style="display:none;white-space:pre;font-size:12px"></pre></div>`;
+    }
+    return companyBar(cs) + `<div class="card"><h3>${esc(h.name)} <span class="pill">hotel date ${fd.date}</span></h3>
+      <div class="row"><label>Hotel<select id="hr-hotel">${hotels.map((x) => `<option value="${x.id}" ${x.id === h.id ? 'selected' : ''}>${esc(x.code)} ${esc(x.name)}</option>`).join('')}</select></label>
+        <button class="btn" id="hr-audit">Night audit: close ${fd.date}</button></div>
+      <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:10px">${tile('Occupancy', pct(sm.occupancyPct), `${sm.occupied} of ${sm.sellable} rooms`)}${tile('Arrivals', sm.arrivals)}${tile('Due out', sm.departures)}${tile('Rooms to clean', sm.dirty)}${tile('Out of order', sm.outOfOrder)}</div>
+      <p class="muted">The night audit charges each guest in house for the night, marks guests who did not come as no-shows (one night is taken from a deposit, the rest paid back) and moves the hotel's date on a day. Guests due out must be checked out (or their stay extended) first.</p></div>
+      <div class="card"><h3>Arrivals today</h3>${rowsOf(fd.arrivals, (x) => act('Check in', 'hr-in', x.id))}</div>
+      <div class="card"><h3>Due out</h3>${rowsOf(fd.departures, (x) => act('Check out', 'hr-open', x.id))}</div>
+      <div class="card"><h3>In house</h3>${rowsOf(fd.inHouse, () => '')}</div>
+      ${detail}
+      <div class="card"><h3>Rooms</h3><div class="row" style="flex-wrap:wrap;gap:8px">${rack || '<div class="empty">Add rooms below.</div>'}</div></div>
+      <div class="card"><h3>New reservation</h3>${types.length ? `<form id="f-hr-book"><div class="grid">${field('guestName', 'Guest', 'required')}${field('phone', 'Phone')}${field('email', 'Email', 'type="email"')}
+        ${pick('roomTypeId', 'Room type', types.map((x) => [x.id, `${x.code} ${x.name} (${money(x.base_rate)}, up to ${x.max_guests})`]))}${field('arrival', 'Arrival', `type="date" required value="${fd.date}"`)}${field('departure', 'Departure', `type="date" required value="${(() => { const x = new Date(`${fd.date}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); })()}"`)}
+        ${field('adults', 'Adults', 'type="number" min="1" value="1"')}${field('children', 'Children', 'type="number" min="0" value="0"')}${field('rate', 'Agreed rate per night (blank for the rate of each night)', 'type="number" step="any" min="0"')}
+        ${pick('partyId', 'Paid by', [[h.guest_party_id, 'The guest'], ...custs.filter((c) => c.id !== h.guest_party_id).map((c) => [c.id, `${c.code} ${c.name} (on account)`])])}${pick('source', 'Source', [['direct', 'Direct'], ['phone', 'Phone'], ['walk-in', 'Walk-in'], ['corporate', 'Corporate'], ['online travel agent', 'Online travel agent']])}</div>
+        <div class="row"><button type="button" class="btn sec" id="hr-quote">Price it</button><button class="btn">Book</button></div><pre id="hr-quote-out" style="display:none;white-space:pre;font-size:12px"></pre></form>` : '<div class="empty">Add room types and rooms below first.</div>'}</div>
+      <div class="card"><h3>Reservations from ${fd.date}</h3>${list.length ? '<div class="tbl"><table><tr><th>no</th><th>guest</th><th>type</th><th>room</th><th>arrival</th><th>departure</th><th>paid by</th><th>status</th><th></th></tr>' + list.map((x) => `<tr><td>${x.no}</td><td>${esc(x.guest_name)}</td><td>${esc(x.room_type)}</td><td>${esc(x.room_no || '')}</td><td>${x.arrival}</td><td>${x.departure}</td><td>${esc(x.payer)}</td><td>${resLabel(x.status)}</td><td>${act('Open', 'hr-open', x.id, 1)}</td></tr>`).join('') + '</table></div>' : '<div class="empty">None.</div>'}</div>
+      <div class="card"><h3>Availability and rates</h3><div class="row"><label>From<input type="date" id="hr-av-from" value="${fd.date}"></label><label>Nights<input type="number" id="hr-av-n" value="14" min="1" max="62"></label><button class="btn sec" id="hr-av">Show</button></div><div id="hr-av-out"></div></div>
+      <div class="card"><h3>Occupancy, ADR and RevPAR</h3><div class="row"><label>From<input type="date" id="hr-rp-from" value="${(() => { const x = new Date(`${fd.date}T00:00:00Z`); x.setUTCDate(x.getUTCDate() - 30); return x.toISOString().slice(0, 10); })()}"></label><label>To<input type="date" id="hr-rp-to" value="${fd.date}"></label><button class="btn sec" id="hr-rp">Show</button></div><div id="hr-rp-out"></div></div>
+      <div class="card"><h3>Room types, seasons and rooms</h3>${types.length ? report(types.map((x) => ({ ...x, seasonsText: x.seasons.map((z) => `${z.name || 'season'} ${z.from_date} to ${z.to_date}: ${money(z.rate)}`).join('; ') })), [['code', 'Type'], ['name', 'Name'], ['base_rate', 'Base rate', 1], ['max_guests', 'Guests'], ['rooms', 'Rooms'], ['seasonsText', 'Seasons']]) : ''}
+        <form id="f-hr-type" class="row">${field('code', 'Type code', 'required placeholder="DLX"')}${field('name', 'Name', 'required')}${field('baseRate', 'Base rate per night', 'type="number" step="any" min="0" required')}${field('maxGuests', 'Guests', 'type="number" min="1" value="2"')}<button class="btn sec">Add room type</button></form>
+        ${types.length ? `<form id="f-hr-season" class="row">${pick('roomTypeId', 'Room type', types.map((x) => [x.id, x.code]))}${field('name', 'Season', 'placeholder="Peak"')}${field('fromDate', 'From', 'type="date" required')}${field('toDate', 'To', 'type="date" required')}${field('rate', 'Rate', 'type="number" step="any" min="0" required')}<button class="btn sec">Add season</button></form>
+        <form id="f-hr-rooms" class="row">${pick('roomTypeId', 'Room type', types.map((x) => [x.id, x.code]))}${field('rooms', 'Room numbers (comma separated)', 'required placeholder="301, 302, 303"')}${field('floor', 'Floor')}<button class="btn sec">Add rooms</button></form>` : ''}</div>
+      ${newHotel}`;
+  },
+});
+Object.assign(after, {
+  async hotel(m, ok) {
+    bindCompanyPick();
+    bindForm('f-hotel', async (b) => {
+      const x = await api('POST', `/v1/hot/companies/${S.company}/hotels`, { code: b.code, name: b.name, guestPartyId: b.guestPartyId, taxCode: b.taxCode, serviceChargePct: Number(b.serviceChargePct || 0),
+        cityFeePct: Number(b.cityFeePct || 0), tourismFee: Number(b.tourismFee || 0), ...(Number(b.tourismFee) > 0 ? { tourismFeeTaxCode: b.tourismFeeTaxCode } : {}), cashAccount: b.cashAccount, businessDate: b.businessDate });
+      S.hotel = x.id; ok(`Hotel ${x.code} added`);
+    });
+    const h = cache.hotel; if (!h) return;
+    const sel = $('#hr-hotel'); if (sel) sel.onchange = () => { S.hotel = sel.value; S.resv = null; show('hotel'); };
+    onAct(m, 'hr-open', async (id) => { S.resv = id; await show('hotel'); document.querySelector('#hr-print')?.scrollIntoView({ block: 'center' }); });
+    onAct(m, 'hr-in', async (id) => { const g = await api('POST', `/v1/hot/reservations/${id}/check-in`, {}); S.resv = id; ok(`${g.reservation.guest_name} is in room ${g.room.no}`); });
+    m.querySelectorAll('[data-hk]').forEach((el) => el.onchange = async () => { try { await api('POST', `/v1/hot/rooms/${el.dataset.hk}/housekeeping`, { status: el.value }); ok('Room status changed'); } catch (e) { toast(e.message, false); show('hotel'); } });
+    $('#hr-audit').onclick = async () => {
+      if (!confirm(`Close ${cache.fd.date}? Each guest in house is charged the night and the hotel's date moves on.`)) return;
+      try { const n = await api('POST', `/v1/hot/hotels/${h.id}/night-audit`); ok(`${n.date} closed: ${n.roomsSold} room(s) sold, ${money(n.roomRevenue)} room revenue, occupancy ${pct(n.occupancyPct)}, ADR ${money(n.adr)}${n.noShows ? `, ${n.noShows} no-show(s)` : ''}`); } catch (e) { toast(e.message, false); }
+    };
+    const bookBody = (b) => ({ guestName: b.guestName, roomTypeId: b.roomTypeId, arrival: b.arrival, departure: b.departure, adults: Number(b.adults || 1), children: Number(b.children || 0), partyId: b.partyId, source: b.source,
+      ...(b.rate !== '' && b.rate !== undefined ? { rate: Number(b.rate) } : {}), ...(b.phone ? { phone: b.phone } : {}), ...(b.email ? { email: b.email } : {}) });
+    const qb = $('#hr-quote'); if (qb) qb.onclick = async () => {
+      try { const b = form($('#f-hr-book')); const q = await api('POST', `/v1/hot/hotels/${h.id}/quote`, { roomTypeId: b.roomTypeId, arrival: b.arrival, departure: b.departure, ...(b.rate ? { rate: Number(b.rate) } : {}) });
+        const out = $('#hr-quote-out'); out.style.display = 'block'; out.textContent = q.nights.map((n) => `${n.date}  rate ${money(n.rate).padStart(10)}  with fees and tax ${money(n.total).padStart(10)}`).join('\n') + `\n\nTotal ${money(q.total)} (${money(q.net)} before tax)`; } catch (e) { toast(e.message, false); }
+    };
+    bindForm('f-hr-book', async (b) => { const g = await api('POST', `/v1/hot/hotels/${h.id}/reservations`, bookBody(b)); S.resv = g.reservation.id; ok(`Booked: reservation ${g.reservation.no}, ${money(g.estimate.total)} for the stay`); });
+    $('#hr-av').onclick = async () => {
+      try { const from = $('#hr-av-from').value; const x = new Date(`${from}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + Number($('#hr-av-n').value || 14));
+        const av = await api('GET', `/v1/hot/hotels/${h.id}/availability?from=${from}&to=${x.toISOString().slice(0, 10)}`);
+        const days = av[0]?.nights.map((n) => n.date) || [];
+        $('#hr-av-out').innerHTML = '<div class="tbl"><table><tr><th>type</th>' + days.map((d) => `<th>${d.slice(5)}</th>`).join('') + '</tr>' + av.map((t) => `<tr><td>${esc(t.code)}</td>` + t.nights.map((n) => `<td style="${n.free <= 0 ? 'background:#fee2e2' : ''}">${n.free} free<br><span class="muted">${money(n.rate)}</span></td>`).join('') + '</tr>').join('') + '</table></div>'; } catch (e) { toast(e.message, false); }
+    };
+    $('#hr-rp').onclick = async () => {
+      try { const r = await api('GET', `/v1/hot/hotels/${h.id}/report?from=${$('#hr-rp-from').value}&to=${$('#hr-rp-to').value}`); const t = r.totals;
+        $('#hr-rp-out').innerHTML = `<p>Occupancy <b>${pct(t.occupancyPct)}</b> (${t.roomsSold} of ${t.roomsAvailable} room nights) · room revenue <b>${money(t.roomRevenue)}</b> · ADR <b>${money(t.adr)}</b> · RevPAR <b>${money(t.revpar)}</b> · service charge ${money(t.serviceCharge)} · fees collected ${money(t.fees)} · extras ${money(t.extras)} · restaurant bills charged to rooms ${money(t.restaurantCharged)}</p>` +
+          report(r.days.map((d) => ({ ...d, occ: pct(d.occupancyPct) })), [['date', 'Night'], ['rooms_sold', 'Sold'], ['rooms_available', 'Available'], ['occ', 'Occupancy'], ['room_revenue', 'Room revenue', 1], ['adr', 'ADR', 1], ['revpar', 'RevPAR', 1], ['no_shows', 'No-shows']]); } catch (e) { toast(e.message, false); }
+    };
+    bindForm('f-hr-type', async (b) => { await api('POST', `/v1/hot/hotels/${h.id}/room-types`, { code: b.code, name: b.name, baseRate: Number(b.baseRate), maxGuests: Number(b.maxGuests || 2) }); ok('Room type added'); });
+    bindForm('f-hr-season', async (b) => { await api('POST', `/v1/hot/room-types/${b.roomTypeId}/seasons`, { fromDate: b.fromDate, toDate: b.toDate, rate: Number(b.rate), ...(b.name ? { name: b.name } : {}) }); ok('Season added'); });
+    bindForm('f-hr-rooms', async (b) => { const rooms = b.rooms.split(',').map((x) => x.trim()).filter(Boolean).map((no) => ({ no, ...(b.floor ? { floor: b.floor } : {}) })); await api('POST', `/v1/hot/hotels/${h.id}/rooms`, { roomTypeId: b.roomTypeId, rooms }); ok(`${rooms.length} room(s) added`); });
+    const g = cache.resv; if (!g) return;
+    const id = g.reservation.id;
+    const pr = $('#hr-print'); if (pr) pr.onclick = () => { const t = hotelFolioText(g); const out = $('#hr-folio'); out.style.display = 'block'; out.textContent = t; posPrint(t); };
+    bindForm('f-hr-in', async (b) => { const x = await api('POST', `/v1/hot/reservations/${id}/check-in`, b.roomId ? { roomId: b.roomId } : {}); ok(`Checked in to room ${x.room.no}`); });
+    bindForm('f-hr-pay', async (b) => { await api('POST', `/v1/hot/reservations/${id}/payments`, { amount: Number(b.amount), method: b.method, ...(b.method === 'bank' ? { bankAccount: b.bankAccount } : {}) }); ok('Payment taken'); });
+    bindForm('f-hr-amend', async (b) => { await api('POST', `/v1/hot/reservations/${id}/amend`, { departure: b.departure, ...(b.arrival ? { arrival: b.arrival } : {}) }); ok('Stay changed'); });
+    bindForm('f-hr-extra', async (b) => { await api('POST', `/v1/hot/reservations/${id}/charges`, { description: b.description, amount: Number(b.amount), taxCode: b.taxCode }); ok('Charged to the folio'); });
+    bindForm('f-hr-move', async (b) => { await api('POST', `/v1/hot/reservations/${id}/move`, { roomId: b.roomId, ...(b.rate ? { rate: Number(b.rate) } : {}) }); ok('Moved'); });
+    bindForm('f-hr-out', async (b) => {
+      const x = await api('POST', `/v1/hot/reservations/${id}/check-out`, { ...(b.cash ? { cash: Number(b.cash) } : {}), ...(b.card ? { card: Number(b.card) } : {}), ...(b.leaveOnAccount === 'on' ? { leaveOnAccount: true } : {}) });
+      cache.resv = x; ok(`Checked out${x.invoice ? `: invoice ${x.invoice.no}` : ''}${x.onAccount ? `, ${money(x.onAccount)} on ${x.payer.name}'s account` : ''}`);
+    });
+    const cash = $('#f-hr-out [name=cash]'); if (cash && !cash.value) cash.placeholder = `balance ${money(g.balance)}`;
+    bindForm('f-hr-cancel', async (b) => { if (!confirm('Cancel the booking?')) return; await api('POST', `/v1/hot/reservations/${id}/cancel`, { reason: b.reason, fee: Number(b.fee || 0) }); ok('Cancelled'); });
+  },
+});
+
+/** A hotel with guests in house, arrivals and a departure due, in the UAE company. */
+async function loadHotelDemo(step) {
+  const cs = await companies();
+  const co = cs.find((c) => c.country_code === 'AE');
+  if (!co) throw new Error('Load the demo data first (the button at the top of this page): this demo uses the UAE company');
+  S.company = co.id;
+  const d = today(), ys = yearStart();
+  const addD = (iso, n) => { const x = new Date(`${iso}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  // Start the hotel the day before, so a night is already earned (unless that is in last year).
+  const start = addD(d, -1) >= ys ? addD(d, -1) : d;
+  step('Guests\' account and a corporate customer...');
+  const ps = await demoParties([{ code: 'DEMO-HGUEST', name: 'Hotel guests', isCustomer: true }, { code: 'DEMO-CORP', name: 'Gulf Petroleum LLC', isCustomer: true }]);
+  let hotels = await api('GET', `/v1/hot/companies/${co.id}/hotels`);
+  if (hotels.find((x) => x.code === 'MBH')) return 'Loaded.';
+  step('The hotel, its room types and rooms...');
+  const h = await api('POST', `/v1/hot/companies/${co.id}/hotels`, { code: 'MBH', name: 'Marina Bay Hotel', guestPartyId: ps['DEMO-HGUEST'].id, taxCode: 'SR', serviceChargePct: 10, cityFeePct: 7,
+    tourismFee: 15, tourismFeeTaxCode: 'OS', businessDate: start });
+  const dlx = await api('POST', `/v1/hot/hotels/${h.id}/room-types`, { code: 'DLX', name: 'Deluxe room', baseRate: 550, maxGuests: 2 });
+  const fam = await api('POST', `/v1/hot/hotels/${h.id}/room-types`, { code: 'FAM', name: 'Family room', baseRate: 750, maxGuests: 4 });
+  const ste = await api('POST', `/v1/hot/hotels/${h.id}/room-types`, { code: 'STE', name: 'Sea view suite', baseRate: 1200, maxGuests: 3 });
+  await api('POST', `/v1/hot/room-types/${dlx.id}/seasons`, { name: 'Peak', fromDate: addD(d, 7), toDate: addD(d, 14), rate: 700 });
+  await api('POST', `/v1/hot/hotels/${h.id}/rooms`, { roomTypeId: dlx.id, rooms: ['101', '102', '103', '104', '105', '106'].map((no) => ({ no, floor: '1' })) });
+  await api('POST', `/v1/hot/hotels/${h.id}/rooms`, { roomTypeId: fam.id, rooms: ['201', '202', '203'].map((no) => ({ no, floor: '2' })) });
+  await api('POST', `/v1/hot/hotels/${h.id}/rooms`, { roomTypeId: ste.id, rooms: ['301', '302'].map((no) => ({ no, floor: '3' })) });
+  step('Guests arriving, paying deposits and checking in...');
+  const book = (body) => api('POST', `/v1/hot/hotels/${h.id}/reservations`, { partyId: ps['DEMO-HGUEST'].id, adults: 2, ...body });
+  const a = await book({ guestName: 'Sara Ali', phone: '+971 50 111 2233', roomTypeId: dlx.id, arrival: start, departure: addD(start, 3) });
+  await api('POST', `/v1/hot/reservations/${a.reservation.id}/payments`, { amount: 500, method: 'card' });
+  await api('POST', `/v1/hot/reservations/${a.reservation.id}/check-in`, {});
+  const b = await book({ guestName: 'Omar Haddad', partyId: ps['DEMO-CORP'].id, roomTypeId: ste.id, arrival: start, departure: addD(start, 2), adults: 1, rate: 1000, source: 'corporate' });
+  await api('POST', `/v1/hot/reservations/${b.reservation.id}/check-in`, {});
+  const c = await book({ guestName: 'The Fernandes family', roomTypeId: fam.id, arrival: start, departure: start === d ? addD(d, 1) : d, children: 2 });
+  await api('POST', `/v1/hot/reservations/${c.reservation.id}/check-in`, {});
+  await api('POST', `/v1/hot/reservations/${a.reservation.id}/charges`, { description: 'Minibar', amount: 45 });
+  await api('POST', `/v1/hot/reservations/${c.reservation.id}/charges`, { description: 'Airport transfer', amount: 150 });
+  // A restaurant bill charged to a room, if the restaurant demo is there with a shift open.
+  const rest = (await api('GET', `/v1/pos/companies/${co.id}/registers`).catch(() => [])).find((r) => r.kind === 'restaurant' && r.shift_id);
+  if (rest) {
+    const menu = (await api('GET', `/v1/pos/companies/${co.id}/products?register=${rest.id}`)).filter((p) => p.active && (p.kind === 'goods' ? p.on_hand > 0 : p.portions_in_stock > 0));
+    if (menu.length) {
+      const o = await api('POST', `/v1/pos/registers/${rest.id}/orders`, { covers: 2 });
+      await api('POST', `/v1/pos/orders/${o.id}/lines`, { lines: menu.slice(0, 2).map((p) => ({ productId: p.id, qty: 1 })) });
+      await api('POST', `/v1/pos/orders/${o.id}/settle`, { reservationId: a.reservation.id });
+    }
+  }
+  if (start < d) {
+    step('The night audit for the first night...');
+    await api('POST', `/v1/hot/hotels/${h.id}/night-audit`);
+  }
+  step('Bookings for today and the weeks ahead...');
+  await book({ guestName: 'Liam Brown', phone: '+44 7700 900123', roomTypeId: dlx.id, arrival: d, departure: addD(d, 4), source: 'online travel agent' });
+  const e = await book({ guestName: 'Aisha Rahman', roomTypeId: dlx.id, arrival: d, departure: addD(d, 2), adults: 1 });
+  await api('POST', `/v1/hot/reservations/${e.reservation.id}/payments`, { amount: 300, method: 'cash' });
+  await book({ guestName: 'Gulf Petroleum: K. Nair', partyId: ps['DEMO-CORP'].id, roomTypeId: ste.id, arrival: addD(d, 2), departure: addD(d, 5), rate: 1000, source: 'corporate' });
+  await book({ guestName: 'Chen Wei', roomTypeId: fam.id, arrival: addD(d, 8), departure: addD(d, 12), children: 1 });
+  await book({ guestName: 'Marta Rossi', roomTypeId: dlx.id, arrival: addD(d, 9), departure: addD(d, 11) });
   return 'Loaded.';
 }
 </script>

@@ -86,7 +86,7 @@ async function findings(tx: Tx, companyId: string, from: string, to: string) {
 
   // Unmatched supplier payments
   const pays = await many(tx, `SELECT y.id, y.no, y.date, y.created_by, p.name, y.currency,
-        (y.amount - coalesce((SELECT sum(a.amount) FROM fin.allocations a WHERE a.payment_id = y.id), 0))::float AS open
+        (y.amount - y.cleared - coalesce((SELECT sum(a.amount) FROM fin.allocations a WHERE a.payment_id = y.id), 0))::float AS open
       FROM fin.payments y JOIN mdm.parties p ON p.id = y.party_id
      WHERE y.company_id = $1 AND y.kind = 'payment' AND y.date BETWEEN $2 AND $3 AND y.date < $3::date - 30`, [companyId, from, to]);
   for (const y of pays) if (y.open > 0.0005) add('unallocated_payment', y.id, `${y.no} to ${y.name} on ${y.date.toISOString().slice(0, 10)}: ${fixed(y.open, y.currency)} ${y.currency} not matched to any bill`, y.open, [{ type: 'fin.payment', id: y.id, no: y.no }], [y.created_by]);

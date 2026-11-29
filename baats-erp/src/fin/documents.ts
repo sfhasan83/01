@@ -316,7 +316,7 @@ export async function allocateAdvance(tx: Tx, ctx: Ctx, input: { paymentId: stri
   const pay = await one(tx, 'SELECT * FROM fin.payments WHERE id = $1 FOR UPDATE', [input.paymentId]);
   if (!pay) throw new NotFoundError('payment');
   await authorize(tx, ctx, 'fin.payment.post', { unitId: pay.company_id, attrs: { amount: 0, kind: pay.kind } });
-  const used = Number((await one(tx, 'SELECT coalesce(sum(amount),0) AS s FROM fin.allocations WHERE payment_id = $1', [pay.id])).s);
+  const used = Number((await one(tx, 'SELECT coalesce(sum(amount),0) AS s FROM fin.allocations WHERE payment_id = $1', [pay.id])).s) + Number(pay.cleared);
   const amt = roundIn(pay.currency, input.amount);
   if (amt > roundIn(pay.currency, Number(pay.amount) - used) + 0.0005) throw new ValidationError('more than the unallocated part of the payment');
   const inv = await one(tx, 'SELECT * FROM fin.invoices WHERE id = $1 FOR UPDATE', [input.invoiceId]);
@@ -398,5 +398,37 @@ export async function refundCreditNote(tx: Tx, ctx: Ctx, input: { creditId: stri
   });
   await tx.query('UPDATE fin.payments SET journal_id = $2 WHERE id = $1', [pay.id, journal.id]);
   await tx.query(`INSERT INTO fin.allocations (tenant_id, payment_id, invoice_id, amount, date) VALUES (app.tenant(), $1, $2, $3, $4)`, [pay.id, cn.id, amount, input.date]);
+  return { ...pay, journal_id: journal.id };
+}
+
+/** What is still free on a receipt or payment: its amount less what it settled and any refund of it. */
+export async function unallocated(tx: Tx, paymentId: string): Promise<number> {
+  const p = await one(tx, `SELECT p.amount - p.cleared - coalesce((SELECT sum(amount) FROM fin.allocations WHERE payment_id = p.id), 0) AS free FROM fin.payments p WHERE p.id = $1`, [paymentId]);
+  return Number(p?.free ?? 0);
+}
+
+/**
+ * Pay back part of an advance a customer paid (a deposit that was not used):
+ * Dr receivable (the customer), Cr cash or bank. The refund (numbered RF-) and
+ * the advance both record the amount as cleared, so neither shows as open.
+ */
+export async function refundAdvance(tx: Tx, ctx: Ctx, input: { paymentId: string; account: string; amount: number; date: string; reference: string }) {
+  const adv = await one(tx, 'SELECT * FROM fin.payments WHERE id = $1 FOR UPDATE', [input.paymentId]);
+  if (!adv || adv.kind !== 'receipt') throw new ValidationError('refund a receipt from a customer');
+  await authorize(tx, ctx, 'fin.payment.post', { unitId: adv.company_id, attrs: { amount: input.amount, kind: 'payment' } });
+  const amount = roundIn(adv.currency, input.amount);
+  if (!(amount > 0) || amount > await unallocated(tx, adv.id) + 0.0005) throw new ValidationError(`more than is unused on ${adv.no}`);
+  const acc = await resolveAccount(tx, adv.company_id, input.account);
+  const fx = Number(adv.fx_rate), base = roundMoney(amount * fx);
+  const no = await nextNumber(tx, adv.company_id, 'refund', 'RF', input.date);
+  const pay = await one(tx, `INSERT INTO fin.payments (tenant_id, company_id, kind, no, party_id, date, bank_account_id, currency, fx_rate, amount, reference, created_by, cleared, refund_of)
+    VALUES (app.tenant(), $1, 'payment', $2, $3, $4, $5, $6, $7, $8, $9, $10, $8, $11) RETURNING *`,
+    [adv.company_id, no, adv.party_id, input.date, acc.id, adv.currency, fx, amount, input.reference, ctx.userId, adv.id]);
+  const journal = await post(tx, ctx, {
+    companyId: adv.company_id, type: 'payment', date: input.date, memo: `${no}: ${input.reference}`, currency: adv.currency, fxRate: fx, source: { type: 'payment', id: pay.id },
+    lines: [{ account: 'role:receivable', debit: amount, baseAmount: base, partyId: adv.party_id }, { account: acc.id, credit: amount, baseAmount: -base, description: input.reference }],
+  });
+  await tx.query('UPDATE fin.payments SET journal_id = $2 WHERE id = $1', [pay.id, journal.id]);
+  await tx.query('UPDATE fin.payments SET cleared = cleared + $2 WHERE id = $1', [adv.id, amount]);
   return { ...pay, journal_id: journal.id };
 }

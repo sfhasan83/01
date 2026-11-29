@@ -117,7 +117,8 @@ export async function ageing(tx: Tx, ctx: Ctx, companyId: string, side: 'receiva
       FROM fin.invoices i JOIN mdm.parties p ON p.id = i.party_id
      WHERE i.company_id = $1 AND i.kind = $2 AND i.status = 'posted' AND i.date <= $3`, [companyId, kind, asOf]);
   const adv = await many(tx, `
-    SELECT y.party_id, p.name AS party, y.currency, y.amount - coalesce((SELECT sum(a.amount) FROM fin.allocations a WHERE a.payment_id = y.id AND a.date <= $3), 0) AS open
+    SELECT y.party_id, p.name AS party, y.currency, y.amount - coalesce((SELECT sum(a.amount) FROM fin.allocations a WHERE a.payment_id = y.id AND a.date <= $3), 0)
+         - CASE WHEN y.refund_of IS NOT NULL THEN y.amount ELSE coalesce((SELECT sum(r.amount) FROM fin.payments r WHERE r.refund_of = y.id AND r.date <= $3), 0) END AS open
       FROM fin.payments y JOIN mdm.parties p ON p.id = y.party_id
      WHERE y.company_id = $1 AND y.kind = $2 AND y.date <= $3`, [companyId, side === 'receivable' ? 'receipt' : 'payment', asOf]);
   const buckets = ['current', '1-30', '31-60', '61-90', 'over_90'] as const;

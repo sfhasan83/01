@@ -32,6 +32,7 @@ export const SCOPES: Record<string, string> = {
   con: 'Construction contracts, payment certificates and subcontracts',
   re: 'Properties, tenancy contracts, rent and cheques',
   pos: 'Point of sale: tills, shifts, sales and restaurant orders',
+  hot: 'Hotels: reservations, the front desk, guest folios and the night audit',
   mfg: 'Manufacturing',
   mnt: 'Maintenance',
   flt: 'Fleet',

@@ -26,6 +26,7 @@ import { registerPhase11 } from './phase11.ts';
 import { registerPhase12 } from './phase12.ts';
 import { registerPhase13 } from './phase13.ts';
 import { registerPhase14 } from './phase14.ts';
+import { registerPhase15 } from './phase15.ts';
 import { WriteGate } from '../platform/billing.ts';
 import { Metrics } from '../platform/metrics.ts';
 import { parseSecretKey } from '../ai/secrets.ts';
@@ -288,6 +289,7 @@ export function buildServer(opts: ServerOptions): FastifyInstance {
   registerPhase12(app, run);
   registerPhase13(app, run);
   registerPhase14(app, run);
+  registerPhase15(app, run);
   registerPhase9(app, run, db, { platformAdminKey: opts.platformAdminKey, metricsToken: opts.metricsToken, metrics, gate });
 
   return app;

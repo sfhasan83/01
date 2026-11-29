@@ -34,6 +34,7 @@ export const SCOPES: Record<string, string> = {
   pos: 'Point of sale: tills, shifts, sales and restaurant orders',
   hot: 'Hotels: reservations, the front desk, guest folios and the night audit',
   hc: 'Clinics: patients, appointments, visits, billing and insurance claims',
+  sch: 'Schools: students, enrolment, attendance, term fees and collections',
   mfg: 'Manufacturing',
   mnt: 'Maintenance',
   flt: 'Fleet',

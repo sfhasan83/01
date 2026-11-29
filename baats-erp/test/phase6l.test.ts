@@ -93,9 +93,9 @@ describe('Phase 6l clinics: from appointment to insurance remittance', () => {
     const dAppt = await book({ patientId: pt.D.id, practitionerId: noor.id, startTime: '09:15' });
     await tx(admin, (q) => hc.setAppointmentStatus(q, admin, dAppt.id, 'no_show'));
     const day = await tx(admin, (q) => hc.schedule(q, admin, c.id, '2026-04-02'));
-    const n = day.find((d: any) => d.practitioner.id === noor.id);
+    const n = day.find((d: any) => d.practitioner.id === noor.id)!;
     assert.equal(n.free[0], '08:00'); assert.ok(!n.free.includes('09:00')); assert.ok(n.free.includes('09:15'));
-    assert.ok(!day.find((d: any) => d.practitioner.id === sami.id).free.includes('10:00'));
+    assert.ok(!day.find((d: any) => d.practitioner.id === sami.id)!.free.includes('10:00'));
     enc.A = await tx(admin, (q) => hc.arrive(q, admin, a.id));
     await fails(tx(admin, (q) => hc.arrive(q, admin, a.id)), /arrived/);
     enc.C = await tx(admin, (q) => hc.arrive(q, admin, cAppt.id));

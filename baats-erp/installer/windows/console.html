@@ -137,7 +137,7 @@ const pages = {
   async overview() {
     const me = await api('GET', '/v1/me');
     return `<div class="card"><h3>Welcome, ${esc(me.user.display_name)}</h3><p class="muted">Signed in to <b>${esc(S.tenant)}</b> as ${esc(me.user.email)}. MFA: ${me.user.mfa_enabled ? 'on' : 'off'}.</p>
-      <p>This console lets you try what BAATS can do today. Phase 6i, industry extensions: contracting, with a bill of quantities and variations, interim payment certificates that bill the work done to date with retention kept back by the client and the advance recovered, subcontractors certified with their own retention, all on the contract's project (Contracting); and property leasing, with properties and units, tenancy contracts paid by post-dated cheques that are deposited on their dates, bounced or handed back, rent invoiced into deferred revenue and earned month by month, security deposits, renewals, early termination and a rent roll with occupancy and arrears (Property leasing). Try it with Load contracting and leasing demo under Finance: setup. Phase 6h, connectors: card payments through PayTabs and Network International (N-Genius) as well as Stripe; Shopify and WooCommerce orders made into sales orders, with the payment taken in the store recorded and set against the invoice (Sales: online stores); electronic signature of documents, signed in turn on a BAATS page with a signature certificate (Documents); and OAuth sign-in for other applications, limited to the modules a person allows (Other apps). Try it with Load connectors demo under Finance: setup. Phase 6g: the United States (sales tax by state, federal income tax by filing status with state tax at each employee's rate, Social Security up to the wage base, Medicare and FUTA), Canada (GST and HST with the GST34, CPP and EI with their yearly maximums), Australia (GST and the BAS with PAYG withholding, superannuation, redundancy pay) and New Zealand (GST101A, PAYE with student loans, ACC and KiwiSaver), with Peppol PINT A-NZ e-invoices (try it with Load US, Canada, Australia and NZ demo under Finance: setup). Phase 6f: India and Pakistan. India has GST with CGST and SGST inside a state and IGST across states (the invoice is checked against the customer's state), GSTR-3B by head and GSTR-1, IRP e-invoice JSON, EPF, ESI and salary TDS under the new regime, and gratuity; Pakistan has sales tax on goods for the FBR and on services for each province, a return per authority, FBR digital invoices, EOBI, social security and salary tax for the July to June year (try it with Load India and Pakistan demo under Finance: setup). Phase 6e: the United Kingdom, Ireland, Germany, France, the Netherlands, Spain and Italy, each with its chart, VAT codes and VAT return (the HMRC nine boxes with a Making Tax Digital file, the German UStVA, the French CA3 and others), the EC sales list, XRechnung and Peppol e-invoices, corporate tax with its bands, and payroll with UK PAYE and National Insurance, Irish PAYE and USC, social contributions, and SEPA salary files (try it with Load UK and Europe demo under Finance: setup). Phase 7b: subscriptions, encrypted backups with restore drills, and monitoring. Phase 7a, getting ready to go live: Data import brings customers, suppliers, items with their stock, employees with contracts, open invoices and bills and the opening trial balance in from Excel (CSV) or a BAATS Accounting book, each file checked before anything is saved; Backup and restore makes a backup of everything every day and lets you restore one (the data before it is backed up too); My sessions and password shows where you are signed in, changes your password and sets up an authenticator app; sign-ins and the API are limited against password guessing. Phase 6c: BAATS Mobile, a phone app for approvals, leave, payslips and expense claims with a receipt photo (see BAATS Mobile; switch on phone access there to use it on a phone on the same Wi-Fi), expense claims approved by the line manager and posted with their input VAT, and integrations: API keys for other systems and signed webhooks when invoices, payments, payroll, claims, leave and tickets happen. Phase 6b: the rest of the GCC beside the UAE and Saudi Arabia: Oman (5% VAT and its return, 15% income tax, the Social Protection Fund), Bahrain (10% VAT and the NBR return, SIO with the leaving indemnity), Qatar and Kuwait (no VAT; GRSIA and PIFSS), each with its own end-of-service rule, and money in three decimals for the dinar and rial (try it with Load GCC demo under Finance: setup). Phase 6a: an interactive dashboard (pick any period and a comparison, click a KPI to see its trend, breakdowns and the records behind it, and keep your own tiles), and country packs with Saudi Arabia beside the UAE: 15% VAT, the ZATCA VAT return, ZATCA e-invoices chained by hash with QR codes, GOSI and the Saudi end-of-service award (try it with Load Saudi demo under Finance: setup). Phase 5: an AI assistant that answers questions from your books and proposes changes for you to confirm (an administrator turns it on under Assistant settings, with Claude or a model on this computer), an executive dashboard computed live from the books, a report builder over governed datasets with CSV export, a strategy scorecard with KPI targets, ESG emissions and resource use, and anomaly checks on the whole ledger. Phase 4: documents with versions and fingerprints, contracts with approval, obligations and renewals, a risk register with controls, tests and a heat map, the compliance calendar, internal audit, one corrective action list with maker-checker verification, the service desk with SLAs, quality inspections and non-conformances carried into the books, health and safety with LTIFR, and facilities booking. Phase 3: projects (timesheets costed onto projects, time and material or milestone billing, budget against actuals), manufacturing (bills of materials with routing, work orders through work in progress at actual cost, multi-level MRP), maintenance (preventive plans by date or distance, work orders, spare parts) and fleet (vehicles, fuel with reclaimable VAT, trips, expiry alerts). Phase 2: finance (books with the BAATS UAE chart of accounts, invoices, receipts and payments, journals with approval, the UAE VAT return, PINT AE e-invoices, bank reconciliation, fixed assets and reports), inventory, purchasing with approval and three-way match, sales and CRM, and HR and payroll with the UAE WPS file and gratuity. Every module posts to the same ledger. Phase 1: organization structure, people, users and roles, master data with approvals, and a tamper-evident audit trail.</p><p><b>Quickest start:</b> open <b>Finance: setup</b> and press <b>Load demo data</b>, then look at Finance: reports and Finance: VAT return.</p></div>
+      <p>This console lets you try what BAATS can do today. Phase 6j, retail and restaurants: a shop till (Point of sale) that rings up sales by tapping products or scanning a barcode, takes cash with change, card or both, prints a simplified tax invoice, refunds back to cash or the card, and closes each shift with a cash count and a Z report, the difference posted to cash over / short; and a restaurant (Restaurant) with a floor of tables, orders sent to the kitchen that use up the ingredients of each dish's recipe from stock, a kitchen screen, dishes voided as wastage, and bills settled with a service charge. Every sale is a tax invoice in the VAT return and the stock and dashboards. Try it with Load retail and restaurant demo under Finance: setup. Phase 6i, industry extensions: contracting, with a bill of quantities and variations, interim payment certificates that bill the work done to date with retention kept back by the client and the advance recovered, subcontractors certified with their own retention, all on the contract's project (Contracting); and property leasing, with properties and units, tenancy contracts paid by post-dated cheques that are deposited on their dates, bounced or handed back, rent invoiced into deferred revenue and earned month by month, security deposits, renewals, early termination and a rent roll with occupancy and arrears (Property leasing). Try it with Load contracting and leasing demo under Finance: setup. Phase 6h, connectors: card payments through PayTabs and Network International (N-Genius) as well as Stripe; Shopify and WooCommerce orders made into sales orders, with the payment taken in the store recorded and set against the invoice (Sales: online stores); electronic signature of documents, signed in turn on a BAATS page with a signature certificate (Documents); and OAuth sign-in for other applications, limited to the modules a person allows (Other apps). Try it with Load connectors demo under Finance: setup. Phase 6g: the United States (sales tax by state, federal income tax by filing status with state tax at each employee's rate, Social Security up to the wage base, Medicare and FUTA), Canada (GST and HST with the GST34, CPP and EI with their yearly maximums), Australia (GST and the BAS with PAYG withholding, superannuation, redundancy pay) and New Zealand (GST101A, PAYE with student loans, ACC and KiwiSaver), with Peppol PINT A-NZ e-invoices (try it with Load US, Canada, Australia and NZ demo under Finance: setup). Phase 6f: India and Pakistan. India has GST with CGST and SGST inside a state and IGST across states (the invoice is checked against the customer's state), GSTR-3B by head and GSTR-1, IRP e-invoice JSON, EPF, ESI and salary TDS under the new regime, and gratuity; Pakistan has sales tax on goods for the FBR and on services for each province, a return per authority, FBR digital invoices, EOBI, social security and salary tax for the July to June year (try it with Load India and Pakistan demo under Finance: setup). Phase 6e: the United Kingdom, Ireland, Germany, France, the Netherlands, Spain and Italy, each with its chart, VAT codes and VAT return (the HMRC nine boxes with a Making Tax Digital file, the German UStVA, the French CA3 and others), the EC sales list, XRechnung and Peppol e-invoices, corporate tax with its bands, and payroll with UK PAYE and National Insurance, Irish PAYE and USC, social contributions, and SEPA salary files (try it with Load UK and Europe demo under Finance: setup). Phase 7b: subscriptions, encrypted backups with restore drills, and monitoring. Phase 7a, getting ready to go live: Data import brings customers, suppliers, items with their stock, employees with contracts, open invoices and bills and the opening trial balance in from Excel (CSV) or a BAATS Accounting book, each file checked before anything is saved; Backup and restore makes a backup of everything every day and lets you restore one (the data before it is backed up too); My sessions and password shows where you are signed in, changes your password and sets up an authenticator app; sign-ins and the API are limited against password guessing. Phase 6c: BAATS Mobile, a phone app for approvals, leave, payslips and expense claims with a receipt photo (see BAATS Mobile; switch on phone access there to use it on a phone on the same Wi-Fi), expense claims approved by the line manager and posted with their input VAT, and integrations: API keys for other systems and signed webhooks when invoices, payments, payroll, claims, leave and tickets happen. Phase 6b: the rest of the GCC beside the UAE and Saudi Arabia: Oman (5% VAT and its return, 15% income tax, the Social Protection Fund), Bahrain (10% VAT and the NBR return, SIO with the leaving indemnity), Qatar and Kuwait (no VAT; GRSIA and PIFSS), each with its own end-of-service rule, and money in three decimals for the dinar and rial (try it with Load GCC demo under Finance: setup). Phase 6a: an interactive dashboard (pick any period and a comparison, click a KPI to see its trend, breakdowns and the records behind it, and keep your own tiles), and country packs with Saudi Arabia beside the UAE: 15% VAT, the ZATCA VAT return, ZATCA e-invoices chained by hash with QR codes, GOSI and the Saudi end-of-service award (try it with Load Saudi demo under Finance: setup). Phase 5: an AI assistant that answers questions from your books and proposes changes for you to confirm (an administrator turns it on under Assistant settings, with Claude or a model on this computer), an executive dashboard computed live from the books, a report builder over governed datasets with CSV export, a strategy scorecard with KPI targets, ESG emissions and resource use, and anomaly checks on the whole ledger. Phase 4: documents with versions and fingerprints, contracts with approval, obligations and renewals, a risk register with controls, tests and a heat map, the compliance calendar, internal audit, one corrective action list with maker-checker verification, the service desk with SLAs, quality inspections and non-conformances carried into the books, health and safety with LTIFR, and facilities booking. Phase 3: projects (timesheets costed onto projects, time and material or milestone billing, budget against actuals), manufacturing (bills of materials with routing, work orders through work in progress at actual cost, multi-level MRP), maintenance (preventive plans by date or distance, work orders, spare parts) and fleet (vehicles, fuel with reclaimable VAT, trips, expiry alerts). Phase 2: finance (books with the BAATS UAE chart of accounts, invoices, receipts and payments, journals with approval, the UAE VAT return, PINT AE e-invoices, bank reconciliation, fixed assets and reports), inventory, purchasing with approval and three-way match, sales and CRM, and HR and payroll with the UAE WPS file and gratuity. Every module posts to the same ledger. Phase 1: organization structure, people, users and roles, master data with approvals, and a tamper-evident audit trail.</p><p><b>Quickest start:</b> open <b>Finance: setup</b> and press <b>Load demo data</b>, then look at Finance: reports and Finance: VAT return.</p></div>
       <div class="card"><h3>Your approvals waiting (${me.inbox.length})</h3>${table(me.inbox)}</div>
       <div class="card"><h3>Your permissions (${me.permissions.length})</h3>${me.permissions.map((p) => `<span class="pill">${esc(typeof p === 'string' ? p : p.permission || JSON.stringify(p))}</span>`).join('')}</div>`;
   },
@@ -202,7 +202,7 @@ const pages = {
       <label style="margin-top:10px">JSON body<textarea name="body"></textarea></label><div class="row"><button class="btn">Send</button></div></form><pre id="api-out"></pre></div>`;
   },
 };
-const MENU = [['overview', 'Overview'], ['assistant', 'AI assistant'], ['analytics', 'Interactive dashboard'], ['dashboard', 'Executive dashboard'], ['reportbuilder', 'Report builder'], ['scorecard', 'Strategy scorecard'], ['esg', 'Sustainability (ESG)'], ['anomalies', 'Anomaly checks'], ['books', 'Finance: setup'], ['invoices', 'Finance: sales and purchases'], ['journals', 'Finance: journals'], ['vat', 'Finance: VAT return'], ['reports', 'Finance: reports'], ['einvoicing', 'Finance: e-invoicing'], ['bank', 'Finance: bank'], ['assets', 'Finance: fixed assets'], ['inventory', 'Inventory'], ['purchasing', 'Purchasing'], ['sales', 'Sales and CRM'], ['shops', 'Sales: online stores'], ['hr', 'HR and payroll'], ['expenses', 'HR: expense claims'], ['projects', 'Projects'], ['contracting', 'Contracting (BOQ, payment certificates)'], ['leasing', 'Property leasing (tenancies, cheques)'], ['manufacturing', 'Manufacturing'], ['maintenance', 'Maintenance'], ['fleet', 'Fleet'], ['documents', 'Documents'], ['contracts', 'Legal and contracts'], ['risk', 'Risk and compliance'], ['audit', 'Internal audit'], ['actions', 'Corrective actions'], ['servicedesk', 'Service desk'], ['quality', 'Quality'], ['safety', 'Health and safety'], ['facilities', 'Facilities'], ['organization', 'Organization'], ['employees', 'Employees'], ['access', 'Users and roles'], ['aisettings', 'Assistant settings'], ['integrations', 'Integrations (API keys, webhooks)'], ['oauthapps', 'Other apps (OAuth)'], ['connectors', 'Connectors (email, sign-in, card payments)'], ['mobile', 'BAATS Mobile'], ['import', 'Data import'], ['backup', 'Backup and restore'], ['subscription', 'Subscription'], ['operator', 'Service operator (SaaS)'], ['security', 'My sessions and password'], ['masterdata', 'Master data'], ['approvals', 'Approvals'], ['audittrail', 'Audit trail'], ['apitester', 'API tester']];
+const MENU = [['overview', 'Overview'], ['assistant', 'AI assistant'], ['analytics', 'Interactive dashboard'], ['dashboard', 'Executive dashboard'], ['reportbuilder', 'Report builder'], ['scorecard', 'Strategy scorecard'], ['esg', 'Sustainability (ESG)'], ['anomalies', 'Anomaly checks'], ['books', 'Finance: setup'], ['invoices', 'Finance: sales and purchases'], ['journals', 'Finance: journals'], ['vat', 'Finance: VAT return'], ['reports', 'Finance: reports'], ['einvoicing', 'Finance: e-invoicing'], ['bank', 'Finance: bank'], ['assets', 'Finance: fixed assets'], ['inventory', 'Inventory'], ['purchasing', 'Purchasing'], ['sales', 'Sales and CRM'], ['shops', 'Sales: online stores'], ['hr', 'HR and payroll'], ['expenses', 'HR: expense claims'], ['projects', 'Projects'], ['contracting', 'Contracting (BOQ, payment certificates)'], ['leasing', 'Property leasing (tenancies, cheques)'], ['pos', 'Point of sale (shop till)'], ['restaurant', 'Restaurant (tables, kitchen)'], ['manufacturing', 'Manufacturing'], ['maintenance', 'Maintenance'], ['fleet', 'Fleet'], ['documents', 'Documents'], ['contracts', 'Legal and contracts'], ['risk', 'Risk and compliance'], ['audit', 'Internal audit'], ['actions', 'Corrective actions'], ['servicedesk', 'Service desk'], ['quality', 'Quality'], ['safety', 'Health and safety'], ['facilities', 'Facilities'], ['organization', 'Organization'], ['employees', 'Employees'], ['access', 'Users and roles'], ['aisettings', 'Assistant settings'], ['integrations', 'Integrations (API keys, webhooks)'], ['oauthapps', 'Other apps (OAuth)'], ['connectors', 'Connectors (email, sign-in, card payments)'], ['mobile', 'BAATS Mobile'], ['import', 'Data import'], ['backup', 'Backup and restore'], ['subscription', 'Subscription'], ['operator', 'Service operator (SaaS)'], ['security', 'My sessions and password'], ['masterdata', 'Master data'], ['approvals', 'Approvals'], ['audittrail', 'Audit trail'], ['apitester', 'API tester']];
 let current = 'overview';
 const after = {};
 
@@ -316,6 +316,7 @@ Object.assign(pages, {
       <div class="row"><button class="btn sec" id="demo-am">Load US, Canada, Australia and NZ demo</button><span id="demo-am-out" class="muted"></span></div></div>
     <div class="card"><h3>Try the connectors</h3><p class="muted">Uses your head company's books (load the demo data above first): connects a demo Shopify store and sends it two orders through its signed webhook (one becomes a sales order with the payment as an advance, one waits for an item that is missing), sends a contract for electronic signature to two people and gives you the first signing link, and registers a demo application for OAuth sign-in. Card payments through Stripe, PayTabs or N-Genius need your own account with them: see Connectors.</p>
       <div class="row"><button class="btn sec" id="demo-ind">Load contracting and leasing demo</button><span id="demo-ind-out" class="muted"></span></div>
+      <div class="row"><button class="btn sec" id="demo-pos">Load retail and restaurant demo</button><span id="demo-pos-out" class="muted"></span></div>
       <div class="row"><button class="btn sec" id="demo-cx">Load connectors demo</button><span id="demo-cx-out" class="muted"></span></div><pre id="demo-cx-link" style="display:none;white-space:pre-wrap"></pre></div>
     ${packs.length ? `<div class="card"><h3>Country packs</h3><div class="tbl"><table><tr><th>country</th><th>currency</th><th>VAT</th><th>VAT return</th><th>e-invoices</th><th>end of service</th><th>social insurance</th><th>corporate tax</th></tr>${packs.map((p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.currency)}${p.decimals === 3 ? ' (3 decimals)' : ''}</td><td>${esc(p.vat)}</td><td>${esc(p.vatForm)}</td><td>${esc(p.einvoice)}</td><td title="${esc(p.endOfService)}">${esc(p.endOfService)}</td><td>${p.contributions.length ? esc(p.contributions.map((c) => c.name).join(', ')) : 'none set'}</td><td>${esc(p.corporateTax)}</td></tr>`).join('')}</table></div></div>` : ''}
     ${cs.length ? companyBar(cs) + `<div class="card"><h3>Chart of accounts: ${esc(company().name)}</h3>${table(company().accounts, ['code', 'name', 'type', 'parent_code', 'is_group', 'control'])}
@@ -379,6 +380,7 @@ Object.assign(after, {
     bindForm('f-books', async (b) => { await api('POST', '/v1/fin/companies', b); S.company = b.unitId; ok('Books set up'); });
     bindForm('f-acct', async (b) => { await api('POST', `/v1/fin/companies/${S.company}/accounts`, b); ok('Account added'); });
     $('#demo-gcc').onclick = async () => { const out = $('#demo-gcc-out'); $('#demo-gcc').disabled = true; try { await loadGccDemo((t) => { out.textContent = t; }); ok('GCC demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-gcc').disabled = false; } };
+    $('#demo-pos').onclick = async () => { const out = $('#demo-pos-out'); $('#demo-pos').disabled = true; try { await loadPosDemo((t) => { out.textContent = t; }); toast('Retail and restaurant demo loaded'); out.textContent = 'Loaded. See Point of sale and Restaurant.'; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-pos').disabled = false; } };
     $('#demo-ind').onclick = async () => { const out = $('#demo-ind-out'); $('#demo-ind').disabled = true; try { await loadIndustryDemo((t) => { out.textContent = t; }); toast('Contracting and leasing demo loaded'); out.textContent = 'Loaded. See Contracting and Property leasing.'; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-ind').disabled = false; } };
     $('#demo-cx').onclick = async () => { const out = $('#demo-cx-out'); $('#demo-cx').disabled = true; try { const r = await loadStoresSigningDemo((t) => { out.textContent = t; }); toast('Connectors demo loaded'); out.textContent = 'Loaded. See Sales: online stores, Documents and Other apps (OAuth).'; const pre = $('#demo-cx-link'); pre.style.display = 'block'; pre.textContent = r; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-cx').disabled = false; } };
     $('#demo-am').onclick = async () => { const out = $('#demo-am-out'); $('#demo-am').disabled = true; try { await loadAmericasOceaniaDemo((t) => { out.textContent = t; }); ok('US, Canada, Australia and New Zealand demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-am').disabled = false; } };
@@ -3697,6 +3699,332 @@ function render() {
 $('#logout').onclick = async () => { try { await api('POST', '/v1/auth/logout'); } catch { /* ignore */ } S = null; sessionStorage.removeItem('baats'); render(); };
 fetch('/local/ping').then((r) => r.json()).then((d) => { $('#ver').textContent = 'Trial console · ' + d.version; }).catch(() => {});
 render();
+// ---------- Point of sale: shop tills and restaurants ----------
+let POS_CART = [];
+const posRegs = async (kind) => (await api('GET', `/v1/pos/companies/${S.company}/registers`)).filter((r) => !kind || r.kind === kind);
+function posReceiptText(r) {
+  const w = 40, line = (l, v) => `${l.slice(0, w - 14).padEnd(w - 14)}${String(v).padStart(14)}`;
+  const head = [r.seller, r.seller_tax_no ? `Tax registration no ${r.seller_tax_no}` : '', r.kind === 'refund' ? `REFUND of ${r.refund_no}` : 'Simplified tax invoice',
+    `${r.invoice_no}  ${d10(r.invoice_date)}`, `${r.register_name} (${r.register_code}), shift ${r.shift_no}, ${r.cashier}`, r.customer_name !== 'Walk-in customer' ? `Customer: ${r.customer_name}` : ''].filter(Boolean);
+  const body = r.lines.map((l) => `${Number(l.qty)} x ${l.description}\n${line(`   @ ${money(l.price)}${Number(l.discount) ? ` less ${money(l.discount)}` : ''}`, money(Number(l.net) + Number(l.tax)))}`);
+  const taxes = r.taxes.map((t) => line(`${t.code} ${t.rate}% on ${money(t.net)}`, money(t.tax)));
+  const pay = [Number(r.cash) || Number(r.tendered) - Number(r.card) > 0 ? line(r.kind === 'refund' ? 'Cash paid back' : 'Cash', money(r.kind === 'refund' ? r.cash : Number(r.tendered) - Number(r.card))) : '',
+    Number(r.card) ? line(r.kind === 'refund' ? 'Back to card' : 'Card', money(r.card)) : '', Number(r.change) ? line('Change', money(r.change)) : ''].filter(Boolean);
+  return [...head, '-'.repeat(w), ...body, '-'.repeat(w), line('Total before tax', money(r.net)), ...taxes, line(`TOTAL ${r.currency}`, money(r.gross)), ...pay, '-'.repeat(w), 'Thank you'].join('\n');
+}
+function posPrint(text) {
+  const wdw = window.open('', '_blank', 'width=420,height=640'); if (!wdw) { toast('Allow pop-ups to print the receipt', false); return; }
+  wdw.document.write(`<pre style="font:13px/1.35 monospace">${esc(text)}</pre>`); wdw.document.close(); wdw.focus(); wdw.print();
+}
+const posShowReceipt = (r) => { const out = $('#pos-rcpt'); if (!out) return; out.style.display = 'block'; out.textContent = posReceiptText(r); cache.posReceipt = r; $('#pos-print').style.display = ''; };
+const posZText = (z) => [`${z.shift.status === 'closed' ? 'Z' : 'X'} report: register ${z.register.code}, shift ${z.shift.no}, ${d10(z.shift.date)}`, '',
+  `Sales            ${String(z.sales).padStart(6)}  ${money(z.grossSales).padStart(14)}`, `Refunds          ${String(z.refunds).padStart(6)}  ${money(-z.grossRefunds).padStart(14)}`,
+  `Net takings              ${money(z.netTakings).padStart(14)}`, `  of which tax           ${money(z.tax).padStart(14)}`, `  cost of what was sold  ${money(z.cost).padStart(14)}`, '',
+  `Cash (net of refunds)    ${money(z.cash).padStart(14)}`, `Card (net of refunds)    ${money(z.card).padStart(14)}`, '',
+  `Opening float            ${money(z.openingFloat).padStart(14)}`, `Cash expected in till    ${money(z.expectedCash).padStart(14)}`,
+  ...(z.countedCash === null ? [] : [`Cash counted             ${money(z.countedCash).padStart(14)}`, `${z.difference < 0 ? 'Short' : z.difference > 0 ? 'Over ' : 'Exact'}                    ${money(z.difference).padStart(14)}`]), '',
+  'By category', ...z.byCategory.map((c) => `  ${c.category.slice(0, 20).padEnd(20)} ${String(c.qty).padStart(6)} ${money(c.gross).padStart(12)}`),
+  ...(z.voids.count ? ['', `Made and voided: ${z.voids.count} line(s), ${money(z.voids.value)} at menu price, ${money(z.voids.cost)} of ingredients written off`] : [])].join('\n');
+function posRegisterForm(kind, whs, custs, tcs) {
+  return `<form id="f-pos-reg"><input type="hidden" name="kind" value="${kind}"><div class="grid">${field('code', 'Code', `required placeholder="${kind === 'retail' ? 'TILL-1' : 'REST-1'}"`)}${field('name', 'Name', 'required')}
+    ${pick('warehouseId', kind === 'retail' ? 'Sells from warehouse' : 'Kitchen store (ingredients)', whs.map((w) => [w.id, `${w.code} ${w.name}`]))}${pick('customerId', 'Walk-in customer (for sales with no name)', custs.map((c) => [c.id, `${c.code} ${c.name}`]))}
+    ${pick('cashAccount', 'Cash drawer account', bankOpts())}
+    ${kind === 'restaurant' ? `${field('serviceChargePct', 'Service charge %', 'type="number" step="any" min="0" max="30" value="10"')}${pick('serviceTaxCode', 'Tax on the service charge', tcs)}` : ''}</div>
+    <p class="muted">Card takings go to 1046 Card payments clearing until the card company pays them in. Sales are made in your name, so you need to be able to post invoices and receipts.</p>
+    <div class="row"><button class="btn">Add the register</button></div></form>`;
+}
+async function posRegisterSave(b, ok) {
+  const body = { code: b.code, name: b.name, kind: b.kind, warehouseId: b.warehouseId, customerId: b.customerId, cashAccount: b.cashAccount };
+  if (b.kind === 'restaurant') { body.serviceChargePct = Number(b.serviceChargePct || 0); if (body.serviceChargePct > 0) body.serviceTaxCode = b.serviceTaxCode; }
+  const r = await api('POST', `/v1/pos/companies/${S.company}/registers`, body);
+  if (b.kind === 'retail') S.posReg = r.id; else S.restReg = r.id;
+  ok(`Register ${r.code} added`);
+}
+const posProductGrid = (products, attr) => {
+  const cats = [...new Set(products.map((p) => p.category))];
+  return cats.map((c) => `<div class="muted" style="margin-top:6px">${esc(c)}</div><div class="row" style="flex-wrap:wrap;gap:6px">` + products.filter((p) => p.category === c).map((p) => {
+    const left = p.kind === 'goods' ? (p.on_hand ?? 0) : p.portions_in_stock;
+    return `<button class="btn sec" data-${attr}="${p.id}" ${left !== null && left <= 0 ? 'disabled' : ''} style="min-width:120px;text-align:left">${esc(p.name)}<br><b>${money(p.price)}</b> <span class="muted">${left === null ? '' : `${left} left`}</span></button>`;
+  }).join('') + '</div>').join('');
+};
+Object.assign(pages, {
+  async pos() {
+    const cs = await companies(); if (!cs.length) return noBooks;
+    const [regs, whs, custs, tcs] = await Promise.all([posRegs('retail'), api('GET', `/v1/inv/companies/${S.company}/warehouses`), activeParties('customer'), taxCodes()]);
+    if (!regs.find((r) => r.id === S.posReg)) S.posReg = regs[0]?.id;
+    const r = regs.find((x) => x.id === S.posReg);
+    cache.posReg = r;
+    let body = '';
+    if (r) {
+      const [products, shifts] = await Promise.all([api('GET', `/v1/pos/companies/${S.company}/products?register=${r.id}`), api('GET', `/v1/pos/registers/${r.id}/shifts`)]);
+      // A shop till sells goods, and menu items only if their ingredients are in its warehouse (a cafe counter).
+      cache.posProducts = products.filter((p) => p.active && (p.kind === 'goods' || p.portions_in_stock > 0));
+      if (cache.posCartReg !== r.id) { POS_CART = []; cache.posCartReg = r.id; }
+      if (!r.shift_id) {
+        body = `<div class="card"><h3>${esc(r.code)} ${esc(r.name)}: no shift open</h3><form id="f-pos-open"><div class="grid">${field('openingFloat', 'Cash float in the drawer', 'type="number" step="any" min="0" value="200"')}${field('date', 'Trading date', `type="date" value="${today()}"`)}</div>
+          <div class="row"><button class="btn">Open the shift</button></div></form></div>`;
+      } else {
+        const [x, sales] = await Promise.all([api('GET', `/v1/pos/shifts/${r.shift_id}/report`), api('GET', `/v1/pos/shifts/${r.shift_id}/sales`)]);
+        cache.posShift = x; cache.posSales = sales;
+        const tile = (label, v, note = '') => `<div class="card" style="flex:1;min-width:140px;margin:0"><div class="muted">${label}</div><div style="font-size:1.3em"><b>${v}</b></div><div class="muted">${note}</div></div>`;
+        body = `<div class="card"><h3>${esc(r.code)} ${esc(r.name)}: shift ${x.shift.no} open since ${new Date(r.shift_opened_at).toLocaleTimeString()} (${esc(r.shift_opened_by)}), trading date ${d10(x.shift.date)}</h3>
+          <div class="row" style="flex-wrap:wrap;gap:10px">${tile('Net takings', money(x.netTakings), `${x.sales} sale(s), ${x.refunds} refund(s)`)}${tile('Cash', money(x.cash))}${tile('Card', money(x.card))}${tile('Cash expected in till', money(x.expectedCash), `float ${money(x.openingFloat)}`)}${tile('Tax', money(x.tax))}</div></div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+          <div class="card" style="flex:2;min-width:320px"><h3>Products</h3>${cache.posProducts.length ? posProductGrid(cache.posProducts, 'pos-add') : '<div class="empty">Put items on sale below first.</div>'}
+            <form id="f-pos-scan" class="row" style="margin-top:10px"><label>Barcode or item code<input name="code" autocomplete="off" placeholder="scan or type, then Enter"></label><button class="btn sec">Add</button></form></div>
+          <div class="card" style="flex:1;min-width:300px"><h3>Sale</h3><div id="pos-cart"></div>
+            <form id="f-pos-pay"><div class="grid">${pick('customerId', 'Customer', [[r.customer_id, `${r.customer_name} (walk-in)`], ...custs.filter((c) => c.id !== r.customer_id).map((c) => [c.id, `${c.code} ${c.name}`])])}
+              ${field('cash', 'Cash tendered', 'type="number" step="any" min="0" id="pos-cash"')}${field('card', 'Card', 'type="number" step="any" min="0" id="pos-card"')}</div>
+              <div class="row"><button type="button" class="btn sec" id="pos-exact">Exact cash</button><button type="button" class="btn sec" id="pos-allcard">All by card</button><button class="btn">Take payment</button><button type="button" class="btn sec" id="pos-clear">Clear</button></div></form>
+            <pre id="pos-rcpt" style="display:none;white-space:pre;font-size:12px"></pre><button class="btn sec" id="pos-print" style="display:none">Print receipt</button></div>
+        </div>
+        <div class="card"><h3>Sales this shift</h3>${sales.length ? '<div class="tbl"><table><tr><th>time</th><th>invoice</th><th>kind</th><th>customer</th><th style="text-align:right">total</th><th style="text-align:right">cash</th><th style="text-align:right">card</th><th></th></tr>' + sales.map((s) => `<tr><td>${new Date(s.created_at).toLocaleTimeString()}</td><td>${esc(s.invoice_no)}</td><td>${s.kind === 'refund' ? '<span class="pill">refund</span>' : 'sale'}</td><td>${esc(s.customer_name)}</td>${tdR(s.kind === 'refund' ? -s.gross : s.gross)}${tdR(s.cash)}${tdR(s.card)}<td>${act('Receipt', 'pos-rc', s.id, 1)} ${s.kind === 'sale' ? act('Refund', 'pos-rf', s.id, 1) : ''}</td></tr>`).join('') + '</table></div>' : '<div class="empty">No sales yet.</div>'}</div>
+        <div class="card"><h3>Cash-up</h3><p class="muted">Count the cash in the drawer. The difference to what should be there (float plus cash sales less cash refunds) is posted to 5910 Cash over / short, and the shift closes with its Z report.</p>
+          <form id="f-pos-close"><div class="grid">${field('countedCash', 'Cash counted', `type="number" step="any" min="0" required value="${x.expectedCash}"`)}</div><div class="row"><button type="button" class="btn sec" id="pos-x">X report</button><button class="btn">Close the shift (Z report)</button></div></form>
+          <pre id="pos-z" style="display:none;white-space:pre;font-size:12px"></pre></div>`;
+      }
+      body += `<div class="card"><h3>Shifts</h3>${shifts.length ? report(shifts.map((s) => ({ ...s, date: d10(s.date), difference: s.difference === null ? '' : Number(s.difference) })), [['no', 'Shift'], ['date', 'Date'], ['status', 'Status'], ['opened_by_name', 'Opened by'], ['sales', 'Sales'], ['takings', 'Takings', 1], ['difference', 'Over / short', 1]]) : '<div class="empty">No shifts yet.</div>'}
+          ${shifts.filter((s) => s.status === 'closed').length ? `<div class="row">${shifts.filter((s) => s.status === 'closed').slice(0, 5).map((s) => act(`Z report, shift ${s.no}`, 'pos-zr', s.id, 1)).join(' ')}</div><pre id="pos-zold" style="display:none;white-space:pre;font-size:12px"></pre>` : ''}</div>`;
+    }
+    return companyBar(cs) + `<div class="card"><h3>Point of sale</h3><p class="muted">Each sale at the till is a simplified tax invoice to the walk-in customer (or a named one), paid at once in cash, by card or both: it is in the VAT return, takes the goods out of stock at cost and shows in the dashboards like any other sale. Prices are shelf prices with tax. A refund is a credit note paid back in cash or to the card, and the goods go back to stock.</p>
+      ${regs.length ? `<div class="row"><label>Register<select id="pos-reg">${regs.map((x) => `<option value="${x.id}" ${x.id === S.posReg ? 'selected' : ''}>${esc(x.code)} ${esc(x.name)}${x.shift_id ? ' (open)' : ''}</option>`).join('')}</select></label></div>` : '<div class="empty">Add a register below.</div>'}</div>
+      ${body}
+      ${posProductsCard(await api('GET', `/v1/pos/companies/${S.company}/products`), tcs)}
+      <div class="card"><h3>New shop register</h3>${whs.length ? posRegisterForm('retail', whs, custs, tcs) : '<div class="empty">Add a warehouse under Inventory first.</div>'}</div>`;
+  },
+
+  async restaurant() {
+    const cs = await companies(); if (!cs.length) return noBooks;
+    const [regs, whs, custs, tcs] = await Promise.all([posRegs('restaurant'), api('GET', `/v1/inv/companies/${S.company}/warehouses`), activeParties('customer'), taxCodes()]);
+    if (!regs.find((r) => r.id === S.restReg)) S.restReg = regs[0]?.id;
+    const r = regs.find((x) => x.id === S.restReg);
+    cache.restReg = r;
+    let body = '';
+    if (r && !r.shift_id) {
+      body = `<div class="card"><h3>${esc(r.code)} ${esc(r.name)}: no shift open</h3><form id="f-rest-open"><div class="grid">${field('openingFloat', 'Cash float', 'type="number" step="any" min="0" value="200"')}${field('date', 'Trading date', `type="date" value="${today()}"`)}</div><div class="row"><button class="btn">Open the shift</button></div></form>
+        <p class="muted">Close the shift (the cash-up) on the Point of sale page's register list, or here once it is open.</p></div>`;
+    } else if (r) {
+      const [fl, queue, products] = await Promise.all([api('GET', `/v1/pos/registers/${r.id}/floor`), api('GET', `/v1/pos/registers/${r.id}/kitchen`), api('GET', `/v1/pos/companies/${S.company}/products?register=${r.id}`)]);
+      if (S.order && !fl.orders.find((o) => o.id === S.order)) S.order = null;
+      const o = S.order ? await api('GET', `/v1/pos/orders/${S.order}`) : null;
+      cache.order = o; cache.floor = fl;
+      const areas = [...new Set(fl.tables.map((t) => t.area))];
+      const floorHtml = areas.map((a) => `<div class="muted" style="margin-top:6px">${esc(a)}</div><div class="row" style="flex-wrap:wrap;gap:8px">` + fl.tables.filter((t) => t.area === a).map((t) => t.order
+        ? `<button class="btn" data-rest-ord="${t.order.id}" style="min-width:110px;${t.order.id === S.order ? 'outline:3px solid var(--ok)' : ''}">${esc(t.code)}<br>${t.order.covers} guest(s)<br><b>${money(t.order.items)}</b>${t.order.unsent ? `<br>${t.order.unsent} not sent` : ''}</button>`
+        : `<button class="btn sec" data-rest-new="${t.id}" style="min-width:110px">${esc(t.code)}<br><span class="muted">free, ${t.seats} seats</span></button>`).join('') + '</div>').join('');
+      const takeaway = fl.orders.filter((x) => !x.table_id);
+      const statusPill = (l) => `<span class="pill">${l.status === 'new' ? 'not sent' : l.status}</span>`;
+      const orderHtml = o ? `<div class="card"><h3>Order ${o.no}${o.table_code ? `, table ${esc(o.table_code)}` : ', take-away'}, ${o.covers} guest(s)</h3>
+        <div class="tbl"><table><tr><th>item</th><th style="text-align:right">qty</th><th style="text-align:right">price</th><th style="text-align:right">amount</th><th>status</th><th></th></tr>${o.lines.map((l) => `<tr style="${l.status === 'void' ? 'opacity:.5;text-decoration:line-through' : ''}"><td>${esc(l.name)}${l.note ? ` <span class="muted">(${esc(l.note)})</span>` : ''}${l.void_reason ? ` <span class="muted">void: ${esc(l.void_reason)}</span>` : ''}</td><td style="text-align:right">${Number(l.qty)}</td>${tdR(l.price)}${tdR(Number(l.qty) * Number(l.price))}<td>${statusPill(l)}</td><td>${l.status !== 'void' ? act('Void', 'rest-void', l.id, 1) : ''}</td></tr>`).join('')}</table></div>
+        <p>Items <b>${money(o.items)}</b>${o.serviceCharge ? ` · service charge ${Number(o.service_charge_pct)}% <b>${money(o.serviceCharge)}</b>` : ''} · to pay <b>${money(o.total)}</b> (prices include tax)</p>
+        <h4>Add to the order</h4>${posProductGrid(products.filter((p) => p.active), 'rest-add')}
+        <div class="row" style="margin-top:8px"><label>Note for the kitchen (applies to the next item added)<input id="rest-note" placeholder="no onions"></label></div>
+        <div class="row" style="margin-top:8px">${o.lines.some((l) => l.status === 'new') ? act('Send to the kitchen', 'rest-send', o.id) : ''} ${fl.tables.some((t) => !t.order) ? `<label>Move to<select id="rest-move">${fl.tables.filter((t) => !t.order).map((t) => `<option value="${t.id}">${esc(t.code)}</option>`).join('')}</select></label>${act('Move', 'rest-mv', o.id, 1)}` : ''} ${act('Cancel the order', 'rest-cancel', o.id, 1)}</div>
+        <h4>Settle the bill</h4><form id="f-rest-pay"><div class="grid">${field('cash', 'Cash tendered', `type="number" step="any" min="0" value="${o.total}"`)}${field('card', 'Card', 'type="number" step="any" min="0" value="0"')}
+          ${pick('customerId', 'Customer', [[r.customer_id, `${r.customer_name} (walk-in)`], ...custs.filter((c) => c.id !== r.customer_id).map((c) => [c.id, `${c.code} ${c.name}`])])}
+          ${o.serviceCharge ? `<label><input type="checkbox" name="serviceCharge" checked style="width:auto"> Add the service charge</label>` : ''}</div><div class="row"><button class="btn">Settle and print the bill</button></div></form>
+        <pre id="pos-rcpt" style="display:none;white-space:pre;font-size:12px"></pre><button class="btn sec" id="pos-print" style="display:none">Print receipt</button></div>` : '';
+      const x = await api('GET', `/v1/pos/shifts/${r.shift_id}/report`);
+      body = `<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+        <div class="card" style="flex:2;min-width:320px"><h3>Floor</h3>${fl.tables.length ? floorHtml : '<div class="empty">Add tables below.</div>'}
+          <h4>Take-away</h4><div class="row" style="flex-wrap:wrap;gap:8px">${takeaway.map((t) => `<button class="btn" data-rest-ord="${t.id}">Order ${t.no}<br><b>${money(t.items)}</b></button>`).join('')}<button class="btn sec" data-rest-new="">New take-away order</button></div>
+          <p class="muted">Shift ${x.shift.no}, ${d10(x.shift.date)}: takings ${money(x.netTakings)} (${x.sales} bills), cash expected in the till ${money(x.expectedCash)}.</p></div>
+        <div class="card" style="flex:1;min-width:280px"><h3>Kitchen</h3>${queue.length ? '<div class="tbl"><table><tr><th>table</th><th>item</th><th>minutes</th><th></th></tr>' + queue.map((q) => `<tr><td>${q.table_code ? esc(q.table_code) : `take-away ${q.order_no}`}</td><td>${q.qty} x ${esc(q.name)}${q.note ? ` <b>(${esc(q.note)})</b>` : ''}</td><td>${q.minutes}</td><td>${act('Ready', 'rest-ready', q.id, 1)}</td></tr>`).join('') + '</table></div>' : '<div class="empty">Nothing to make.</div>'}</div></div>
+        ${orderHtml}
+        <div class="card"><h3>Cash-up</h3><form id="f-rest-close"><div class="grid">${field('countedCash', 'Cash counted', `type="number" step="any" min="0" required value="${x.expectedCash}"`)}</div><div class="row"><button class="btn">Close the shift (Z report)</button></div></form><pre id="pos-z" style="display:none;white-space:pre;font-size:12px"></pre></div>`;
+    }
+    return companyBar(cs) + `<div class="card"><h3>Restaurant</h3><p class="muted">Open an order on a table (or take-away), add dishes and send them to the kitchen: their ingredients come out of the kitchen store at cost by each dish's recipe when they are sent. A dish voided after it was made needs a reason and the point of sale refund permission, and its ingredients are written off to 5070 as wastage. The bill adds the service charge (4045) and is a simplified tax invoice like a till sale; food and drink go to 4040.</p>
+      ${regs.length ? `<div class="row"><label>Restaurant<select id="rest-reg">${regs.map((x) => `<option value="${x.id}" ${x.id === S.restReg ? 'selected' : ''}>${esc(x.code)} ${esc(x.name)}${x.shift_id ? ' (open)' : ''}</option>`).join('')}</select></label></div>` : '<div class="empty">Add a restaurant register below.</div>'}</div>
+      ${body}
+      ${r ? `<div class="card"><h3>Add a table</h3><form id="f-rest-table"><div class="grid">${field('code', 'Table', 'required placeholder="T7"')}${field('area', 'Area', 'value="Main"')}${field('seats', 'Seats', 'type="number" min="1" value="4"')}</div><div class="row"><button class="btn sec">Add table</button></div></form></div>` : ''}
+      ${posProductsCard(await api('GET', `/v1/pos/companies/${S.company}/products${r ? `?register=${r.id}` : ''}`), tcs)}
+      <div class="card"><h3>New restaurant register</h3>${whs.length ? posRegisterForm('restaurant', whs, custs, tcs) : '<div class="empty">Add a warehouse (the kitchen store) under Inventory first.</div>'}</div>`;
+  },
+});
+function posProductsCard(products, tcs) {
+  cache.posAllProducts = products;
+  return `<div class="card"><h3>Products and menu</h3>${products.length ? report(products.map((p) => ({ ...p, what: p.kind === 'goods' ? 'goods' : 'menu', recipeText: p.recipe.map((x) => `${x.qty} ${x.code}`).join(', '),
+      margin: p.portion_cost === null ? '' : `${Math.round(p.portion_cost / (Number(p.price) || 1) * 100)}% of the price`, onSale: p.active ? 'yes' : 'no' })),
+    [['code', 'Item'], ['name', 'Name'], ['category', 'Category'], ['what', 'Kind'], ['price', 'Price with tax', 1], ['tax_code', 'Tax'], ['recipeText', 'Recipe per portion'], ['portion_cost', 'Portion cost', 1], ['margin', 'Food cost'], ['onSale', 'On sale']]) : '<div class="empty">Nothing on sale yet.</div>'}
+    <h4>Put an item on sale, or change its price</h4><p class="muted">Goods are stock items sold as they are. A menu item is a non-stock item with a recipe: the ingredients (stock items) of one portion, one a line as item code | quantity.</p>
+    <form id="f-pos-prod"><div class="grid">${field('itemCode', 'Item code', 'required')}${pick('kind', 'Kind', [['goods', 'Goods (a stock item)'], ['menu', 'Menu item (with a recipe)']])}${field('category', 'Category', 'value="General"')}${field('price', 'Price with tax', 'type="number" step="any" min="0" required')}${pick('taxCode', 'Tax code', tcs)}
+      <label><input type="checkbox" name="active" checked style="width:auto"> On sale</label></div>
+      <label>Recipe (menu items)<textarea name="recipe" rows="3" placeholder="BUN | 1&#10;PATTY | 1"></textarea></label><div class="row"><button class="btn sec">Save the product</button></div></form></div>`;
+}
+async function posProductSave(b, ok) {
+  const items = await api('GET', '/v1/mdm/items');
+  const byCode = (c) => { const i = items.find((x) => x.code.toLowerCase() === c.trim().toLowerCase()); if (!i) throw new Error(`No item with code ${c.trim()}`); return i; };
+  const recipe = b.kind === 'menu' ? (b.recipe || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => { const [c, q] = l.split('|'); if (!q) throw new Error(`Recipe line ${i + 1}: write item code | quantity`); return { ingredientId: byCode(c).id, qty: Number(q) }; }) : undefined;
+  await api('POST', `/v1/pos/companies/${S.company}/products`, { itemId: byCode(b.itemCode).id, kind: b.kind, category: b.category || 'General', price: Number(b.price), taxCode: b.taxCode, active: b.active === 'on', ...(recipe ? { recipe } : {}) });
+  ok('Product saved');
+}
+function posBindReceipt(m) {
+  const pr = $('#pos-print'); if (pr) pr.onclick = () => cache.posReceipt && posPrint(posReceiptText(cache.posReceipt));
+  onAct(m, 'pos-rc', async (id) => posShowReceipt(await api('GET', `/v1/pos/sales/${id}`)));
+}
+Object.assign(after, {
+  async pos(m, ok) {
+    bindCompanyPick();
+    const sel = $('#pos-reg'); if (sel) sel.onchange = () => { S.posReg = sel.value; show('pos'); };
+    bindForm('f-pos-reg', (b) => posRegisterSave(b, ok));
+    bindForm('f-pos-prod', (b) => posProductSave(b, ok));
+    const r = cache.posReg; if (!r) return;
+    bindForm('f-pos-open', async (b) => { await api('POST', `/v1/pos/registers/${r.id}/shifts`, { openingFloat: Number(b.openingFloat || 0), ...(b.date ? { date: b.date } : {}) }); ok('Shift open'); });
+    posBindReceipt(m);
+    onAct(m, 'pos-zr', async (id) => { const out = $('#pos-zold'); out.style.display = 'block'; out.textContent = posZText(await api('GET', `/v1/pos/shifts/${id}/report`)); });
+    if (!r.shift_id) return;
+    const products = cache.posProducts;
+    const total = () => POS_CART.reduce((s, c) => s + c.qty * Number(products.find((p) => p.id === c.productId).price), 0);
+    const draw = () => {
+      $('#pos-cart').innerHTML = POS_CART.length ? '<div class="tbl"><table>' + POS_CART.map((c, i) => { const p = products.find((x) => x.id === c.productId); return `<tr><td>${esc(p.name)}</td><td><button class="btn sec" data-pos-minus="${i}">-</button> ${c.qty} <button class="btn sec" data-pos-plus="${i}">+</button></td>${tdR(c.qty * Number(p.price))}</tr>`; }).join('') + `<tr><td><b>Total</b></td><td></td><td style="text-align:right"><b>${money(total())}</b></td></tr></table></div>` : '<div class="empty">Tap a product to add it.</div>';
+      const cm = $('#pos-cart');
+      onAct(cm, 'pos-minus', async (i) => { const c = POS_CART[Number(i)]; c.qty -= 1; if (c.qty <= 0) POS_CART.splice(Number(i), 1); draw(); });
+      onAct(cm, 'pos-plus', async (i) => { POS_CART[Number(i)].qty += 1; draw(); });
+    };
+    const add = (id) => { const c = POS_CART.find((x) => x.productId === id); if (c) c.qty += 1; else POS_CART.push({ productId: id, qty: 1 }); draw(); };
+    onAct(m, 'pos-add', async (id) => add(id));
+    draw();
+    bindForm('f-pos-scan', async (b, el) => {
+      const k = (b.code || '').trim().toLowerCase(); if (!k) return;
+      const p = products.find((x) => (x.barcode && x.barcode.toLowerCase() === k) || x.code.toLowerCase() === k); if (!p) throw new Error(`Nothing on sale with barcode or code ${b.code}`);
+      add(p.id); el.reset(); el.querySelector('input').focus();
+    });
+    $('#pos-exact').onclick = () => { $('#pos-cash').value = total().toFixed(2); $('#pos-card').value = ''; };
+    $('#pos-allcard').onclick = () => { $('#pos-card').value = total().toFixed(2); $('#pos-cash').value = ''; };
+    $('#pos-clear').onclick = () => { POS_CART = []; draw(); };
+    bindForm('f-pos-pay', async (b) => {
+      if (!POS_CART.length) throw new Error('Add something to the sale first');
+      const rc = await api('POST', `/v1/pos/shifts/${r.shift_id}/sales`, { lines: POS_CART, customerId: b.customerId, ...(b.cash ? { cash: Number(b.cash) } : {}), ...(b.card ? { card: Number(b.card) } : {}) });
+      POS_CART = []; toast(Number(rc.change) ? `Paid. Change ${money(rc.change)}` : 'Paid');
+      await show('pos'); posShowReceipt(rc);
+    });
+    onAct(m, 'pos-rf', async (id) => {
+      const s = await api('GET', `/v1/pos/sales/${id}`);
+      const lines = [];
+      for (const l of s.lines.filter((x) => x.product_id)) { const q = prompt(`Refund how many of ${l.description}? (sold ${Number(l.qty)}; 0 for none)`, '0'); if (q === null) return; if (Number(q) > 0) lines.push({ saleLineId: l.id, qty: Number(q) }); }
+      if (!lines.length) return;
+      const reason = prompt('Reason for the refund'); if (!reason) return;
+      const method = Number(s.card) > 0 && confirm('Pay it back to the card? (Cancel for cash)') ? 'card' : 'cash';
+      const rc = await api('POST', `/v1/pos/sales/${id}/refunds`, { lines, method, reason });
+      toast(`Refunded ${money(rc.gross)} ${method === 'card' ? 'to the card' : 'in cash'}`); await show('pos'); posShowReceipt(rc);
+    });
+    $('#pos-x').onclick = () => { const out = $('#pos-z'); out.style.display = 'block'; out.textContent = posZText(cache.posShift); };
+    bindForm('f-pos-close', async (b) => {
+      if (!confirm('Close the shift? No more sales can be made on it.')) return;
+      const z = await api('POST', `/v1/pos/shifts/${r.shift_id}/close`, { countedCash: Number(b.countedCash) });
+      await show('pos'); const out = $('#pos-zold') || $('#pos-z'); if (out) { out.style.display = 'block'; out.textContent = posZText(z); }
+      toast(z.difference ? `Shift closed: ${money(Math.abs(z.difference))} ${z.difference < 0 ? 'short' : 'over'}, posted to 5910` : 'Shift closed: the cash is exact');
+    });
+  },
+  async restaurant(m, ok) {
+    bindCompanyPick();
+    const sel = $('#rest-reg'); if (sel) sel.onchange = () => { S.restReg = sel.value; S.order = null; show('restaurant'); };
+    bindForm('f-pos-reg', (b) => posRegisterSave(b, ok));
+    bindForm('f-pos-prod', (b) => posProductSave(b, ok));
+    const r = cache.restReg; if (!r) return;
+    bindForm('f-rest-table', async (b) => { await api('POST', `/v1/pos/registers/${r.id}/tables`, { code: b.code, area: b.area || 'Main', seats: Number(b.seats || 4) }); ok('Table added'); });
+    bindForm('f-rest-open', async (b) => { await api('POST', `/v1/pos/registers/${r.id}/shifts`, { openingFloat: Number(b.openingFloat || 0), ...(b.date ? { date: b.date } : {}) }); ok('Shift open'); });
+    if (!r.shift_id) return;
+    posBindReceipt(m);
+    onAct(m, 'rest-ord', async (id) => { S.order = id; show('restaurant'); });
+    onAct(m, 'rest-new', async (tableId) => {
+      const covers = tableId ? Number(prompt('How many guests?', '2') || 0) : 1; if (tableId && !covers) return;
+      const o = await api('POST', `/v1/pos/registers/${r.id}/orders`, { ...(tableId ? { tableId } : {}), covers }); S.order = o.id; ok(`Order ${o.no} opened`);
+    });
+    onAct(m, 'rest-ready', async (id) => { await api('POST', `/v1/pos/order-lines/${id}/ready`); ok('Ready to serve'); });
+    const o = cache.order;
+    bindForm('f-rest-close', async (b) => {
+      if (!confirm('Close the shift? Every order must be settled or cancelled first.')) return;
+      const z = await api('POST', `/v1/pos/shifts/${r.shift_id}/close`, { countedCash: Number(b.countedCash) });
+      await show('restaurant'); toast(z.difference ? `Shift closed: ${money(Math.abs(z.difference))} ${z.difference < 0 ? 'short' : 'over'}` : 'Shift closed: the cash is exact');
+      const out = document.createElement('pre'); out.style.whiteSpace = 'pre'; out.textContent = posZText(z); $('main').prepend(out);
+    });
+    if (!o) return;
+    onAct(m, 'rest-add', async (pid) => { const note = $('#rest-note').value.trim(); await api('POST', `/v1/pos/orders/${o.id}/lines`, { lines: [{ productId: pid, qty: 1, ...(note ? { note } : {}) }] }); ok('Added'); });
+    onAct(m, 'rest-send', async (id) => { await api('POST', `/v1/pos/orders/${id}/send`); ok('Sent to the kitchen'); });
+    onAct(m, 'rest-void', async (id) => {
+      const l = o.lines.find((x) => x.id === id);
+      const reason = l.status === 'new' ? (prompt(`Take ${l.name} off the order? Reason (optional)`, '') ?? null) : prompt(`${l.name} was already made: why is it voided? Its ingredients are written off.`);
+      if (reason === null || (l.status !== 'new' && !reason)) return;
+      await api('POST', `/v1/pos/order-lines/${id}/void`, reason ? { reason } : {}); ok('Voided');
+    });
+    onAct(m, 'rest-mv', async (id) => { await api('POST', `/v1/pos/orders/${id}/move`, { tableId: $('#rest-move').value }); ok('Moved'); });
+    onAct(m, 'rest-cancel', async (id) => { if (!confirm('Cancel the order?')) return; await api('POST', `/v1/pos/orders/${id}/cancel`); S.order = null; ok('Order cancelled'); });
+    bindForm('f-rest-pay', async (b) => {
+      const rc = await api('POST', `/v1/pos/orders/${o.id}/settle`, { cash: Number(b.cash || 0), card: Number(b.card || 0), customerId: b.customerId, serviceCharge: o.serviceCharge ? b.serviceCharge === 'on' : false });
+      S.order = null; toast(Number(rc.change) ? `Settled. Change ${money(rc.change)}` : 'Settled');
+      cache.posReceipt = rc; await show('restaurant');
+      const out = document.createElement('pre'); out.style.whiteSpace = 'pre'; out.style.fontSize = '12px'; out.textContent = posReceiptText(rc);
+      const btn = document.createElement('button'); btn.className = 'btn sec'; btn.textContent = 'Print receipt'; btn.onclick = () => posPrint(posReceiptText(rc));
+      const card = document.createElement('div'); card.className = 'card'; card.append(out, btn); $('main').prepend(card);
+    });
+  },
+});
+
+/** A shop till and a restaurant part way through a day, in the UAE company. */
+async function loadPosDemo(step) {
+  const cs = await companies();
+  const co = cs.find((c) => c.country_code === 'AE');
+  if (!co) throw new Error('Load the demo data first (the button at the top of this page): this demo uses the UAE company');
+  S.company = co.id;
+  const d = today();
+  step('A walk-in customer, items and stock...');
+  const ps = await demoParties([{ code: 'DEMO-WALKIN', name: 'Walk-in customer', isCustomer: true }]);
+  const uoms = await api('GET', '/v1/mdm/uoms');
+  for (const [code, name] of [['EA', 'Each'], ['KG', 'Kilogram'], ['L', 'Litre']]) if (!uoms.find((u) => u.code === code)) await api('POST', '/v1/mdm/uoms', { code, name });
+  const all = await api('GET', '/v1/mdm/items');
+  const it = {};
+  const defs = [['DEMO-WATER', 'Water 500ml', 'stock', 'EA', '6291001000011'], ['DEMO-COLA', 'Cola can', 'stock', 'EA', '6291001000028'], ['DEMO-CHIPS', 'Potato chips', 'stock', 'EA', '6291001000035'],
+    ['DEMO-CHOC', 'Chocolate bar', 'stock', 'EA', '6291001000042'], ['DEMO-BUN', 'Burger bun', 'stock', 'EA'], ['DEMO-PATTY', 'Beef patty', 'stock', 'EA'], ['DEMO-POTATO', 'Potatoes', 'stock', 'KG'],
+    ['DEMO-BEANS', 'Coffee beans', 'stock', 'KG'], ['DEMO-MILK', 'Milk', 'stock', 'L'], ['DEMO-BURGER', 'Beef burger', 'non_stock', 'EA'], ['DEMO-FRIES', 'Fries', 'non_stock', 'EA'], ['DEMO-LATTE', 'Latte', 'non_stock', 'EA']];
+  for (const [code, name, itemType, baseUom, barcode] of defs) it[code] = all.find((i) => i.code === code) || await api('POST', '/v1/mdm/items', { code, name, itemType, baseUom, ...(barcode ? { barcode } : {}) });
+  const whs = await api('GET', `/v1/inv/companies/${co.id}/warehouses`);
+  const wh = async (code, name) => whs.find((w) => w.code === code) || api('POST', `/v1/inv/companies/${co.id}/warehouses`, { code, name });
+  const shop = await wh('DEMO-SHOP', 'Shop floor'), kitchen = await wh('DEMO-KITCHEN', 'Kitchen store');
+  let regs = await api('GET', `/v1/pos/companies/${co.id}/registers`);
+  if (!regs.find((r) => r.code === 'TILL-1')) {
+    await api('POST', `/v1/inv/companies/${co.id}/opening-stock`, { warehouseId: shop.id, date: d, lines: [{ itemId: it['DEMO-WATER'].id, qty: 200, unitCost: 0.8 }, { itemId: it['DEMO-COLA'].id, qty: 120, unitCost: 1.5 },
+      { itemId: it['DEMO-CHIPS'].id, qty: 80, unitCost: 2.2 }, { itemId: it['DEMO-CHOC'].id, qty: 60, unitCost: 2.5 }] });
+    await api('POST', `/v1/inv/companies/${co.id}/opening-stock`, { warehouseId: kitchen.id, date: d, lines: [{ itemId: it['DEMO-BUN'].id, qty: 60, unitCost: 1.2 }, { itemId: it['DEMO-PATTY'].id, qty: 60, unitCost: 6 },
+      { itemId: it['DEMO-POTATO'].id, qty: 25, unitCost: 4 }, { itemId: it['DEMO-BEANS'].id, qty: 3, unitCost: 120 }, { itemId: it['DEMO-MILK'].id, qty: 20, unitCost: 6 }, { itemId: it['DEMO-WATER'].id, qty: 48, unitCost: 0.8 }, { itemId: it['DEMO-COLA'].id, qty: 48, unitCost: 1.5 }] });
+  }
+  step('Products, the menu and its recipes...');
+  const prods = await api('GET', `/v1/pos/companies/${co.id}/products`);
+  const prod = async (code, body) => prods.find((p) => p.item_id === it[code].id) || api('POST', `/v1/pos/companies/${co.id}/products`, { itemId: it[code].id, taxCode: 'SR', ...body });
+  const water = await prod('DEMO-WATER', { kind: 'goods', category: 'Drinks', price: 2.1 }), cola = await prod('DEMO-COLA', { kind: 'goods', category: 'Drinks', price: 3.15 });
+  const chips = await prod('DEMO-CHIPS', { kind: 'goods', category: 'Snacks', price: 5.25 }), choc = await prod('DEMO-CHOC', { kind: 'goods', category: 'Snacks', price: 4.2 });
+  const burger = await prod('DEMO-BURGER', { kind: 'menu', category: 'Mains', price: 36.75, recipe: [{ ingredientId: it['DEMO-BUN'].id, qty: 1 }, { ingredientId: it['DEMO-PATTY'].id, qty: 1 }] });
+  const fries = await prod('DEMO-FRIES', { kind: 'menu', category: 'Sides', price: 12.6, recipe: [{ ingredientId: it['DEMO-POTATO'].id, qty: 0.25 }] });
+  const latte = await prod('DEMO-LATTE', { kind: 'menu', category: 'Coffee', price: 17.85, recipe: [{ ingredientId: it['DEMO-BEANS'].id, qty: 0.018 }, { ingredientId: it['DEMO-MILK'].id, qty: 0.2 }] });
+  if (!regs.find((r) => r.code === 'TILL-1')) {
+    step('A shop till with a morning of sales...');
+    const till = await api('POST', `/v1/pos/companies/${co.id}/registers`, { code: 'TILL-1', name: 'Shop front till', kind: 'retail', warehouseId: shop.id, customerId: ps['DEMO-WALKIN'].id });
+    const sh = await api('POST', `/v1/pos/registers/${till.id}/shifts`, { openingFloat: 300, date: d });
+    await api('POST', `/v1/pos/shifts/${sh.id}/sales`, { lines: [{ productId: water.id, qty: 2 }, { productId: chips.id, qty: 1 }], cash: 10 });
+    await api('POST', `/v1/pos/shifts/${sh.id}/sales`, { lines: [{ productId: cola.id, qty: 4 }, { productId: choc.id, qty: 2 }], card: 21 });
+    const s3 = await api('POST', `/v1/pos/shifts/${sh.id}/sales`, { lines: [{ productId: water.id, qty: 6 }, { productId: cola.id, qty: 2 }], cash: 20 });
+    await api('POST', `/v1/pos/sales/${s3.id}/refunds`, { lines: [{ saleLineId: s3.lines[1].id, qty: 1 }], method: 'cash', reason: 'Dented can' });
+  }
+  if (!regs.find((r) => r.code === 'REST-1')) {
+    step('A restaurant with tables, orders in the kitchen and a bill settled...');
+    const rest = await api('POST', `/v1/pos/companies/${co.id}/registers`, { code: 'REST-1', name: 'Marina Grill', kind: 'restaurant', warehouseId: kitchen.id, customerId: ps['DEMO-WALKIN'].id, serviceChargePct: 10, serviceTaxCode: 'SR' });
+    const tables = [];
+    for (const [code, area, seats] of [['T1', 'Main', 4], ['T2', 'Main', 4], ['T3', 'Main', 2], ['T4', 'Main', 6], ['P1', 'Terrace', 2], ['P2', 'Terrace', 4]]) tables.push(await api('POST', `/v1/pos/registers/${rest.id}/tables`, { code, area, seats }));
+    await api('POST', `/v1/pos/registers/${rest.id}/shifts`, { openingFloat: 200, date: d });
+    const o1 = await api('POST', `/v1/pos/registers/${rest.id}/orders`, { tableId: tables[0].id, covers: 2 });
+    await api('POST', `/v1/pos/orders/${o1.id}/lines`, { lines: [{ productId: burger.id, qty: 2 }, { productId: fries.id, qty: 1 }, { productId: latte.id, qty: 2 }] });
+    await api('POST', `/v1/pos/orders/${o1.id}/send`);
+    const g1 = await api('GET', `/v1/pos/orders/${o1.id}`);
+    await api('POST', `/v1/pos/orders/${o1.id}/settle`, { card: g1.total });
+    const o2 = await api('POST', `/v1/pos/registers/${rest.id}/orders`, { tableId: tables[2].id, covers: 2 });
+    await api('POST', `/v1/pos/orders/${o2.id}/lines`, { lines: [{ productId: burger.id, qty: 1, note: 'well done' }, { productId: fries.id, qty: 2 }] });
+    await api('POST', `/v1/pos/orders/${o2.id}/send`);
+    const o3 = await api('POST', `/v1/pos/registers/${rest.id}/orders`, { tableId: tables[4].id, covers: 2 });
+    await api('POST', `/v1/pos/orders/${o3.id}/lines`, { lines: [{ productId: latte.id, qty: 2 }] });
+    regs = await api('GET', `/v1/pos/companies/${co.id}/registers`);
+  }
+  return 'Loaded.';
+}
 </script>
 </body>
 </html>

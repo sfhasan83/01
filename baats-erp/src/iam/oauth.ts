@@ -31,6 +31,7 @@ export const SCOPES: Record<string, string> = {
   prj: 'Projects and timesheets',
   con: 'Construction contracts, payment certificates and subcontracts',
   re: 'Properties, tenancy contracts, rent and cheques',
+  pos: 'Point of sale: tills, shifts, sales and restaurant orders',
   mfg: 'Manufacturing',
   mnt: 'Maintenance',
   flt: 'Fleet',

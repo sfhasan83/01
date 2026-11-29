@@ -129,7 +129,12 @@ export async function outstanding(tx: Tx, invoiceId: string): Promise<number> {
   return roundIn(r.currency, Number(r.open));
 }
 
-export async function postInvoice(tx: Tx, ctx: Ctx, invoiceId: string) {
+/**
+ * Post a draft. opts.refund lets a credit note go beyond what is still open on its original
+ * (a sale already paid, as at a till): the part beyond is then owed back to the customer,
+ * and is paid out with refundCreditNote.
+ */
+export async function postInvoice(tx: Tx, ctx: Ctx, invoiceId: string, opts: { refund?: boolean } = {}) {
   const inv = await one(tx, 'SELECT * FROM fin.invoices WHERE id = $1 FOR UPDATE', [invoiceId]);
   if (!inv) throw new NotFoundError('document');
   if (inv.status !== 'draft') throw new ConflictError(`document is already ${inv.status}`);
@@ -145,9 +150,11 @@ export async function postInvoice(tx: Tx, ctx: Ctx, invoiceId: string) {
   const sideOf = (amount: number, sign: number): Pick<PostingLine, 'debit' | 'credit'> =>
     (amount * sign * flip >= 0 ? { debit: Math.abs(amount) } : { credit: Math.abs(amount) });
 
+  let creditApplied = Number(inv.gross_total);
   if (credit) {
     const open = await outstanding(tx, inv.credit_of);
-    if (Number(inv.gross_total) > open + 0.0005) throw new ValidationError(`credit note exceeds what is still open on the original (${open})`);
+    if (opts.refund) creditApplied = roundIn(inv.currency, Math.min(creditApplied, open));
+    else if (Number(inv.gross_total) > open + 0.0005) throw new ValidationError(`credit note exceeds what is still open on the original (${open})`);
   }
 
   const postLines: PostingLine[] = [];
@@ -188,9 +195,9 @@ export async function postInvoice(tx: Tx, ctx: Ctx, invoiceId: string) {
   await emit(tx, 'invoice.posted', inv.company_id, { invoice_id: inv.id, no, kind: inv.kind, date, party: party.name, party_id: inv.party_id,
     currency: inv.currency, net: Number(inv.net_total), tax: Number(inv.tax_total), gross: Number(inv.gross_total), journal_no: journal.no });
   // A credit note settles its original invoice straight away (same rate, so no exchange difference).
-  if (credit) {
+  if (credit && creditApplied > 0) {
     await tx.query(`INSERT INTO fin.allocations (tenant_id, credit_id, invoice_id, amount, date) VALUES (app.tenant(), $1, $2, $3, $4)`,
-      [inv.id, inv.credit_of, inv.gross_total, date]);
+      [inv.id, inv.credit_of, creditApplied, date]);
   }
   return getInvoice(tx, ctx, inv.id);
 }
@@ -366,5 +373,30 @@ export async function settleWithAccount(tx: Tx, ctx: Ctx, input: { invoiceId: st
   });
   await tx.query('UPDATE fin.payments SET journal_id = $2 WHERE id = $1', [pay.id, journal.id]);
   await tx.query(`INSERT INTO fin.allocations (tenant_id, payment_id, invoice_id, amount, date) VALUES (app.tenant(), $1, $2, $3, $4)`, [pay.id, inv.id, amount, input.date]);
+  return { ...pay, journal_id: journal.id };
+}
+
+/**
+ * Pay back what a posted sales credit note still owes the customer (a refund at the till):
+ * Dr 1100 AR, Cr cash or card. Recorded as a payment (RF-...) set against the credit note.
+ */
+export async function refundCreditNote(tx: Tx, ctx: Ctx, input: { creditId: string; account: string; amount: number; date: string; reference: string }) {
+  const cn = await one(tx, 'SELECT * FROM fin.invoices WHERE id = $1 FOR UPDATE', [input.creditId]);
+  if (!cn || cn.status !== 'posted' || cn.kind !== 'sales_credit') throw new ValidationError('refund a posted sales credit note');
+  await authorize(tx, ctx, 'fin.payment.post', { unitId: cn.company_id, attrs: { amount: input.amount, kind: 'payment' } });
+  const amount = roundIn(cn.currency, input.amount);
+  if (!(amount > 0) || amount > await outstanding(tx, cn.id) + 0.0005) throw new ValidationError(`more than is owed back on ${cn.no}`);
+  const acc = await resolveAccount(tx, cn.company_id, input.account);
+  const fx = Number(cn.fx_rate), base = roundMoney(amount * fx);
+  const no = await nextNumber(tx, cn.company_id, 'refund', 'RF', input.date);
+  const pay = await one(tx, `INSERT INTO fin.payments (tenant_id, company_id, kind, no, party_id, date, bank_account_id, currency, fx_rate, amount, reference, created_by)
+    VALUES (app.tenant(), $1, 'payment', $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING *`,
+    [cn.company_id, no, cn.party_id, input.date, acc.id, cn.currency, fx, amount, input.reference, ctx.userId]);
+  const journal = await post(tx, ctx, {
+    companyId: cn.company_id, type: 'payment', date: input.date, memo: `${no}: ${input.reference}`, currency: cn.currency, fxRate: fx, source: { type: 'payment', id: pay.id },
+    lines: [{ account: 'role:receivable', debit: amount, baseAmount: base, partyId: cn.party_id }, { account: acc.id, credit: amount, baseAmount: -base, description: input.reference }],
+  });
+  await tx.query('UPDATE fin.payments SET journal_id = $2 WHERE id = $1', [pay.id, journal.id]);
+  await tx.query(`INSERT INTO fin.allocations (tenant_id, payment_id, invoice_id, amount, date) VALUES (app.tenant(), $1, $2, $3, $4)`, [pay.id, cn.id, amount, input.date]);
   return { ...pay, journal_id: journal.id };
 }

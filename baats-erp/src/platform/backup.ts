@@ -58,6 +58,7 @@ function rawStream(file: string, passphrase?: string): Readable {
   d.setAuthTag(tag);
   const src = createReadStream(file, { start: HEAD, end: size - 17 });
   src.on('error', (e) => d.destroy(e));
+  d.on('close', () => src.destroy());
   return src.pipe(d);
 }
 
@@ -128,13 +129,23 @@ const ROW = '{"r":';
 async function* lines(file: string, passphrase?: string): AsyncGenerator<any> {
   const src = rawStream(file, passphrase);
   const gunzip = createGunzip();
-  src.on('error', (e) => gunzip.destroy(e));
+  // A changed or wrongly decrypted file fails in the decryption or the gzip checksum, often only at
+  // the end of the file; keep that error here so it is never left unhandled, and rethrow it.
+  let failed: Error | undefined;
+  src.on('error', (e) => { failed ??= e; gunzip.destroy(e); });
+  gunzip.on('error', (e) => { failed ??= e; });
   const rl = createInterface({ input: src.pipe(gunzip), crlfDelay: Infinity });
-  for await (const l of rl) {
-    if (!l) continue;
-    if (l.startsWith(ROW)) yield { raw: l.slice(ROW.length, -1) };
-    else yield JSON.parse(l);
+  try {
+    for await (const l of rl) {
+      if (!l) continue;
+      if (l.startsWith(ROW)) yield { raw: l.slice(ROW.length, -1) };
+      else yield JSON.parse(l);
+    }
+  } finally {
+    // Stopping early (after the heading, say) must not leave the file being read in the background.
+    rl.close(); gunzip.destroy(); src.destroy();
   }
+  if (failed) throw failed;
 }
 
 /** The heading of a backup file, after checking it is one. */
@@ -205,10 +216,13 @@ async function buildFrom(c: pg.Client, header: BackupHeader, o: Pick<RestoreOpti
   };
   log('Loading the data...');
   let first = true;
+  // Read to the very end even after the end line: the gzip checksum and the encryption tag are
+  // checked only there, and a changed byte inside a value can still parse as valid JSON.
   for await (const l of lines(o.file, o.passphrase)) {
     if (first) { first = false; continue; }
+    if (ended) throw new Error('the backup file has data after its end');
     if (l.t) { await flush(); table = l.t; continue; }
-    if (l.end) { await flush(); ended = true; if (l.rows !== rows) throw new Error(`the backup holds ${l.rows} rows but ${rows} were read`); break; }
+    if (l.end) { await flush(); ended = true; if (l.rows !== rows) throw new Error(`the backup holds ${l.rows} rows but ${rows} were read`); continue; }
     batch.push(l.raw);
     if (batch.length >= 1000) await flush();
   }

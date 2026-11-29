@@ -195,6 +195,13 @@ describe('encrypted backups and restore drills', () => {
     const b = readFileSync(file); b[Math.floor(b.length / 2)] ^= 0xff; writeFileSync(bad, b);
     await assert.rejects(verifyBackup({ adminUrl: ADMIN_URL, urlFor, database: t.name, file: bad, migrationsDir, passphrase: PASS }));
   });
+
+  it('fails a drill when only the last bytes (the encryption tag) were changed', async () => {
+    // Every row still decrypts and parses, so only the tag check at the very end catches this.
+    const file = join(dir, 'enc.baatsbak'), bad = join(dir, 'badtag.baatsbak');
+    const b = readFileSync(file); b[b.length - 1] ^= 0xff; writeFileSync(bad, b);
+    await assert.rejects(verifyBackup({ adminUrl: ADMIN_URL, urlFor, database: t.name, file: bad, migrationsDir, passphrase: PASS }));
+  });
 });
 
 describe('importing fixed assets and open orders', () => {

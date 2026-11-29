@@ -335,3 +335,36 @@ export async function allocateAdvance(tx: Tx, ctx: Ctx, input: { paymentId: stri
   return one(tx, `INSERT INTO fin.allocations (tenant_id, payment_id, invoice_id, amount, date) VALUES (app.tenant(), $1, $2, $3, $4) RETURNING *`,
     [pay.id, inv.id, amt, input.date]);
 }
+
+/**
+ * Settle part of a posted invoice through a ledger account other than the bank:
+ * retention the client keeps back (Dr retention receivable, Cr AR) or retention
+ * kept back from a subcontractor (Dr AP, Cr retention payable). It is recorded
+ * like a payment (numbered RT-...) so the invoice shows what is still open, at
+ * the invoice's own rate, so no exchange difference arises.
+ */
+export async function settleWithAccount(tx: Tx, ctx: Ctx, input: { invoiceId: string; account: string; amount: number; date: string; reference: string }) {
+  const inv = await one(tx, 'SELECT * FROM fin.invoices WHERE id = $1 FOR UPDATE', [input.invoiceId]);
+  if (!inv || inv.status !== 'posted' || !['sales_invoice', 'purchase_invoice'].includes(inv.kind)) throw new ValidationError('settle a posted invoice');
+  const receipt = inv.kind === 'sales_invoice';
+  await authorize(tx, ctx, 'fin.payment.post', { unitId: inv.company_id, attrs: { amount: 0, kind: receipt ? 'receipt' : 'payment' } });
+  const amount = roundIn(inv.currency, input.amount);
+  if (!(amount > 0) || amount > await outstanding(tx, inv.id) + 0.0005) throw new ValidationError(`more than is open on ${inv.no}`);
+  const acc = await resolveAccount(tx, inv.company_id, input.account);
+  const fx = Number(inv.fx_rate), base = roundMoney(amount * fx);
+  const no = await nextNumber(tx, inv.company_id, 'retention', 'RT', input.date);
+  const pay = await one(tx, `INSERT INTO fin.payments (tenant_id, company_id, kind, no, party_id, date, bank_account_id, currency, fx_rate, amount, reference, created_by)
+    VALUES (app.tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *`,
+    [inv.company_id, receipt ? 'receipt' : 'payment', no, inv.party_id, input.date, acc.id, inv.currency, fx, amount, input.reference, ctx.userId]);
+  const control = receipt ? 'role:receivable' : 'role:payable';
+  const journal = await post(tx, ctx, {
+    companyId: inv.company_id, type: receipt ? 'receipt' : 'payment', date: input.date, memo: `${no}: ${input.reference}`, currency: inv.currency, fxRate: fx,
+    source: { type: 'payment', id: pay.id },
+    lines: receipt
+      ? [{ account: acc.id, debit: amount, baseAmount: base, partyId: inv.party_id, description: input.reference }, { account: control, credit: amount, baseAmount: -base, partyId: inv.party_id }]
+      : [{ account: control, debit: amount, baseAmount: base, partyId: inv.party_id }, { account: acc.id, credit: amount, baseAmount: -base, partyId: inv.party_id, description: input.reference }],
+  });
+  await tx.query('UPDATE fin.payments SET journal_id = $2 WHERE id = $1', [pay.id, journal.id]);
+  await tx.query(`INSERT INTO fin.allocations (tenant_id, payment_id, invoice_id, amount, date) VALUES (app.tenant(), $1, $2, $3, $4)`, [pay.id, inv.id, amount, input.date]);
+  return { ...pay, journal_id: journal.id };
+}

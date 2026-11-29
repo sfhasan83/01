@@ -29,6 +29,8 @@ export const SCOPES: Record<string, string> = {
   ess: 'Your own payslips, leave and claims',
   org: 'The organization chart and employees',
   prj: 'Projects and timesheets',
+  con: 'Construction contracts, payment certificates and subcontracts',
+  re: 'Properties, tenancy contracts, rent and cheques',
   mfg: 'Manufacturing',
   mnt: 'Maintenance',
   flt: 'Fleet',

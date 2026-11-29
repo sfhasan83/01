@@ -137,7 +137,7 @@ const pages = {
   async overview() {
     const me = await api('GET', '/v1/me');
     return `<div class="card"><h3>Welcome, ${esc(me.user.display_name)}</h3><p class="muted">Signed in to <b>${esc(S.tenant)}</b> as ${esc(me.user.email)}. MFA: ${me.user.mfa_enabled ? 'on' : 'off'}.</p>
-      <p>This console lets you try what BAATS can do today. Phase 6h, connectors: card payments through PayTabs and Network International (N-Genius) as well as Stripe; Shopify and WooCommerce orders made into sales orders, with the payment taken in the store recorded and set against the invoice (Sales: online stores); electronic signature of documents, signed in turn on a BAATS page with a signature certificate (Documents); and OAuth sign-in for other applications, limited to the modules a person allows (Other apps). Try it with Load connectors demo under Finance: setup. Phase 6g: the United States (sales tax by state, federal income tax by filing status with state tax at each employee's rate, Social Security up to the wage base, Medicare and FUTA), Canada (GST and HST with the GST34, CPP and EI with their yearly maximums), Australia (GST and the BAS with PAYG withholding, superannuation, redundancy pay) and New Zealand (GST101A, PAYE with student loans, ACC and KiwiSaver), with Peppol PINT A-NZ e-invoices (try it with Load US, Canada, Australia and NZ demo under Finance: setup). Phase 6f: India and Pakistan. India has GST with CGST and SGST inside a state and IGST across states (the invoice is checked against the customer's state), GSTR-3B by head and GSTR-1, IRP e-invoice JSON, EPF, ESI and salary TDS under the new regime, and gratuity; Pakistan has sales tax on goods for the FBR and on services for each province, a return per authority, FBR digital invoices, EOBI, social security and salary tax for the July to June year (try it with Load India and Pakistan demo under Finance: setup). Phase 6e: the United Kingdom, Ireland, Germany, France, the Netherlands, Spain and Italy, each with its chart, VAT codes and VAT return (the HMRC nine boxes with a Making Tax Digital file, the German UStVA, the French CA3 and others), the EC sales list, XRechnung and Peppol e-invoices, corporate tax with its bands, and payroll with UK PAYE and National Insurance, Irish PAYE and USC, social contributions, and SEPA salary files (try it with Load UK and Europe demo under Finance: setup). Phase 7b: subscriptions, encrypted backups with restore drills, and monitoring. Phase 7a, getting ready to go live: Data import brings customers, suppliers, items with their stock, employees with contracts, open invoices and bills and the opening trial balance in from Excel (CSV) or a BAATS Accounting book, each file checked before anything is saved; Backup and restore makes a backup of everything every day and lets you restore one (the data before it is backed up too); My sessions and password shows where you are signed in, changes your password and sets up an authenticator app; sign-ins and the API are limited against password guessing. Phase 6c: BAATS Mobile, a phone app for approvals, leave, payslips and expense claims with a receipt photo (see BAATS Mobile; switch on phone access there to use it on a phone on the same Wi-Fi), expense claims approved by the line manager and posted with their input VAT, and integrations: API keys for other systems and signed webhooks when invoices, payments, payroll, claims, leave and tickets happen. Phase 6b: the rest of the GCC beside the UAE and Saudi Arabia: Oman (5% VAT and its return, 15% income tax, the Social Protection Fund), Bahrain (10% VAT and the NBR return, SIO with the leaving indemnity), Qatar and Kuwait (no VAT; GRSIA and PIFSS), each with its own end-of-service rule, and money in three decimals for the dinar and rial (try it with Load GCC demo under Finance: setup). Phase 6a: an interactive dashboard (pick any period and a comparison, click a KPI to see its trend, breakdowns and the records behind it, and keep your own tiles), and country packs with Saudi Arabia beside the UAE: 15% VAT, the ZATCA VAT return, ZATCA e-invoices chained by hash with QR codes, GOSI and the Saudi end-of-service award (try it with Load Saudi demo under Finance: setup). Phase 5: an AI assistant that answers questions from your books and proposes changes for you to confirm (an administrator turns it on under Assistant settings, with Claude or a model on this computer), an executive dashboard computed live from the books, a report builder over governed datasets with CSV export, a strategy scorecard with KPI targets, ESG emissions and resource use, and anomaly checks on the whole ledger. Phase 4: documents with versions and fingerprints, contracts with approval, obligations and renewals, a risk register with controls, tests and a heat map, the compliance calendar, internal audit, one corrective action list with maker-checker verification, the service desk with SLAs, quality inspections and non-conformances carried into the books, health and safety with LTIFR, and facilities booking. Phase 3: projects (timesheets costed onto projects, time and material or milestone billing, budget against actuals), manufacturing (bills of materials with routing, work orders through work in progress at actual cost, multi-level MRP), maintenance (preventive plans by date or distance, work orders, spare parts) and fleet (vehicles, fuel with reclaimable VAT, trips, expiry alerts). Phase 2: finance (books with the BAATS UAE chart of accounts, invoices, receipts and payments, journals with approval, the UAE VAT return, PINT AE e-invoices, bank reconciliation, fixed assets and reports), inventory, purchasing with approval and three-way match, sales and CRM, and HR and payroll with the UAE WPS file and gratuity. Every module posts to the same ledger. Phase 1: organization structure, people, users and roles, master data with approvals, and a tamper-evident audit trail.</p><p><b>Quickest start:</b> open <b>Finance: setup</b> and press <b>Load demo data</b>, then look at Finance: reports and Finance: VAT return.</p></div>
+      <p>This console lets you try what BAATS can do today. Phase 6i, industry extensions: contracting, with a bill of quantities and variations, interim payment certificates that bill the work done to date with retention kept back by the client and the advance recovered, subcontractors certified with their own retention, all on the contract's project (Contracting); and property leasing, with properties and units, tenancy contracts paid by post-dated cheques that are deposited on their dates, bounced or handed back, rent invoiced into deferred revenue and earned month by month, security deposits, renewals, early termination and a rent roll with occupancy and arrears (Property leasing). Try it with Load contracting and leasing demo under Finance: setup. Phase 6h, connectors: card payments through PayTabs and Network International (N-Genius) as well as Stripe; Shopify and WooCommerce orders made into sales orders, with the payment taken in the store recorded and set against the invoice (Sales: online stores); electronic signature of documents, signed in turn on a BAATS page with a signature certificate (Documents); and OAuth sign-in for other applications, limited to the modules a person allows (Other apps). Try it with Load connectors demo under Finance: setup. Phase 6g: the United States (sales tax by state, federal income tax by filing status with state tax at each employee's rate, Social Security up to the wage base, Medicare and FUTA), Canada (GST and HST with the GST34, CPP and EI with their yearly maximums), Australia (GST and the BAS with PAYG withholding, superannuation, redundancy pay) and New Zealand (GST101A, PAYE with student loans, ACC and KiwiSaver), with Peppol PINT A-NZ e-invoices (try it with Load US, Canada, Australia and NZ demo under Finance: setup). Phase 6f: India and Pakistan. India has GST with CGST and SGST inside a state and IGST across states (the invoice is checked against the customer's state), GSTR-3B by head and GSTR-1, IRP e-invoice JSON, EPF, ESI and salary TDS under the new regime, and gratuity; Pakistan has sales tax on goods for the FBR and on services for each province, a return per authority, FBR digital invoices, EOBI, social security and salary tax for the July to June year (try it with Load India and Pakistan demo under Finance: setup). Phase 6e: the United Kingdom, Ireland, Germany, France, the Netherlands, Spain and Italy, each with its chart, VAT codes and VAT return (the HMRC nine boxes with a Making Tax Digital file, the German UStVA, the French CA3 and others), the EC sales list, XRechnung and Peppol e-invoices, corporate tax with its bands, and payroll with UK PAYE and National Insurance, Irish PAYE and USC, social contributions, and SEPA salary files (try it with Load UK and Europe demo under Finance: setup). Phase 7b: subscriptions, encrypted backups with restore drills, and monitoring. Phase 7a, getting ready to go live: Data import brings customers, suppliers, items with their stock, employees with contracts, open invoices and bills and the opening trial balance in from Excel (CSV) or a BAATS Accounting book, each file checked before anything is saved; Backup and restore makes a backup of everything every day and lets you restore one (the data before it is backed up too); My sessions and password shows where you are signed in, changes your password and sets up an authenticator app; sign-ins and the API are limited against password guessing. Phase 6c: BAATS Mobile, a phone app for approvals, leave, payslips and expense claims with a receipt photo (see BAATS Mobile; switch on phone access there to use it on a phone on the same Wi-Fi), expense claims approved by the line manager and posted with their input VAT, and integrations: API keys for other systems and signed webhooks when invoices, payments, payroll, claims, leave and tickets happen. Phase 6b: the rest of the GCC beside the UAE and Saudi Arabia: Oman (5% VAT and its return, 15% income tax, the Social Protection Fund), Bahrain (10% VAT and the NBR return, SIO with the leaving indemnity), Qatar and Kuwait (no VAT; GRSIA and PIFSS), each with its own end-of-service rule, and money in three decimals for the dinar and rial (try it with Load GCC demo under Finance: setup). Phase 6a: an interactive dashboard (pick any period and a comparison, click a KPI to see its trend, breakdowns and the records behind it, and keep your own tiles), and country packs with Saudi Arabia beside the UAE: 15% VAT, the ZATCA VAT return, ZATCA e-invoices chained by hash with QR codes, GOSI and the Saudi end-of-service award (try it with Load Saudi demo under Finance: setup). Phase 5: an AI assistant that answers questions from your books and proposes changes for you to confirm (an administrator turns it on under Assistant settings, with Claude or a model on this computer), an executive dashboard computed live from the books, a report builder over governed datasets with CSV export, a strategy scorecard with KPI targets, ESG emissions and resource use, and anomaly checks on the whole ledger. Phase 4: documents with versions and fingerprints, contracts with approval, obligations and renewals, a risk register with controls, tests and a heat map, the compliance calendar, internal audit, one corrective action list with maker-checker verification, the service desk with SLAs, quality inspections and non-conformances carried into the books, health and safety with LTIFR, and facilities booking. Phase 3: projects (timesheets costed onto projects, time and material or milestone billing, budget against actuals), manufacturing (bills of materials with routing, work orders through work in progress at actual cost, multi-level MRP), maintenance (preventive plans by date or distance, work orders, spare parts) and fleet (vehicles, fuel with reclaimable VAT, trips, expiry alerts). Phase 2: finance (books with the BAATS UAE chart of accounts, invoices, receipts and payments, journals with approval, the UAE VAT return, PINT AE e-invoices, bank reconciliation, fixed assets and reports), inventory, purchasing with approval and three-way match, sales and CRM, and HR and payroll with the UAE WPS file and gratuity. Every module posts to the same ledger. Phase 1: organization structure, people, users and roles, master data with approvals, and a tamper-evident audit trail.</p><p><b>Quickest start:</b> open <b>Finance: setup</b> and press <b>Load demo data</b>, then look at Finance: reports and Finance: VAT return.</p></div>
       <div class="card"><h3>Your approvals waiting (${me.inbox.length})</h3>${table(me.inbox)}</div>
       <div class="card"><h3>Your permissions (${me.permissions.length})</h3>${me.permissions.map((p) => `<span class="pill">${esc(typeof p === 'string' ? p : p.permission || JSON.stringify(p))}</span>`).join('')}</div>`;
   },
@@ -202,7 +202,7 @@ const pages = {
       <label style="margin-top:10px">JSON body<textarea name="body"></textarea></label><div class="row"><button class="btn">Send</button></div></form><pre id="api-out"></pre></div>`;
   },
 };
-const MENU = [['overview', 'Overview'], ['assistant', 'AI assistant'], ['analytics', 'Interactive dashboard'], ['dashboard', 'Executive dashboard'], ['reportbuilder', 'Report builder'], ['scorecard', 'Strategy scorecard'], ['esg', 'Sustainability (ESG)'], ['anomalies', 'Anomaly checks'], ['books', 'Finance: setup'], ['invoices', 'Finance: sales and purchases'], ['journals', 'Finance: journals'], ['vat', 'Finance: VAT return'], ['reports', 'Finance: reports'], ['einvoicing', 'Finance: e-invoicing'], ['bank', 'Finance: bank'], ['assets', 'Finance: fixed assets'], ['inventory', 'Inventory'], ['purchasing', 'Purchasing'], ['sales', 'Sales and CRM'], ['shops', 'Sales: online stores'], ['hr', 'HR and payroll'], ['expenses', 'HR: expense claims'], ['projects', 'Projects'], ['manufacturing', 'Manufacturing'], ['maintenance', 'Maintenance'], ['fleet', 'Fleet'], ['documents', 'Documents'], ['contracts', 'Legal and contracts'], ['risk', 'Risk and compliance'], ['audit', 'Internal audit'], ['actions', 'Corrective actions'], ['servicedesk', 'Service desk'], ['quality', 'Quality'], ['safety', 'Health and safety'], ['facilities', 'Facilities'], ['organization', 'Organization'], ['employees', 'Employees'], ['access', 'Users and roles'], ['aisettings', 'Assistant settings'], ['integrations', 'Integrations (API keys, webhooks)'], ['oauthapps', 'Other apps (OAuth)'], ['connectors', 'Connectors (email, sign-in, card payments)'], ['mobile', 'BAATS Mobile'], ['import', 'Data import'], ['backup', 'Backup and restore'], ['subscription', 'Subscription'], ['operator', 'Service operator (SaaS)'], ['security', 'My sessions and password'], ['masterdata', 'Master data'], ['approvals', 'Approvals'], ['audittrail', 'Audit trail'], ['apitester', 'API tester']];
+const MENU = [['overview', 'Overview'], ['assistant', 'AI assistant'], ['analytics', 'Interactive dashboard'], ['dashboard', 'Executive dashboard'], ['reportbuilder', 'Report builder'], ['scorecard', 'Strategy scorecard'], ['esg', 'Sustainability (ESG)'], ['anomalies', 'Anomaly checks'], ['books', 'Finance: setup'], ['invoices', 'Finance: sales and purchases'], ['journals', 'Finance: journals'], ['vat', 'Finance: VAT return'], ['reports', 'Finance: reports'], ['einvoicing', 'Finance: e-invoicing'], ['bank', 'Finance: bank'], ['assets', 'Finance: fixed assets'], ['inventory', 'Inventory'], ['purchasing', 'Purchasing'], ['sales', 'Sales and CRM'], ['shops', 'Sales: online stores'], ['hr', 'HR and payroll'], ['expenses', 'HR: expense claims'], ['projects', 'Projects'], ['contracting', 'Contracting (BOQ, payment certificates)'], ['leasing', 'Property leasing (tenancies, cheques)'], ['manufacturing', 'Manufacturing'], ['maintenance', 'Maintenance'], ['fleet', 'Fleet'], ['documents', 'Documents'], ['contracts', 'Legal and contracts'], ['risk', 'Risk and compliance'], ['audit', 'Internal audit'], ['actions', 'Corrective actions'], ['servicedesk', 'Service desk'], ['quality', 'Quality'], ['safety', 'Health and safety'], ['facilities', 'Facilities'], ['organization', 'Organization'], ['employees', 'Employees'], ['access', 'Users and roles'], ['aisettings', 'Assistant settings'], ['integrations', 'Integrations (API keys, webhooks)'], ['oauthapps', 'Other apps (OAuth)'], ['connectors', 'Connectors (email, sign-in, card payments)'], ['mobile', 'BAATS Mobile'], ['import', 'Data import'], ['backup', 'Backup and restore'], ['subscription', 'Subscription'], ['operator', 'Service operator (SaaS)'], ['security', 'My sessions and password'], ['masterdata', 'Master data'], ['approvals', 'Approvals'], ['audittrail', 'Audit trail'], ['apitester', 'API tester']];
 let current = 'overview';
 const after = {};
 
@@ -315,6 +315,7 @@ Object.assign(pages, {
     <div class="card"><h3>Try the US, Canada, Australia and New Zealand</h3><p class="muted">Adds BAATS USA (USD), BAATS Canada (CAD), BAATS Australia (AUD) and BAATS New Zealand (NZD) and fills them: state sales tax in California and New York with a resale exemption, HST and GST in Canada, GST with the BAS and the GST101A, Peppol PINT A-NZ e-invoices, and payrolls with federal and state income tax, Social Security, Medicare and FUTA; CPP and EI; PAYG withholding and superannuation; PAYE, a student loan, ACC and KiwiSaver. Run the main demo first. Takes about 60 seconds.</p>
       <div class="row"><button class="btn sec" id="demo-am">Load US, Canada, Australia and NZ demo</button><span id="demo-am-out" class="muted"></span></div></div>
     <div class="card"><h3>Try the connectors</h3><p class="muted">Uses your head company's books (load the demo data above first): connects a demo Shopify store and sends it two orders through its signed webhook (one becomes a sales order with the payment as an advance, one waits for an item that is missing), sends a contract for electronic signature to two people and gives you the first signing link, and registers a demo application for OAuth sign-in. Card payments through Stripe, PayTabs or N-Genius need your own account with them: see Connectors.</p>
+      <div class="row"><button class="btn sec" id="demo-ind">Load contracting and leasing demo</button><span id="demo-ind-out" class="muted"></span></div>
       <div class="row"><button class="btn sec" id="demo-cx">Load connectors demo</button><span id="demo-cx-out" class="muted"></span></div><pre id="demo-cx-link" style="display:none;white-space:pre-wrap"></pre></div>
     ${packs.length ? `<div class="card"><h3>Country packs</h3><div class="tbl"><table><tr><th>country</th><th>currency</th><th>VAT</th><th>VAT return</th><th>e-invoices</th><th>end of service</th><th>social insurance</th><th>corporate tax</th></tr>${packs.map((p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.currency)}${p.decimals === 3 ? ' (3 decimals)' : ''}</td><td>${esc(p.vat)}</td><td>${esc(p.vatForm)}</td><td>${esc(p.einvoice)}</td><td title="${esc(p.endOfService)}">${esc(p.endOfService)}</td><td>${p.contributions.length ? esc(p.contributions.map((c) => c.name).join(', ')) : 'none set'}</td><td>${esc(p.corporateTax)}</td></tr>`).join('')}</table></div></div>` : ''}
     ${cs.length ? companyBar(cs) + `<div class="card"><h3>Chart of accounts: ${esc(company().name)}</h3>${table(company().accounts, ['code', 'name', 'type', 'parent_code', 'is_group', 'control'])}
@@ -378,6 +379,7 @@ Object.assign(after, {
     bindForm('f-books', async (b) => { await api('POST', '/v1/fin/companies', b); S.company = b.unitId; ok('Books set up'); });
     bindForm('f-acct', async (b) => { await api('POST', `/v1/fin/companies/${S.company}/accounts`, b); ok('Account added'); });
     $('#demo-gcc').onclick = async () => { const out = $('#demo-gcc-out'); $('#demo-gcc').disabled = true; try { await loadGccDemo((t) => { out.textContent = t; }); ok('GCC demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-gcc').disabled = false; } };
+    $('#demo-ind').onclick = async () => { const out = $('#demo-ind-out'); $('#demo-ind').disabled = true; try { await loadIndustryDemo((t) => { out.textContent = t; }); toast('Contracting and leasing demo loaded'); out.textContent = 'Loaded. See Contracting and Property leasing.'; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-ind').disabled = false; } };
     $('#demo-cx').onclick = async () => { const out = $('#demo-cx-out'); $('#demo-cx').disabled = true; try { const r = await loadStoresSigningDemo((t) => { out.textContent = t; }); toast('Connectors demo loaded'); out.textContent = 'Loaded. See Sales: online stores, Documents and Other apps (OAuth).'; const pre = $('#demo-cx-link'); pre.style.display = 'block'; pre.textContent = r; } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-cx').disabled = false; } };
     $('#demo-am').onclick = async () => { const out = $('#demo-am-out'); $('#demo-am').disabled = true; try { await loadAmericasOceaniaDemo((t) => { out.textContent = t; }); ok('US, Canada, Australia and New Zealand demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-am').disabled = false; } };
     $('#demo-sa2').onclick = async () => { const out = $('#demo-sa2-out'); $('#demo-sa2').disabled = true; try { await loadSouthAsiaDemo((t) => { out.textContent = t; }); ok('India and Pakistan demo loaded'); } catch (e) { out.textContent = ''; toast(e.message, false); $('#demo-sa2').disabled = false; } };
@@ -3284,6 +3286,303 @@ Object.assign(after, {
     });
     onAct(m, 'oc-revoke', async (id) => { if (!confirm('Revoke this application? Everyone it acts for is disconnected at once.')) return; await api('POST', `/v1/iam/oauth-clients/${id}/revoke`); ok('Revoked'); });
     onAct(m, 'app-off', async (id) => { await api('DELETE', `/v1/me/apps/${id}`); ok('Disconnected'); });
+  },
+});
+
+/** Customers and suppliers for a demo, approved by the demo approver (customers and suppliers are approved by someone else). */
+async function demoParties(list) {
+  const out = {};
+  let all = await api('GET', '/v1/mdm/parties');
+  const drafts = [];
+  for (const p of list) {
+    let x = all.find((y) => y.code === p.code);
+    if (!x) x = (await api('POST', '/v1/mdm/parties', { ownerUnitId: S.company, countryCode: countryOf(), currencyCode: ccy(), ...p })).party;
+    if (x.status === 'draft') { await api('POST', `/v1/mdm/parties/${x.id}/submit`); drafts.push(x.id); }
+    out[p.code] = x;
+  }
+  if (drafts.length) {
+    const pw = 'Approver-Demo-2026', appEmail = `approver@${S.tenant}.demo`;
+    if (!(await api('GET', '/v1/iam/users')).find((u) => u.email === appEmail)) {
+      const us = await units(); const root = us.find((u) => u.depth === 0) || us[0];
+      const approver = await api('POST', '/v1/iam/users', { email: appEmail, displayName: 'Demo Approver', password: pw });
+      const roles = await api('GET', '/v1/iam/roles');
+      await api('POST', '/v1/iam/assignments', { userId: approver.id, roleId: roles.find((r) => r.code === 'TENANT_ADMIN').id, scopeUnitId: root.id, includeDescendants: true });
+    }
+    const l = await api('POST', '/v1/auth/login', { tenant: S.tenant, email: appEmail, password: pw });
+    const saved = S.token; S.token = (l.session || l).token;
+    try { for (const t of await api('GET', '/v1/wf/inbox')) if (t.entity_type === 'mdm.party' && drafts.includes(t.entity_id)) await api('POST', `/v1/wf/tasks/${t.task_id}/approve`, { comment: 'Demo approval' }); }
+    finally { await api('POST', '/v1/auth/logout').catch(() => {}); S.token = saved; }
+    all = await api('GET', '/v1/mdm/parties');
+    for (const k of Object.keys(out)) out[k] = all.find((y) => y.code === k);
+  }
+  return out;
+}
+
+/** A construction contract part way through, and a small building with two tenancies, in the UAE company. */
+async function loadIndustryDemo(step) {
+  const cs = await companies();
+  const co = cs.find((c) => c.country_code === 'AE');
+  if (!co) throw new Error('Load the demo data first (the button at the top of this page): this demo uses the UAE company');
+  S.company = co.id;
+  const d = today(), m0 = `${d.slice(0, 7)}-01`;
+  const monthsBack = (n) => { const x = new Date(`${m0}T00:00:00Z`); x.setUTCMonth(x.getUTCMonth() - n); const iso = x.toISOString().slice(0, 10); return iso < yearStart() ? yearStart() : iso; };
+  const dayBefore = (iso) => new Date(Date.parse(`${iso}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
+  const plusMonths = (iso, n) => { const x = new Date(`${iso}T00:00:00Z`); x.setUTCMonth(x.getUTCMonth() + n); return x.toISOString().slice(0, 10); };
+  step('Clients, a subcontractor and tenants...');
+  const ps = await demoParties([
+    { code: 'DEMO-K1', name: 'Al Noor Developments LLC', isCustomer: true },
+    { code: 'DEMO-SC1', name: 'Gulf Steel Subcontracting LLC', isSupplier: true },
+    { code: 'DEMO-T1', name: 'Sara Ahmed', isCustomer: true },
+    { code: 'DEMO-T2', name: 'Corner Cafe LLC', isCustomer: true },
+  ]);
+  step('A construction contract with its bill of quantities...');
+  let k = (await api('GET', `/v1/con/companies/${co.id}/contracts`)).find((x) => x.code === 'K-DEMO-01');
+  if (!k) {
+    const start = monthsBack(3);
+    const r = await api('POST', `/v1/con/companies/${co.id}/contracts`, { code: 'K-DEMO-01', name: 'Al Noor villas, shell and core', customerId: ps['DEMO-K1'].id, taxCode: 'SR',
+      retentionPct: 10, retentionCapPct: 5, advancePct: 10, defectsMonths: 12, startDate: start,
+      boq: [{ itemNo: '1.1', description: 'Excavation and backfill', unit: 'm3', quantity: 1000, rate: 50 }, { itemNo: '2.1', description: 'Reinforced concrete', unit: 'm3', quantity: 500, rate: 400 },
+        { itemNo: '3.1', description: 'Blockwork', unit: 'm2', quantity: 4000, rate: 45 }, { itemNo: '4.1', description: 'Finishes and MEP first fix', unit: 'item', quantity: 1, rate: 120000 }] });
+    const id = r.contract.id;
+    await api('POST', `/v1/con/contracts/${id}/advance`, { date: start, bankAccount: '1010', reference: 'Mobilisation advance' });
+    const vo = await api('POST', `/v1/con/contracts/${id}/variations`, { description: 'Parking shade structure', quantity: 1, unit: 'item', rate: 20000, clientRef: 'VO-C-07' });
+    await api('POST', `/v1/con/variations/${vo.id}/decide`, { approve: true });
+    await api('POST', `/v1/con/contracts/${id}/variations`, { description: 'Feature wall cladding', quantity: 60, unit: 'm2', rate: 350, clientRef: 'VO-C-09' });
+    const g = await api('GET', `/v1/con/contracts/${id}`);
+    const item = (no) => g.boq.find((b) => b.item_no === no).id;
+    step('Payment certificates...');
+    const p1 = monthsBack(1) > start ? dayBefore(monthsBack(1)) : d;
+    const c1 = await api('POST', `/v1/con/contracts/${id}/certificates`, { date: p1, periodTo: p1, clientRef: 'C-IPC-01', progress: [{ boqItemId: item('1.1'), cumulativeQty: 1000 }, { boqItemId: item('2.1'), cumulativeQty: 200 }] });
+    await api('POST', `/v1/con/certificates/${c1.id}/post`);
+    const sc = await api('POST', `/v1/con/contracts/${id}/subcontracts`, { code: 'SC-DEMO-01', description: 'Structural steel', supplierId: ps['DEMO-SC1'].id, value: 90000, retentionPct: 10, taxCode: 'SR' });
+    await api('POST', `/v1/con/subcontracts/${sc.id}/certificates`, { date: p1, cumulativePct: 40, supplierRef: 'GS-INV-101' });
+    // The next certificate is left as a draft to look at and post.
+    if (p1 < d) await api('POST', `/v1/con/contracts/${id}/certificates`, { date: d, periodTo: d, progress: [{ boqItemId: item('2.1'), cumulativeQty: 420 }, { boqItemId: item('3.1'), cumulativeQty: 1500 }, { boqItemId: item('VO-1'), cumulativeQty: 1 }] });
+  }
+  step('A building with four units...');
+  let prop = (await api('GET', `/v1/re/companies/${co.id}/properties`)).find((p) => p.code === 'MH');
+  if (!prop) {
+    await api('POST', `/v1/re/companies/${co.id}/properties`, { code: 'MH', name: 'Marina Heights', city: 'Dubai', plotNo: '392-118',
+      units: [{ code: '101', unitType: 'apartment', bedrooms: 2, areaSqm: 110, marketRent: 95000 }, { code: '102', unitType: 'apartment', bedrooms: 1, areaSqm: 75, marketRent: 70000 },
+        { code: '201', unitType: 'office', areaSqm: 140, marketRent: 120000 }, { code: 'G-01', unitType: 'shop', areaSqm: 90, marketRent: 150000 }] });
+    prop = (await api('GET', `/v1/re/companies/${co.id}/properties`)).find((p) => p.code === 'MH');
+  }
+  const unit = (code) => prop.units.find((u) => u.code === code);
+  const leases = await api('GET', `/v1/re/companies/${co.id}/leases`);
+  if (!leases.find((l) => l.unit_id === unit('101').id)) {
+    step('A home let for a year on four cheques...');
+    const start = monthsBack(2), end = dayBefore(plusMonths(start, 12));
+    const l = await api('POST', `/v1/re/companies/${co.id}/leases`, { unitId: unit('101').id, customerId: ps['DEMO-T1'].id, startDate: start, endDate: end, annualRent: 96000, installments: 4,
+      taxCode: 'EX', deposit: 5000, registrationNo: 'EJ-2026-0042' });
+    const a = await api('POST', `/v1/re/leases/${l.id}/activate`, {});
+    await api('POST', `/v1/re/leases/${l.id}/cheques`, { date: start, cheques: a.schedule.map((x, i) => ({ chequeNo: `00045${i + 1}`, bankName: 'Emirates NBD', dueDate: d10(x.due_date), amount: Number(x.amount) })) });
+    await api('POST', `/v1/re/leases/${l.id}/deposit`, { date: start, bankAccount: '1010', amount: 5000 });
+  }
+  if (!leases.find((l) => l.unit_id === unit('G-01').id)) {
+    step('A shop let monthly, with VAT...');
+    const start = monthsBack(2), end = dayBefore(plusMonths(start, 12));
+    const l = await api('POST', `/v1/re/companies/${co.id}/leases`, { unitId: unit('G-01').id, customerId: ps['DEMO-T2'].id, startDate: start, endDate: end, annualRent: 144000, installments: 12,
+      taxCode: 'SR', deposit: 12000, registrationNo: 'EJ-2026-0043' });
+    const a = await api('POST', `/v1/re/leases/${l.id}/activate`, {});
+    await api('POST', `/v1/re/leases/${l.id}/cheques`, { date: start, cheques: a.schedule.map((x, i) => ({ chequeNo: `81${String(i + 1).padStart(4, '0')}`, bankName: 'Mashreq', dueDate: d10(x.due_date), amount: Number(x.amount) * 1.05 })) });
+    step('Invoicing the rent due, depositing the cheques and earning the rent...');
+    await api('POST', `/v1/re/companies/${co.id}/invoice-rent`, { upTo: d });
+    const chq = await api('GET', `/v1/re/companies/${co.id}/cheques?status=held&dueBy=${d}`);
+    for (const q of chq) await api('POST', `/v1/re/cheques/${q.id}/deposit`, { date: d10(q.due_date) > d ? d : (d10(q.due_date) < yearStart() ? d : d10(q.due_date)), bankAccount: '1010' });
+    // The shop's latest cheque came back unpaid.
+    const shopQ = (await api('GET', `/v1/re/companies/${co.id}/cheques?status=deposited`)).filter((q) => q.unit_code === 'G-01').sort((x, y) => d10(y.due_date).localeCompare(d10(x.due_date)))[0];
+    if (shopQ) await api('POST', `/v1/re/cheques/${shopQ.id}/bounce`, { date: d, reason: 'insufficient funds', charge: 200 });
+    for (let m = monthsBack(2); m < m0; m = plusMonths(m, 1)) await api('POST', `/v1/re/companies/${co.id}/earn-rent`, { month: m.slice(0, 7) });
+  }
+  return 'Loaded.';
+}
+// ---------- Industry extensions: contracting and property leasing ----------
+const bankOpts = () => (company()?.accounts || []).filter((a) => !a.is_group && a.code.startsWith('10') && a.code !== '1050').map((a) => [a.code, `${a.code} ${a.name}`]);
+const tdR = (v) => `<td style="text-align:right">${money(v)}</td>`;
+Object.assign(pages, {
+  async contracting() {
+    const cs = await companies(); if (!cs.length) return noBooks;
+    const [list, custs, sups, tcs] = await Promise.all([api('GET', `/v1/con/companies/${S.company}/contracts`), activeParties('customer'), activeParties('supplier'), taxCodes()]);
+    if (!list.find((k) => k.id === S.contract)) S.contract = list[0]?.id;
+    const g = S.contract ? await api('GET', `/v1/con/contracts/${S.contract}`) : null;
+    cache.contract = g;
+    let detail = '';
+    if (g) {
+      const k = g.contract, sm = g.summary, draft = g.certificates.find((c) => c.status === 'draft');
+      const ipcBoq = g.boq.map((b) => `<tr><td>${esc(b.item_no)}</td><td>${esc(b.description)}</td><td>${esc(b.unit)}</td><td style="text-align:right">${Number(b.quantity)}</td>${tdR(b.rate)}${tdR(b.amount)}<td style="text-align:right">${b.certified_qty}</td>${tdR(b.certified_amount)}
+        <td>${k.status === 'active' ? `<input name="q_${b.id}" type="number" step="any" min="0" max="${Number(b.quantity)}" value="${b.certified_qty}" style="width:110px">` : ''}</td></tr>`).join('');
+      detail = `<div class="card"><h3>${esc(k.code)} ${esc(k.name)} <span class="pill">${esc(k.status)}</span></h3>
+        <p>Contract value <b>${money(sm.value)}</b> (original ${money(sm.originalValue)}, variations ${money(sm.approvedVariations)}${sm.pendingVariations ? `, ${money(sm.pendingVariations)} waiting for the client` : ''})
+          · certified <b>${money(sm.certified)}</b> (${pct(sm.pctComplete)}) in ${sm.certificates} certificates · client owes <b>${money(sm.clientOwes)}</b></p>
+        <p>Retention held by the client <b>${money(sm.retentionHeld)}</b> (${Number(k.retention_pct)}%${k.retention_cap_pct !== null ? `, capped at ${Number(k.retention_cap_pct)}% of the contract` : ''}; received back ${money(sm.retentionReceived)})
+          · advance ${money(sm.advance)}, recovered ${money(sm.advanceRecovered)}, still to recover <b>${money(sm.advanceToRecover)}</b>
+          · revenue ${money(sm.revenue)}, cost ${money(sm.cost)}, margin <b>${money(sm.margin)}</b> (project ${esc(k.code)})${sm.defectsEnd ? ` · defects liability period ends <b>${sm.defectsEnd}</b>` : ''}</p>
+        <div class="row">${k.status === 'active' ? act('Practical completion today', 'k-complete', k.id, 1) : ''}</div>
+        ${Number(k.advance_pct) > 0 && !k.advance_payment_id ? `<h4>Advance payment</h4><form id="f-k-adv"><div class="grid">${field('amount', `Amount (${Number(k.advance_pct)}% is ${money(sm.value * k.advance_pct / 100)})`, `type="number" step="any" min="0.01" value="${(sm.value * k.advance_pct / 100).toFixed(2)}"`)}${pick('bankAccount', 'Received into', bankOpts())}${field('date', 'Date', `type="date" value="${today()}"`)}</div><div class="row"><button class="btn sec">Record the advance</button></div></form>` : ''}
+        <h4>Bill of quantities, and the next payment certificate</h4>
+        <p class="muted">Enter the quantity done to date on each line (a remeasured overrun needs a variation). The certificate bills the work done to date less what was certified before, keeps back the retention and recovers the advance in proportion to the work; tax is charged on the full work certified.</p>
+        <form id="f-ipc"><div class="tbl"><table><tr><th>item</th><th>description</th><th>unit</th><th style="text-align:right">qty</th><th style="text-align:right">rate</th><th style="text-align:right">amount</th><th style="text-align:right">done to date</th><th style="text-align:right">certified</th><th>to date now</th></tr>${ipcBoq}</table></div>
+          ${k.status === 'active' ? `<div class="grid">${field('date', 'Certificate date', `type="date" value="${today()}"`)}${field('periodTo', 'Work measured to', `type="date" value="${today()}"`)}${field('clientRef', 'Client or consultant reference (optional)')}</div><div class="row"><button class="btn">Work out the certificate</button></div>` : ''}</form>
+        <h4>Payment certificates</h4>
+        ${g.certificates.length ? '<div class="tbl"><table><tr><th>no</th><th>to</th><th style="text-align:right">to date</th><th style="text-align:right">this certificate</th><th style="text-align:right">retention</th><th style="text-align:right">advance recovered</th><th style="text-align:right">tax</th><th style="text-align:right">payable</th><th>invoice</th><th style="text-align:right">open</th><th></th></tr>' + g.certificates.map((c) => `<tr><td>IPC ${c.no} ${c.status === 'draft' ? '<span class="pill">draft</span>' : ''}</td><td>${d10(c.period_to)}</td>${tdR(c.cumulative_work)}${tdR(c.work_this)}${tdR(c.retention_this)}${tdR(c.advance_recovery_this)}${tdR(c.tax)}<td style="text-align:right"><b>${money(c.net_due)}</b></td><td>${esc(c.invoice_no || '')}</td>${c.invoice_id ? tdR(c.open) : '<td></td>'}<td>${act('Details', 'ipc-show', c.id, 1)} ${c.status === 'draft' ? `${act('Post', 'ipc-post', c.id)} ${act('Delete', 'ipc-del', c.id, 1)}` : ''}</td></tr>`).join('') + '</table></div>' : '<div class="empty">No certificates yet.</div>'}
+        <pre id="ipc-out" style="display:none;white-space:pre-wrap"></pre>
+        ${draft ? '<p class="muted">Post the draft to issue its invoice, keep back the retention and recover the advance.</p>' : ''}
+        <h4>Variations</h4>
+        ${g.variations.length ? '<div class="tbl"><table><tr><th>no</th><th>description</th><th style="text-align:right">qty</th><th style="text-align:right">rate</th><th style="text-align:right">amount</th><th>client ref</th><th>status</th><th></th></tr>' + g.variations.map((v) => `<tr><td>VO-${v.no}</td><td>${esc(v.description)}</td><td style="text-align:right">${Number(v.quantity)} ${esc(v.unit)}</td>${tdR(v.rate)}${tdR(v.amount)}<td>${esc(v.client_ref || '')}</td><td>${esc(v.status)}</td><td>${v.status === 'pending' ? `${act('Client approved', 'vo-yes', v.id)} ${act('Rejected', 'vo-no', v.id, 1)}` : ''}</td></tr>`).join('') + '</table></div>' : '<div class="empty">No variations.</div>'}
+        ${k.status !== 'closed' ? `<form id="f-vo"><div class="grid">${field('description', 'Variation', 'required')}${field('quantity', 'Quantity', 'type="number" step="any" min="0.001" value="1" required')}${field('unit', 'Unit', 'value="item"')}${field('rate', 'Rate (negative for an omission)', 'type="number" step="any" required')}${field('clientRef', 'Client\'s variation order no')}</div><div class="row"><button class="btn sec">Add variation</button></div></form>` : ''}
+        <h4>Retention</h4>
+        ${g.retentionReceipts.length ? report(g.retentionReceipts.map((r) => ({ ...r, date: d10(r.date) })), [['date', 'Date'], ['reference', 'Reference'], ['journal_no', 'Journal'], ['amount', 'Received', 1]]) : ''}
+        ${sm.retentionHeld > 0 ? `<form id="f-k-ret"><div class="grid">${field('amount', 'Retention received', `type="number" step="any" min="0.01" max="${sm.retentionHeld}" value="${(sm.retentionHeld / (k.status === 'completed' && !g.retentionReceipts.length ? 2 : 1)).toFixed(2)}"`)}${pick('bankAccount', 'Into', bankOpts())}${field('date', 'Date', `type="date" value="${today()}"`)}${field('reference', 'Reference', 'placeholder="First half at completion"')}</div><div class="row"><button class="btn sec">Record retention received</button></div></form>` : '<div class="empty">No retention held.</div>'}
+        <h4>Subcontracts</h4>
+        ${g.subcontracts.length ? '<div class="tbl"><table><tr><th>code</th><th>work</th><th>subcontractor</th><th style="text-align:right">value</th><th style="text-align:right">certified</th><th style="text-align:right">%</th><th style="text-align:right">retention held</th><th>status</th><th></th></tr>' + g.subcontracts.map((x) => `<tr><td>${esc(x.code)}</td><td>${esc(x.description)}</td><td>${esc(x.supplier_name)}</td>${tdR(x.value)}${tdR(x.certified)}<td style="text-align:right">${x.pct}</td>${tdR(x.retention_held)}<td>${esc(x.status)}</td><td>${x.status === 'active' ? act('Certify', 'sc-cert', x.id) : ''} ${x.retention_held > 0 ? act('Pay retention', 'sc-ret', x.id, 1) : ''}</td></tr>`).join('') + '</table></div>' : '<div class="empty">No subcontracts.</div>'}
+        <form id="f-sc"><div class="grid">${field('code', 'Code', 'required placeholder="SC-01"')}${field('description', 'Work', 'required')}${pick('supplierId', 'Subcontractor', sups.map((p) => [p.id, `${p.code} ${p.name}`]))}${field('value', 'Value', 'type="number" step="any" min="0.01" required')}${field('retentionPct', 'Retention %', 'type="number" step="any" min="0" max="50" value="10"')}${pick('taxCode', 'Tax code', tcs)}</div><div class="row"><button class="btn sec">Add subcontract</button></div></form></div>`;
+    }
+    return companyBar(cs) + `<div class="card"><h3>Construction contracts</h3><p class="muted">A contract carries its bill of quantities; each interim payment certificate (IPC) measures the work done to date and bills the difference to the last one, as an invoice into 4020 Contract revenue. The client keeps back retention (1120 Retention receivable) and recovers the advance; both come off what stays open on the invoice. Subcontractors are certified by percentage complete, with their retention kept in 2060. Every contract has its own project, so its revenue meets its costs.</p>
+      ${list.length ? '<div class="tbl"><table><tr><th>code</th><th>name</th><th>client</th><th style="text-align:right">value</th><th style="text-align:right">certified</th><th>variations waiting</th><th>status</th><th></th></tr>' + list.map((k) => `<tr><td>${esc(k.code)}</td><td>${esc(k.name)}</td><td>${esc(k.customer_name)}</td>${tdR(k.value)}${tdR(k.certified)}<td>${k.pending_variations || ''}</td><td>${esc(k.status)}</td><td>${act(k.id === S.contract ? 'Showing' : 'Open', 'k-open', k.id, 1)}</td></tr>`).join('') + '</table></div>' : '<div class="empty">No contracts yet. Load contracting and leasing demo under Finance: setup to see one.</div>'}</div>
+    ${detail}
+    <div class="card"><h3>New contract</h3><form id="f-k"><div class="grid">${field('code', 'Code', 'required placeholder="K-2026-01"')}${field('name', 'Name', 'required')}${pick('customerId', 'Client', custs.map((c) => [c.id, `${c.code} ${c.name}`]))}${pick('taxCode', 'Tax code', tcs)}
+      ${field('retentionPct', 'Retention %', 'type="number" step="any" min="0" max="50" value="10"')}${field('retentionCapPct', 'Retention cap, % of contract (blank for none)', 'type="number" step="any" min="0" max="50" value="5"')}${field('advancePct', 'Advance %', 'type="number" step="any" min="0" max="50" value="10"')}${field('defectsMonths', 'Defects liability (months)', 'type="number" min="0" max="60" value="12"')}
+      ${field('startDate', 'Start', `type="date" required value="${today()}"`)}${field('endDate', 'Planned completion', 'type="date"')}</div>
+      <label>Bill of quantities: one line each, as item | description | unit | quantity | rate<textarea name="boq" rows="5" required placeholder="1.1 | Excavation | m3 | 1000 | 50&#10;2.1 | Reinforced concrete | m3 | 500 | 400"></textarea></label>
+      <div class="row"><button class="btn">Create contract</button></div></form></div>`;
+  },
+
+  async leasing() {
+    const cs = await companies(); if (!cs.length) return noBooks;
+    const [props, leases, roll, custs, tcs] = await Promise.all([api('GET', `/v1/re/companies/${S.company}/properties`), api('GET', `/v1/re/companies/${S.company}/leases`),
+      api('GET', `/v1/re/companies/${S.company}/rent-roll?date=${today()}`), activeParties('customer'), taxCodes()]);
+    const due30 = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+    const cheques = await api('GET', `/v1/re/companies/${S.company}/cheques?status=held&dueBy=${due30}`);
+    if (!leases.find((l) => l.id === S.lease)) S.lease = leases[0]?.id;
+    const g = S.lease ? await api('GET', `/v1/re/leases/${S.lease}`) : null;
+    cache.lease = g;
+    const sm = roll.summary;
+    const tile = (label, v, note = '') => `<div class="card" style="flex:1;min-width:150px;margin:0"><div class="muted">${label}</div><div style="font-size:1.4em"><b>${v}</b></div><div class="muted">${note}</div></div>`;
+    const qAct = (q) => q.status === 'held' ? `${q.due_date && d10(q.due_date) <= today() ? act('Deposit', 'q-dep', q.id) : ''} ${act('Hand back', 'q-ret', q.id, 1)}`
+      : q.status === 'deposited' ? act('Bounced', 'q-bounce', q.id, 1) : (['bounced', 'returned'].includes(q.status) && q.bounce_open > 0 ? act('Replacement cheque', 'q-repl', q.id) : '');
+    let detail = '';
+    if (g) {
+      const l = g.lease;
+      detail = `<div class="card"><h3>${esc(l.no)} · ${esc(g.unit.property_name)} unit ${esc(g.unit.code)} · ${esc(g.tenant.name)} <span class="pill">${esc(l.status)}</span></h3>
+        <p>${d10(l.start_date)} to ${d10(l.end_date)}${l.terminated_on ? ` (ended early on ${d10(l.terminated_on)})` : ''} · yearly rent <b>${money(l.annual_rent)}</b>, ${l.installments} instalment(s), tax ${esc(l.tax_code)}
+          · registration ${esc(l.registration_no || 'none')} · invoiced ${money(g.invoiced)} · earned ${money(g.earned)} · deposit ${money(l.deposit)} (held ${money(g.depositHeld)})</p>
+        <div class="row">${l.status === 'draft' ? act('Sign: make it active', 'le-activate', l.id) : ''}${l.status === 'active' ? `${act('Renew', 'le-renew', l.id, 1)} ${act('Tenant moved out at the end', 'le-end', l.id, 1)} ${act('End early', 'le-term', l.id, 1)}` : ''}</div>
+        <h4>Rent schedule</h4>${g.schedule.length ? '<div class="tbl"><table><tr><th>#</th><th>due</th><th>period</th><th style="text-align:right">rent</th><th>invoice</th><th style="text-align:right">open</th></tr>' + g.schedule.map((x) => `<tr><td>${x.seq}</td><td>${d10(x.due_date)}</td><td>${d10(x.period_from)} to ${d10(x.period_to)}</td>${tdR(x.amount)}<td>${x.cancelled ? 'stopped' : esc(x.invoice_no || '')}</td>${x.invoice_id ? tdR(x.open) : '<td></td>'}</tr>`).join('') + '</table></div>' : '<div class="empty">The schedule is set out when the contract is signed.</div>'}
+        <h4>Cheques</h4>${g.cheques.length ? '<div class="tbl"><table><tr><th>cheque</th><th>bank</th><th>dated</th><th>for</th><th style="text-align:right">amount</th><th>status</th><th>billed again</th><th></th></tr>' + g.cheques.map((q) => `<tr><td>${esc(q.cheque_no)}</td><td>${esc(q.bank_name)}</td><td>${d10(q.due_date)}</td><td>${q.seq ? `instalment ${q.seq}` : ''}</td>${tdR(q.amount)}<td>${esc(q.status)}${q.bounce_reason ? `<div class="muted">${esc(q.bounce_reason)}</div>` : ''}</td><td>${esc(q.bounce_invoice_no || '')}${q.bounce_invoice_id ? ` (open ${money(q.bounce_open)})` : ''}</td><td>${qAct(q)}</td></tr>`).join('') + '</table></div>' : '<div class="empty">No cheques yet.</div>'}
+        ${l.status === 'active' ? `<form id="f-chq"><p class="muted">One cheque a line: number | bank | date | amount (with tax, if any). Fill from the schedule, then put in the cheque numbers.</p><textarea name="lines" rows="4" id="chq-lines"></textarea><div class="row"><button type="button" class="btn sec" id="chq-fill">Fill from the schedule</button><button class="btn">Take the cheques</button></div></form>` : ''}
+        <h4>Security deposit</h4>${g.deposits.length ? report(g.deposits.map((x) => ({ ...x, date: d10(x.date) })), [['date', 'Date'], ['kind', 'What'], ['reason', 'Why'], ['amount', 'Amount', 1]]) : ''}
+        ${['draft', 'active'].includes(l.status) && g.depositHeld < Number(l.deposit) ? `<form id="f-dep"><div class="grid">${field('amount', 'Deposit received', `type="number" step="any" min="0.01" value="${(Number(l.deposit) - g.depositHeld).toFixed(2)}"`)}${pick('bankAccount', 'Into', bankOpts())}${field('date', 'Date', `type="date" value="${today()}"`)}</div><div class="row"><button class="btn sec">Record the deposit</button></div></form>` : ''}
+        ${['ended', 'terminated'].includes(l.status) && g.depositHeld > 0 ? `<form id="f-depref"><div class="grid">${field('refund', 'Paid back', `type="number" step="any" min="0" value="${g.depositHeld}"`)}${field('keep', 'Kept', 'type="number" step="any" min="0" value="0"')}${field('reason', 'Why kept')}${pick('bankAccount', 'From', bankOpts())}${field('date', 'Date', `type="date" value="${today()}"`)}</div><div class="row"><button class="btn sec">Settle the deposit</button></div></form>` : ''}</div>`;
+    }
+    const allUnits = props.flatMap((p) => p.units.map((u) => ({ ...u, property: p })));
+    return companyBar(cs) + `<div class="card"><h3>Property leasing</h3><p class="muted">Tenancy contracts run for whole months and are paid in 1 to 12 instalments, usually by post-dated cheques: a cheque taken is held in 1050 PDC received until its date, then deposited. Each instalment is invoiced on its due date into 2300 Deferred revenue, settled from its cheque, and the rent is earned month by month into 4030 Rental income. A bounced cheque is billed to the tenant again (with any charge); deposits are kept in 2320 until the tenant leaves.</p>
+      <div class="row" style="flex-wrap:wrap;gap:10px">${tile('Occupancy', pct(sm.occupancyPct), `${sm.let} of ${sm.units} units let`)}${tile('Rent roll (yearly)', money(sm.rentRoll))}${tile('Vacancy loss (yearly)', money(sm.vacancyLoss), 'asking rent of empty units')}${tile('Arrears', money(sm.arrears))}${tile('Expiring in 90 days', sm.expiring90, 'not yet renewed')}${tile('Cheques due in 30 days', sm.chequesDue30, money(sm.chequesDue30Amount))}${tile('Bounced, not replaced', sm.bouncedNotReplaced)}</div>
+      <div class="row" style="margin-top:12px"><label>Bank for deposits<select id="le-bank">${bankOpts().map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>
+        <label>Invoice rent due up to<input type="date" id="le-upto" value="${today()}"></label><button class="btn" id="le-invoice">Invoice due rent</button>
+        <label>Earn rent for<input type="month" id="le-month" value="${(() => { const x = new Date(); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() - 1); return x.toISOString().slice(0, 7); })()}"></label><button class="btn sec" id="le-earn">Earn the month's rent</button></div></div>
+    <div class="card"><h3>Rent roll today</h3>${roll.units.length ? '<div class="tbl"><table><tr><th>property</th><th>unit</th><th>type</th><th>tenant</th><th>contract</th><th>ends</th><th style="text-align:right">yearly rent</th><th style="text-align:right">arrears</th><th>cheques held</th><th style="text-align:right">deposit</th><th></th></tr>' + roll.units.map((u) => `<tr><td>${esc(u.property_code)}</td><td>${esc(u.code)}</td><td>${esc(u.unit_type)}</td><td>${esc(u.tenant_name || '')}</td><td>${esc(u.lease_no || (u.active ? 'vacant' : 'not let'))}</td><td>${u.lease_id ? `${d10(u.end_date)}${u.days_to_expiry <= 90 && !u.renewed ? ' <span class="pill" style="color:var(--bad)">' + u.days_to_expiry + ' days</span>' : ''}${u.renewed ? ' <span class="pill">renewed</span>' : ''}` : ''}</td>${u.lease_id ? tdR(u.annual_rent) : `<td style="text-align:right" class="muted">${money(u.market_rent)} asking</td>`}<td style="text-align:right">${u.arrears ? red(money(u.arrears)) : ''}</td><td>${u.cheques_held ? `${u.cheques_held} (${money(u.cheques_held_amount)})` : ''}</td>${u.lease_id ? tdR(u.deposit_held) : '<td></td>'}<td>${u.lease_id ? act('Open', 'le-open', u.lease_id, 1) : ''}</td></tr>`).join('') + '</table></div>' : '<div class="empty">No properties yet.</div>'}</div>
+    <div class="card"><h3>Cheques to deposit in the next 30 days</h3>${cheques.length ? '<div class="tbl"><table><tr><th>dated</th><th>cheque</th><th>bank</th><th>tenant</th><th>unit</th><th style="text-align:right">amount</th><th></th></tr>' + cheques.map((q) => `<tr><td>${d10(q.due_date)}</td><td>${esc(q.cheque_no)}</td><td>${esc(q.bank_name)}</td><td>${esc(q.tenant_name)}</td><td>${esc(q.property_code)} ${esc(q.unit_code)}</td>${tdR(q.amount)}<td>${d10(q.due_date) <= today() ? act('Deposit', 'q-dep', q.id) : ''}</td></tr>`).join('') + '</table></div>' : '<div class="empty">None.</div>'}</div>
+    <div class="card"><h3>Tenancy contracts</h3>${leases.length ? '<div class="tbl"><table><tr><th>contract</th><th>unit</th><th>tenant</th><th>from</th><th>to</th><th style="text-align:right">yearly rent</th><th>cheques held</th><th>status</th><th></th></tr>' + leases.map((l) => `<tr><td>${esc(l.no)}</td><td>${esc(l.property_code)} ${esc(l.unit_code)}</td><td>${esc(l.tenant_name)}</td><td>${d10(l.start_date)}</td><td>${d10(l.end_date)}</td>${tdR(l.annual_rent)}<td>${l.cheques_held || ''}</td><td>${esc(l.status)}</td><td>${act(l.id === S.lease ? 'Showing' : 'Open', 'le-open', l.id, 1)}</td></tr>`).join('') + '</table></div>' : '<div class="empty">No tenancy contracts yet.</div>'}</div>
+    ${detail}
+    <div class="card"><h3>New tenancy contract</h3>${allUnits.length ? `<form id="f-lease"><div class="grid">${pick('unitId', 'Unit', allUnits.filter((u) => u.active).map((u) => [u.id, `${u.property.code} ${u.code} (${u.unit_type})`]))}${pick('customerId', 'Tenant', custs.map((c) => [c.id, `${c.code} ${c.name}`]))}
+      ${field('startDate', 'From', `type="date" required value="${today().slice(0, 8)}01"`)}${field('endDate', 'To (the day before a month day: whole months)', 'type="date" required')}${field('annualRent', 'Yearly rent (before tax)', 'type="number" step="any" min="1" required')}${pick('installments', 'Instalments', [['4', '4 (quarterly)'], ['1', '1'], ['2', '2'], ['3', '3'], ['6', '6'], ['12', '12 (monthly)']])}
+      ${pick('taxCode', 'Tax code (exempt for homes in the UAE)', tcs)}${field('deposit', 'Security deposit', 'type="number" step="any" min="0" value="0"')}${field('registrationNo', 'Ejari or tenancy registration no')}</div><div class="row"><button class="btn">Create the contract</button></div></form>` : '<div class="empty">Add a property first.</div>'}</div>
+    <div class="card"><h3>New property</h3><form id="f-prop"><div class="grid">${field('code', 'Code', 'required')}${field('name', 'Name', 'required')}${field('city', 'City')}${field('plotNo', 'Plot or title no')}</div>
+      <label>Units: one a line, as number | type (apartment, villa, office, shop, warehouse, parking, other) | yearly asking rent<textarea name="units" rows="4" placeholder="101 | apartment | 90000&#10;G-01 | shop | 150000"></textarea></label><div class="row"><button class="btn sec">Add property</button></div></form></div>`;
+  },
+});
+Object.assign(after, {
+  async contracting(m, ok) {
+    bindCompanyPick();
+    const g = cache.contract;
+    onAct(m, 'k-open', async (id) => { S.contract = id; show('contracting'); });
+    bindForm('f-k', async (b) => {
+      const boq = b.boq.split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => { const p = l.split('|').map((x) => x.trim()); if (p.length !== 5) throw new Error(`BOQ line ${i + 1}: write item | description | unit | quantity | rate`); return { itemNo: p[0], description: p[1], unit: p[2], quantity: Number(p[3]), rate: Number(p[4]) }; });
+      const r = await api('POST', `/v1/con/companies/${S.company}/contracts`, { code: b.code, name: b.name, customerId: b.customerId, taxCode: b.taxCode, retentionPct: Number(b.retentionPct || 0),
+        retentionCapPct: b.retentionCapPct === '' ? null : Number(b.retentionCapPct), advancePct: Number(b.advancePct || 0), defectsMonths: Number(b.defectsMonths || 0), startDate: b.startDate, ...(b.endDate ? { endDate: b.endDate } : {}), boq });
+      S.contract = r.contract.id; ok(`Contract ${r.contract.code} created, value ${money(r.summary.value)}, with project ${r.contract.code}`);
+    });
+    if (!g) return;
+    bindForm('f-k-adv', async (b) => { await api('POST', `/v1/con/contracts/${g.contract.id}/advance`, num(b, 'amount')); ok('Advance recorded: it sits on the client\'s account until certificates recover it'); });
+    bindForm('f-ipc', async (b) => {
+      const progress = g.boq.filter((x) => b[`q_${x.id}`] !== undefined && Number(b[`q_${x.id}`]) !== x.certified_qty).map((x) => ({ boqItemId: x.id, cumulativeQty: Number(b[`q_${x.id}`]) }));
+      const c = await api('POST', `/v1/con/contracts/${g.contract.id}/certificates`, { date: b.date, periodTo: b.periodTo, progress, ...(b.clientRef ? { clientRef: b.clientRef } : {}) });
+      ok(`Draft IPC ${c.no}: ${money(c.work_this)} of work, ${money(c.net_due)} payable. Post it to issue the invoice.`);
+    });
+    onAct(m, 'ipc-show', async (id) => {
+      const c = await api('GET', `/v1/con/certificates/${id}`); const out = $('#ipc-out'); out.style.display = 'block';
+      out.textContent = `Interim payment certificate ${c.no} (${c.status}), ${c.contract_code} ${c.contract_name}, work measured to ${d10(c.period_to)}${c.client_ref ? `, client ref ${c.client_ref}` : ''}\n\n` +
+        c.lines.map((l) => `${l.item_no.padEnd(8)} ${l.description.slice(0, 34).padEnd(34)} ${String(l.cumulative_qty).padStart(10)} of ${String(l.quantity).padEnd(8)} ${money(l.cumulative_amount).padStart(14)}  (before ${money(l.previous_amount)})`).join('\n') +
+        `\n\nWork done to date            ${money(c.cumulative_work).padStart(14)}\nLess certified before        ${money(c.previous_work).padStart(14)}\nThis certificate             ${money(c.work_this).padStart(14)}\nTax                          ${money(c.tax).padStart(14)}\nLess retention               ${money(c.retention_this).padStart(14)}  (held to date ${money(c.retention_cumulative)})\nLess advance recovery        ${money(c.advance_recovery_this).padStart(14)}  (recovered to date ${money(c.advance_recovery_cumulative)})\nPayable                      ${money(c.net_due).padStart(14)}`;
+    });
+    onAct(m, 'ipc-post', async (id) => { const c = await api('POST', `/v1/con/certificates/${id}/post`); ok(`IPC ${c.no} posted: ${money(c.net_due)} payable by the client`); });
+    onAct(m, 'ipc-del', async (id) => { await api('DELETE', `/v1/con/certificates/${id}`); ok('Draft deleted'); });
+    onAct(m, 'vo-yes', async (id) => { await api('POST', `/v1/con/variations/${id}/decide`, { approve: true }); ok('Approved: it is now a BOQ line and can be certified'); });
+    onAct(m, 'vo-no', async (id) => { await api('POST', `/v1/con/variations/${id}/decide`, { approve: false }); ok('Marked rejected'); });
+    bindForm('f-vo', async (b) => { await api('POST', `/v1/con/contracts/${g.contract.id}/variations`, { description: b.description, quantity: Number(b.quantity), unit: b.unit || 'item', rate: Number(b.rate), ...(b.clientRef ? { clientRef: b.clientRef } : {}) }); ok('Variation added, waiting for the client'); });
+    onAct(m, 'k-complete', async (id) => { if (!confirm('Record practical completion today? The defects liability period starts.')) return; await api('POST', `/v1/con/contracts/${id}/complete`, { date: today() }); ok('Completed'); });
+    bindForm('f-k-ret', async (b) => { const body = num(b, 'amount'); if (!body.reference) delete body.reference; await api('POST', `/v1/con/contracts/${g.contract.id}/retention-receipts`, body); ok('Retention received'); });
+    bindForm('f-sc', async (b) => { const body = num(b, 'value', 'retentionPct'); if (body.retentionPct === '') delete body.retentionPct; await api('POST', `/v1/con/contracts/${g.contract.id}/subcontracts`, body); ok('Subcontract added'); });
+    onAct(m, 'sc-cert', async (id) => {
+      const x = g.subcontracts.find((s) => s.id === id); const p = prompt(`${x.code} ${x.description}: percentage complete to date (now ${x.pct}%)`); if (!p) return;
+      const ref = prompt('The subcontractor\'s invoice number (optional)') || undefined;
+      const c = await api('POST', `/v1/con/subcontracts/${id}/certificates`, { date: today(), cumulativePct: Number(p), ...(ref ? { supplierRef: ref } : {}) });
+      ok(`Certified ${money(c.work_this)}; ${money(c.retention_this)} retention kept back; bill ${c.invoice_no} posted`);
+    });
+    onAct(m, 'sc-ret', async (id) => {
+      const x = g.subcontracts.find((s) => s.id === id); const a = prompt(`Retention to pay ${x.supplier_name} (held ${money(x.retention_held)})`, x.retention_held); if (!a) return;
+      await api('POST', `/v1/con/subcontracts/${id}/retention-payments`, { date: today(), bankAccount: bankOpts()[0]?.[0] || '1010', amount: Number(a) }); ok('Retention paid');
+    });
+  },
+  async leasing(m, ok) {
+    bindCompanyPick();
+    const bank = () => $('#le-bank')?.value || '1010';
+    onAct(m, 'le-open', async (id) => { S.lease = id; show('leasing'); });
+    $('#le-invoice').onclick = async () => { try { const r = await api('POST', `/v1/re/companies/${S.company}/invoice-rent`, { upTo: $('#le-upto').value }); ok(r.invoiced ? `${r.invoiced} instalment(s) invoiced; ${money(r.invoices.reduce((s, i) => s + i.settled_from_cheque, 0))} settled from cheques` : 'Nothing is due'); } catch (e) { toast(e.message, false); } };
+    $('#le-earn').onclick = async () => { try { const r = await api('POST', `/v1/re/companies/${S.company}/earn-rent`, { month: $('#le-month').value }); ok(r.leases ? `${money(r.amount)} of rent earned for ${r.month} on ${r.leases} contract(s), journal ${r.journal_no}` : `Nothing more to earn for ${r.month}`); } catch (e) { toast(e.message, false); } };
+    onAct(m, 'q-dep', async (id) => { await api('POST', `/v1/re/cheques/${id}/deposit`, { date: today(), bankAccount: bank() }); ok('Cheque deposited'); });
+    onAct(m, 'q-bounce', async (id) => {
+      const reason = prompt('Why was the cheque returned?', 'insufficient funds'); if (!reason) return;
+      const charge = prompt('Returned cheque charge to bill the tenant (0 for none)', '0');
+      await api('POST', `/v1/re/cheques/${id}/bounce`, { date: today(), reason, charge: Number(charge || 0) }); ok('Bounced: the tenant is billed again for it');
+    });
+    onAct(m, 'q-ret', async (id) => { const reason = prompt('Why is the cheque handed back?', 'paid by bank transfer'); if (!reason) return; await api('POST', `/v1/re/cheques/${id}/return`, { date: today(), reason }); ok('Handed back'); });
+    onAct(m, 'q-repl', async (id) => {
+      const q = cache.lease.cheques.find((x) => x.id === id);
+      const no = prompt('New cheque number'); if (!no) return; const bk = prompt('Bank', q.bank_name); const dt = prompt('Cheque date', today()); const amt = prompt('Amount', q.bounce_open);
+      await api('POST', `/v1/re/cheques/${id}/replace`, { date: today(), chequeNo: no, bankName: bk, dueDate: dt, amount: Number(amt) }); ok('Replacement cheque taken');
+    });
+    bindForm('f-prop', async (b) => {
+      const units = (b.units || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const [code, unitType, rent] = l.split('|').map((x) => x.trim()); return { code, unitType: unitType || 'apartment', marketRent: Number(rent || 0) }; });
+      await api('POST', `/v1/re/companies/${S.company}/properties`, { code: b.code, name: b.name, ...(b.city ? { city: b.city } : {}), ...(b.plotNo ? { plotNo: b.plotNo } : {}), units }); ok('Property added');
+    });
+    bindForm('f-lease', async (b) => {
+      const l = await api('POST', `/v1/re/companies/${S.company}/leases`, { unitId: b.unitId, customerId: b.customerId, startDate: b.startDate, endDate: b.endDate, annualRent: Number(b.annualRent),
+        installments: Number(b.installments), taxCode: b.taxCode, deposit: Number(b.deposit || 0), ...(b.registrationNo ? { registrationNo: b.registrationNo } : {}) });
+      S.lease = l.id; ok(`Contract ${l.no} drafted: sign it to set out the rent schedule`);
+    });
+    const g = cache.lease; if (!g) return;
+    onAct(m, 'le-activate', async (id) => { await api('POST', `/v1/re/leases/${id}/activate`, {}); ok('Active: the rent schedule is set out'); });
+    onAct(m, 'le-renew', async (id) => { const r = prompt('Yearly rent for the renewal', g.lease.annual_rent); if (!r) return; const n = await api('POST', `/v1/re/leases/${id}/renew`, { annualRent: Number(r) }); S.lease = n.id; ok(`Renewal ${n.no} drafted from ${d10(n.start_date)}`); });
+    onAct(m, 'le-end', async (id) => { await api('POST', `/v1/re/leases/${id}/end`, { date: today() }); ok('Ended: the unit is free'); });
+    onAct(m, 'le-term', async (id) => {
+      const d = prompt('Last day of the tenancy', today()); if (!d) return; const reason = prompt('Why does it end early?'); if (!reason) return;
+      if (!confirm('End early? Instalments not yet due stop and their cheques are handed back; rent invoiced beyond the date is kept.')) return;
+      await api('POST', `/v1/re/leases/${id}/terminate`, { date: d, reason }); ok('Ended early');
+    });
+    const fill = $('#chq-fill');
+    if (fill) fill.onclick = async () => {
+      const rate = Number((await api('GET', `/v1/fin/tax-codes?country=${countryOf()}`)).find((t) => t.code === g.lease.tax_code)?.rate || 0);
+      const have = new Set(g.cheques.filter((q) => ['held', 'deposited'].includes(q.status)).map((q) => q.seq));
+      $('#chq-lines').value = g.schedule.filter((x) => !x.cancelled && !have.has(x.seq)).map((x) => `? | bank | ${d10(x.due_date)} | ${(Number(x.amount) * (1 + rate / 100)).toFixed(2)}`).join('\n');
+    };
+    bindForm('f-chq', async (b) => {
+      const cheques = b.lines.split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => { const [chequeNo, bankName, dueDate, amount] = l.split('|').map((x) => x.trim());
+        if (!chequeNo || chequeNo === '?' || !bankName || bankName === 'bank') throw new Error(`line ${i + 1}: put in the cheque number and the bank`); return { chequeNo, bankName, dueDate, amount: Number(amount) }; });
+      const r = await api('POST', `/v1/re/leases/${g.lease.id}/cheques`, { date: today(), cheques }); ok(`${r.length} cheque(s) taken into post-dated cheques received`);
+    });
+    bindForm('f-dep', async (b) => { await api('POST', `/v1/re/leases/${g.lease.id}/deposit`, num(b, 'amount')); ok('Deposit recorded'); });
+    bindForm('f-depref', async (b) => { await api('POST', `/v1/re/leases/${g.lease.id}/deposit-refund`, { date: b.date, bankAccount: b.bankAccount, refund: Number(b.refund || 0), keep: Number(b.keep || 0), ...(b.reason ? { reason: b.reason } : {}) }); ok('Deposit settled'); });
   },
 });
 

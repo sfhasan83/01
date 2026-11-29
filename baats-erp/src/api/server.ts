@@ -22,6 +22,7 @@ import { registerPhase7 } from './phase7.ts';
 import { CONNECTOR_PUBLIC_PATHS, registerPhase8, type ConnectorOptions } from './phase8.ts';
 import { OPERATOR_PUBLIC_PATHS, keyMatches, registerPhase9 } from './phase9.ts';
 import { CONNECT_PUBLIC_PATHS, registerPhase10 } from './phase10.ts';
+import { registerPhase11 } from './phase11.ts';
 import { WriteGate } from '../platform/billing.ts';
 import { Metrics } from '../platform/metrics.ts';
 import { parseSecretKey } from '../ai/secrets.ts';
@@ -280,6 +281,7 @@ export function buildServer(opts: ServerOptions): FastifyInstance {
   registerPhase7(app, run);
   registerPhase8(app, run, db, { ...opts.connectors, secretKey });
   registerPhase10(app, run, db, { ...opts.connectors, secretKey });
+  registerPhase11(app, run);
   registerPhase9(app, run, db, { platformAdminKey: opts.platformAdminKey, metricsToken: opts.metricsToken, metrics, gate });
 
   return app;

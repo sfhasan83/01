@@ -104,7 +104,7 @@ export function registerOperations(app: FastifyInstance, run: Run): void {
   // HR and payroll
   const TAX_FIELDS = { taxCode: { type: ['string', 'null'], maxLength: 20 }, taxCredits: { type: ['number', 'null'], minimum: 0 },
     rateCutOff: { type: ['number', 'null'], minimum: 0 }, withholdingPct: { type: ['number', 'null'], minimum: 0, maximum: 100 },
-    previousPay: { type: 'number', minimum: 0 }, previousTax: { type: 'number' }, previousUsc: { type: 'number', minimum: 0 } };
+    previousPay: { type: 'number', minimum: 0 }, previousTax: { type: 'number' }, previousUsc: { type: 'number', minimum: 0 }, profile: { type: 'object' } };
   app.post('/v1/hr/contracts', {
     schema: body(['employeeId', 'companyId', 'startDate', 'basic'], { employeeId: uuid, companyId: uuid, startDate: date, endDate: date,
       contractType: { enum: ['limited', 'unlimited'] }, basic: pos, housing: nonneg, transport: nonneg, otherAllowances: nonneg, currency: str,

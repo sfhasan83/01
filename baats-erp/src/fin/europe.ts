@@ -204,8 +204,8 @@ export const GERMANY: CountryPack = {
   corporateTaxRule: 'corporate tax 15% plus solidarity surcharge (15.825%) and trade tax at a 400% Hebesatz (14%); change the rate to your municipality\'s',
   einvoice: 'xrechnung', wps: false, sepa: true,
   payrollFileGap: 'DEÜV notifications and the Lohnsteuer-Anmeldung are not sent from BAATS yet; file them through ELSTER and your health insurers',
-  incomeTax: { method: 'rate', rule: 'wage tax at each employee\'s rate on the contract',
-    gap: 'Lohnsteuer, solidarity surcharge and church tax are not calculated from the official tables; set each employee\'s rate from ELStAM or your tax adviser' },
+  incomeTax: { method: 'de_lohnsteuer', rule: 'Lohnsteuer by tax class (I to VI) from the 2026 §32a tariff, with the solidarity surcharge and church tax (8% in Bavaria and Baden-Württemberg, 9% elsewhere)',
+    gap: 'an approximation of the BMF Programmablaufplan: the Vorsorgepauschale is the employee\'s own social insurance, child allowances and individual allowances from ELStAM are not applied; set a rate on the contract to override' },
   contributions: [
     C('DE_RV', 'Rentenversicherung (pension)', 9.3, 9.3, null, 8450),
     C('DE_AV', 'Arbeitslosenversicherung (unemployment)', 1.3, 1.3, null, 8450),
@@ -233,7 +233,7 @@ export const FRANCE: CountryPack = {
   einvoiceGap: 'French e-invoicing goes through a certified platform (PA) from September 2026; Factur-X invoices are not produced from BAATS yet',
   wps: false, sepa: true,
   payrollFileGap: 'the DSN is not sent from BAATS yet; file it through net-entreprises from the payslips',
-  incomeTax: { method: 'rate', rule: 'prélèvement à la source at the rate the DGFiP sends for each employee, on taxable net pay' },
+  incomeTax: { method: 'fr_pas', rule: 'prélèvement à la source at the rate the DGFiP sends for each employee, on taxable net pay; until a rate arrives, the DGFiP neutral rate grid for mainland France' },
   contributions: [
     C('FR_VIEIL_PLAF', 'Assurance vieillesse plafonnée', 6.9, 8.55, null, 4005, true),
     C('FR_VIEIL_DEPL', 'Assurance vieillesse déplafonnée', 0.4, 2.11, null, null, true),

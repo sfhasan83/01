@@ -41,7 +41,7 @@ export interface ContributionTemplate {
 }
 /** How income tax is withheld from pay. */
 export interface IncomeTaxRule {
-  method: 'none' | 'uk_paye' | 'ie_paye' | 'rate' | 'annual_slab' | 'annualised';
+  method: 'none' | 'uk_paye' | 'ie_paye' | 'rate' | 'annual_slab' | 'annualised' | 'us_w4' | 'ca_t4127' | 'de_lohnsteuer' | 'fr_pas';
   rule: string;
   /**
    * annual_slab: the tax on a year's taxable salary, estimated from the year so far.

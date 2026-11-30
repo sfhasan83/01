@@ -9,6 +9,7 @@ import { company, post, resolveAccount, roundMoney, type PostingLine } from '../
 import { companyPack, uaeGratuity, type EndReason } from '../fin/country.ts';
 import { ensureRoleAccount } from '../fin/setup.ts';
 import { annualisedWithholding, annualSlabWithholding, fiscalMonth, irelandPaye, parseUkTaxCode, ukPaye, ukTaxMonth } from './incometax.ts';
+import { canadaMonth, checkProfile, franceNeutralRate, germanyMonth, usFederalMonth, usStateMonth } from './payroll_tax.ts';
 import { normalizeIban } from '../fin/bankfiles.ts';
 
 /**
@@ -65,22 +66,27 @@ export interface ContractInput extends ContractTax {
 export interface ContractTax {
   taxCode?: string | null; taxCredits?: number | null; rateCutOff?: number | null; withholdingPct?: number | null;
   previousPay?: number; previousTax?: number; previousUsc?: number;
+  /** US Form W-4 and work state, Canadian province and TD1 claims, German tax class and church tax. */
+  profile?: Record<string, unknown>;
 }
+/** Methods that work the tax out from a formula but still take a rate on the contract (US state, other provinces, an override). */
+const RATE_TOO = ['rate', 'us_w4', 'ca_t4127', 'de_lohnsteuer', 'fr_pas'];
 
-function checkContractTax(pack: Awaited<ReturnType<typeof companyPack>>, t: ContractTax) {
+function checkContractTax(pack: Awaited<ReturnType<typeof companyPack>>, t: ContractTax): Record<string, unknown> | undefined {
   const method = pack.incomeTax?.method ?? 'none';
   const codes = pack.incomeTax?.codes;
   if (t.taxCode) {
-    if (method === 'annualised' && codes) {
+    if ((method === 'annualised' || method === 'us_w4') && codes) {
       if (!codes.values[t.taxCode]) throw new ValidationError(`the ${codes.label} is one of ${Object.entries(codes.values).map(([k, v]) => `${k} (${v})`).join(', ')}`);
     } else if (method !== 'uk_paye') throw new ValidationError('tax codes are used by UK PAYE');
     else parseUkTaxCode(t.taxCode);
   }
   if ((t.taxCredits != null || t.rateCutOff != null) && method !== 'ie_paye') throw new ValidationError('tax credits and the rate cut-off are used by Irish PAYE');
-  if (t.withholdingPct != null && method !== 'rate' && !(method === 'annualised' && pack.incomeTax?.extraRate)) throw new ValidationError(method === 'none' ? `${pack.name} has no income tax on pay` : 'this country works the tax out from the tax code or credits, not a rate');
+  if (t.withholdingPct != null && !RATE_TOO.includes(method) && !(method === 'annualised' && pack.incomeTax?.extraRate)) throw new ValidationError(method === 'none' ? `${pack.name} has no income tax on pay` : 'this country works the tax out from the tax code or credits, not a rate');
   if (t.withholdingPct != null && !(t.withholdingPct >= 0 && t.withholdingPct <= 100)) throw new ValidationError('the withholding rate is 0 to 100 percent');
   if (t.previousUsc && method !== 'ie_paye') throw new ValidationError('USC applies to Irish payrolls');
   for (const k of ['taxCredits', 'rateCutOff', 'previousPay', 'previousUsc'] as const) if (t[k] != null && !(Number(t[k]) >= 0)) throw new ValidationError(`${k} cannot be negative`);
+  return t.profile === undefined ? undefined : checkProfile(method, t.profile ?? {});
 }
 
 export async function createContract(tx: Tx, ctx: Ctx, input: ContractInput) {
@@ -92,19 +98,19 @@ export async function createContract(tx: Tx, ctx: Ctx, input: ContractInput) {
   const pack = await companyPack(tx, input.companyId);
   if (pack.wps && input.bankRoutingCode && !/^\d{9}$/.test(input.bankRoutingCode)) throw new ValidationError('the bank routing code has 9 digits');
   if (input.iban && !pack.iban.re.test(input.iban.replace(/\s/g, ''))) throw new ValidationError(pack.iban.message);
-  checkContractTax(pack, input);
+  const profile = checkContractTax(pack, input);
   if (await one(tx, `SELECT 1 FROM hr.contracts WHERE employee_id = $1 AND status = 'active'`, [input.employeeId])) {
     throw new ConflictError('the employee already has an active contract; end it first');
   }
   const row = await one(tx, `INSERT INTO hr.contracts (tenant_id, employee_id, company_id, start_date, end_date, contract_type, basic, housing, transport,
       other_allowances, currency, annual_leave_days, wps_person_id, bank_routing_code, iban, tax_code, tax_credits, rate_cut_off, withholding_pct,
-      previous_pay, previous_tax, previous_usc)
-    VALUES (app.tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21) RETURNING *`,
+      previous_pay, previous_tax, previous_usc, tax_profile)
+    VALUES (app.tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22) RETURNING *`,
     [input.employeeId, input.companyId, input.startDate, input.endDate ?? null, input.contractType ?? 'unlimited', input.basic,
       input.housing ?? 0, input.transport ?? 0, input.otherAllowances ?? 0, input.currency ?? c.base_currency, input.annualLeaveDays ?? 30,
       input.wpsPersonId ?? null, input.bankRoutingCode ?? null, input.iban?.replace(/\s/g, '') ?? null,
       input.taxCode ? input.taxCode.toUpperCase().trim() : null, input.taxCredits ?? null, input.rateCutOff ?? null, input.withholdingPct ?? null,
-      input.previousPay ?? 0, input.previousTax ?? 0, input.previousUsc ?? 0]);
+      input.previousPay ?? 0, input.previousTax ?? 0, input.previousUsc ?? 0, JSON.stringify(profile ?? {})]);
   if (!emp.hire_date) await tx.query('UPDATE org.employees SET hire_date = $2 WHERE id = $1', [emp.id, input.startDate]);
   return row;
 }
@@ -114,12 +120,14 @@ export async function setContractTax(tx: Tx, ctx: Ctx, contractId: string, t: Co
   const k = await one(tx, 'SELECT k.*, e.unit_id FROM hr.contracts k JOIN org.employees e ON e.id = k.employee_id WHERE k.id = $1', [contractId]);
   if (!k) throw new NotFoundError('contract');
   await authorize(tx, ctx, 'hr.manage', { unitId: k.unit_id });
-  checkContractTax(await companyPack(tx, k.company_id), t);
+  const profile = checkContractTax(await companyPack(tx, k.company_id), t);
   const v = (key: keyof ContractTax, col: string) => (t[key] !== undefined ? t[key] : k[col]);
-  return one(tx, `UPDATE hr.contracts SET tax_code = $2, tax_credits = $3, rate_cut_off = $4, withholding_pct = $5, previous_pay = $6, previous_tax = $7, previous_usc = $8
-                   WHERE id = $1 RETURNING id, tax_code, tax_credits::float, rate_cut_off::float, withholding_pct::float, previous_pay::float, previous_tax::float, previous_usc::float`,
+  return one(tx, `UPDATE hr.contracts SET tax_code = $2, tax_credits = $3, rate_cut_off = $4, withholding_pct = $5, previous_pay = $6, previous_tax = $7, previous_usc = $8,
+                     tax_profile = $9
+                   WHERE id = $1 RETURNING id, tax_code, tax_credits::float, rate_cut_off::float, withholding_pct::float, previous_pay::float, previous_tax::float, previous_usc::float, tax_profile`,
     [contractId, t.taxCode !== undefined ? (t.taxCode ? t.taxCode.toUpperCase().trim() : null) : k.tax_code, v('taxCredits', 'tax_credits'), v('rateCutOff', 'rate_cut_off'),
-      v('withholdingPct', 'withholding_pct'), v('previousPay', 'previous_pay') ?? 0, v('previousTax', 'previous_tax') ?? 0, v('previousUsc', 'previous_usc') ?? 0]);
+      v('withholdingPct', 'withholding_pct'), v('previousPay', 'previous_pay') ?? 0, v('previousTax', 'previous_tax') ?? 0, v('previousUsc', 'previous_usc') ?? 0,
+      JSON.stringify(profile ?? k.tax_profile ?? {})]);
 }
 
 export const END_REASONS: EndReason[] = ['contract_end', 'termination', 'resignation', 'retirement', 'death', 'mutual'];
@@ -252,9 +260,13 @@ export async function runPayroll(tx: Tx, ctx: Ctx, input: { companyId: string; p
   const pack = await companyPack(tx, input.companyId);
   const method = pack.incomeTax?.method ?? 'none';
   const needs = contracts.filter((k) => (method === 'uk_paye' && !k.tax_code) || (method === 'ie_paye' && (k.tax_credits === null || k.rate_cut_off === null))
-    || (method === 'rate' && k.withholding_pct === null)).map((k) => k.employee_no);
+    || (method === 'rate' && k.withholding_pct === null)
+    || (method === 'ca_t4127' && k.withholding_pct === null && !k.tax_profile?.province)
+    || (method === 'de_lohnsteuer' && k.withholding_pct === null && !k.tax_profile?.taxClass)).map((k) => k.employee_no);
   if (needs.length) {
-    throw new ValidationError(`set the ${method === 'uk_paye' ? 'tax code' : method === 'ie_paye' ? 'tax credits and rate cut-off from the Revenue Payroll Notification' : 'income tax withholding rate'} of ${needs.join(', ')} (contract tax details)`);
+    const what = method === 'uk_paye' ? 'tax code' : method === 'ie_paye' ? 'tax credits and rate cut-off from the Revenue Payroll Notification'
+      : method === 'ca_t4127' ? 'province of employment (or a combined withholding rate)' : method === 'de_lohnsteuer' ? 'tax class from ELStAM (or a withholding rate)' : 'income tax withholding rate';
+    throw new ValidationError(`set the ${what} of ${needs.join(', ')} (contract tax details)`);
   }
   const unknownNationality = rules.some((r) => r.applies_to !== 'all') ? contracts.filter((k) => !k.nationality).map((k) => k.employee_no) : [];
   if (unknownNationality.length) throw new ValidationError(`set the nationality of ${unknownNationality.join(', ')}; social insurance depends on it`);
@@ -304,7 +316,7 @@ export async function runPayroll(tx: Tx, ctx: Ctx, input: { companyId: string; p
     }
     const ee = roundMoney(contributions.reduce((x, c) => x + c.employee, 0)), er = roundMoney(contributions.reduce((x, c) => x + c.employer, 0));
     const taxablePay = roundMoney(g - contributions.filter((c) => c.preTax).reduce((x, c) => x + c.employee, 0));
-    const taxes = await incomeTaxFor(tx, pack, input.companyId, input.period, k, taxablePay);
+    const taxes = await incomeTaxFor(tx, pack, input.companyId, input.period, k, taxablePay, contributions);
     const tax = roundMoney(taxes.reduce((x, t) => x + t.amount, 0));
     const n = roundMoney(g - deductions - ee - tax);
     if (n < 0) throw new ValidationError(`deductions for employee ${k.employee_no} exceed the month's pay`);
@@ -361,9 +373,39 @@ async function broughtForward(tx: Tx, companyId: string, employeeId: string, yea
 }
 
 /** Income tax on a month's taxable pay under the country's method; each tax is a line on the payslip. */
-async function incomeTaxFor(tx: Tx, pack: Awaited<ReturnType<typeof companyPack>>, companyId: string, period: string, k: Record<string, any>, pay: number): Promise<{ code: string; name: string; amount: number }[]> {
+async function incomeTaxFor(tx: Tx, pack: Awaited<ReturnType<typeof companyPack>>, companyId: string, period: string, k: Record<string, any>, pay: number,
+  contributions: { code: string; employee: number }[] = []): Promise<{ code: string; name: string; amount: number }[]> {
   const method = pack.incomeTax?.method ?? 'none';
   if (method === 'none') return [];
+  const p = (k.tax_profile ?? {}) as Record<string, any>;
+  const rate = k.withholding_pct === null ? null : Number(k.withholding_pct);
+  const ee = (code: string) => contributions.filter((c) => c.code === code).reduce((x, c) => x + c.employee, 0);
+  if (method === 'us_w4') {
+    const status = k.tax_code ?? pack.incomeTax!.codes!.default;
+    const w4 = { multipleJobs: p.multipleJobs, dependents: p.dependents, otherIncome: p.otherIncome, deductions: p.deductions, extra: p.extra };
+    const steps = [p.multipleJobs ? 'step 2 checked' : '', p.dependents ? `step 3 ${p.dependents}` : '', p.otherIncome || p.deductions ? 'step 4' : '', p.extra ? `extra ${p.extra}` : ''].filter(Boolean);
+    const out = [{ code: 'TAX', name: `Federal income tax (filing status ${status}${steps.length ? ', ' + steps.join(', ') : ''})`, amount: usFederalMonth(pay, status, w4) }];
+    // The employee's own state rate wins (local taxes, states not calculated); otherwise the work state's formula.
+    if (rate !== null && rate > 0) out.push({ code: 'STATE', name: `State income tax at ${rate}%`, amount: roundMoney(pay * rate / 100) });
+    else if (p.state) { const s = usStateMonth(p.state, pay, status, Number(p.stateAllowances ?? 0)); if (s.amount) out.push({ code: 'STATE', ...s }); }
+    return out;
+  }
+  if (method === 'ca_t4127') {
+    if (rate !== null) return [{ code: 'WHT', name: `Federal and provincial income tax at ${rate}%`, amount: roundMoney(pay * rate / 100) }];
+    const c = canadaMonth(pay, p.province, { federalClaim: p.federalClaim, provincialClaim: p.provincialClaim, cpp: ee('CPP'), cpp2: ee('CPP2'), ei: ee('EI') });
+    return [{ code: 'FED', name: 'Federal income tax', amount: c.federal }, { code: 'PROV', name: `${c.name} income tax`, amount: c.provincial }];
+  }
+  if (method === 'de_lohnsteuer') {
+    if (rate !== null) return [{ code: 'WHT', name: `Lohnsteuer at ${rate}%`, amount: roundMoney(pay * rate / 100) }];
+    const social = ee('DE_RV') + ee('DE_AV') + ee('DE_KV') + ee('DE_PV');
+    const d = germanyMonth(pay, { taxClass: Number(p.taxClass), church: p.church, state: p.state, social });
+    return [{ code: 'LST', name: `Lohnsteuer (Steuerklasse ${p.taxClass})`, amount: d.lohnsteuer }, { code: 'SOLI', name: 'Solidaritätszuschlag', amount: d.soli },
+      ...(p.church ? [{ code: 'KIST', name: 'Kirchensteuer', amount: d.church }] : [])];
+  }
+  if (method === 'fr_pas') {
+    const r = rate ?? franceNeutralRate(pay);
+    return [{ code: 'PAS', name: rate !== null ? `Prélèvement à la source at the DGFiP rate ${r}%` : `Prélèvement à la source at the neutral rate ${r}%`, amount: roundMoney(pay * r / 100) }];
+  }
   if (method === 'annualised') {
     const rule = pack.incomeTax!;
     const code = k.tax_code ?? rule.codes!.default;

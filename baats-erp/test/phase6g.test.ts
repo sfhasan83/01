@@ -8,7 +8,8 @@ import * as einv from '../src/fin/einvoice.ts';
 import * as country from '../src/fin/country.ts';
 import { canadaTerminationPay, validBusinessNumber } from '../src/fin/northamerica.ts';
 import { australiaRedundancy, validAbn, validIrd } from '../src/fin/oceania.ts';
-import { annualisedWithholding, australiaAnnual, newZealandAnnual, usFederalAnnual } from '../src/hr/incometax.ts';
+import { annualisedWithholding, australiaAnnual, newZealandAnnual } from '../src/hr/incometax.ts';
+import { usFederalMonth } from '../src/hr/payroll_tax.ts';
 import * as hr from '../src/hr/service.ts';
 import * as org from '../src/org/service.ts';
 import { createTestDb, seedOrg, type Seed, type TestDb } from './helpers.ts';
@@ -91,8 +92,8 @@ describe('the United States', () => {
   });
 
   it('withholds federal tax by filing status and state tax at the employee\'s rate, and stops Social Security at the wage base', async () => {
-    assert.equal(annualisedWithholding(usFederalAnnual, 8000, 'S'), 1218.83);
-    assert.equal(annualisedWithholding(usFederalAnnual, 8000, 'M'), 749.25);
+    assert.equal(usFederalMonth(8000, 'S'), 1024.17);
+    assert.equal(usFederalMonth(8000, 'M'), 596.67);
     const e = await person('US01', us, 'US');
     const k = await tx(admin, (q) => hr.createContract(q, admin, { employeeId: e, companyId: us, startDate: '2026-01-01', basic: 20000, iban: '021000021-123456789' }));
     await assert.rejects(tx(admin, (q) => hr.setContractTax(q, admin, k.id, { taxCode: 'X' })), /filing status is one of S/);
@@ -105,9 +106,9 @@ describe('the United States', () => {
     assert.deepEqual(contributions(runs[10]).SOCIAL_SECURITY, [0, 0]);
     assert.deepEqual([contributions(runs[9]).MEDICARE_ADD[0], contributions(runs[10]).MEDICARE_ADD[0]], [0, 180], 'Additional Medicare from 200,000 of wages');
     const taxes = Object.fromEntries((runs[0].taxes as any[]).map((x) => [x.code, x.amount]));
-    assert.deepEqual(taxes, { TAX: 4317.92, STATE: 1000 });
+    assert.deepEqual(taxes, { TAX: 4008.67, STATE: 1000 });
     assert.match(runs[0].taxes[0].name, /filing status S/);
-    assert.equal(Number(runs[0].net), 13152.08);
+    assert.equal(Number(runs[0].net), 13461.33);
   });
 });
 

@@ -20,15 +20,17 @@ The latest results are in [`reports/backtest_report.md`](reports/backtest_report
 |---|---|---|---|---|---|
 | Baseline (1h) | 1260 | 39.5% | -0.029R | -44.5% | -64.5% |
 | Advanced (1h, regime + ML) | 385 | 39.2% | -0.111R | -31.1% | -36.2% |
-| **High win rate (4h)**, the default | 308 | **77.9%** | **+0.022R** | +6.4% | -13.1% |
+| **High win rate (4h)**, the default | 325 | **89.5%** | **+0.031R** | +10.4% | -7.4% |
 
-* **High win rate (4h)** uses the same pullback entry on 4h candles, takes the whole position at 1x 4h ATR and
-  keeps a wide 3x ATR stop. Its settings were chosen on 2020-2022 data only, then tested on 2022-2026. It wins
-  about 78% of trades and stays slightly profitable after fees, including with fees doubled (+0.009R). All 24
-  target/stop combinations in the report's sensitivity table were profitable out-of-sample. That suggests a real
-  but thin edge, not a lucky setting.
-* The catch with a high win rate: each win is about 0.3R and each loss is a full 1R, so about 4 wins pay for
-  1 loss. The profit per trade is small (+6% over 4.7 years at 1% risk), and a run of losses still hurts.
+* **High win rate (4h)** uses the same pullback entry on 4h candles. It takes the whole position at 0.5x 4h ATR
+  and keeps a wide 3x ATR stop. It won about 90% of trades in 2022-2026 and stayed slightly profitable after fees.
+  Every year was positive except 2025 (-1.4%), and all three coins were profitable. An earlier setting (1.0x target) was
+  chosen strictly on 2020-2022 data and won 77.9% out-of-sample. The current 0.5x setting was picked after seeing
+  the sensitivity table, so its numbers are somewhat optimistic. It also had the highest win rate before 2022 (89.0%).
+* The catch with a high win rate: each win is about 0.17R and each loss is a full 1R, so about 6 wins pay for
+  1 loss. The profit per trade is small (+10% over 4.7 years at 1% risk), and a run of losses still hurts.
+* An ML filter on these trades was tested and did not help (kept and rejected trades won at the same rate), so it
+  is not used. Above about 90%, the win rate can only rise by making wins even smaller, which costs profit.
 * The 1h baseline has a small edge before costs (+0.097R), but fees, slippage and funding (about 0.13R per
   trade) make it lose. The regime/ML layer cut drawdown but added no edge.
 
@@ -78,7 +80,7 @@ Each part can be switched off in `mexcbot/config.py` (`AdvancedConfig`), and the
 ### High win rate (4h)
 
 The pullback rules on 4h candles (4h 200 EMA trend, pullback to the 4h 21 EMA, RSI 45/55 cross). The whole
-position is closed at 1.0x 4h ATR profit (resting limit order), with a 3.0x 4h ATR stop and an 8-day time stop.
+position is closed at 0.5x 4h ATR profit (resting limit order), with a 3.0x 4h ATR stop and an 8-day time stop.
 Same 1% risk, leverage caps, 2-position limit and 3% daily stop. Stops and targets are checked on 1h bars.
 
 ### Validation

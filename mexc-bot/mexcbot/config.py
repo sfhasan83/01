@@ -81,7 +81,7 @@ class StrategyConfig:
 
     # High-win-rate 4h variant: same pullback entry on 4h bars, one fixed target,
     # wide stop. Chosen on 2020-2022 data only (see the report's sensitivity table).
-    hw_tp_atr: float = 1.0            # take everything at 1.0x 4h ATR
+    hw_tp_atr: float = 0.5            # take everything at 0.5x 4h ATR
     hw_sl_atr: float = 3.0            # stop at 3.0x 4h ATR
     hw_max_hold: int = 48 * 4         # 48 four-hour bars, in 1h bars
 

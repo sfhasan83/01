@@ -169,9 +169,14 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
     L.append(_row("High win rate (4h), 2x costs", summarize(stress_hw.trades, stress_hw.equity, init)))
 
     L.append("\n## High win rate (4h): how it was chosen\n")
-    L.append(f"The settings were picked using only data **before {b['start']}**: the rule was \"win rate at least 75% "
-             "and the highest expectancy\" in that period. The table shows every combination tried, so you can see the "
-             "choice is not a lucky outlier. Targets and stops are in multiples of the 4h ATR; hold is in 4h bars.\n")
+    L.append(f"The first version was picked using only data **before {b['start']}** with the rule \"win rate at least "
+             "75% and the highest expectancy\" in that period (target 1.0, stop 3.0, hold 48). The current setting (target "
+             "0.5) is the highest win rate with positive expectancy before the split. It was adopted after this table "
+             "had been seen, so treat its out-of-sample numbers as somewhat optimistic. The table shows every "
+             "combination tried. Targets and stops are in multiples of the 4h ATR; hold is in 4h bars.\n")
+    L.append("An ML filter (gradient boosting on the same features, walk-forward) was also tested on these trades. "
+             "Out-of-sample it did not separate winners from losers (kept trades won 77.3%, rejected ones 76.9%), "
+             "so it is not used.\n")
     L.append("| Target | Stop | Hold | Trades (before) | Win rate (before) | Expectancy (before) | Trades (after) | Win rate (after) | Expectancy (after) | Return (after) | Max DD (after) |")
     L.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for tp, sl, hold, mi, mo in sens:

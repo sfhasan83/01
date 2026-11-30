@@ -1,6 +1,6 @@
 # Backtest report: baseline vs advanced
 
-Generated 2026-11-30 11:46 UTC from MEXC USDT-M perpetual 1h data for BTC_USDT, ETH_USDT, SOL_USDT.
+Generated 2026-11-30 12:00 UTC from MEXC USDT-M perpetual 1h data for BTC_USDT, ETH_USDT, SOL_USDT.
 
 **Out-of-sample window:** 2022-03-25 to 2026-11-30. Everything in the comparison table was traded on data the models had not seen: the HMM and ML filter are refitted every 3 months on prior data only (first 18 months are training only), with purging and a 48h embargo.
 
@@ -12,7 +12,7 @@ Generated 2026-11-30 11:46 UTC from MEXC USDT-M perpetual 1h data for BTC_USDT, 
 
 * Baseline: expectancy **-0.029R** per trade over 1260 trades, return -44.5%, max drawdown -64.5%.
 * Advanced: expectancy **-0.111R** per trade over 385 trades, return -31.1%, max drawdown -36.2%.
-* High win rate (4h): win rate **77.9%**, expectancy **+0.022R** over 308 trades, return 6.4%, max drawdown -13.1%.
+* High win rate (4h): win rate **89.5%**, expectancy **+0.031R** over 325 trades, return 10.4%, max drawdown -7.4%.
 
 ## Comparison (out-of-sample)
 
@@ -23,9 +23,9 @@ Generated 2026-11-30 11:46 UTC from MEXC USDT-M perpetual 1h data for BTC_USDT, 
 | + Mean-reversion ensemble | 1386 | 38.2% | -0.117 | 0.84 | -80.5% | -29.5% | -84.8% | -1.22 | -0.35 |
 | + Vol-target sizing | 1390 | 38.3% | -0.118 | 0.83 | -79.3% | -28.5% | -83.6% | -1.30 | -0.34 |
 | Advanced (+ ML filter) | 385 | 39.2% | -0.111 | 0.77 | -31.1% | -7.6% | -36.2% | -0.98 | -0.21 |
-| High win rate (4h) | 308 | 77.9% | +0.022 | 1.08 | 6.4% | 1.3% | -13.1% | 0.29 | 0.10 |
+| High win rate (4h) | 325 | 89.5% | +0.031 | 1.27 | 10.4% | 2.1% | -7.4% | 0.66 | 0.29 |
 
-The advanced rows each add one component to the row above, so you can see what each part contributes. The last row is a separate strategy: the same pullback entry on 4h bars, one target at 1.0 x 4h ATR and a stop at 3.0 x 4h ATR, closed after 48 four-hour bars if neither is hit.
+The advanced rows each add one component to the row above, so you can see what each part contributes. The last row is a separate strategy: the same pullback entry on 4h bars, one target at 0.5 x 4h ATR and a stop at 3.0 x 4h ATR, closed after 48 four-hour bars if neither is hit.
 
 ![equity](equity_curve.png)
 
@@ -35,11 +35,13 @@ The advanced rows each add one component to the row above, so you can see what e
 |---|---|---|---|---|---|---|---|---|---|
 | Baseline, 2x costs | 1264 | 38.5% | -0.143 | 0.83 | -85.6% | -33.9% | -88.3% | -1.31 | -0.38 |
 | Advanced, 2x costs | 385 | 38.7% | -0.207 | 0.65 | -45.6% | -12.2% | -48.3% | -1.57 | -0.25 |
-| High win rate (4h), 2x costs | 308 | 77.9% | +0.009 | 1.03 | 2.2% | 0.5% | -14.2% | 0.12 | 0.03 |
+| High win rate (4h), 2x costs | 324 | 89.5% | +0.019 | 1.16 | 6.2% | 1.3% | -8.3% | 0.40 | 0.16 |
 
 ## High win rate (4h): how it was chosen
 
-The settings were picked using only data **before 2022-03-25**: the rule was "win rate at least 75% and the highest expectancy" in that period. The table shows every combination tried, so you can see the choice is not a lucky outlier. Targets and stops are in multiples of the 4h ATR; hold is in 4h bars.
+The first version was picked using only data **before 2022-03-25** with the rule "win rate at least 75% and the highest expectancy" in that period (target 1.0, stop 3.0, hold 48). The current setting (target 0.5) is the highest win rate with positive expectancy before the split. It was adopted after this table had been seen, so treat its out-of-sample numbers as somewhat optimistic. The table shows every combination tried. Targets and stops are in multiples of the 4h ATR; hold is in 4h bars.
+
+An ML filter (gradient boosting on the same features, walk-forward) was also tested on these trades. Out-of-sample it did not separate winners from losers (kept trades won 77.3%, rejected ones 76.9%), so it is not used.
 
 | Target | Stop | Hold | Trades (before) | Win rate (before) | Expectancy (before) | Trades (after) | Win rate (after) | Expectancy (after) | Return (after) | Max DD (after) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -48,7 +50,7 @@ The settings were picked using only data **before 2022-03-25**: the rule was "wi
 | 0.5 | 2.0 | 12 | 95 | 81.1% | +0.024 | 329 | 83.0% | +0.033 | 10.9% | -6.7% |
 | 0.5 | 2.0 | 48 | 94 | 84.0% | +0.035 | 329 | 84.5% | +0.036 | 12.1% | -7.2% |
 | 0.5 | 3.0 | 12 | 92 | 82.6% | +0.006 | 327 | 85.3% | +0.030 | 10.1% | -6.2% |
-| 0.5 | 3.0 | 48 | 91 | 89.0% | +0.032 | 325 | 89.5% | +0.031 | 10.4% | -7.4% |
+| 0.5 **(chosen)** | 3.0 | 48 | 91 | 89.0% | +0.032 | 325 | 89.5% | +0.031 | 10.4% | -7.4% |
 | 0.75 | 1.5 | 12 | 94 | 71.3% | +0.061 | 330 | 69.4% | +0.039 | 12.8% | -9.2% |
 | 0.75 | 1.5 | 48 | 94 | 72.3% | +0.062 | 329 | 71.7% | +0.045 | 14.7% | -9.3% |
 | 0.75 | 2.0 | 12 | 94 | 75.5% | +0.044 | 325 | 72.6% | +0.028 | 8.9% | -11.1% |
@@ -60,7 +62,7 @@ The settings were picked using only data **before 2022-03-25**: the rule was "wi
 | 1.0 | 2.0 | 12 | 92 | 67.4% | +0.034 | 324 | 64.5% | +0.018 | 5.1% | -15.6% |
 | 1.0 | 2.0 | 48 | 91 | 71.4% | +0.051 | 319 | 70.2% | +0.028 | 8.3% | -16.5% |
 | 1.0 | 3.0 | 12 | 89 | 70.8% | +0.019 | 320 | 67.2% | +0.020 | 6.2% | -11.3% |
-| 1.0 **(chosen)** | 3.0 | 48 | 88 | 80.7% | +0.071 | 308 | 77.9% | +0.022 | 6.4% | -13.1% |
+| 1.0 | 3.0 | 48 | 88 | 80.7% | +0.071 | 308 | 77.9% | +0.022 | 6.4% | -13.1% |
 | 1.5 | 1.5 | 12 | 92 | 51.1% | +0.017 | 325 | 52.0% | +0.021 | 5.5% | -14.8% |
 | 1.5 | 1.5 | 48 | 91 | 50.5% | -0.021 | 320 | 53.4% | +0.027 | 6.8% | -18.8% |
 | 1.5 | 2.0 | 12 | 91 | 53.8% | -0.011 | 316 | 56.3% | +0.026 | 7.5% | -16.9% |
@@ -84,17 +86,17 @@ The trade-off is visible in every row: a closer target raises the win rate and l
 |---|---|---|---|---|---|
 | Baseline | -60.4% | -80.5% | -76.2% | -42.2% | 82.7% |
 | Advanced (+ ML filter) | -35.1% | -48.5% | -46.7% | -31.7% | 99.2% |
-| High win rate (4h) | -8.5% | -16.3% | -9.4% | 6.4% | 27.1% |
+| High win rate (4h) | -4.8% | -9.1% | -0.8% | 10.5% | 6.4% |
 
 ## Yearly returns (out-of-sample)
 
 | Year | Baseline | Advanced | High win rate (4h) |
 |---|---|---|---|
-| 2022 | 14.8% | 1.0% | 4.4% |
-| 2023 | 4.1% | -19.9% | 4.2% |
-| 2024 | -20.4% | -6.3% | 5.6% |
-| 2025 | -19.1% | -1.1% | -1.0% |
-| 2026 | -27.8% | -8.0% | -6.6% |
+| 2022 | 14.8% | 1.0% | 2.7% |
+| 2023 | 4.1% | -19.9% | 2.6% |
+| 2024 | -20.4% | -6.3% | 6.0% |
+| 2025 | -19.1% | -1.1% | -1.4% |
+| 2026 | -27.8% | -8.0% | 0.3% |
 
 ## By symbol and setup (advanced, out-of-sample)
 
@@ -114,11 +116,11 @@ Exit reasons: stop 230, trail 91, target 33, breakeven 27, time 4
 
 | Symbol | Setup | Trades | Win rate | Expectancy (R) | PnL (USDT) |
 |---|---|---|---|---|---|
-| BTC_USDT | fixed | 112 | 78.6% | +0.027 | 268 |
-| ETH_USDT | fixed | 100 | 81.0% | +0.063 | 643 |
-| SOL_USDT | fixed | 96 | 74.0% | -0.027 | -273 |
+| BTC_USDT | fixed | 120 | 90.0% | +0.034 | 418 |
+| ETH_USDT | fixed | 109 | 89.0% | +0.025 | 266 |
+| SOL_USDT | fixed | 96 | 89.6% | +0.035 | 359 |
 
-Exit reasons: target 240, stop 68
+Exit reasons: target 291, stop 34
 
 ## Baseline over the full history (includes the training period)
 

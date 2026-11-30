@@ -264,10 +264,10 @@ describe('UK and Irish payroll', () => {
     assert.match(paid.note!, /ROS/);
   });
 
-  it('withholds at the employee\'s rate in Germany, and refuses a run until every rate is set', async () => {
+  it('withholds at the employee\'s own rate in Germany when one is set, and refuses a run without a tax class or rate', async () => {
     const e = await person('DE01', de);
     const k = await tx(admin, (q) => hr.createContract(q, admin, { employeeId: e, companyId: de, startDate: '2026-01-01', basic: 5000 }));
-    await assert.rejects(tx(admin, (q) => hr.runPayroll(q, admin, { companyId: de, period: '2026-02' })), /withholding rate of DE01/);
+    await assert.rejects(tx(admin, (q) => hr.runPayroll(q, admin, { companyId: de, period: '2026-02' })), /tax class from ELStAM \(or a withholding rate\) of DE01/);
     await assert.rejects(tx(admin, (q) => hr.setContractTax(q, admin, k.id, { taxCode: '1257L' })), /UK PAYE/);
     await tx(admin, (q) => hr.setContractTax(q, admin, k.id, { withholdingPct: 18.5 }));
     const run = await tx(admin, (q) => hr.runPayroll(q, admin, { companyId: de, period: '2026-02' }));

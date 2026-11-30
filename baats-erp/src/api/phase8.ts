@@ -21,6 +21,14 @@ export interface ConnectorOptions {
   ssoAllowHttp?: boolean;
   fetchImpl?: typeof fetch;
   stripeBase?: string; paytabsBase?: string; ngeniusBase?: string; msLoginBase?: string; graphBase?: string;
+  /** Lets Saudi companies onboard an e-invoicing unit against the built-in ZATCA stand-in (trial console, tests). */
+  zatcaStandin?: boolean;
+  /** The trial console and tests: allow the HMRC, FBR and IRP stand-ins. */
+  filingStandin?: boolean;
+  /** Sent to HMRC as the software version. */
+  version?: string;
+  /** The software's own HMRC application (Developer Hub client ID and secret). */
+  hmrc?: { clientId?: string; clientSecret?: string };
 }
 
 /** Routes reached without a session. */

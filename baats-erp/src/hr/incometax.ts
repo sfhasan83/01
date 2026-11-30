@@ -175,21 +175,6 @@ export function annualSlabWithholding(annualTax: (y: number) => number, pay: num
 }
 
 /**
- * United States federal income tax withholding: IRS Publication 15-T, the annual
- * percentage method for a Form W-4 from 2020 on with step 2 not checked. The
- * month's wages are annualised, the adjusted amount found in the table for the
- * filing status, and the tax divided back over the twelve months. The brackets
- * already allow for the standard deduction.
- */
-export const US_FEDERAL_YEAR = 2025;
-export const US_BRACKETS: Record<'S' | 'M' | 'H', Slab[]> = {
-  S: [[0, 0], [6400, 10], [18325, 12], [54875, 22], [109750, 24], [203700, 32], [256925, 35], [632750, 37]],
-  M: [[0, 0], [17100, 10], [40950, 12], [114050, 22], [223800, 24], [411700, 32], [518150, 35], [768700, 37]],
-  H: [[0, 0], [13900, 10], [30900, 12], [78750, 22], [117250, 24], [211200, 32], [264400, 35], [640250, 37]],
-};
-export const usFederalAnnual = (yearly: number, status: string) => roundMoney(slabTax(Math.max(0, yearly), US_BRACKETS[(status as 'S' | 'M' | 'H')] ?? US_BRACKETS.S));
-
-/**
  * Australia, resident tax rates from 1 July 2024 with the 2% Medicare levy. "T" claims
  * the tax-free threshold (the first AUD 18,200 untaxed); "N" does not,
  * and pays 16% from the first dollar as the ATO's scale 1 does.

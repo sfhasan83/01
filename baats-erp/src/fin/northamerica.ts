@@ -1,7 +1,7 @@
 import { roundMoney } from '../core/money.ts';
 import { UAE_CHART, type AccountTemplate } from './coa.ts';
 import type { ContributionTemplate, CountryPack, EndReason, TaxCodeTemplate } from './country.ts';
-import { usFederalAnnual, US_FEDERAL_YEAR } from '../hr/incometax.ts';
+import { US_YEAR } from '../hr/payroll_tax.ts';
 
 /**
  * The United States and Canada.
@@ -61,11 +61,11 @@ export const UNITED_STATES: CountryPack = {
   einvoice: null, einvoiceGap: 'the United States has no e-invoicing mandate; invoices are printed or sent as PDF',
   wps: false, sepa: false,
   payrollFileGap: 'the NACHA (ACH) payment file, Form 941, W-2 and state filings are not produced yet; prepare them from the payslips',
-  incomeTax: { method: 'annualised', annualTax: usFederalAnnual, yearStartMonth: 1,
+  incomeTax: { method: 'us_w4', yearStartMonth: 1,
     codes: { label: 'filing status', default: 'S', values: { S: 'single or married filing separately', M: 'married filing jointly', H: 'head of household' } },
     extraRate: 'State income tax',
-    rule: `federal income tax by the IRS Publication 15-T annual percentage method (${US_FEDERAL_YEAR} tables, Form W-4 from 2020, step 2 not checked) by filing status; state income tax at each employee's rate`,
-    gap: 'W-4 steps 2 to 4 (multiple jobs, dependants, other income and deductions) and the state withholding formulas are not calculated' },
+    rule: `federal income tax by the IRS Publication 15-T annual percentage method (${US_YEAR} figures) from the employee's Form W-4: filing status, step 2 (multiple jobs), step 3 (dependants), step 4 (other income, deductions, extra withholding); state income tax for the work state (no tax, flat rate, or California and New York brackets), or at the employee's own rate`,
+    gap: 'local income taxes (New York City, Pennsylvania EIT, Ohio and Indiana counties) and the states other than the ones listed are taken at the employee\'s rate' },
   contributions: [
     C('SOCIAL_SECURITY', 'Social Security (OASDI) up to the wage base', 6.2, 6.2, { annualCap: US_SS_WAGE_BASE }),
     C('MEDICARE', 'Medicare', 1.45, 1.45),
@@ -127,8 +127,8 @@ export const CANADA: CountryPack = {
   einvoice: null, einvoiceGap: 'Canada has no e-invoicing mandate; invoices are printed or sent as PDF',
   wps: false, sepa: false,
   payrollFileGap: 'the T4, ROE and PD7A remittance are not produced yet; prepare them from the payslips',
-  incomeTax: { method: 'rate', yearStartMonth: 1, rule: 'federal and provincial income tax at each employee\'s combined rate on the contract (from the CRA payroll deductions calculator)',
-    gap: 'the CRA T4127 formulas (federal and provincial tax, credits for CPP and EI) are not calculated' },
+  incomeTax: { method: 'ca_t4127', yearStartMonth: 1, rule: 'federal and provincial income tax by the CRA T4127 formula (2026): the TD1 claims or basic personal amounts, credits for CPP and EI, the Canada employment amount, enhanced CPP deducted from income, Ontario surtax and health premium',
+    gap: 'only Ontario, British Columbia and Alberta are calculated; employees in other provinces (and Quebec, which has its own TP-1015.F) are taxed at their combined rate on the contract' },
   contributions: [
     C('CPP', 'Canada Pension Plan on earnings above the basic exemption, up to the YMPE', 5.95, 5.95, { monthlyThreshold: 291.67, annualCap: CA_YMPE }),
     C('CPP2', 'Second CPP contribution between the YMPE and the YAMPE', 4, 4, { annualThreshold: CA_YMPE, annualCap: CA_YAMPE }),

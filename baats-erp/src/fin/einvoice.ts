@@ -6,6 +6,7 @@ import { roundMoney } from './ledger.ts';
 import { fixed } from '../core/money.ts';
 import { companyPack } from './country.ts';
 import { verifyZatcaChain, zatcaIssue, zatcaPreview } from './zatca.ts';
+import { activeSigner, type ZatcaOptions } from './zatca_device.ts';
 import { enIssue, enPreview } from './peppol.ts';
 import { isPkProvince, saIssue, saPreview } from './einvoice_sa.ts';
 
@@ -234,13 +235,13 @@ export async function preview(tx: Tx, ctx: Ctx, invoiceId: string) {
 }
 
 /** Issue the e-invoice: validate, write the XML once and keep it. */
-export async function issue(tx: Tx, ctx: Ctx, invoiceId: string) {
+export async function issue(tx: Tx, ctx: Ctx, invoiceId: string, zatca?: ZatcaOptions) {
   const company = await documentCompany(tx, invoiceId);
   const pack = await companyPack(tx, company);
   if (!pack.einvoice) throw new ValidationError(pack.einvoiceGap ?? `${pack.name} has no e-invoicing`);
   if (pack.einvoice === 'zatca') {
     await authorize(tx, ctx, 'fin.einvoice.manage', { unitId: company });
-    return zatcaIssue(tx, ctx, invoiceId);
+    return zatcaIssue(tx, ctx, invoiceId, await activeSigner(tx, zatca, company));
   }
   if (pack.einvoice === 'peppol' || pack.einvoice === 'xrechnung' || pack.einvoice === 'pint_anz') {
     await authorize(tx, ctx, 'fin.einvoice.manage', { unitId: company });
@@ -294,7 +295,8 @@ export async function getEinvoice(tx: Tx, ctx: Ctx, einvoiceId: string) {
 export async function listEinvoices(tx: Tx, ctx: Ctx, companyId: string) {
   await authorize(tx, ctx, 'fin.report.read', { unitId: companyId });
   return many(tx, `SELECT i.id AS invoice_id, i.no, i.kind, i.date, i.gross_total, i.currency, p.name AS party_name,
-                          e.id AS einvoice_id, e.status, e.asp_reference, e.created_at AS issued_at, e.counter, e.invoice_type, e.qr, e.profile
+                          e.id AS einvoice_id, e.status, e.asp_reference, e.created_at AS issued_at, e.counter, e.invoice_type, e.qr, e.profile,
+                          e.stamped, e.submission, e.zatca_status, e.asp_message, e.cleared_xml IS NOT NULL AS cleared, e.authority_qr IS NOT NULL AS registered
                      FROM fin.invoices i JOIN mdm.parties p ON p.id = i.party_id LEFT JOIN fin.einvoices e ON e.invoice_id = i.id
                     WHERE i.company_id = $1 AND i.status = 'posted' AND i.kind IN ('sales_invoice','sales_credit')
                     ORDER BY i.date DESC, i.no DESC`, [companyId]);
@@ -320,7 +322,8 @@ export async function updateCompanyDetails(tx: Tx, ctx: Ctx, companyId: string, 
   if (pack.country === 'SA' && d.postalCode && !/^\d{5}$/.test(d.postalCode)) throw new ValidationError('the postal code has 5 digits');
   const cols: Record<string, string> = { street: 'street', city: 'city', emirate: 'emirate', email: 'email', phone: 'phone', iban: 'iban',
     tradeLicenceNo: 'trade_licence_no', licenceAuthority: 'licence_authority', taxRegistrationNo: 'tax_registration_no',
-    buildingNo: 'building_no', district: 'district', postalCode: 'postal_code', province: 'province' };
+    buildingNo: 'building_no', district: 'district', postalCode: 'postal_code', province: 'province', legalNameAr: 'legal_name_ar' };
+  if (d.legalNameAr && !/[\u0600-\u06FF]/.test(d.legalNameAr)) throw new ValidationError('the Arabic name is written in Arabic letters');
   const sets: string[] = []; const vals: unknown[] = [companyId];
   for (const [k, c] of Object.entries(cols)) if (d[k] !== undefined) { vals.push(k === 'iban' ? d[k]!.replace(/\s/g, '') : d[k]); sets.push(`${c} = $${vals.length}`); }
   if (!sets.length) throw new ValidationError('nothing to change');

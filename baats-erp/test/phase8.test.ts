@@ -206,11 +206,14 @@ describe('invoice PDF', () => {
     assert.equal(text.slice(xref, xref + 4), 'xref');
     for (const m of text.slice(xref).matchAll(/^(\d{10}) 00000 n $/gm)) assert.match(text.slice(Number(m[1]), Number(m[1]) + 12), /^\d+ 0 obj/);
   });
-  it('shows names in other scripts as question marks rather than breaking', async () => {
+  it('prints Arabic names in an embedded Arabic font (phase 6n; before, they showed as question marks)', async () => {
     const c2 = (await tx(admin, (q) => one(q, `SELECT id FROM mdm.parties WHERE code = 'C2'`))).id;
     const inv = await sale(100, c2);
     const { pdf } = await tx(admin, (q) => invoicePdf(q, admin, inv.id));
-    assert.match(pdf.toString('latin1'), /\(\?\?\?\? \?\?\?\?\?\?\)/);
+    const text = pdf.toString('latin1');
+    assert.doesNotMatch(text, /\(\?\?\?\? \?\?\?\?\?\?\)/);
+    assert.match(text, /\/BaseFont \/NotoSansArabic-Bold \/Encoding \/Identity-H/);
+    assert.match(text, /\/F4 11 Tf [\d.]+ [\d.]+ Td <[0-9a-f]+> Tj/);
   });
 });
 

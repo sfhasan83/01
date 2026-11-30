@@ -41,7 +41,7 @@ export interface ContributionTemplate {
 }
 /** How income tax is withheld from pay. */
 export interface IncomeTaxRule {
-  method: 'none' | 'uk_paye' | 'ie_paye' | 'rate' | 'annual_slab' | 'annualised';
+  method: 'none' | 'uk_paye' | 'ie_paye' | 'rate' | 'annual_slab' | 'annualised' | 'us_w4' | 'ca_t4127' | 'de_lohnsteuer' | 'fr_pas';
   rule: string;
   /**
    * annual_slab: the tax on a year's taxable salary, estimated from the year so far.
@@ -82,6 +82,8 @@ export interface CountryPack {
   einvoiceGap?: string;
   /** The UAE wage protection system file is produced when salaries are paid. */
   wps: boolean;
+  /** The wage protection (salary transfer) file of another GCC country, produced when salaries are paid. */
+  gccWps?: 'OM' | 'QA' | 'BH' | 'KW';
   /** A SEPA credit transfer file (pain.001) is produced when salaries are paid. */
   sepa?: boolean;
   /** Income tax withheld from pay; none in the GCC. */
@@ -296,8 +298,7 @@ const OMAN: CountryPack = {
   corporateTaxGap: null,
   einvoice: null,
   einvoiceGap: 'Oman\'s e-invoicing (Fawtara) is not in force yet; invoices are printed or sent as PDF',
-  wps: false,
-  payrollFileGap: 'the Oman WPS salary file is not produced yet; upload salaries through your bank',
+  wps: false, gccWps: 'OM',
   contributions: [
     { code: 'SPF_PENSION', name: 'Pension (old age, disability and death)', appliesTo: 'nationals', employeePct: 7, employerPct: 11.5, base: 'gross', monthlyCap: 3000 },
     { code: 'SPF_JOB_SECURITY', name: 'Job security', appliesTo: 'nationals', employeePct: 1, employerPct: 1, base: 'gross', monthlyCap: 3000 },
@@ -327,8 +328,8 @@ const BAHRAIN: CountryPack = {
   corporateTaxGap: 'Bahrain has no general corporate income tax; the domestic minimum top-up tax for large multinational groups is not covered',
   einvoice: null,
   einvoiceGap: 'Bahrain has no e-invoicing mandate; invoices are printed or sent as PDF',
-  wps: false,
-  payrollFileGap: 'the Bahrain WPS salary file is not produced yet; upload salaries through your bank',
+  wps: false, gccWps: 'BH',
+  payrollFileGap: 'Bahrain banks each take their own WPS upload layout; the salary transfer file has the fields they ask for, so check it against your bank\'s template the first time',
   contributions: [
     { code: 'SIO_PENSION', name: 'Pension (old age, disability and death)', appliesTo: 'nationals', employeePct: 7, employerPct: 12, base: 'gross', monthlyCap: 4000 },
     { code: 'SIO_UNEMPLOYMENT', name: 'Unemployment insurance', appliesTo: 'all', employeePct: 1, employerPct: 1, base: 'gross', monthlyCap: 4000 },
@@ -356,8 +357,7 @@ const QATAR: CountryPack = {
   corporateTaxGap: 'Qatar income tax (10% of the foreign-owned share of profits) is not covered yet; post the provision as a manual journal to 5950 and 2400',
   einvoice: null,
   einvoiceGap: 'Qatar has no e-invoicing mandate; invoices are printed or sent as PDF',
-  wps: false,
-  payrollFileGap: 'the Qatar WPS salary file is not produced yet; upload salaries through your bank',
+  wps: false, gccWps: 'QA',
   contributions: [
     { code: 'GRSIA_PENSION', name: 'Pension (GRSIA)', appliesTo: 'nationals', employeePct: 7, employerPct: 14, base: 'basic_housing', monthlyCap: 100000 },
   ],
@@ -382,14 +382,17 @@ const KUWAIT: CountryPack = {
   corporateTaxGap: 'Kuwait income tax, zakat and the national labour support tax are not covered yet; post the provision as a manual journal to 5950 and 2400',
   einvoice: null,
   einvoiceGap: 'Kuwait has no e-invoicing mandate; invoices are printed or sent as PDF',
-  wps: false,
-  payrollFileGap: 'the Kuwait WPS salary file is not produced yet; upload salaries through your bank',
+  wps: false, gccWps: 'KW',
+  payrollFileGap: 'Kuwait banks each take their own salary transfer layout; the file has the fields they ask for, so check it against your bank\'s template the first time',
   contributions: [
     { code: 'PIFSS', name: 'Social security (PIFSS)', appliesTo: 'nationals', employeePct: 10.5, employerPct: 11.5, base: 'gross', monthlyCap: 2750 },
   ],
   endOfServiceRule: 'non-Kuwaitis: fifteen days of basic plus housing a year for the first five years and a month after, at most 18 months; reduced on resignation (none under 3 years, half to 5, two thirds to 10); Kuwaitis are covered by PIFSS',
   endOfService: kuwaitEndOfService,
 };
+
+export const GCC_WPS_NAMES = { OM: 'Oman WPS salary file (Central Bank of Oman)', QA: 'Qatar WPS salary information file (SIF)',
+  BH: 'Bahrain WPS salary transfer file', KW: 'Kuwait salary transfer file' } as const;
 
 export const PACKS: Record<string, CountryPack> = { AE: UAE, SA: SAUDI, OM: OMAN, BH: BAHRAIN, QA: QATAR, KW: KUWAIT, ...EUROPE_PACKS, ...SOUTH_ASIA_PACKS, ...NORTH_AMERICA_PACKS, ...OCEANIA_PACKS };
 
@@ -419,6 +422,6 @@ export const packSummary = () => Object.values(PACKS).map((p) => ({
   taxCodes: p.taxCodes.map((t) => ({ code: t.code, name: t.name, rate: t.rate })),
   contributions: p.contributions.map((c) => ({ code: c.code, name: c.name, appliesTo: c.appliesTo, employeePct: c.employeePct, employerPct: c.employerPct, monthlyCap: c.monthlyCap,
     afterYears: c.afterYears ?? null, employerPctAfter: c.employerPctAfter ?? null, monthlyThreshold: c.monthlyThreshold ?? null, preTax: c.preTax ?? false, eligibleUpTo: c.eligibleUpTo ?? null, annualCap: c.annualCap ?? null, annualThreshold: c.annualThreshold ?? null })),
-  endOfService: p.endOfServiceRule, payrollFile: p.wps ? 'WPS salary information file (SIF)' : p.sepa ? 'SEPA credit transfer (pain.001)' : null, payrollFileGap: p.payrollFileGap ?? null,
+  endOfService: p.endOfServiceRule, payrollFile: p.wps ? 'WPS salary information file (SIF)' : p.gccWps ? GCC_WPS_NAMES[p.gccWps] : p.sepa ? 'SEPA credit transfer (pain.001)' : null, payrollFileGap: p.payrollFileGap ?? null,
   corporateTax: p.corporateTaxGap ? 'not covered yet' : p.corporateTaxRule ?? `${p.defaults.corporateTaxRate}% above ${p.defaults.corporateTaxThreshold.toLocaleString('en')}`,
 }));

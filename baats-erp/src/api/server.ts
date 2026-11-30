@@ -27,6 +27,8 @@ import { registerPhase12 } from './phase12.ts';
 import { registerPhase13 } from './phase13.ts';
 import { registerPhase14 } from './phase14.ts';
 import { registerPhase15 } from './phase15.ts';
+import { registerPhase16 } from './phase16.ts';
+import { registerPhase17 } from './phase17.ts';
 import { WriteGate } from '../platform/billing.ts';
 import { Metrics } from '../platform/metrics.ts';
 import { parseSecretKey } from '../ai/secrets.ts';
@@ -273,12 +275,13 @@ export function buildServer(opts: ServerOptions): FastifyInstance {
   }));
   app.get('/v1/audit/verify', async (req) => run(req, (tx, ctx) => audit.verifyChain(tx, ctx)));
 
-  registerFinance(app, run);
+  const secretKey = parseSecretKey(opts.ai?.secretKey);
+  const zatca = { secretKey, fetchImpl: opts.connectors?.fetchImpl, allowStandin: opts.connectors?.zatcaStandin ?? false };
+  registerFinance(app, run, zatca);
   registerOperations(app, run);
   registerPhase3(app, run);
   registerPhase4(app, run);
   registerPhase5(app, run);
-  const secretKey = parseSecretKey(opts.ai?.secretKey);
   const allowPrivateUrls = opts.ai?.allowPrivateUrls ?? false;
   registerAssistant(app, run, db, { secretKey, allowPrivateUrls, providerFactory: opts.ai?.providerFactory });
   registerPhase6(app, run, { secretKey, allowPrivateUrls });
@@ -290,6 +293,9 @@ export function buildServer(opts: ServerOptions): FastifyInstance {
   registerPhase13(app, run);
   registerPhase14(app, run);
   registerPhase15(app, run);
+  registerPhase16(app, run, zatca);
+  registerPhase17(app, run, { secretKey, fetchImpl: opts.connectors?.fetchImpl, allowStandin: opts.connectors?.filingStandin ?? false,
+    vendorVersion: opts.connectors?.version, hmrc: opts.connectors?.hmrc });
   registerPhase9(app, run, db, { platformAdminKey: opts.platformAdminKey, metricsToken: opts.metricsToken, metrics, gate });
 
   return app;

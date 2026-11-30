@@ -21,6 +21,8 @@ import { gstHead, gstinState, IN_STATES, PK_AUTHORITY } from './southasia.ts';
 export const SA_PROFILES = { in_irp: 'in-irp-1.1', pk_fbr: 'pk-fbr-di-1.12' } as const;
 const PK_PROVINCES = ['Punjab', 'Sindh', 'Khyber Pakhtunkhwa', 'Balochistan', 'Islamabad Capital Territory', 'Gilgit-Baltistan', 'Azad Jammu and Kashmir'];
 export const isPkProvince = (s: string) => PK_PROVINCES.includes(s);
+/** An NTN as the FBR takes it: 7 digits without the check digit (1234567-8 is 1234567), or a 13-digit CNIC. */
+export const pkTaxId = (s: unknown) => { const d = String(s ?? '').replace(/\D/g, ''); return d.length === 8 ? d.slice(0, 7) : d; };
 const d10 = (v: Date | string) => (typeof v === 'string' ? v.slice(0, 10) : v.toISOString().slice(0, 10));
 const ddmmyyyy = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
 /** UQC (GST unit quantity codes) for the units BAATS uses most. */
@@ -121,8 +123,8 @@ export function fbrJson({ inv, c, p, a, lines, orig }: Loaded): { json: Record<s
   const json = {
     invoiceType: inv.kind === 'sales_credit' ? 'Debit Note' : 'Sale Invoice',
     invoiceDate: d10(inv.date),
-    sellerNTNCNIC: String(c.tax_registration_no ?? '').replace(/-/g, ''), sellerBusinessName: c.legal_name, sellerProvince: c.province, sellerAddress: [c.street, c.city].filter(Boolean).join(', '),
-    buyerNTNCNIC: registered ? String(p.tax_registration_no).replace(/-/g, '') : '', buyerBusinessName: p.name, buyerProvince: buyerProvince ?? '',
+    sellerNTNCNIC: pkTaxId(c.tax_registration_no), sellerBusinessName: c.legal_name, sellerProvince: c.province, sellerAddress: [c.street, c.city].filter(Boolean).join(', '),
+    buyerNTNCNIC: registered ? pkTaxId(p.tax_registration_no) : '', buyerBusinessName: p.name, buyerProvince: buyerProvince ?? '',
     buyerAddress: [a.street, a.city].filter(Boolean).join(', '), buyerRegistrationType: registered ? 'Registered' : 'Unregistered',
     invoiceRefNo: orig?.no ?? '',
     items,

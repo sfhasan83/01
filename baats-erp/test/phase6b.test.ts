@@ -10,6 +10,7 @@ import * as reports from '../src/fin/reports.ts';
 import * as einv from '../src/fin/einvoice.ts';
 import * as country from '../src/fin/country.ts';
 import * as hr from '../src/hr/service.ts';
+import * as wps from '../src/hr/wps_gcc.ts';
 import * as org from '../src/org/service.ts';
 import { buildServer } from '../src/api/server.ts';
 import { createTestDb, PASSWORD, seedOrg, type Seed, type TestDb } from './helpers.ts';
@@ -240,9 +241,14 @@ describe('GCC payroll', () => {
     run = await tx(admin, (q) => hr.postPayroll(q, admin, run.id));
     assert.equal(await balance(bh, ['2220']), -1614.4);
     assert.equal(await balance(bh, ['5930']), 1125.4);
+    // Phase 6n: the salary transfer file needs each employee's CPR (or passport), bank and IBAN.
+    await assert.rejects(tx(admin, (q) => hr.payPayroll(q, admin, run.id, { date: '2026-04-01' })), /missing for B001/);
+    const ks: any = await tx(admin, (q) => q.query('SELECT k.id, e.employee_no FROM hr.contracts k JOIN org.employees e ON e.id = k.employee_id WHERE k.company_id = $1 ORDER BY 2', [bh]));
+    for (const [i, k] of ks.rows.entries()) await tx(admin, (q) => wps.setWpsDetails(q, admin, k.id, { idType: 'cpr', idNumber: `85010100${i}`, bankCode: 'NBOBBHBM', iban: `BH67BMAG0000129912345${i}` }));
     const paid = await tx(admin, (q) => hr.payPayroll(q, admin, run.id, { date: '2026-04-01' }));
-    assert.equal(paid.fileName, null);
-    assert.match(paid.note ?? '', /Bahrain WPS salary file is not produced/);
+    assert.match(paid.fileName ?? '', /^SALARY_BH_202603_/);
+    assert.equal(paid.records, 4);
+    assert.match(paid.note ?? '', /bank's template/);
   });
 
   it('checks stepped rates when HR changes them', async () => {

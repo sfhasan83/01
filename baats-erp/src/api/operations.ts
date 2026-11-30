@@ -104,7 +104,7 @@ export function registerOperations(app: FastifyInstance, run: Run): void {
   // HR and payroll
   const TAX_FIELDS = { taxCode: { type: ['string', 'null'], maxLength: 20 }, taxCredits: { type: ['number', 'null'], minimum: 0 },
     rateCutOff: { type: ['number', 'null'], minimum: 0 }, withholdingPct: { type: ['number', 'null'], minimum: 0, maximum: 100 },
-    previousPay: { type: 'number', minimum: 0 }, previousTax: { type: 'number' }, previousUsc: { type: 'number', minimum: 0 } };
+    previousPay: { type: 'number', minimum: 0 }, previousTax: { type: 'number' }, previousUsc: { type: 'number', minimum: 0 }, profile: { type: 'object' } };
   app.post('/v1/hr/contracts', {
     schema: body(['employeeId', 'companyId', 'startDate', 'basic'], { employeeId: uuid, companyId: uuid, startDate: date, endDate: date,
       contractType: { enum: ['limited', 'unlimited'] }, basic: pos, housing: nonneg, transport: nonneg, otherAllowances: nonneg, currency: str,
@@ -131,7 +131,7 @@ export function registerOperations(app: FastifyInstance, run: Run): void {
   app.get<{ Params: P }>('/v1/hr/payroll/:id', async (req) => run(req, (tx, ctx) => hr.getPayroll(tx, ctx, req.params.id)));
   app.post<{ Params: P }>('/v1/hr/payroll/:id/post',
     async (req) => run(req, (tx, ctx) => hr.postPayroll(tx, ctx, req.params.id, (req.body as B | undefined)?.date)));
-  app.post<{ Params: P }>('/v1/hr/payroll/:id/pay', { schema: body(['date'], { date, bankAccount: str, employerId: str, employerBankCode: str }) },
+  app.post<{ Params: P }>('/v1/hr/payroll/:id/pay', { schema: body(['date'], { date, bankAccount: str, employerId: str, employerBankCode: str, payerAccount: str }) },
     async (req) => run(req, (tx, ctx) => hr.payPayroll(tx, ctx, req.params.id, req.body as B)));
   app.get<{ Params: P }>('/v1/hr/companies/:company/contribution-rules', async (req) => run(req, (tx, ctx) => hr.listContributionRules(tx, ctx, req.params.company)));
   app.put<{ Params: P }>('/v1/hr/companies/:company/contribution-rules', {

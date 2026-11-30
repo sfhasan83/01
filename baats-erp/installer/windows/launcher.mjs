@@ -142,8 +142,10 @@ async function main() {
     if (!(await freePort(cfg.pgPort))) throw new Error(`port ${cfg.pgPort} is used by another program`);
     say('Starting the database...');
     const r = pgCtl(['start', '-D', PGDATA, '-w', '-t', '60', '-l', join(LOG_DIR, 'postgres.log'),
-      '-o', `-p ${cfg.pgPort} -c listen_addresses=127.0.0.1${IS_WIN ? '' : " -c unix_socket_directories=''"}`], { stdio: ['ignore', 'pipe', 'pipe'] });
-    if (r.status !== 0) throw new Error(`the database did not start. See ${join(LOG_DIR, 'postgres.log')}. ${r.stderr ?? ''}`);
+      '-o', `-p ${cfg.pgPort} -c listen_addresses=127.0.0.1${IS_WIN ? '' : " -c unix_socket_directories=''"}`], { stdio: 'ignore' });
+    // stdio must be 'ignore': on Windows the postgres server inherits any pipe handles
+    // and keeps them open, so spawnSync would never return. Output goes to postgres.log.
+    if (r.status !== 0) throw new Error(`the database did not start. See ${join(LOG_DIR, 'postgres.log')}.`);
   }
 
   // 3. Create the database and apply migrations
@@ -189,16 +191,20 @@ async function main() {
 
   const { Db } = await import(pathToFileURL(join(APP_DIR, 'src', 'core', 'db.ts')).href);
   const { buildServer } = await import(pathToFileURL(join(APP_DIR, 'src', 'api', 'server.ts')).href);
+  const version = (() => { try { return readFileSync(join(ROOT, 'VERSION.txt'), 'utf8').trim(); } catch { return 'dev'; } })();
   const db = new Db({ connectionString: `postgres://baats_app:${encodeURIComponent(cfg.appDbPassword)}@127.0.0.1:${cfg.pgPort}/baats` });
   const app = buildServer({ db, platformAdminKey: cfg.platformAdminKey, logger: false, ai: { secretKey: cfg.secretKey, allowPrivateUrls: true },
     limits: { apiPerMinute: Number(cfg.apiRequestsPerMinute) || undefined, loginsPer5Min: Number(cfg.loginsPer5Minutes) || undefined },
     // publicUrl: the address people reach this PC at, when it is published (sign-in return and card payment pages).
     // The organizations made on this PC are on the on-premises licence: no user, company or time limits.
     defaultPlan: 'ONPREM',
-    connectors: { publicUrl: typeof cfg.publicUrl === 'string' && cfg.publicUrl ? cfg.publicUrl : undefined, ssoAllowHttp: cfg.ssoAllowHttp === true } });
+    // zatcaStandin and filingStandin: the built-in stand-ins for ZATCA, HMRC, the IRP and the FBR (switch off with false in config.json).
+    // hmrcClientId and hmrcClientSecret: the HMRC Developer Hub application used when a UK company does not give its own.
+    connectors: { publicUrl: typeof cfg.publicUrl === 'string' && cfg.publicUrl ? cfg.publicUrl : undefined, ssoAllowHttp: cfg.ssoAllowHttp === true, zatcaStandin: cfg.zatcaStandin !== false,
+      filingStandin: cfg.filingStandin !== false, version,
+      hmrc: typeof cfg.hmrcClientId === 'string' && cfg.hmrcClientId ? { clientId: cfg.hmrcClientId, clientSecret: String(cfg.hmrcClientSecret ?? '') } : undefined } });
 
   const consoleHtml = readFileSync(join(HERE, 'console.html'), 'utf8');
-  const version = (() => { try { return readFileSync(join(ROOT, 'VERSION.txt'), 'utf8').trim(); } catch { return 'dev'; } })();
   let shuttingDown = false;
   const shutdown = async (why) => {
     if (shuttingDown) return; shuttingDown = true;
@@ -329,7 +335,9 @@ async function main() {
   };
   const autoBackup = async () => {
     const today = stamp().slice(0, 8);
-    if (listBackups().some((b) => b.kind === 'auto' && b.name.slice(6, 14) === today)) return;
+    // A timer must never take the server down: a backup folder it cannot read is reported, not thrown.
+    let done; try { done = listBackups().some((b) => b.kind === 'auto' && b.name.slice(6, 14) === today); } catch (err) { say(`Automatic backup skipped: ${err.message}`); return; }
+    if (done) return;
     try { await makeBackup('auto'); } catch (err) { say(`Automatic backup failed: ${err.message}`); return; }
     // Once a week, prove the newest backup can be restored.
     const last = drills()[0];

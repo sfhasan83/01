@@ -1,3 +1,4 @@
+import type { ZatcaOptions } from '../fin/zatca_device.ts';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Ctx, Tx } from '../core/db.ts';
 import * as ledger from '../fin/ledger.ts';
@@ -32,7 +33,7 @@ const invoiceLine = {
 };
 
 /** Finance API (v1). Every company-scoped route takes the company's org unit id. */
-export function registerFinance(app: FastifyInstance, run: Run): void {
+export function registerFinance(app: FastifyInstance, run: Run, zatca?: ZatcaOptions): void {
   const q = (req: FastifyRequest) => req.query as Record<string, string>;
   const today = () => new Date().toISOString().slice(0, 10);
 
@@ -119,14 +120,14 @@ export function registerFinance(app: FastifyInstance, run: Run): void {
   // Company details used by e-invoices
   app.patch<{ Params: P }>('/v1/fin/companies/:company', {
     schema: body([], { street: str, city: str, emirate: { enum: ['AUH', 'DXB', 'SHJ', 'UAQ', 'FUJ', 'AJM', 'RAK'] }, email: str, phone: str, iban: str,
-      tradeLicenceNo: str, licenceAuthority: str, taxRegistrationNo: str, buildingNo: str, district: str, postalCode: str, province: str }),
+      tradeLicenceNo: str, licenceAuthority: str, taxRegistrationNo: str, buildingNo: str, district: str, postalCode: str, province: str, legalNameAr: str }),
   }, async (req) => run(req, (tx, ctx) => einv.updateCompanyDetails(tx, ctx, req.params.company, req.body as B)));
 
   // E-invoicing (PINT AE in the UAE, ZATCA in Saudi Arabia)
   app.get<{ Params: P }>('/v1/fin/companies/:company/einvoices/chain', async (req) => run(req, (tx, ctx) => einv.checkChain(tx, ctx, req.params.company)));
   app.get<{ Params: P }>('/v1/fin/companies/:company/einvoices', async (req) => run(req, (tx, ctx) => einv.listEinvoices(tx, ctx, req.params.company)));
   app.get<{ Params: P }>('/v1/fin/invoices/:id/einvoice-check', async (req) => run(req, (tx, ctx) => einv.preview(tx, ctx, req.params.id)));
-  app.post<{ Params: P }>('/v1/fin/invoices/:id/einvoice', async (req, reply) => { reply.status(201); return run(req, (tx, ctx) => einv.issue(tx, ctx, req.params.id)); });
+  app.post<{ Params: P }>('/v1/fin/invoices/:id/einvoice', async (req, reply) => { reply.status(201); return run(req, (tx, ctx) => einv.issue(tx, ctx, req.params.id, zatca)); });
   app.get<{ Params: P }>('/v1/fin/einvoices/:id/xml', async (req, reply) => {
     const e = await run(req, (tx, ctx) => einv.getEinvoice(tx, ctx, req.params.id));
     reply.header('content-type', /^in-irp|^pk-fbr/.test(e.profile) ? 'application/json; charset=utf-8' : 'application/xml; charset=utf-8');

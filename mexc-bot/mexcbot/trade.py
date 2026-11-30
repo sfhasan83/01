@@ -32,7 +32,7 @@ class Fill:
 class Trade:
     symbol: str
     side: int                 # +1 long, -1 short
-    kind: str                 # "trend" | "mr"
+    kind: str                 # "trend" | "mr" | "fixed" (one target, no trail)
     signal_time: pd.Timestamp
     entry_time: pd.Timestamp
     entry_price: float

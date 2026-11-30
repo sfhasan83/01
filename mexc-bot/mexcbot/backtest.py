@@ -51,6 +51,10 @@ class Result:
     settings: Settings
 
 
+def max_hold_for(kind: str, st) -> int:
+    return {"trend": st.max_hold_bars, "mr": st.mr_max_hold, "fixed": st.hw_max_hold}[kind]
+
+
 class Engine:
     """Portfolio state machine. ``step`` processes one 1h bar for every symbol.
 
@@ -106,7 +110,7 @@ class Engine:
         tr = Trade(symbol=s, side=side, kind=p["kind"], signal_time=p["time"], entry_time=t,
                    entry_price=entry, stop=entry - side * stop_dist, qty=qty, target=target,
                    risk_amount=qty * stop_dist, partial_fraction=st.partial_fraction,
-                   max_hold=st.max_hold_bars if p["kind"] == "trend" else st.mr_max_hold,
+                   max_hold=max_hold_for(p["kind"], st),
                    taker_fee=costs.taker_fee, maker_fee=costs.maker_fee, slippage=slip,
                    meta={"mult": p["mult"], "prob": p.get("prob", np.nan)})
         self.open[s] = tr
@@ -200,6 +204,8 @@ def run_portfolio(frames: dict[str, pd.DataFrame], settings: Settings,
                       ("atr", "atr"), ("side", "entry_side"), ("kind", "entry_kind"), ("mult", "risk_mult"),
                       ("tdist", "target_dist"), ("fund", "fund_rate"),
                       ("fund_assumed", "fund_assumed")]}}
+        arr[s]["sd"] = (f["stop_dist"].to_numpy() if "stop_dist" in f
+                        else st.stop_atr * f["atr"].to_numpy())
 
     eng = Engine(settings)
     for t in timeline:
@@ -214,7 +220,7 @@ def run_portfolio(frames: dict[str, pd.DataFrame], settings: Settings,
                        "fund_assumed": bool(a["fund_assumed"][i])}
             if a["side"][i] != 0 and np.isfinite(a["atr"][i]):
                 sigs.append({"symbol": s, "time": t, "side": int(a["side"][i]), "kind": a["kind"][i],
-                             "stop_dist": st.stop_atr * a["atr"][i], "mult": float(a["mult"][i]),
+                             "stop_dist": float(a["sd"][i]), "mult": float(a["mult"][i]),
                              "tdist": float(a["tdist"][i])})
         eng.step(t, bars, sigs)
     for s in list(eng.open):  # mark open trades at the last close

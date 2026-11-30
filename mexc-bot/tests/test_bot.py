@@ -134,3 +134,16 @@ def test_signature_format():
     ex = MexcFutures("key", "secret")
     import hashlib, hmac
     assert ex._sign("123", "a=1") == hmac.new(b"secret", b"key123a=1", hashlib.sha256).hexdigest()
+
+
+def test_highwin_signals_causal(bars):
+    from mexcbot.signals import highwin_signals
+    cfg = Settings().strategy
+    sig, atr4 = highwin_signals(bars, cfg)
+    for cut in (24 * 160 + 4, 24 * 199 + 8):
+        s2, a2 = highwin_signals(bars.iloc[:cut], cfg)
+        common = s2.index.intersection(sig.index)
+        assert (s2[common] == sig[common]).all()
+        assert np.allclose(a2[common].dropna(), atr4[common].dropna())
+    # each signal sits on a 1h bar whose close is a 4h boundary
+    assert all(((t + pd.Timedelta("1h")).hour % 4 == 0) for t in sig.index)

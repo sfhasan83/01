@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from .backtest import Engine
+from .backtest import Engine, max_hold_for
 from .config import MODEL_DIR, STATE_DIR, SYMBOLS, Settings, live_trading_enabled
 from .data import download, load_bars, load_funding
 from .exchange import CLOSE_LONG, CLOSE_SHORT, OPEN_LONG, OPEN_SHORT, MexcFutures
@@ -27,8 +27,8 @@ def _load_market(settings: Settings, refresh: bool = True):
     return bars, funding
 
 
-def _bundle(settings, bars, funding, advanced):
-    if not advanced:
+def _bundle(settings, bars, funding, variant):
+    if variant != "advanced":
         return None
     path = MODEL_DIR / "advanced.pkl"
     if path.exists():
@@ -45,9 +45,9 @@ def _sleep_to_next_hour(offset_s: int = 60):
 
 
 # ------------------------------------------------------------------- paper
-def run_paper(settings: Settings, advanced: bool, once: bool = False, refresh: bool = True):
+def run_paper(settings: Settings, variant: str, once: bool = False, refresh: bool = True):
     STATE_DIR.mkdir(parents=True, exist_ok=True)
-    tag = "advanced" if advanced else "baseline"
+    tag = variant
     path = STATE_DIR / f"paper_{tag}.pkl"
     eng: Engine
     if path.exists():
@@ -59,7 +59,7 @@ def run_paper(settings: Settings, advanced: bool, once: bool = False, refresh: b
         log.info("paper[%s] new account with %.2f USDT", tag, settings.initial_equity)
     while True:
         bars, funding = _load_market(settings, refresh)
-        bundle = _bundle(settings, bars, funding, advanced)
+        bundle = _bundle(settings, bars, funding, variant)
         frames = prepare(bars, funding, settings)
         times = sorted(set().union(*[f.index for f in frames.values()]))
         new = [t for t in times if eng.last_t is None or t > eng.last_t]
@@ -73,7 +73,7 @@ def run_paper(settings: Settings, advanced: bool, once: bool = False, refresh: b
                     rows[s] = {"o": r["open"], "h": r["high"], "l": r["low"], "c": r["close"],
                                "ema21": r["ema21"], "fund": r["fund_rate"],
                                "fund_assumed": bool(r["fund_assumed"])}
-            sigs = latest_decisions(bars, funding, settings, bundle, advanced) if k == len(new) - 1 else []
+            sigs = latest_decisions(bars, funding, settings, bundle, variant) if k == len(new) - 1 else []
             for ev in eng.step(t, rows, sigs):
                 log.info("paper[%s] %s %s", tag, (t + pd.Timedelta("1h")).strftime("%Y-%m-%d %H:%M"), ev)
             for sg in sigs:
@@ -99,12 +99,12 @@ class LiveTrader:
     this process never leaves a position without a stop.
     """
 
-    def __init__(self, settings: Settings, advanced: bool, dry_run: bool):
+    def __init__(self, settings: Settings, variant: str, dry_run: bool):
         self.settings = settings
-        self.advanced = advanced
+        self.variant = variant
         self.ex = MexcFutures(dry_run=dry_run)
         self.dry_run = dry_run
-        self.path = STATE_DIR / f"live_{'advanced' if advanced else 'baseline'}.json"
+        self.path = STATE_DIR / f"live_{variant}.json"
         self.state = {"positions": {}, "day": None, "day_start_equity": None, "halted_day": None}
         if self.path.exists():
             self.state = json.loads(self.path.read_text())
@@ -161,7 +161,7 @@ class LiveTrader:
                 log.info("LIVE %s partial filled, stop -> breakeven %.6g", s, pos["entry"])
             trail_exit = pos["kind"] == "trend" and pos["partial_done"] and (
                 close < ema21 if pos["side"] > 0 else close > ema21)
-            time_exit = pos["bars_held"] >= (st.max_hold_bars if pos["kind"] == "trend" else st.mr_max_hold)
+            time_exit = pos["bars_held"] >= max_hold_for(pos["kind"], st)
             if trail_exit or time_exit:
                 self._close_all(s, pos, vol, "trail" if trail_exit else "time")
                 continue
@@ -177,7 +177,7 @@ class LiveTrader:
         if self.state["halted_day"] == today:
             self.save()
             return
-        decisions = latest_decisions(bars, funding, self.settings, bundle, self.advanced)
+        decisions = latest_decisions(bars, funding, self.settings, bundle, self.variant)
         for d in decisions:
             s = d["symbol"]
             if s in self.state["positions"] or s in live_pos or len(self.state["positions"]) >= risk.max_positions:
@@ -214,16 +214,16 @@ class LiveTrader:
         self.save()
 
 
-def run_live(settings: Settings, advanced: bool, confirm: bool, once: bool = False):
+def run_live(settings: Settings, variant: str, confirm: bool, once: bool = False):
     real = live_trading_enabled() and confirm
     if not real:
         log.warning("Live trading is OFF (needs MEXC_LIVE_TRADING=true in .env AND --i-understand-the-risks). "
                     "Running in DRY-RUN: orders are only logged.")
-    trader = LiveTrader(settings, advanced, dry_run=not real)
+    trader = LiveTrader(settings, variant, dry_run=not real)
     while True:
         try:
             bars, funding = _load_market(settings)
-            bundle = _bundle(settings, bars, funding, advanced)
+            bundle = _bundle(settings, bars, funding, variant)
             trader.cycle(bars, funding, bundle)
         except Exception:
             log.exception("live cycle failed; will retry next hour (exchange-side stops stay in place)")

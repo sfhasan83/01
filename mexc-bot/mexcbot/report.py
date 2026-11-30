@@ -9,7 +9,9 @@ import pandas as pd
 from .backtest import run_portfolio
 from .config import REPORT_DIR, Settings
 from .metrics import monte_carlo_drawdown, summarize, yearly_returns
-from .strategy import baseline_frames, candidate_table, prepare, walk_forward, with_flags
+from .strategy import baseline_frames, candidate_table, highwin_frames, prepare, walk_forward, with_flags
+
+HW = "High win rate (4h)"
 
 VARIANTS = [
     ("Baseline", None),
@@ -54,6 +56,23 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
     runs["Baseline"] = run_portfolio(base, settings, start=oos_start)
     for name, (fr, s) in results.items():
         runs[name] = run_portfolio(fr, s, start=oos_start)
+    hw = highwin_frames(frames, bars, settings)
+    runs[HW] = run_portfolio(hw, settings, start=oos_start)
+    hw_is = run_portfolio(hw, settings, end=oos_start)
+
+    # sensitivity of the high-win-rate variant: every target/stop/hold combination,
+    # before (selection period) and after (out-of-sample) the split
+    log("[report] high-win-rate sensitivity grid ...")
+    sens = []
+    for tp in (0.5, 0.75, 1.0, 1.5):
+        for sl in (1.5, 2.0, 3.0):
+            for hold in (12, 48):
+                sv = replace(settings, strategy=replace(settings.strategy, hw_tp_atr=tp, hw_sl_atr=sl,
+                                                        hw_max_hold=hold * 4))
+                fv = highwin_frames(frames, bars, sv)
+                ri, ro = run_portfolio(fv, sv, end=oos_start), run_portfolio(fv, sv, start=oos_start)
+                mi, mo = summarize(ri.trades, ri.equity, sv.initial_equity), summarize(ro.trades, ro.equity, sv.initial_equity)
+                sens.append((tp, sl, hold, mi, mo))
 
     # stress test: double fees and slippage
     stress = replace(settings, costs=replace(settings.costs, taker_fee=settings.costs.taker_fee * 2,
@@ -66,6 +85,7 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
         stress_base = run_portfolio(base, stress, start=oos_start)
         fr_adv, s_adv = results["Advanced (+ ML filter)"]
         stress_adv = run_portfolio(fr_adv, replace(s_adv, costs=stress.costs), start=oos_start)
+        stress_hw = run_portfolio(hw, stress, start=oos_start)
     finally:
         cfgmod.SYMBOLS.update(saved)
     full_base = run_portfolio(base, settings)
@@ -92,7 +112,7 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(10, 4.5), dpi=130)
-        for k in ("Baseline", adv_name):
+        for k in ("Baseline", adv_name, HW):
             ax.plot(runs[k].equity.index, runs[k].equity.values, label=k, lw=1.4)
         ax.set_title("Out-of-sample equity (walk-forward), start $%s" % f"{init:,.0f}")
         ax.set_ylabel("Equity (USDT)")
@@ -123,13 +143,21 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
     L.append(f"* Baseline: expectancy **{b.get('expectancy_R', 0):+.3f}R** per trade over {b.get('trades', 0)} trades, "
              f"return {_pct(b['total_return'])}, max drawdown {_pct(b['max_drawdown'])}.")
     L.append(f"* Advanced: expectancy **{a.get('expectancy_R', 0):+.3f}R** per trade over {a.get('trades', 0)} trades, "
-             f"return {_pct(a['total_return'])}, max drawdown {_pct(a['max_drawdown'])}.\n")
+             f"return {_pct(a['total_return'])}, max drawdown {_pct(a['max_drawdown'])}.")
+    h = mets[HW]
+    L.append(f"* High win rate (4h): win rate **{_pct(h.get('win_rate', 0))}**, expectancy "
+             f"**{h.get('expectancy_R', 0):+.3f}R** over {h.get('trades', 0)} trades, return {_pct(h['total_return'])}, "
+             f"max drawdown {_pct(h['max_drawdown'])}.\n")
     L.append("## Comparison (out-of-sample)\n")
     L.append("| Variant | Trades | Win rate | Expectancy (R) | Profit factor | Return | CAGR | Max DD | Sharpe | Calmar |")
     L.append("|---|---|---|---|---|---|---|---|---|---|")
     for k in ["Baseline"] + [n for n, _ in VARIANTS if n != "Baseline"]:
         L.append(_row(k, mets[k]))
-    L.append("\nEach row adds one component to the row above it, so you can see what each part contributes.\n")
+    L.append(_row(HW, mets[HW]))
+    L.append("\nThe advanced rows each add one component to the row above, so you can see what each part contributes. "
+             "The last row is a separate strategy: the same pullback entry on 4h bars, one target at "
+             f"{settings.strategy.hw_tp_atr} x 4h ATR and a stop at {settings.strategy.hw_sl_atr} x 4h ATR, "
+             f"closed after {settings.strategy.hw_max_hold // 4} four-hour bars if neither is hit.\n")
     if chart:
         L.append(f"![equity]({chart})\n")
 
@@ -138,6 +166,22 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
     L.append("|---|---|---|---|---|---|---|---|---|---|")
     L.append(_row("Baseline, 2x costs", summarize(stress_base.trades, stress_base.equity, init)))
     L.append(_row("Advanced, 2x costs", summarize(stress_adv.trades, stress_adv.equity, init)))
+    L.append(_row("High win rate (4h), 2x costs", summarize(stress_hw.trades, stress_hw.equity, init)))
+
+    L.append("\n## High win rate (4h): how it was chosen\n")
+    L.append(f"The settings were picked using only data **before {b['start']}**: the rule was \"win rate at least 75% "
+             "and the highest expectancy\" in that period. The table shows every combination tried, so you can see the "
+             "choice is not a lucky outlier. Targets and stops are in multiples of the 4h ATR; hold is in 4h bars.\n")
+    L.append("| Target | Stop | Hold | Trades (before) | Win rate (before) | Expectancy (before) | Trades (after) | Win rate (after) | Expectancy (after) | Return (after) | Max DD (after) |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    for tp, sl, hold, mi, mo in sens:
+        mark = " **(chosen)**" if (tp, sl, hold * 4) == (settings.strategy.hw_tp_atr, settings.strategy.hw_sl_atr,
+                                                     settings.strategy.hw_max_hold) else ""
+        L.append(f"| {tp}{mark} | {sl} | {hold} | {mi.get('trades', 0)} | {_pct(mi.get('win_rate', 0))} | "
+                 f"{mi.get('expectancy_R', 0):+.3f} | {mo.get('trades', 0)} | {_pct(mo.get('win_rate', 0))} | "
+                 f"{mo.get('expectancy_R', 0):+.3f} | {_pct(mo['total_return'])} | {_pct(mo['max_drawdown'])} |")
+    L.append("\nThe trade-off is visible in every row: a closer target raises the win rate and lowers the profit per "
+             "win, so a 75-85% win rate comes with a thin edge of a few hundredths of R per trade.\n")
 
     g = summarize(gross_base.trades, gross_base.equity, init)
     bt = runs["Baseline"].trades
@@ -154,7 +198,7 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
     L.append("\n## Monte Carlo (5,000 reshuffles of the trade sequence)\n")
     L.append("| Variant | Median max DD | Bad-case max DD (95th pct) | 5th pct return | Median return | P(loss) |")
     L.append("|---|---|---|---|---|---|")
-    for k in ("Baseline", adv_name):
+    for k in ("Baseline", adv_name, HW):
         mc = monte_carlo_drawdown(runs[k].trades, settings.risk.risk_per_trade)
         if mc:
             L.append(f"| {k} | {_pct(mc['dd_median'])} | {_pct(mc['dd_p95'])} | {_pct(mc['ret_p5'])} | "
@@ -162,21 +206,22 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
 
     L.append("\n## Yearly returns (out-of-sample)\n")
     yb, ya = yearly_returns(runs["Baseline"].equity), yearly_returns(runs[adv_name].equity)
-    L.append("| Year | Baseline | Advanced |")
-    L.append("|---|---|---|")
+    yh = yearly_returns(runs[HW].equity)
+    L.append("| Year | Baseline | Advanced | High win rate (4h) |")
+    L.append("|---|---|---|---|")
     for y in yb.index:
-        L.append(f"| {y} | {_pct(yb[y])} | {_pct(ya.get(y, 0))} |")
+        L.append(f"| {y} | {_pct(yb[y])} | {_pct(ya.get(y, 0))} | {_pct(yh.get(y, 0))} |")
 
-    L.append("\n## By symbol and setup (advanced, out-of-sample)\n")
-    t = runs[adv_name].trades
-    if len(t):
-        g = t.groupby(["symbol", "kind"]).agg(trades=("R", "size"), win_rate=("pnl", lambda x: (x > 0).mean()),
-                                             expectancy_R=("R", "mean"), pnl=("pnl", "sum"))
-        L.append("| Symbol | Setup | Trades | Win rate | Expectancy (R) | PnL (USDT) |")
-        L.append("|---|---|---|---|---|---|")
-        for (sym, kind), r in g.iterrows():
-            L.append(f"| {sym} | {kind} | {int(r.trades)} | {_pct(r.win_rate)} | {r.expectancy_R:+.3f} | {r.pnl:,.0f} |")
-        L.append("\nExit reasons: " + ", ".join(f"{k} {v}" for k, v in t["exit_reason"].value_counts().items()) + "\n")
+    for title, t in (("advanced", runs[adv_name].trades), ("high win rate 4h", runs[HW].trades)):
+        L.append(f"\n## By symbol and setup ({title}, out-of-sample)\n")
+        if len(t):
+            g = t.groupby(["symbol", "kind"]).agg(trades=("R", "size"), win_rate=("pnl", lambda x: (x > 0).mean()),
+                                                 expectancy_R=("R", "mean"), pnl=("pnl", "sum"))
+            L.append("| Symbol | Setup | Trades | Win rate | Expectancy (R) | PnL (USDT) |")
+            L.append("|---|---|---|---|---|---|")
+            for (sym, kind), r in g.iterrows():
+                L.append(f"| {sym} | {kind} | {int(r.trades)} | {_pct(r.win_rate)} | {r.expectancy_R:+.3f} | {r.pnl:,.0f} |")
+            L.append("\nExit reasons: " + ", ".join(f"{k} {v}" for k, v in t["exit_reason"].value_counts().items()) + "\n")
 
     L.append("## Baseline over the full history (includes the training period)\n")
     fb = summarize(full_base.trades, full_base.equity, init)

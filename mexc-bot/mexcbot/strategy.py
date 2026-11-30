@@ -22,10 +22,11 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 
-from .backtest import BAR, funding_per_bar
+from .backtest import BAR, funding_per_bar, max_hold_for
 from .config import MODEL_DIR, SYMBOLS, Settings
 from .regime import adx_4h, fit_hmm, hmm_probs
-from .signals import baseline_signals, build_frame, feature_matrix, mean_reversion_signals
+from .signals import (baseline_signals, build_frame, feature_matrix, highwin_signals,
+                      mean_reversion_signals)
 from .trade import Trade
 
 ADX_TREND = 20.0          # fixed a priori, not optimised
@@ -59,6 +60,24 @@ def baseline_frames(frames: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
     return out
 
 
+def highwin_frames(frames: dict[str, pd.DataFrame], bars: dict[str, pd.DataFrame],
+                   settings: Settings) -> dict[str, pd.DataFrame]:
+    """4h pullback entries with one fixed target and a wide stop (high-win-rate variant)."""
+    st = settings.strategy
+    out = {}
+    for s, f in frames.items():
+        g = f.copy()
+        sig, atr4 = highwin_signals(bars[s], st)
+        g["entry_side"] = sig.reindex(g.index).fillna(0).astype(int)
+        g["entry_kind"] = "fixed"
+        g["risk_mult"] = 1.0
+        a = atr4.reindex(g.index)
+        g["target_dist"] = st.hw_tp_atr * a
+        g["stop_dist"] = st.hw_sl_atr * a
+        out[s] = g
+    return out
+
+
 # -------------------------------------------------------------- labelling
 def simulate_label(f: pd.DataFrame, i: int, side: int, kind: str, settings: Settings, symbol: str):
     """Run one candidate on its own (qty 1) and return (R net of costs, exit time)."""
@@ -78,7 +97,7 @@ def simulate_label(f: pd.DataFrame, i: int, side: int, kind: str, settings: Sett
         target = entry + side * abs(f["bb_mid"].iat[i] - f["close"].iat[i])
     tr = Trade(symbol, side, kind, idx[i], idx[i + 1], entry, entry - side * stop_dist, 1.0, target,
                stop_dist, st.partial_fraction,
-               st.max_hold_bars if kind == "trend" else st.mr_max_hold,
+               max_hold_for(kind, st),
                costs.taker_fee, costs.maker_fee, slip)
     for j in range(i + 1, len(f)):
         tr.on_bar(idx[j], o[j], h[j], l[j], c[j], e[j])
@@ -279,14 +298,25 @@ def train_final_model(bars, funding, settings: Settings, path=None):
     return bundle
 
 
-def latest_decisions(bars, funding, settings: Settings, bundle: dict | None, advanced: bool) -> list[dict]:
-    """Entry decisions at the close of the most recent completed bar."""
+def latest_decisions(bars, funding, settings: Settings, bundle: dict | None, variant: str) -> list[dict]:
+    """Entry decisions at the close of the most recent completed bar.
+
+    ``variant`` is "baseline", "advanced" or "highwin".
+    """
     frames = prepare(bars, funding, settings)
     decisions = []
+    if variant == "highwin":
+        for s, g in highwin_frames(frames, bars, settings).items():
+            r = g.iloc[-1]
+            if r["entry_side"] != 0 and np.isfinite(r["stop_dist"]):
+                decisions.append({"symbol": s, "time": g.index[-1], "side": int(r["entry_side"]), "kind": "fixed",
+                                  "stop_dist": float(r["stop_dist"]), "mult": 1.0,
+                                  "tdist": float(r["target_dist"]), "prob": np.nan})
+        return decisions
     for s, f in frames.items():
         t = f.index[-1]
         row = f.iloc[-1]
-        if not advanced:
+        if variant == "baseline":
             if row["sig_trend"] != 0:
                 decisions.append({"symbol": s, "time": t, "side": int(row["sig_trend"]), "kind": "trend",
                                   "stop_dist": settings.strategy.stop_atr * row["atr"], "mult": 1.0,

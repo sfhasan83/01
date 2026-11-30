@@ -91,6 +91,27 @@ def baseline_signals(f: pd.DataFrame, cfg: StrategyConfig) -> pd.Series:
     return sig
 
 
+def highwin_signals(df_1h: pd.DataFrame, cfg: StrategyConfig):
+    """The pullback rules applied to completed 4h bars.
+
+    Returns (signal, atr_4h), both indexed by the 1h bar whose close is the 4h close,
+    so the engine enters at the next 1h open, exactly when the 4h bar is known.
+    """
+    h4 = resample_ohlcv(df_1h, "4h")              # indexed by 4h close time
+    g = pd.DataFrame(index=h4.index)
+    g["open"], g["high"], g["low"], g["close"] = h4["open"], h4["high"], h4["low"], h4["close"]
+    g["ema21"] = ema(h4["close"], cfg.pullback_ema)
+    g["rsi"] = rsi(h4["close"], cfg.rsi_len)
+    g["atr"] = atr(h4, cfg.atr_len)
+    e200 = ema(h4["close"], cfg.trend_ema_4h)
+    g["ema200_4h"], g["close_4h"] = e200, h4["close"]
+    sig = baseline_signals(g, cfg)
+    sig.index = sig.index - BAR
+    atr4 = g["atr"].copy()
+    atr4.index = atr4.index - BAR
+    return sig, atr4
+
+
 def mean_reversion_signals(f: pd.DataFrame, cfg: StrategyConfig) -> pd.Series:
     """Bollinger re-entry with RSI extreme. Only traded in range regimes."""
     c, lo, up, r = f["close"], f["bb_lo"], f["bb_up"], f["rsi"]

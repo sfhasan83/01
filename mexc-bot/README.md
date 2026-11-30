@@ -16,10 +16,23 @@ The latest results are in [`reports/backtest_report.md`](reports/backtest_report
 
 ### Current results, in short (out-of-sample, March 2022 to November 2026)
 
-**Neither version is profitable after costs yet. Do not trade either one live.**
-
 | | Trades | Win rate | Expectancy | Return | Max drawdown |
 |---|---|---|---|---|---|
+| Baseline (1h) | 1260 | 39.5% | -0.029R | -44.5% | -64.5% |
+| Advanced (1h, regime + ML) | 385 | 39.2% | -0.111R | -31.1% | -36.2% |
+| **High win rate (4h)**, the default | 308 | **77.9%** | **+0.022R** | +6.4% | -13.1% |
+
+* **High win rate (4h)** uses the same pullback entry on 4h candles, takes the whole position at 1x 4h ATR and
+  keeps a wide 3x ATR stop. Its settings were chosen on 2020-2022 data only, then tested on 2022-2026. It wins
+  about 78% of trades and stays slightly profitable after fees, including with fees doubled (+0.009R). All 24
+  target/stop combinations in the report's sensitivity table were profitable out-of-sample. That suggests a real
+  but thin edge, not a lucky setting.
+* The catch with a high win rate: each win is about 0.3R and each loss is a full 1R, so about 4 wins pay for
+  1 loss. The profit per trade is small (+6% over 4.7 years at 1% risk), and a run of losses still hurts.
+* The 1h baseline has a small edge before costs (+0.097R), but fees, slippage and funding (about 0.13R per
+  trade) make it lose. The regime/ML layer cut drawdown but added no edge.
+
+---|---|---|---|---|---|
 | Baseline | 1260 | 39.5% | -0.029R | -44.5% | -64.5% |
 | Advanced | 385 | 39.2% | -0.111R | -31.1% | -36.2% |
 
@@ -62,6 +75,12 @@ Each part can be switched off in `mexcbot/config.py` (`AdvancedConfig`), and the
 4. **Volatility-targeted sizing.** Risk shrinks when 1-week realised volatility is above a 60% annualised target
    (down to 35% of base). Sizing can only **reduce** risk; it never goes above the agreed 1%.
 
+### High win rate (4h)
+
+The pullback rules on 4h candles (4h 200 EMA trend, pullback to the 4h 21 EMA, RSI 45/55 cross). The whole
+position is closed at 1.0x 4h ATR profit (resting limit order), with a 3.0x 4h ATR stop and an 8-day time stop.
+Same 1% risk, leverage caps, 2-position limit and 3% daily stop. Stops and targets are checked on 1h bars.
+
 ### Validation
 
 * **Walk-forward:** the first 18 months are training only. After that, the HMM and ML filter are refitted every
@@ -88,7 +107,7 @@ cd mexc-bot
 python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q tests          # should print "10 passed"
+python -m pytest -q tests          # should print "11 passed"
 ```
 
 ### API keys (only for live trading)
@@ -118,8 +137,9 @@ Run it again any time to append the newest candles.
 ### 2. Backtest
 
 ```bash
-python -m mexcbot backtest              # baseline, full history
-python -m mexcbot backtest --advanced   # advanced, walk-forward out-of-sample
+python -m mexcbot backtest                        # high-win-rate 4h (default), full history
+python -m mexcbot backtest --strategy baseline    # agreed 1h baseline
+python -m mexcbot backtest --strategy advanced    # regime/ML layer, walk-forward out-of-sample
 python -m mexcbot report                # full comparison -> reports/backtest_report.md
 ```
 
@@ -128,8 +148,8 @@ python -m mexcbot report                # full comparison -> reports/backtest_re
 ### 3. Paper trading (recommended for several weeks before going live)
 
 ```bash
-python -m mexcbot train                 # fit the HMMs and ML filter on all history (advanced only)
-python -m mexcbot paper --advanced      # or without --advanced for the baseline
+python -m mexcbot paper                         # high-win-rate 4h (default)
+python -m mexcbot paper --strategy baseline     # or advanced (run "python -m mexcbot train" first)
 ```
 
 The bot wakes a minute after each hour, updates the data, manages simulated positions with exactly the same rules
@@ -145,8 +165,8 @@ Live orders are sent only when **both** are true:
 * the command includes `--i-understand-the-risks`.
 
 ```bash
-python -m mexcbot live --advanced                            # DRY-RUN: logs the orders it would send
-python -m mexcbot live --advanced --i-understand-the-risks   # real orders, if MEXC_LIVE_TRADING=true
+python -m mexcbot live                            # DRY-RUN: logs the orders it would send
+python -m mexcbot live --i-understand-the-risks   # real orders, if MEXC_LIVE_TRADING=true
 ```
 
 How live works:

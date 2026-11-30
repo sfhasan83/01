@@ -121,8 +121,39 @@ Same 1% risk, leverage caps, 2-position limit and 3% daily stop. Stops and targe
 3. Double-click **MEXC Bot - Start Paper Trading** on your desktop. Keep the window open; the bot acts a
    minute after every hour. No API keys are needed and no real orders are sent.
 
-Other scripts in `windows\`: `Backtest Report.bat`, `Bot Log.bat`, `Live Dry Run.bat` (needs API keys in `.env`,
+The installer also adds **MEXC Bot - Signals Dashboard** (see below).
+
+Other scripts in `windows\`: `Signals Report.bat`, `Backtest Report.bat`, `Bot Log.bat`, `Live Dry Run.bat` (needs API keys in `.env`,
 still sends nothing) and `Reset Circuit Breaker.bat`. There is deliberately no shortcut for real live trading.
+
+## Signals dashboard
+
+`python -m mexcbot dashboard` (or the **MEXC Bot - Signals Dashboard** shortcut) opens a live page at
+http://127.0.0.1:8765. It shows signals only and never places orders.
+
+* **Header:** BTC dominance and 24h market-cap change (CoinGecko), Fear & Greed (alternative.me), last update and a
+  *Refresh now* button. Auto-refresh runs every minute.
+* **Banner:** the next "swing windows", the hours of the day with the biggest average moves per coin over the last
+  60 days, and the last hour with a 2%+ move.
+* **Tested 4h strategy strip:** the latest signal of the backtested strategy per coin, and the paper account if it
+  is running.
+* **One row per coin and timeframe (5m, 15m, 1h):**
+  * the prediction for the next bar (LONG/SHORT) and its confidence;
+  * *Bot says* UP/DOWN only at 60%+ confidence;
+  * a TradingView-style rating, computed locally from moving averages and oscillators. It approximates TradingView's
+    method, not their data;
+  * the bar close time, entry, take profit (1.5 ATR) and stop loss (1.0 ATR);
+  * the TP/SL result of the last finished call, and whether the previous call's direction was right;
+  * the walk-forward hit rate and total R after costs;
+  * the nearest support and resistance with bounces/touches.
+* **Interactive:** filter coins and timeframes, show only "bot says" calls, sort by clicking a column header, and
+  click a row to see its chart with entry, TP, SL, support and resistance lines.
+* Choose coins with `DASHBOARD_COINS` in `.env` (e.g. add `XRP_USDT,DOGE_USDT`).
+
+**Honest result:** walk-forward on a year of real 1h data, the short-term predictions were right 50-51% of the time.
+Trading the TP/SL calls lost about 0.2 to 0.3R per trade after costs (`reports/signals_report.md`). 5m and 15m
+calls pay relatively more in fees, so expect them to be worse; `python -m mexcbot signals-report` measures them on
+your PC. Use the dashboard as market context. The strategy with a tested edge is the 4h one.
 
 ## Setup
 
@@ -133,7 +164,7 @@ cd mexc-bot
 python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q tests          # should print "12 passed"
+python -m pytest -q tests          # should print "13 passed"
 ```
 
 ### API keys (only for live trading)

@@ -28,6 +28,11 @@ def main(argv=None):
     lv.add_argument("--i-understand-the-risks", dest="confirm", action="store_true",
                     help="required (with MEXC_LIVE_TRADING=true) to send real orders")
 
+    db = sub.add_parser("dashboard", help="interactive signals dashboard in your browser (signals only)")
+    db.add_argument("--port", type=int, default=8765)
+    db.add_argument("--no-browser", action="store_true")
+    sub.add_parser("signals-report", help="walk-forward check of the dashboard signals after costs")
+
     rh = sub.add_parser("reset-halt", help="clear the drawdown circuit breaker (paper and live state)")
 
     for sp in (b, p, lv, rh):
@@ -44,6 +49,16 @@ def main(argv=None):
     settings = Settings()
     if getattr(args, "equity", None):
         settings.initial_equity = args.equity
+
+    if args.cmd == "dashboard":
+        from .dashboard.server import serve
+        serve(args.port, open_browser=not args.no_browser)
+        return
+    if args.cmd == "signals-report":
+        from .dashboard.server import coins
+        from .signals_report import build
+        print(build(coins()))
+        return
 
     if args.cmd == "reset-halt":
         from .runner import reset_halt

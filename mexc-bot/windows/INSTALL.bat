@@ -61,6 +61,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0make_shortcuts.ps1"
 echo.
 echo ============================================================
 echo   Done. On your desktop you now have:
+echo     MEXC Bot - Signals Dashboard     (live signals in your browser)
 echo     MEXC Bot - Start Paper Trading   (simulated trades, no money)
 echo     MEXC Bot - Backtest Report       (rebuild the results report)
 echo     MEXC Bot - Bot Log               (see what the bot is doing)

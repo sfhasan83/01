@@ -37,16 +37,20 @@ def _get(path: str, params: dict, retries: int = 5) -> dict:
     raise RuntimeError("unreachable")
 
 
-def fetch_klines(symbol: str, start: datetime, end: datetime | None = None) -> pd.DataFrame:
-    """Download 1h klines for a USDT-M perpetual between start and end (UTC)."""
+INTERVAL_SECONDS = {"Min1": 60, "Min5": 300, "Min15": 900, "Min30": 1800, "Min60": 3600,
+                    "Hour4": 14400, "Day1": 86400}
+
+
+def fetch_klines(symbol: str, start: datetime, end: datetime | None = None, interval: str = INTERVAL) -> pd.DataFrame:
+    """Download klines for a USDT-M perpetual between start and end (UTC). Default 1h."""
     end = end or datetime.now(timezone.utc)
     start_s, end_s = int(start.timestamp()), int(end.timestamp())
-    step = MAX_BARS_PER_CALL * 3600
+    step = MAX_BARS_PER_CALL * INTERVAL_SECONDS[interval]
     frames = []
     t = start_s
     while t < end_s:
         t2 = min(t + step, end_s)
-        js = _get(f"/api/v1/contract/kline/{symbol}", {"interval": INTERVAL, "start": t, "end": t2})
+        js = _get(f"/api/v1/contract/kline/{symbol}", {"interval": interval, "start": t, "end": t2})
         d = js.get("data") or {}
         if d.get("time"):
             frames.append(pd.DataFrame({

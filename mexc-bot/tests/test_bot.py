@@ -160,3 +160,17 @@ def test_drawdown_circuit_breaker_blocks_new_trades():
     eng.day_start_eq = eng.mtm()
     ev = eng.step(t + pd.Timedelta("1h"), {"BTC_USDT": bar}, sig)
     assert eng.halted_dd and not eng.pending and any("CIRCUIT" in e for e in ev)
+
+
+def test_dashboard_signals_are_causal(bars):
+    from mexcbot.signals_engine import walk_forward_probs, support_resistance, tv_rating, analyse
+    d = bars.tail(1200)
+    full = walk_forward_probs(d)
+    part = walk_forward_probs(d.iloc[:1000])
+    common = part.dropna().index
+    assert np.allclose(full[common], part[common])
+    out = analyse(d, pd.Timedelta("1h"))
+    assert out["prediction"] in ("LONG", "SHORT") and 0.5 <= out["confidence"] <= 1
+    assert (out["tp"] - out["entry"]) * (1 if out["prediction"] == "LONG" else -1) > 0
+    score, label = tv_rating(d)
+    assert -1 <= score <= 1 and label

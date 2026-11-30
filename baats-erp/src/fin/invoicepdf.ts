@@ -190,7 +190,7 @@ export async function invoicePdf(tx: Tx, ctx: Ctx, id: string): Promise<{ name: 
     for (const d of desc) { doc.text(cols.desc, y, d, 9); y -= 11; }
     if (l.discount) { doc.text(cols.desc, y, `Discount ${money(l.discount, cur)}`, 8); y -= 11; }
     y -= 3;
-    doc.line(M, y + 6, W - M, y + 6, 0.3, 0.85);
+    doc.line(M, y + 10, W - M, y + 10, 0.3, 0.85);
   }
   // Totals, with the ZATCA QR code beside them
   y -= 6;
@@ -200,7 +200,7 @@ export async function invoicePdf(tx: Tx, ctx: Ctx, id: string): Promise<{ name: 
     if (zatca.caption) doc.text(M, y - 114, zatca.caption, zatca.caption.length > 40 ? 5.5 : 8);
   }
   const qrBottom = zatca?.qr ? y - (zatca.caption ? 124 : 112) : y;
-  const total = (k: string, v: number, bold = false) => { doc.text(W - M - 150, y, k, 9, bold); doc.text(W - M - 4, y, money(v, cur), 9, bold, 'r'); y -= 13; };
+  const total = (k: string, v: number, bold = false) => { doc.text(W - M - 200, y, k, 9, bold); doc.text(W - M - 4, y, money(v, cur), 9, bold, 'r'); y -= 13; };
   total(`Total excluding ${taxWord}`, Number(inv.net_total));
   total(taxWord, Number(inv.tax_total));
   total(`Total ${cur}`, Number(inv.gross_total), true);

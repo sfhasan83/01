@@ -39,7 +39,7 @@ def prepare(bars: dict[str, pd.DataFrame], funding: dict[str, pd.Series], settin
     frames = {}
     for s, df in bars.items():
         f = build_frame(df, settings.strategy, funding.get(s), btc)
-        f["fund_rate"] = funding_per_bar(f.index, funding.get(s), settings.costs.default_funding_8h)
+        f["fund_rate"], f["fund_assumed"] = funding_per_bar(f.index, funding.get(s), settings.costs.default_funding_8h)
         f["adx_4h"] = adx_4h(df, f.index + BAR).to_numpy()
         f["sig_trend"] = baseline_signals(f, settings.strategy)
         f["sig_mr"] = mean_reversion_signals(f, settings.strategy)
@@ -68,6 +68,7 @@ def simulate_label(f: pd.DataFrame, i: int, side: int, kind: str, settings: Sett
     slip = SYMBOLS[symbol].slippage_bps / 1e4 if symbol in SYMBOLS else 0.0003
     o = f["open"].to_numpy(); h = f["high"].to_numpy(); l = f["low"].to_numpy()
     c = f["close"].to_numpy(); e = f["ema21"].to_numpy(); fr = f["fund_rate"].to_numpy()
+    fa = f["fund_assumed"].to_numpy()
     idx = f.index
     stop_dist = st.stop_atr * f["atr"].iat[i]
     entry = o[i + 1] * (1 + side * slip)
@@ -84,7 +85,7 @@ def simulate_label(f: pd.DataFrame, i: int, side: int, kind: str, settings: Sett
         if tr.closed:
             break
         if fr[j]:
-            tr.apply_funding(c[j], fr[j])
+            tr.apply_funding(c[j], fr[j], bool(fa[j]))
     if not tr.closed:
         return np.nan, None  # unfinished trades cannot be labelled
     return tr.r_multiple(), tr.exit_time

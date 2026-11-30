@@ -71,7 +71,8 @@ def run_paper(settings: Settings, advanced: bool, once: bool = False, refresh: b
                 if t in f.index:
                     r = f.loc[t]
                     rows[s] = {"o": r["open"], "h": r["high"], "l": r["low"], "c": r["close"],
-                               "ema21": r["ema21"], "fund": r["fund_rate"]}
+                               "ema21": r["ema21"], "fund": r["fund_rate"],
+                               "fund_assumed": bool(r["fund_assumed"])}
             sigs = latest_decisions(bars, funding, settings, bundle, advanced) if k == len(new) - 1 else []
             for ev in eng.step(t, rows, sigs):
                 log.info("paper[%s] %s %s", tag, (t + pd.Timedelta("1h")).strftime("%Y-%m-%d %H:%M"), ev)

@@ -22,10 +22,13 @@ from .trade import Trade
 BAR = pd.Timedelta("1h")
 
 
-def funding_per_bar(index: pd.DatetimeIndex, funding: pd.Series | None, default_8h: float) -> np.ndarray:
-    """Funding rate settled at each bar's close (0 when no settlement)."""
+def funding_per_bar(index: pd.DatetimeIndex, funding: pd.Series | None, default_8h: float):
+    """Funding settled at each bar's close (0 when no settlement).
+
+    Returns (rates, assumed) where ``assumed`` marks settlements with no history,
+    which are charged as a cost to longs and shorts alike.
+    """
     close_t = index + BAR
-    out = np.zeros(len(index))
     is_settle = (close_t.hour % 8 == 0) & (close_t.minute == 0)
     if funding is not None and len(funding):
         f = funding.copy()
@@ -33,10 +36,12 @@ def funding_per_bar(index: pd.DatetimeIndex, funding: pd.Series | None, default_
         f = f[~f.index.duplicated(keep="last")]
         vals = f.reindex(close_t).to_numpy()
         covered = (close_t >= f.index[0]) & (close_t <= f.index[-1] + pd.Timedelta("8h"))
-        out = np.where(~np.isnan(vals), vals, np.where(is_settle & ~covered, default_8h, 0.0))
+        assumed = is_settle & ~covered
+        out = np.where(~np.isnan(vals), vals, np.where(assumed, default_8h, 0.0))
     else:
-        out = np.where(is_settle, default_8h, 0.0)
-    return out
+        assumed = np.asarray(is_settle)
+        out = np.where(assumed, default_8h, 0.0)
+    return out, np.asarray(assumed)
 
 
 @dataclass
@@ -144,7 +149,7 @@ class Engine:
             for f in tr.fills[n_before:]:
                 events.append(f"{f.reason.upper()} {s} qty={f.qty:.6g} @ {f.price:.6g}")
             if not tr.closed and b.get("fund"):
-                tr.apply_funding(b["c"], b["fund"])
+                tr.apply_funding(b["c"], b["fund"], b.get("fund_assumed", False))
             if tr.closed:
                 self._finish(s)
         for s, b in bars.items():
@@ -193,7 +198,8 @@ def run_portfolio(frames: dict[str, pd.DataFrame], settings: Settings,
                   **{k: f[col].to_numpy() for k, col in
                      [("o", "open"), ("h", "high"), ("l", "low"), ("c", "close"), ("ema21", "ema21"),
                       ("atr", "atr"), ("side", "entry_side"), ("kind", "entry_kind"), ("mult", "risk_mult"),
-                      ("tdist", "target_dist"), ("fund", "fund_rate")]}}
+                      ("tdist", "target_dist"), ("fund", "fund_rate"),
+                      ("fund_assumed", "fund_assumed")]}}
 
     eng = Engine(settings)
     for t in timeline:
@@ -204,7 +210,8 @@ def run_portfolio(frames: dict[str, pd.DataFrame], settings: Settings,
             if i is None:
                 continue
             bars[s] = {"o": a["o"][i], "h": a["h"][i], "l": a["l"][i], "c": a["c"][i],
-                       "ema21": a["ema21"][i], "fund": a["fund"][i]}
+                       "ema21": a["ema21"][i], "fund": a["fund"][i],
+                       "fund_assumed": bool(a["fund_assumed"][i])}
             if a["side"][i] != 0 and np.isfinite(a["atr"][i]):
                 sigs.append({"symbol": s, "time": t, "side": int(a["side"][i]), "kind": a["kind"][i],
                              "stop_dist": st.stop_atr * a["atr"][i], "mult": float(a["mult"][i]),

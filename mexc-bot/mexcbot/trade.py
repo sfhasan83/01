@@ -133,11 +133,15 @@ class Trade:
         if not self.closed:
             self._close(t, self._slip(price, True), self.remaining, self.taker_fee, reason)
 
-    def apply_funding(self, mark: float, rate: float) -> float:
-        """Longs pay positive funding, shorts receive it. Returns the cost (+ = paid)."""
+    def apply_funding(self, mark: float, rate: float, always_pay: bool = False) -> float:
+        """Longs pay positive funding, shorts receive it. Returns the cost (+ = paid).
+
+        ``always_pay`` charges the rate to either side; used where history is missing,
+        so the backtest never earns funding it cannot prove.
+        """
         if self.closed or self.remaining <= 0:
             return 0.0
-        cost = self.side * self.remaining * mark * rate
+        cost = self.remaining * mark * (abs(rate) if always_pay else self.side * rate)
         self.funding_paid += cost
         return cost
 

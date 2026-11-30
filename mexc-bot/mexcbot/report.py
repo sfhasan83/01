@@ -70,6 +70,16 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
         cfgmod.SYMBOLS.update(saved)
     full_base = run_portfolio(base, settings)
 
+    # gross edge: the same baseline with zero fees, slippage and funding
+    zero = replace(settings, costs=replace(settings.costs, taker_fee=0.0, maker_fee=0.0, default_funding_8h=0.0))
+    for k, v in saved.items():
+        cfgmod.SYMBOLS[k] = replace(v, slippage_bps=0.0)
+    try:
+        zf = baseline_frames(prepare(bars, {k: pd.Series(dtype=float) for k in bars}, zero))
+        gross_base = run_portfolio(zf, zero, start=oos_start)
+    finally:
+        cfgmod.SYMBOLS.update(saved)
+
     init = settings.initial_equity
     mets = {k: summarize(r.trades, r.equity, init) for k, r in runs.items()}
     adv_name = "Advanced (+ ML filter)"
@@ -128,6 +138,18 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
     L.append("|---|---|---|---|---|---|---|---|---|---|")
     L.append(_row("Baseline, 2x costs", summarize(stress_base.trades, stress_base.equity, init)))
     L.append(_row("Advanced, 2x costs", summarize(stress_adv.trades, stress_adv.equity, init)))
+
+    g = summarize(gross_base.trades, gross_base.equity, init)
+    bt = runs["Baseline"].trades
+    risk_amt = (bt["entry"] - bt["initial_stop"]).abs() * bt["qty"]
+    L.append("\n## Where the edge goes (baseline)\n")
+    L.append(f"* Before any costs the baseline makes **{g.get('expectancy_R', 0):+.3f}R** per trade "
+             f"(return {_pct(g['total_return'])}, max drawdown {_pct(g['max_drawdown'])}).")
+    L.append(f"* Fees cost **{(bt['fees'] / risk_amt).mean():.3f}R** per trade and funding **{(bt['funding'] / risk_amt).mean():.3f}R**; "
+             f"slippage takes the rest, leaving **{b.get('expectancy_R', 0):+.3f}R** after costs.")
+    L.append("* On 1h bars a 1.5 ATR stop is often only about 1% from entry, so a round trip of taker fees plus "
+             "slippage is a large slice of each 1R. Lower fees (maker entries, a VIP tier) or a slower timeframe with "
+             "wider stops are the most direct levers.\n")
 
     L.append("\n## Monte Carlo (5,000 reshuffles of the trade sequence)\n")
     L.append("| Variant | Median max DD | Bad-case max DD (95th pct) | 5th pct return | Median return | P(loss) |")

@@ -28,7 +28,9 @@ def main(argv=None):
     lv.add_argument("--i-understand-the-risks", dest="confirm", action="store_true",
                     help="required (with MEXC_LIVE_TRADING=true) to send real orders")
 
-    for sp in (b, p, lv):
+    rh = sub.add_parser("reset-halt", help="clear the drawdown circuit breaker (paper and live state)")
+
+    for sp in (b, p, lv, rh):
         sp.add_argument("--strategy", choices=["baseline", "advanced", "highwin"], default="highwin",
                         help="highwin = 4h high-win-rate variant (default); advanced = regime/ML layer")
         sp.add_argument("--advanced", dest="strategy", action="store_const", const="advanced",
@@ -42,6 +44,11 @@ def main(argv=None):
     settings = Settings()
     if getattr(args, "equity", None):
         settings.initial_equity = args.equity
+
+    if args.cmd == "reset-halt":
+        from .runner import reset_halt
+        print(reset_halt(args.strategy))
+        return
 
     if args.cmd == "download":
         from .data import download

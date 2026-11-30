@@ -1,6 +1,6 @@
 # Backtest report: baseline vs advanced
 
-Generated 2026-11-30 12:00 UTC from MEXC USDT-M perpetual 1h data for BTC_USDT, ETH_USDT, SOL_USDT.
+Generated 2026-11-30 13:40 UTC from MEXC USDT-M perpetual 1h data for BTC_USDT, ETH_USDT, SOL_USDT.
 
 **Out-of-sample window:** 2022-03-25 to 2026-11-30. Everything in the comparison table was traded on data the models had not seen: the HMM and ML filter are refitted every 3 months on prior data only (first 18 months are training only), with purging and a 48h embargo.
 
@@ -78,6 +78,28 @@ The trade-off is visible in every row: a closer target raises the win rate and l
 * Before any costs the baseline makes **+0.097R** per trade (return 142.1%, max drawdown -36.5%).
 * Fees cost **0.067R** per trade and funding **0.009R**; slippage takes the rest, leaving **-0.029R** after costs.
 * On 1h bars a 1.5 ATR stop is often only about 1% from entry, so a round trip of taker fees plus slippage is a large slice of each 1R. Lower fees (maker entries, a VIP tier) or a slower timeframe with wider stops are the most direct levers.
+
+
+## Is the edge real? (statistics)
+
+Bootstrap of the out-of-sample trades (10,000 resamples). If the interval includes zero, the edge could be luck.
+
+| Variant | Trades | Expectancy (R) | 95% interval | t-stat | Chance the edge is zero or negative |
+|---|---|---|---|---|---|
+| Baseline | 1260 | -0.029 | -0.117 to +0.061 | -0.64 | 74.1% |
+| Advanced (+ ML filter) | 385 | -0.111 | -0.248 to +0.031 | -1.58 | 94.1% |
+| High win rate (4h) | 325 | +0.031 | -0.009 to +0.068 | 1.56 | 6.1% |
+
+For the high-win-rate strategy, all 24 target and stop settings in the sensitivity table were also positive out-of-sample. That is extra evidence beyond one setting's interval, but the edge per trade is small, so a few hundred more trades (paper or small live) are needed to confirm it.
+
+### Filters tested and rejected
+
+| Filter | Trades (before) | Win rate (before) | Expectancy (before) | Trades (after) | Win rate (after) | Expectancy (after) |
+|---|---|---|---|---|---|---|
+| None (current) | 91 | 89.0% | +0.032 | 325 | 89.5% | +0.031 |
+| Daily 50 EMA must agree | 78 | 92.3% | +0.067 | 278 | 88.8% | +0.024 |
+
+The daily-trend filter looked better before 2022 and worse after it, a classic sign of overfitting, so it is not used. The ML filter on these trades (see above) was rejected for the same reason.
 
 
 ## Monte Carlo (5,000 reshuffles of the trade sequence)

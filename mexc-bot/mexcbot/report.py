@@ -8,7 +8,8 @@ import pandas as pd
 
 from .backtest import run_portfolio
 from .config import REPORT_DIR, Settings
-from .metrics import monte_carlo_drawdown, summarize, yearly_returns
+from .metrics import bootstrap_expectancy, monte_carlo_drawdown, summarize, yearly_returns
+from .indicators import align_to_decisions, ema, resample_ohlcv
 from .strategy import baseline_frames, candidate_table, highwin_frames, prepare, walk_forward, with_flags
 
 HW = "High win rate (4h)"
@@ -59,6 +60,21 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
     hw = highwin_frames(frames, bars, settings)
     runs[HW] = run_portfolio(hw, settings, start=oos_start)
     hw_is = run_portfolio(hw, settings, end=oos_start)
+
+    # tested and rejected: only take 4h trades that agree with the daily 50 EMA trend
+    hw_daily = {}
+    for s_, g_ in hw.items():
+        g_ = g_.copy()
+        dec = g_.index + pd.Timedelta("1h")
+        d1 = resample_ohlcv(bars[s_], "1D")
+        e1 = ema(d1["close"], 50)
+        c1, v1 = align_to_decisions(d1["close"], dec).to_numpy(), align_to_decisions(e1, dec).to_numpy()
+        side = g_["entry_side"].to_numpy()
+        g_["entry_side"] = (side * (((side > 0) & (c1 > v1)) | ((side < 0) & (c1 < v1)))).astype(int)
+        hw_daily[s_] = g_
+    daily_is = summarize(*(lambda r: (r.trades, r.equity))(run_portfolio(hw_daily, settings, end=oos_start)), settings.initial_equity)
+    daily_oos = summarize(*(lambda r: (r.trades, r.equity))(run_portfolio(hw_daily, settings, start=oos_start)), settings.initial_equity)
+    hw_is_m = summarize(hw_is.trades, hw_is.equity, settings.initial_equity)
 
     # sensitivity of the high-win-rate variant: every target/stop/hold combination,
     # before (selection period) and after (out-of-sample) the split
@@ -199,6 +215,30 @@ def build_report(bars, funding, settings: Settings, log=print) -> str:
     L.append("* On 1h bars a 1.5 ATR stop is often only about 1% from entry, so a round trip of taker fees plus "
              "slippage is a large slice of each 1R. Lower fees (maker entries, a VIP tier) or a slower timeframe with "
              "wider stops are the most direct levers.\n")
+
+    L.append("\n## Is the edge real? (statistics)\n")
+    L.append("Bootstrap of the out-of-sample trades (10,000 resamples). If the interval includes zero, the edge "
+             "could be luck.\n")
+    L.append("| Variant | Trades | Expectancy (R) | 95% interval | t-stat | Chance the edge is zero or negative |")
+    L.append("|---|---|---|---|---|---|")
+    for k in ("Baseline", adv_name, HW):
+        bs = bootstrap_expectancy(runs[k].trades)
+        if bs:
+            L.append(f"| {k} | {len(runs[k].trades)} | {runs[k].trades['R'].mean():+.3f} | "
+                     f"{bs['lo']:+.3f} to {bs['hi']:+.3f} | {bs['t_stat']:.2f} | {_pct(bs['p_no_edge'])} |")
+    L.append("\nFor the high-win-rate strategy, all 24 target and stop settings in the sensitivity table were also "
+             "positive out-of-sample. That is extra evidence beyond one setting's interval, but the edge per trade "
+             "is small, so a few hundred more trades (paper or small live) are needed to confirm it.\n")
+
+    L.append("### Filters tested and rejected\n")
+    L.append("| Filter | Trades (before) | Win rate (before) | Expectancy (before) | Trades (after) | Win rate (after) | Expectancy (after) |")
+    L.append("|---|---|---|---|---|---|---|")
+    L.append(f"| None (current) | {hw_is_m.get('trades', 0)} | {_pct(hw_is_m.get('win_rate', 0))} | {hw_is_m.get('expectancy_R', 0):+.3f} | "
+             f"{mets[HW].get('trades', 0)} | {_pct(mets[HW].get('win_rate', 0))} | {mets[HW].get('expectancy_R', 0):+.3f} |")
+    L.append(f"| Daily 50 EMA must agree | {daily_is.get('trades', 0)} | {_pct(daily_is.get('win_rate', 0))} | {daily_is.get('expectancy_R', 0):+.3f} | "
+             f"{daily_oos.get('trades', 0)} | {_pct(daily_oos.get('win_rate', 0))} | {daily_oos.get('expectancy_R', 0):+.3f} |")
+    L.append("\nThe daily-trend filter looked better before 2022 and worse after it, a classic sign of overfitting, "
+             "so it is not used. The ML filter on these trades (see above) was rejected for the same reason.\n")
 
     L.append("\n## Monte Carlo (5,000 reshuffles of the trade sequence)\n")
     L.append("| Variant | Median max DD | Bad-case max DD (95th pct) | 5th pct return | Median return | P(loss) |")

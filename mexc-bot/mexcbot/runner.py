@@ -55,7 +55,7 @@ def run_paper(settings: Settings, variant: str, once: bool = False, refresh: boo
             eng = pickle.load(fh)
         log.info("paper[%s] resumed: equity %.2f, %d open, %d closed", tag, eng.mtm(), len(eng.open), len(eng.done))
     else:
-        eng = Engine(settings)
+        eng = Engine(settings, dd_halt=settings.risk.max_drawdown_halt)
         log.info("paper[%s] new account with %.2f USDT", tag, settings.initial_equity)
     while True:
         bars, funding = _load_market(settings, refresh)
@@ -105,7 +105,8 @@ class LiveTrader:
         self.ex = MexcFutures(dry_run=dry_run)
         self.dry_run = dry_run
         self.path = STATE_DIR / f"live_{variant}.json"
-        self.state = {"positions": {}, "day": None, "day_start_equity": None, "halted_day": None}
+        self.state = {"positions": {}, "day": None, "day_start_equity": None, "halted_day": None,
+                      "peak_equity": None, "halted_dd": False}
         if self.path.exists():
             self.state = json.loads(self.path.read_text())
 
@@ -173,8 +174,15 @@ class LiveTrader:
                     self.ex.limit_close(s, close_side, tp_vol, pos["target"], lev)
                 pos["stop_placed"] = time.time()
 
+        # drawdown circuit breaker
+        self.state["peak_equity"] = max(self.state.get("peak_equity") or eq, eq)
+        if not self.state.get("halted_dd") and eq <= self.state["peak_equity"] * (1 - risk.max_drawdown_halt):
+            self.state["halted_dd"] = True
+            log.warning("LIVE drawdown circuit breaker: equity %.2f vs peak %.2f. No new trades until reset-halt.",
+                        eq, self.state["peak_equity"])
+
         # new entries
-        if self.state["halted_day"] == today:
+        if self.state["halted_day"] == today or self.state.get("halted_dd"):
             self.save()
             return
         decisions = latest_decisions(bars, funding, self.settings, bundle, self.variant)
@@ -230,3 +238,24 @@ def run_live(settings: Settings, variant: str, confirm: bool, once: bool = False
         if once:
             return trader
         _sleep_to_next_hour()
+
+
+def reset_halt(variant: str) -> str:
+    """Clear the drawdown circuit breaker and restart the peak from current equity."""
+    done = []
+    pp = STATE_DIR / f"paper_{variant}.pkl"
+    if pp.exists():
+        with open(pp, "rb") as fh:
+            eng = pickle.load(fh)
+        eng.halted_dd = False
+        eng.peak_eq = eng.mtm()
+        with open(pp, "wb") as fh:
+            pickle.dump(eng, fh)
+        done.append("paper")
+    lp = STATE_DIR / f"live_{variant}.json"
+    if lp.exists():
+        st = json.loads(lp.read_text())
+        st["halted_dd"], st["peak_equity"] = False, None
+        lp.write_text(json.dumps(st, indent=2))
+        done.append("live")
+    return f"circuit breaker reset for {variant}: {', '.join(done) or 'no saved state found'}"

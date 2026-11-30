@@ -71,3 +71,14 @@ def monte_carlo_drawdown(trades: pd.DataFrame, risk_per_trade: float, n: int = 5
         "ret_p5": float(np.quantile(finals, 0.05)), "ret_median": float(np.median(finals)),
         "prob_loss": float((finals < 0).mean()),
     }
+
+
+def bootstrap_expectancy(trades: pd.DataFrame, n: int = 10000, seed: int = 0) -> dict:
+    """95% confidence interval of the average R, and the chance the true edge is zero or less."""
+    if len(trades) < 10:
+        return {}
+    r = trades["R"].to_numpy()
+    rng = np.random.default_rng(seed)
+    means = rng.choice(r, size=(n, len(r)), replace=True).mean(axis=1)
+    return {"lo": float(np.quantile(means, 0.025)), "hi": float(np.quantile(means, 0.975)),
+            "p_no_edge": float((means <= 0).mean()), "t_stat": float(r.mean() / (r.std(ddof=1) / np.sqrt(len(r))))}

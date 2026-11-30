@@ -147,3 +147,16 @@ def test_highwin_signals_causal(bars):
         assert np.allclose(a2[common].dropna(), atr4[common].dropna())
     # each signal sits on a 1h bar whose close is a 4h boundary
     assert all(((t + pd.Timedelta("1h")).hour % 4 == 0) for t in sig.index)
+
+
+def test_drawdown_circuit_breaker_blocks_new_trades():
+    st = Settings()
+    eng = Engine(st, dd_halt=0.12)
+    t = pd.Timestamp("2024-01-01 00:00", tz="UTC")
+    bar = {"o": 100, "h": 100, "l": 100, "c": 100, "ema21": 100, "fund": 0}
+    sig = [{"symbol": "BTC_USDT", "time": t, "side": 1, "kind": "fixed", "stop_dist": 10.0, "mult": 1.0, "tdist": 5.0}]
+    eng.step(t, {"BTC_USDT": bar}, [])
+    eng.equity0 -= 1300        # 13% below peak, spread over days so the daily stop is not the trigger
+    eng.day_start_eq = eng.mtm()
+    ev = eng.step(t + pd.Timedelta("1h"), {"BTC_USDT": bar}, sig)
+    assert eng.halted_dd and not eng.pending and any("CIRCUIT" in e for e in ev)

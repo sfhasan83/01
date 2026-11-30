@@ -51,6 +51,10 @@ class RiskConfig:
     risk_per_trade: float = 0.01      # 1% of equity at the stop (hard ceiling)
     max_positions: int = 2            # across all symbols
     daily_loss_stop: float = 0.03     # flat and no new trades for the rest of the UTC day
+    # Circuit breaker for paper/live: stop opening trades if equity falls this far below
+    # its peak (about 1.6x the worst out-of-sample drawdown of the 4h strategy). Open
+    # trades keep their stops. Resume with `python -m mexcbot reset-halt`.
+    max_drawdown_halt: float = 0.12
     margin_mode: str = "isolated"
 
 

@@ -62,8 +62,11 @@ class Engine:
     follow exactly the same fill and risk rules as the backtest.
     """
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, dd_halt: float | None = None):
         self.settings = settings
+        self.dd_halt = dd_halt          # None in backtests; set for paper trading
+        self.peak_eq = settings.initial_equity
+        self.halted_dd = False
         self.equity0 = settings.initial_equity
         self.closed_pnl = 0.0
         self.open: dict[str, Trade] = {}
@@ -171,9 +174,15 @@ class Engine:
         self.eq_times.append(t + BAR)
         self.eq_vals.append(eq)
         self.last_t = t
+        self.peak_eq = max(getattr(self, "peak_eq", eq), eq)
+        if getattr(self, "dd_halt", None) and not getattr(self, "halted_dd", False) \
+                and eq <= self.peak_eq * (1 - self.dd_halt):
+            self.halted_dd = True
+            events.append(f"DRAWDOWN CIRCUIT BREAKER: equity {eq:,.2f} is {self.dd_halt:.0%} below peak "
+                          f"{self.peak_eq:,.2f}; no new trades until reset-halt")
 
         # 4) queue new signals
-        if self.halted_day != d and signals:
+        if self.halted_day != d and not getattr(self, "halted_dd", False) and signals:
             cands = [c for c in signals if c["symbol"] not in self.open and c["mult"] > 0
                      and np.isfinite(c["stop_dist"]) and c["stop_dist"] > 0]
             self.pending = sorted(cands, key=lambda x: -x["mult"])

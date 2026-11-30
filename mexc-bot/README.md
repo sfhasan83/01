@@ -29,6 +29,8 @@ The latest results are in [`reports/backtest_report.md`](reports/backtest_report
   the sensitivity table, so its numbers are somewhat optimistic. It also had the highest win rate before 2022 (89.0%).
 * The catch with a high win rate: each win is about 0.17R and each loss is a full 1R, so about 6 wins pay for
   1 loss. The profit per trade is small (+10% over 4.7 years at 1% risk), and a run of losses still hurts.
+* **Is it luck?** Statistically, the 4h edge has about a 6% chance of being zero or negative (95% interval
+  -0.009R to +0.068R). That is encouraging but not proof. Paper trading adds the extra trades needed to confirm it.
 * An ML filter on these trades was tested and did not help (kept and rejected trades won at the same rate), so it
   is not used. Above about 90%, the win rate can only rise by making wins even smaller, which costs profit.
 * The 1h baseline has a small edge before costs (+0.097R), but fees, slippage and funding (about 0.13R per
@@ -83,6 +85,15 @@ The pullback rules on 4h candles (4h 200 EMA trend, pullback to the 4h 21 EMA, R
 position is closed at 0.5x 4h ATR profit (resting limit order), with a 3.0x 4h ATR stop and an 8-day time stop.
 Same 1% risk, leverage caps, 2-position limit and 3% daily stop. Stops and targets are checked on 1h bars.
 
+### Professional safeguards
+
+* **Drawdown circuit breaker** (paper and live): if equity falls 12% below its peak, the bot stops opening trades.
+  12% is about 1.6x the worst out-of-sample drawdown of the 4h strategy, so hitting it means the market is behaving
+  differently from the test. Open positions keep their exchange-side stops. After you review what happened, run
+  `python -m mexcbot reset-halt` to resume.
+* **Statistics in the report:** a bootstrap confidence interval for each strategy's edge and the chance it is luck,
+  plus a list of the filters that were tested and rejected.
+
 ### Validation
 
 * **Walk-forward:** the first 18 months are training only. After that, the HMM and ML filter are refitted every
@@ -109,7 +120,7 @@ cd mexc-bot
 python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q tests          # should print "11 passed"
+python -m pytest -q tests          # should print "12 passed"
 ```
 
 ### API keys (only for live trading)

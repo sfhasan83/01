@@ -131,7 +131,7 @@ export function registerOperations(app: FastifyInstance, run: Run): void {
   app.get<{ Params: P }>('/v1/hr/payroll/:id', async (req) => run(req, (tx, ctx) => hr.getPayroll(tx, ctx, req.params.id)));
   app.post<{ Params: P }>('/v1/hr/payroll/:id/post',
     async (req) => run(req, (tx, ctx) => hr.postPayroll(tx, ctx, req.params.id, (req.body as B | undefined)?.date)));
-  app.post<{ Params: P }>('/v1/hr/payroll/:id/pay', { schema: body(['date'], { date, bankAccount: str, employerId: str, employerBankCode: str }) },
+  app.post<{ Params: P }>('/v1/hr/payroll/:id/pay', { schema: body(['date'], { date, bankAccount: str, employerId: str, employerBankCode: str, payerAccount: str }) },
     async (req) => run(req, (tx, ctx) => hr.payPayroll(tx, ctx, req.params.id, req.body as B)));
   app.get<{ Params: P }>('/v1/hr/companies/:company/contribution-rules', async (req) => run(req, (tx, ctx) => hr.listContributionRules(tx, ctx, req.params.company)));
   app.put<{ Params: P }>('/v1/hr/companies/:company/contribution-rules', {

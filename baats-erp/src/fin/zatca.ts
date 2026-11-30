@@ -3,6 +3,7 @@ import { ConflictError, NotFoundError, ValidationError } from '../core/errors.ts
 import { many, one, type Ctx, type Tx } from '../core/db.ts';
 import { roundMoney } from './ledger.ts';
 import { fixed } from '../core/money.ts';
+import { isStamped, stampZatca, stampedHash } from './zatca_sign.ts';
 
 /**
  * Saudi e-invoicing (ZATCA Fatoora, phase 2 data model): a posted sales invoice
@@ -12,12 +13,10 @@ import { fixed } from '../core/money.ts';
  *   * the invoice hash, SHA-256 over the XML without the QR code, in base64,
  *   * the QR code: TLV fields 1 to 6 (seller, VAT number, time, total, VAT, hash).
  *
- * Cryptographic stamping (an ECDSA signature with a certificate ZATCA issues to
- * each device, QR fields 7 to 9) and sending invoices for clearance or reporting
- * need the taxpayer's onboarding with ZATCA, so they are not done here. ZATCA
- * also hashes a canonical (C14N 1.1) form of the XML; the hash here is over the
- * XML as written, which is stable because the XML is produced the same way each
- * time, but it must be checked with ZATCA's validation tool before going live.
+ * Once the company has an e-invoicing unit onboarded with ZATCA (zatca_device.ts),
+ * each invoice is also stamped (zatca_sign.ts): an XAdES signature with the
+ * unit's certificate and QR fields 7 to 9, and is then cleared (standard) or
+ * reported (simplified). Without one, the hash is over the XML as written.
  */
 
 export const ZATCA_PROFILE = 'zatca-phase2-ubl-2.1';
@@ -27,7 +26,9 @@ export const FIRST_PIH = Buffer.from(createHash('sha256').update('0').digest('he
 const UNIT_MAP: Record<string, string> = { EA: 'PCE', PCS: 'PCE', PC: 'PCE', UNIT: 'PCE', HR: 'HUR', HOUR: 'HUR', DAY: 'DAY', MON: 'MON', KG: 'KGM', L: 'LTR', M: 'MTR' };
 const isVat = (t?: string | null) => !!t && /^3\d{13}3$/.test(t);
 const a2 = (n: number) => roundMoney(n).toFixed(2);
-const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+// Escaped as canonical XML (C14N) writes it, so the hash ZATCA computes over the canonical form is the hash of the text as written.
+const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r/g, '&#xD;');
+const escAttr = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/\t/g, '&#x9;').replace(/\n/g, '&#xA;').replace(/\r/g, '&#xD;');
 const d10 = (v: Date | string | null) => (v === null ? null : typeof v === 'string' ? v.slice(0, 10) : v.toISOString().slice(0, 10));
 
 export interface Problem { rule: string; message: string }
@@ -113,14 +114,19 @@ export function validateZatca(m: ZatcaModel): Problem[] {
 }
 
 /** ZATCA QR code: TLV (one-byte tag, one-byte length, UTF-8 value) in base64. */
-export function qrTlv(fields: string[]): string {
+export function qrTlv(fields: (string | Buffer)[]): string {
   const parts: Buffer[] = [];
   fields.forEach((v, i) => {
-    const b = Buffer.from(v, 'utf8');
+    const b = Buffer.isBuffer(v) ? v : Buffer.from(v, 'utf8');
     if (b.length > 255) throw new ValidationError(`QR field ${i + 1} is too long`);
     parts.push(Buffer.from([i + 1, b.length]), b);
   });
   return Buffer.concat(parts).toString('base64');
+}
+export function readQrRaw(base64: string): Buffer[] {
+  const b = Buffer.from(base64, 'base64'); const out: Buffer[] = [];
+  for (let i = 0; i < b.length;) { const len = b[i + 1]; out.push(b.subarray(i + 2, i + 2 + len)); i += 2 + len; }
+  return out;
 }
 export function readQr(base64: string): string[] {
   const b = Buffer.from(base64, 'base64'); const out: string[] = [];
@@ -129,17 +135,19 @@ export function readQr(base64: string): string[] {
 }
 
 const QR_MARK = '<!--QR-->';
+export const EXT_MARK = '<!--UBLEXT-->';
+export const SIG_MARK = '<!--SIG-->';
 
 /** The invoice XML without the QR reference (which is hashed), with a marker where the QR goes. */
-export function zatcaXml(m: ZatcaModel, ids: { uuid: string; counter: number; pih: string; time: string }): string {
+export function zatcaXml(m: ZatcaModel, ids: { uuid: string; counter: number; pih: string; time: string }, stamped = false): string {
   const cur = m.cur, SAR = 'SAR';
   const o: string[] = []; let d = 0;
   const ind = () => '  '.repeat(d);
   const el = (n: string, v: unknown, at?: Record<string, unknown>) => {
     if (v === undefined || v === null || v === '') return;
-    o.push(`${ind()}<${n}${at ? Object.entries(at).filter(([, x]) => x !== '' && x != null).map(([k, x]) => ` ${k}="${esc(x)}"`).join('') : ''}>${esc(v)}</${n}>`);
+    o.push(`${ind()}<${n}${at ? Object.entries(at).filter(([, x]) => x !== '' && x != null).map(([k, x]) => ` ${k}="${escAttr(x)}"`).join('') : ''}>${esc(v)}</${n}>`);
   };
-  const open = (n: string, at?: Record<string, string>) => { o.push(`${ind()}<${n}${at ? Object.entries(at).map(([k, x]) => ` ${k}="${esc(x)}"`).join('') : ''}>`); d++; };
+  const open = (n: string, at?: Record<string, string>) => { o.push(`${ind()}<${n}${at ? Object.entries(at).map(([k, x]) => ` ${k}="${escAttr(x)}"`).join('') : ''}>`); d++; };
   const close = (n: string) => { d--; o.push(`${ind()}</${n}>`); };
   const amt = (n: string, v: number, c = cur) => el(n, fixed(v, c), { currencyID: c });
   const scheme = () => { open('cac:TaxScheme'); el('cbc:ID', 'VAT'); close('cac:TaxScheme'); };
@@ -163,7 +171,9 @@ export function zatcaXml(m: ZatcaModel, ids: { uuid: string; counter: number; pi
   o.push('<?xml version="1.0" encoding="UTF-8"?>');
   open('Invoice', { xmlns: 'urn:oasis:names:specification:ubl:schema:xsd:Invoice-2',
     'xmlns:cac': 'urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2',
-    'xmlns:cbc': 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2' });
+    'xmlns:cbc': 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2',
+    ...(stamped ? { 'xmlns:ext': 'urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2' } : {}) });
+  if (stamped) o.push(EXT_MARK);
   el('cbc:ProfileID', 'reporting:1.0'); el('cbc:ID', m.no); el('cbc:UUID', ids.uuid); el('cbc:IssueDate', m.date); el('cbc:IssueTime', ids.time);
   el('cbc:InvoiceTypeCode', m.credit ? '381' : '388', { name: m.typeName });
   if (m.notes) el('cbc:Note', m.notes, { languageID: 'en' });
@@ -172,6 +182,7 @@ export function zatcaXml(m: ZatcaModel, ids: { uuid: string; counter: number; pi
   open('cac:AdditionalDocumentReference'); el('cbc:ID', 'ICV'); el('cbc:UUID', String(ids.counter)); close('cac:AdditionalDocumentReference');
   open('cac:AdditionalDocumentReference'); el('cbc:ID', 'PIH'); open('cac:Attachment'); el('cbc:EmbeddedDocumentBinaryObject', ids.pih, { mimeCode: 'text/plain' }); close('cac:Attachment'); close('cac:AdditionalDocumentReference');
   o.push(QR_MARK);
+  if (stamped) o.push(SIG_MARK);
   party('cac:AccountingSupplierParty', m.seller);
   party('cac:AccountingCustomerParty', m.buyer);
   if (m.standard) { open('cac:Delivery'); el('cbc:ActualDeliveryDate', m.supply); close('cac:Delivery'); }
@@ -193,7 +204,7 @@ export function zatcaXml(m: ZatcaModel, ids: { uuid: string; counter: number; pi
   return o.join('\n') + '\n';
 }
 
-const qrBlock = (qr: string) => `  <cac:AdditionalDocumentReference>\n    <cbc:ID>QR</cbc:ID>\n    <cac:Attachment>\n      <cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">${qr}</cbc:EmbeddedDocumentBinaryObject>\n    </cac:Attachment>\n  </cac:AdditionalDocumentReference>`;
+export const qrBlock = (qr: string) => `  <cac:AdditionalDocumentReference>\n    <cbc:ID>QR</cbc:ID>\n    <cac:Attachment>\n      <cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">${qr}</cbc:EmbeddedDocumentBinaryObject>\n    </cac:Attachment>\n  </cac:AdditionalDocumentReference>`;
 const QR_RE = /\n {2}<cac:AdditionalDocumentReference>\n {4}<cbc:ID>QR<\/cbc:ID>[\s\S]*?<\/cac:AdditionalDocumentReference>/;
 
 /** The hash ZATCA chains on: SHA-256 of the invoice without its QR code, base64. */
@@ -217,7 +228,7 @@ export async function zatcaPreview(tx: Tx, invoiceId: string) {
 }
 
 /** Issue: take the next counter and the previous hash under a per-company lock, so the chain has no gaps or forks. */
-export async function zatcaIssue(tx: Tx, ctx: Ctx, invoiceId: string) {
+export async function zatcaIssue(tx: Tx, ctx: Ctx, invoiceId: string, signer?: { deviceId: string; privatePem: string; certificate: string } | null) {
   const { inv, model } = await zatcaModel(tx, invoiceId);
   if (await one(tx, 'SELECT 1 FROM fin.einvoices WHERE invoice_id = $1', [invoiceId])) throw new ConflictError('the e-invoice for this document is already issued');
   const problems = validateZatca(model);
@@ -228,12 +239,13 @@ export async function zatcaIssue(tx: Tx, ctx: Ctx, invoiceId: string) {
   const pih = last?.invoice_hash ?? FIRST_PIH;
   const uuid = (await one(tx, 'SELECT gen_random_uuid() AS u')).u as string;
   const time = new Date().toISOString().slice(11, 19);
-  const { xml, hash, qr } = sealZatca(model, { uuid, counter, pih, time });
-  return one(tx, `INSERT INTO fin.einvoices (tenant_id, company_id, invoice_id, uuid, profile, xml, xml_sha256, created_by, counter, invoice_hash, previous_hash, qr, invoice_type)
-    VALUES (app.tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
-    RETURNING id, invoice_id, uuid, profile, status, xml_sha256, counter, invoice_hash, previous_hash, qr, invoice_type, created_at`,
+  const { xml, hash, qr } = signer ? stampZatca(model, { uuid, counter, pih, time }, signer) : sealZatca(model, { uuid, counter, pih, time });
+  return one(tx, `INSERT INTO fin.einvoices (tenant_id, company_id, invoice_id, uuid, profile, xml, xml_sha256, created_by, counter, invoice_hash, previous_hash, qr, invoice_type,
+      device_id, stamped, submission, zatca_status)
+    VALUES (app.tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+    RETURNING id, invoice_id, uuid, profile, status, xml_sha256, counter, invoice_hash, previous_hash, qr, invoice_type, created_at, stamped, submission, zatca_status`,
     [inv.company_id, invoiceId, uuid, ZATCA_PROFILE, xml, createHash('sha256').update(xml).digest('hex'), ctx.userId, counter, hash, pih, qr,
-      model.standard ? 'standard' : 'simplified']);
+      model.standard ? 'standard' : 'simplified', signer?.deviceId ?? null, !!signer, signer ? (model.standard ? 'clearance' : 'reporting') : null, signer ? 'pending' : null]);
 }
 
 /**
@@ -249,7 +261,7 @@ export async function verifyZatcaChain(tx: Tx, companyId: string) {
   rows.forEach((r, i) => {
     if (r.counter !== i + 1) problems.push(`counter ${r.counter} found where ${i + 1} was expected`);
     if (r.previous_hash !== prev) problems.push(`${r.no}: previous-invoice hash does not match invoice ${i}`);
-    if (invoiceHash(withoutQr(r.xml)) !== r.invoice_hash) problems.push(`${r.no}: the stored XML no longer matches its hash`);
+    if ((isStamped(r.xml) ? stampedHash(r.xml) : invoiceHash(withoutQr(r.xml))) !== r.invoice_hash) problems.push(`${r.no}: the stored XML no longer matches its hash`);
     if (readQr(r.qr)[5] !== r.invoice_hash) problems.push(`${r.no}: the QR code does not carry the invoice hash`);
     if (!r.xml.includes(`<cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">${r.previous_hash}</cbc:EmbeddedDocumentBinaryObject>`)) problems.push(`${r.no}: the XML does not carry its previous-invoice hash`);
     prev = r.invoice_hash;

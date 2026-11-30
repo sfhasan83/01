@@ -21,6 +21,8 @@ export interface ConnectorOptions {
   ssoAllowHttp?: boolean;
   fetchImpl?: typeof fetch;
   stripeBase?: string; paytabsBase?: string; ngeniusBase?: string; msLoginBase?: string; graphBase?: string;
+  /** Lets Saudi companies onboard an e-invoicing unit against the built-in ZATCA stand-in (trial console, tests). */
+  zatcaStandin?: boolean;
 }
 
 /** Routes reached without a session. */

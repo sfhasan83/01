@@ -1,3 +1,4 @@
+import { gccWpsFile } from './wps_gcc.ts';
 import { fixed } from '../core/money.ts';
 import { emit } from '../int/webhooks.ts';
 import { ConflictError, NotFoundError, ValidationError } from '../core/errors.ts';
@@ -88,8 +89,8 @@ export async function createContract(tx: Tx, ctx: Ctx, input: ContractInput) {
   await authorize(tx, ctx, 'hr.manage', { unitId: emp.unit_id });
   const c = await company(tx, input.companyId);
   if (input.wpsPersonId && !/^\d{14}$/.test(input.wpsPersonId)) throw new ValidationError('the WPS personal number has 14 digits');
-  if (input.bankRoutingCode && !/^\d{9}$/.test(input.bankRoutingCode)) throw new ValidationError('the bank routing code has 9 digits');
   const pack = await companyPack(tx, input.companyId);
+  if (pack.wps && input.bankRoutingCode && !/^\d{9}$/.test(input.bankRoutingCode)) throw new ValidationError('the bank routing code has 9 digits');
   if (input.iban && !pack.iban.re.test(input.iban.replace(/\s/g, ''))) throw new ValidationError(pack.iban.message);
   checkContractTax(pack, input);
   if (await one(tx, `SELECT 1 FROM hr.contracts WHERE employee_id = $1 AND status = 'active'`, [input.employeeId])) {
@@ -502,7 +503,7 @@ export async function paySettlement(tx: Tx, ctx: Ctx, contractId: string, input:
 }
 
 /** Pay net salaries from a bank account; in the UAE also produce the WPS salary information file. */
-export async function payPayroll(tx: Tx, ctx: Ctx, runId: string, input: { date: string; bankAccount?: string; employerId?: string; employerBankCode?: string }) {
+export async function payPayroll(tx: Tx, ctx: Ctx, runId: string, input: { date: string; bankAccount?: string; employerId?: string; employerBankCode?: string; payerAccount?: string }) {
   const run = await one(tx, 'SELECT * FROM hr.payroll_runs WHERE id = $1 FOR UPDATE', [runId]);
   if (!run) throw new NotFoundError('payroll run');
   await authorize(tx, ctx, 'hr.payroll.run', { unitId: run.company_id, attrs: { amount: Number(run.net_total) } });
@@ -512,12 +513,13 @@ export async function payPayroll(tx: Tx, ctx: Ctx, runId: string, input: { date:
   const wps = pack.wps;
   if (wps && (!input.employerId || !input.employerBankCode)) throw new ValidationError('the MOHRE employer id and the employer bank routing code are needed for the WPS file');
   const sif = wps ? await wpsFile(tx, runId, input.employerId!, input.employerBankCode!, new Date())
+    : pack.gccWps ? await gccWpsFile(tx, runId, pack.gccWps, { employerId: input.employerId, employerBankCode: input.employerBankCode, payerAccount: input.payerAccount }, new Date())
     : pack.sepa ? await sepaSalaryFile(tx, runId, bank.id, input.date)
     : { fileName: null, content: null, records: 0, total: Number(run.net_total) };
   const j = await post(tx, ctx, { companyId: run.company_id, type: 'payroll_payment', date: input.date, memo: `Salaries paid ${run.period}${wps ? ' (WPS)' : ''}`,
     source: { type: 'hr.payroll', id: runId },
     lines: [{ account: 'role:salaries_payable', debit: Number(run.net_total) }, { account: bank.id, credit: Number(run.net_total) }] });
-  if (pack.sepa) await tx.query(`UPDATE hr.payroll_runs SET payment_file = $2 WHERE id = $1`, [runId, sif.content]);
+  if (pack.sepa || pack.gccWps) await tx.query(`UPDATE hr.payroll_runs SET payment_file = $2 WHERE id = $1`, [runId, sif.content]);
   await tx.query(`UPDATE hr.payroll_runs SET status = 'paid', payment_journal_id = $2 WHERE id = $1`, [runId, j.id]);
   return { journalId: j.id, ...sif, note: pack.payrollFileGap ?? null };
 }

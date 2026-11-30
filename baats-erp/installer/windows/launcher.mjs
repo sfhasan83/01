@@ -195,7 +195,8 @@ async function main() {
     // publicUrl: the address people reach this PC at, when it is published (sign-in return and card payment pages).
     // The organizations made on this PC are on the on-premises licence: no user, company or time limits.
     defaultPlan: 'ONPREM',
-    connectors: { publicUrl: typeof cfg.publicUrl === 'string' && cfg.publicUrl ? cfg.publicUrl : undefined, ssoAllowHttp: cfg.ssoAllowHttp === true } });
+    // zatcaStandin: Saudi companies can onboard against the built-in ZATCA stand-in (switch off with "zatcaStandin": false in config.json).
+    connectors: { publicUrl: typeof cfg.publicUrl === 'string' && cfg.publicUrl ? cfg.publicUrl : undefined, ssoAllowHttp: cfg.ssoAllowHttp === true, zatcaStandin: cfg.zatcaStandin !== false } });
 
   const consoleHtml = readFileSync(join(HERE, 'console.html'), 'utf8');
   const version = (() => { try { return readFileSync(join(ROOT, 'VERSION.txt'), 'utf8').trim(); } catch { return 'dev'; } })();
@@ -329,7 +330,9 @@ async function main() {
   };
   const autoBackup = async () => {
     const today = stamp().slice(0, 8);
-    if (listBackups().some((b) => b.kind === 'auto' && b.name.slice(6, 14) === today)) return;
+    // A timer must never take the server down: a backup folder it cannot read is reported, not thrown.
+    let done; try { done = listBackups().some((b) => b.kind === 'auto' && b.name.slice(6, 14) === today); } catch (err) { say(`Automatic backup skipped: ${err.message}`); return; }
+    if (done) return;
     try { await makeBackup('auto'); } catch (err) { say(`Automatic backup failed: ${err.message}`); return; }
     // Once a week, prove the newest backup can be restored.
     const last = drills()[0];

@@ -111,6 +111,19 @@ Same 1% risk, leverage caps, 2-position limit and 3% daily stop. Stops and targe
 
 ---
 
+## Windows: one-click install
+
+1. Unzip `MEXC-Bot-Windows.zip` somewhere simple, such as `C:\MEXC-Bot` (not inside OneDrive).
+2. Open the `windows` folder and double-click **`INSTALL.bat`**. It installs Python 3.12 if needed (via winget),
+   creates a private Python environment, installs the packages, runs the self-tests, downloads MEXC price
+   history and puts shortcuts on your desktop. If Windows SmartScreen warns about the file, choose
+   *More info* then *Run anyway*.
+3. Double-click **MEXC Bot - Start Paper Trading** on your desktop. Keep the window open; the bot acts a
+   minute after every hour. No API keys are needed and no real orders are sent.
+
+Other scripts in `windows\`: `Backtest Report.bat`, `Bot Log.bat`, `Live Dry Run.bat` (needs API keys in `.env`,
+still sends nothing) and `Reset Circuit Breaker.bat`. There is deliberately no shortcut for real live trading.
+
 ## Setup
 
 Python 3.10 or newer.

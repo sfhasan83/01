@@ -1,0 +1,7 @@
+MEXC Futures Bot - Windows
+
+1. Double-click INSTALL.bat in this folder (takes 5-10 minutes the first time).
+2. Then double-click "MEXC Bot - Start Paper Trading" on your desktop.
+
+Paper trading uses real MEXC prices but simulated money. No API keys are needed.
+Live trading is OFF. Read README.md in the main folder before ever turning it on.

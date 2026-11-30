@@ -142,8 +142,10 @@ async function main() {
     if (!(await freePort(cfg.pgPort))) throw new Error(`port ${cfg.pgPort} is used by another program`);
     say('Starting the database...');
     const r = pgCtl(['start', '-D', PGDATA, '-w', '-t', '60', '-l', join(LOG_DIR, 'postgres.log'),
-      '-o', `-p ${cfg.pgPort} -c listen_addresses=127.0.0.1${IS_WIN ? '' : " -c unix_socket_directories=''"}`], { stdio: ['ignore', 'pipe', 'pipe'] });
-    if (r.status !== 0) throw new Error(`the database did not start. See ${join(LOG_DIR, 'postgres.log')}. ${r.stderr ?? ''}`);
+      '-o', `-p ${cfg.pgPort} -c listen_addresses=127.0.0.1${IS_WIN ? '' : " -c unix_socket_directories=''"}`], { stdio: 'ignore' });
+    // stdio must be 'ignore': on Windows the postgres server inherits any pipe handles
+    // and keeps them open, so spawnSync would never return. Output goes to postgres.log.
+    if (r.status !== 0) throw new Error(`the database did not start. See ${join(LOG_DIR, 'postgres.log')}.`);
   }
 
   // 3. Create the database and apply migrations

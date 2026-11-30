@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createPublicKey, randomUUID } from 'node:crypto';
 import { ConflictError, NotFoundError, ValidationError } from '../core/errors.ts';
 import { many, one, type Ctx, type Tx } from '../core/db.ts';
 import { authorize } from '../iam/authz.ts';
@@ -188,6 +188,15 @@ export async function requestProduction(tx: Tx, ctx: Ctx, opts: ZatcaOptions, de
   if (!a.ok || !a.body?.binarySecurityToken) throw new ValidationError(`ZATCA did not issue the production certificate: ${reasons(a.body)}`);
   const cert = Buffer.from(a.body.binarySecurityToken, 'base64').toString('utf8');
   const info = certInfo(cert);
+  // ZATCA's developer portal answers every request with the same sample production certificate
+  // (another VAT number, another key). Invoices stamped with it never verify, so keep the unit at
+  // "checked" rather than let it stamp real invoices.
+  const ours = createPublicKey(open(opts.secretKey, d.private_key_sealed)).export({ type: 'spki', format: 'der' }) as Buffer;
+  if (!ours.equals(info.publicKeyDer)) {
+    throw new ValidationError(d.environment === 'sandbox'
+      ? 'the ZATCA developer portal returned its sample production certificate, which is not for this unit\'s key. The unit passed the compliance checks; to clear and report invoices, onboard a unit in the simulation environment (OTP from the Fatoora simulation portal) or in production'
+      : 'ZATCA returned a production certificate for a different key than this unit\'s; the unit was not activated');
+  }
   return run(async (tx) => one(tx, `UPDATE fin.zatca_devices SET status = 'active', production_request_id = $2, production_certificate = $3, production_secret_sealed = $4,
       certificate_expires = $5, activated_at = now() WHERE id = $1 AND status = 'checked' RETURNING ${VIEW}`,
     [deviceId, String(a.body.requestID), cert, seal(opts.secretKey, a.body.secret), info.notAfter]));

@@ -2,7 +2,7 @@ Unicode true
 SetCompressor /SOLID lzma
 !include "MUI2.nsh"
 !define APPNAME "BAATS ERP"
-!define VERSION "0.26.0"
+!define VERSION "0.27.0"
 Name "BAATS Enterprise ERP ${VERSION} (trial)"
 OutFile "/home/claude/build/out/BAATS-ERP-Setup-${VERSION}.exe"
 InstallDir "$LOCALAPPDATA\Programs\BAATS ERP"

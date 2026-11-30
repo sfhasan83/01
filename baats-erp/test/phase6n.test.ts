@@ -10,7 +10,8 @@ import * as einv from '../src/fin/einvoice.ts';
 import * as zd from '../src/fin/zatca_device.ts';
 import { readQr, readQrRaw } from '../src/fin/zatca.ts';
 import { checkStamp, pureInvoice, stampedHash } from '../src/fin/zatca_sign.ts';
-import { certInfo, readCsr } from '../src/fin/zatca_pki.ts';
+import { certInfo, newKey, readCsr } from '../src/fin/zatca_pki.ts';
+import { seal } from '../src/ai/secrets.ts';
 import { handle } from '../src/fin/zatca_standin.ts';
 import { shape, visual } from '../src/fin/arabic.ts';
 import { qrEncode } from '../src/core/qrcode.ts';
@@ -117,6 +118,11 @@ describe('ZATCA phase 2: onboarding, stamping, clearance and reporting', () => {
     assert.equal(k.status, 'checked');
     assert.deepEqual(k.checks.map((x: any) => [x.label, x.passed, x.status]), [
       ['standard invoice', true, 'CLEARED'], ['standard credit note', true, 'CLEARED'], ['simplified invoice', true, 'REPORTED'], ['simplified credit note', true, 'REPORTED']]);
+    // A production certificate for another key (as ZATCA's developer portal always returns) leaves the unit at "checked".
+    const realKey = (await tx(admin, (q) => one(q, 'SELECT private_key_sealed FROM fin.zatca_devices WHERE id = $1', [device.id]))).private_key_sealed;
+    await tx(admin, (q) => q.query('UPDATE fin.zatca_devices SET private_key_sealed = $2 WHERE id = $1', [device.id, seal(SECRET, newKey().privatePem)]));
+    await assert.rejects(tx(admin, (q) => zd.requestProduction(q, admin, opts, device.id)), /different key/);
+    await tx(admin, (q) => q.query('UPDATE fin.zatca_devices SET private_key_sealed = $2 WHERE id = $1', [device.id, realKey]));
     const p = await tx(admin, (q) => zd.requestProduction(q, admin, opts, device.id));
     assert.equal(p.status, 'active');
     assert.ok(new Date(p.certificate_expires) > new Date(Date.now() + 365 * 86_400_000));

@@ -138,11 +138,16 @@ const money = (n: number, cur: string) => {
 };
 const d10 = (v: unknown) => (v instanceof Date ? v.toISOString() : String(v ?? '')).slice(0, 10);
 
+/** What the seller's and buyer's tax number is called, and what the tax is called, where it is not "VAT No." / "VAT". */
+const TAX_ID_LABEL: Record<string, string> = { AE: 'TRN', IN: 'GSTIN', PK: 'NTN/STRN', AU: 'ABN', NZ: 'GST No.', CA: 'GST/HST No.', US: 'Tax ID', SG: 'GST Reg. No.' };
+const TAX_WORD: Record<string, string> = { IN: 'GST', PK: 'Sales tax', AU: 'GST', NZ: 'GST', SG: 'GST', CA: 'GST/HST', US: 'Sales tax' };
+
 export async function invoicePdf(tx: Tx, ctx: Ctx, id: string): Promise<{ name: string; pdf: Buffer }> {
   const { inv, company: c, lines, outstanding: due, paymentLink, zatca } = await invoiceView(tx, ctx, id);
   const gulf = GULF.has(c.country_code);
   const cur = inv.currency;
-  const taxLabel = c.country_code === 'AE' ? 'TRN' : 'VAT No.';
+  const taxLabel = TAX_ID_LABEL[c.country_code] ?? 'VAT No.';
+  const taxWord = TAX_WORD[c.country_code] ?? 'VAT';
   const doc = new Doc();
   let y = H - M;
   // Seller
@@ -171,7 +176,7 @@ export async function invoicePdf(tx: Tx, ctx: Ctx, id: string): Promise<{ name: 
   const header = () => {
     doc.rect(M, y - 4, W - 2 * M, 16);
     doc.text(cols.desc, y, 'Description', 8, true); doc.text(cols.qty, y, 'Qty', 8, true, 'r'); doc.text(cols.price, y, 'Unit price', 8, true, 'r');
-    doc.text(cols.vat, y, 'VAT', 8, true, 'r'); doc.text(cols.net, y, `Amount (${cur})`, 8, true, 'r');
+    doc.text(cols.vat, y, taxWord, 8, true, 'r'); doc.text(cols.net, y, `Amount (${cur})`, 8, true, 'r');
     y -= 18;
   };
   header();
@@ -196,13 +201,13 @@ export async function invoicePdf(tx: Tx, ctx: Ctx, id: string): Promise<{ name: 
   }
   const qrBottom = zatca?.qr ? y - (zatca.caption ? 124 : 112) : y;
   const total = (k: string, v: number, bold = false) => { doc.text(W - M - 150, y, k, 9, bold); doc.text(W - M - 4, y, money(v, cur), 9, bold, 'r'); y -= 13; };
-  total('Total excluding VAT', Number(inv.net_total));
-  total('VAT', Number(inv.tax_total));
+  total(`Total excluding ${taxWord}`, Number(inv.net_total));
+  total(taxWord, Number(inv.tax_total));
   total(`Total ${cur}`, Number(inv.gross_total), true);
   if (inv.kind === 'sales_invoice' && due < Number(inv.gross_total) - 0.0005) total('Still to pay', due, true);
   y = Math.min(y, qrBottom) - 12;
   // How to pay
-  if (inv.kind === 'sales_invoice' && due > 0.0005) {
+  if (inv.kind === 'sales_invoice' && due > 0.0005 && (c.iban || paymentLink)) {
     doc.text(M, y, 'How to pay', 9, true); y -= 12;
     if (c.iban) { doc.text(M, y, `Bank transfer to ${c.legal_name}, IBAN ${c.iban}, quoting ${inv.no}`, 9); y -= 12; }
     if (paymentLink) { doc.text(M, y, 'Pay by card online:', 9); y -= 12; for (const l of wrap(paymentLink.url, 8, W - 2 * M)) { doc.text(M, y, l, 8); y -= 10; } }

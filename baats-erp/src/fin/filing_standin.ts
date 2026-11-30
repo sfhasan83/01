@@ -220,6 +220,17 @@ function jwt(payload: object): string {
   const head = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT', kid: 'standin' })), body = b64url(JSON.stringify(payload));
   return `${head}.${body}.${createSign('RSA-SHA256').update(`${head}.${body}`).sign(keys().privateKey, 'base64url')}`;
 }
+/**
+ * RSA PKCS#1 v1.5 decryption for the stand-in. Node 22 refuses RSA_PKCS1_PADDING for
+ * privateDecrypt on some builds (CVE-2023-46809 hardening), so decrypt raw and strip
+ * the 00 02 <nonzero padding> 00 prefix here. This only ever runs on the local stand-in.
+ */
+function pkcs1Decrypt(data: Buffer): Buffer {
+  const em = privateDecrypt({ key: keys().privateKey, padding: constants.RSA_NO_PADDING }, data);
+  const sep = em.indexOf(0, 2);
+  if (em[0] !== 0 || em[1] !== 2 || sep < 10) throw new Error('bad padding');
+  return em.subarray(sep + 1);
+}
 const irpError = (code: string, message: string) => json(200, { Status: 0, ErrorDetails: [{ ErrorCode: code, ErrorMessage: message }], Data: null, InfoDtls: null });
 const issued = new Map<string, any>();
 
@@ -229,7 +240,7 @@ function irp(method: string, url: URL, h: Record<string, string>, raw: string): 
   let b: any; try { b = JSON.parse(raw); } catch { return irpError('2150', 'Invalid JSON'); }
   if (url.pathname === '/eivital/v1.04/auth') {
     let creds: any;
-    try { creds = JSON.parse(Buffer.from(privateDecrypt({ key: keys().privateKey, padding: constants.RSA_PKCS1_PADDING }, Buffer.from(b.Data, 'base64')).toString('utf8'), 'base64').toString('utf8')); }
+    try { creds = JSON.parse(Buffer.from(pkcs1Decrypt(Buffer.from(b.Data, 'base64')).toString('utf8'), 'base64').toString('utf8')); }
     catch { return irpError('1001', 'The request could not be decrypted with the IRP public key'); }
     const appKey = Buffer.from(String(creds.AppKey ?? ''), 'base64');
     if (appKey.length !== 32 || !creds.UserName || !creds.Password) return irpError('1002', 'Invalid user name, password or app key');

@@ -52,6 +52,8 @@ const row = (xs: unknown[]) => xs.map(csv).join(',');
 
 export interface Employer { employerId?: string; employerBankCode?: string; payerAccount?: string }
 
+const GCC_UTC_OFFSET: Record<GccWps, number> = { OM: 4, QA: 3, BH: 3, KW: 3 };
+
 export async function gccWpsFile(tx: Tx, runId: string, country: GccWps, er: Employer, now: Date) {
   const run = await one(tx, 'SELECT * FROM hr.payroll_runs WHERE id = $1', [runId]);
   if (!run) throw new NotFoundError('payroll run');
@@ -73,7 +75,9 @@ export async function gccWpsFile(tx: Tx, runId: string, country: GccWps, er: Emp
   if (missing.length) throw new ValidationError(`wage protection details (identity document, bank and account) are missing for ${missing.join(', ')}`);
   const [year, month] = String(run.period).split('-');
   const total = roundMoney(slips.reduce((x, s) => x + Number(s.net), 0));
-  const ymd = now.toISOString().slice(0, 10).replace(/-/g, ''), hhmm = now.toISOString().slice(11, 16).replace(':', '');
+  // Banks and the ministries read these stamps as local time (none of these countries uses daylight saving).
+  const local = new Date(now.getTime() + GCC_UTC_OFFSET[country] * 3600_000).toISOString();
+  const ymd = local.slice(0, 10).replace(/-/g, ''), hhmm = local.slice(11, 16).replace(':', '');
   const extra = (s: any) => Number(s.additions), allow = (s: any) => Number(s.allowances);
   const deductions = (s: any) => roundMoney(Number(s.deductions) + Number(s.income_tax ?? 0));
   let lines: string[], fileName: string;

@@ -124,10 +124,12 @@ export async function invoiceView(tx: Tx, ctx: Ctx, id: string) {
       FROM fin.invoice_lines l JOIN fin.tax_codes t ON t.id = l.tax_code_id WHERE l.invoice_id = $1 ORDER BY l.line_no`, [id]);
   const due = await outstanding(tx, id);
   const link = await one(tx, `SELECT url, expires_at FROM fin.payment_links WHERE invoice_id = $1 AND status = 'open' AND expires_at > now()`, [id]);
-  const ei = await one(tx, `SELECT qr, invoice_type, cleared_xml, zatca_status FROM fin.einvoices WHERE invoice_id = $1`, [id]);
-  // A cleared standard invoice carries the QR code ZATCA put on it.
-  const qr = ei?.cleared_xml?.match(/<cbc:ID>QR<\/cbc:ID>\s*<cac:Attachment>\s*<cbc:EmbeddedDocumentBinaryObject[^>]*>([^<]*)</)?.[1] ?? ei?.qr ?? null;
-  return { inv, company: c, lines, outstanding: due, paymentLink: link ?? null, zatca: ei ? { qr, invoiceType: ei.invoice_type as string | null, status: ei.zatca_status as string | null } : null };
+  const ei = await one(tx, `SELECT qr, invoice_type, cleared_xml, zatca_status, authority_qr, asp_reference, profile FROM fin.einvoices WHERE invoice_id = $1`, [id]);
+  // A cleared standard invoice carries the QR code ZATCA put on it; the FBR and the IRP give theirs when they register the invoice.
+  const qr = ei?.cleared_xml?.match(/<cbc:ID>QR<\/cbc:ID>\s*<cac:Attachment>\s*<cbc:EmbeddedDocumentBinaryObject[^>]*>([^<]*)</)?.[1] ?? ei?.qr ?? ei?.authority_qr ?? null;
+  const caption = ei?.authority_qr ? (String(ei.profile).startsWith('in-irp') ? `IRN ${ei.asp_reference}` : `FBR invoice number ${ei.asp_reference}`) : null;
+  return { inv, company: c, lines, outstanding: due, paymentLink: link ?? null,
+    zatca: ei ? { qr, caption, invoiceType: ei.invoice_type as string | null, status: ei.zatca_status as string | null } : null };
 }
 
 const money = (n: number, cur: string) => {
@@ -190,8 +192,9 @@ export async function invoicePdf(tx: Tx, ctx: Ctx, id: string): Promise<{ name: 
   if (zatca?.qr) {
     if (y - 120 < M + 20) { doc.newPage(); y = H - M; }
     doc.qr(M - 6, y + 10, 118, zatca.qr);
+    if (zatca.caption) doc.text(M, y - 114, zatca.caption, zatca.caption.length > 40 ? 5.5 : 8);
   }
-  const qrBottom = zatca?.qr ? y - 112 : y;
+  const qrBottom = zatca?.qr ? y - (zatca.caption ? 124 : 112) : y;
   const total = (k: string, v: number, bold = false) => { doc.text(W - M - 150, y, k, 9, bold); doc.text(W - M - 4, y, money(v, cur), 9, bold, 'r'); y -= 13; };
   total('Total excluding VAT', Number(inv.net_total));
   total('VAT', Number(inv.tax_total));

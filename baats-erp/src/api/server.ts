@@ -28,6 +28,7 @@ import { registerPhase13 } from './phase13.ts';
 import { registerPhase14 } from './phase14.ts';
 import { registerPhase15 } from './phase15.ts';
 import { registerPhase16 } from './phase16.ts';
+import { registerPhase17 } from './phase17.ts';
 import { WriteGate } from '../platform/billing.ts';
 import { Metrics } from '../platform/metrics.ts';
 import { parseSecretKey } from '../ai/secrets.ts';
@@ -293,6 +294,8 @@ export function buildServer(opts: ServerOptions): FastifyInstance {
   registerPhase14(app, run);
   registerPhase15(app, run);
   registerPhase16(app, run, zatca);
+  registerPhase17(app, run, { secretKey, fetchImpl: opts.connectors?.fetchImpl, allowStandin: opts.connectors?.filingStandin ?? false,
+    vendorVersion: opts.connectors?.version, hmrc: opts.connectors?.hmrc });
   registerPhase9(app, run, db, { platformAdminKey: opts.platformAdminKey, metricsToken: opts.metricsToken, metrics, gate });
 
   return app;

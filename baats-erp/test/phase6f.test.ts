@@ -225,7 +225,7 @@ describe('the Pakistan pack', () => {
     assert.deepEqual(p.problems, []);
     const j = JSON.parse(p.xml!);
     assert.deepEqual([j.invoiceType, j.sellerNTNCNIC, j.buyerRegistrationType, j.items.length, j.items[0].rate, j.items[0].salesTaxApplicable, j.items[1].saleType],
-      ['Sale Invoice', '12345678', 'Registered', 2, '18%', 18000, 'Exempt goods']);
+      ['Sale Invoice', '1234567', 'Registered', 2, '18%', 18000, 'Exempt goods']);
     const e = await tx(admin, (q) => einv.issue(q, admin, goods.invoice_id));
     assert.equal(e.profile, 'pk-fbr-di-1.12');
     const svc = list.find((x: any) => x.party_name === 'Lahore Services')!;

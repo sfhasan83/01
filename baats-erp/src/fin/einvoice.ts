@@ -296,7 +296,7 @@ export async function listEinvoices(tx: Tx, ctx: Ctx, companyId: string) {
   await authorize(tx, ctx, 'fin.report.read', { unitId: companyId });
   return many(tx, `SELECT i.id AS invoice_id, i.no, i.kind, i.date, i.gross_total, i.currency, p.name AS party_name,
                           e.id AS einvoice_id, e.status, e.asp_reference, e.created_at AS issued_at, e.counter, e.invoice_type, e.qr, e.profile,
-                          e.stamped, e.submission, e.zatca_status, e.asp_message, e.cleared_xml IS NOT NULL AS cleared
+                          e.stamped, e.submission, e.zatca_status, e.asp_message, e.cleared_xml IS NOT NULL AS cleared, e.authority_qr IS NOT NULL AS registered
                      FROM fin.invoices i JOIN mdm.parties p ON p.id = i.party_id LEFT JOIN fin.einvoices e ON e.invoice_id = i.id
                     WHERE i.company_id = $1 AND i.status = 'posted' AND i.kind IN ('sales_invoice','sales_credit')
                     ORDER BY i.date DESC, i.no DESC`, [companyId]);

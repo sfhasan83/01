@@ -31,6 +31,11 @@ export function registerPhase17(app: FastifyInstance, run: Run, opts: filing.Fil
   app.post<{ Params: P }>('/v1/fin/tax-connections/:id/retire', async (req) => run(req, (tx, ctx) => filing.retireConnection(tx, ctx, req.params.id)));
   app.get<{ Params: P }>('/v1/fin/companies/:company/tax-submissions', async (req) => run(req, (tx, ctx) => filing.listSubmissions(tx, ctx, req.params.company)));
 
+  app.post<{ Params: P }>('/v1/fin/tax-connections/:id/test', async (req) => run(req, (tx, ctx) => filing.testConnection(tx, ctx, opts, req.params.id, client(req))));
+  app.post<{ Params: P }>('/v1/fin/companies/:company/hmrc/test-business', {
+    schema: body(['environment'], { environment: { enum: ['sandbox', 'standin'] }, clientId: str, clientSecret: str }),
+  }, async (req) => run(req, (tx, ctx) => filing.hmrcCreateTestBusiness(tx, ctx, opts, req.params.company, req.body as B)));
+
   // --- HMRC sign-in ---
   app.post<{ Params: P }>('/v1/fin/tax-connections/:id/hmrc/authorize', { schema: body(['redirectUri'], { redirectUri: { type: 'string', minLength: 8, maxLength: 500 } }) },
     async (req) => run(req, (tx, ctx) => filing.authorizeHmrc(tx, ctx, opts, req.params.id, (req.body as B).redirectUri)));

@@ -90,9 +90,30 @@ function hmrc(method: string, url: URL, h: Record<string, string>, raw: string):
       const c = unsign('code', f.get('code'));
       ok = !!c && c.c === f.get('client_id') && c.r === f.get('redirect_uri') && Date.now() - c.t < 600_000;
     } else if (f.get('grant_type') === 'refresh_token') ok = !!unsign('refresh', f.get('refresh_token'));
+    else if (f.get('grant_type') === 'client_credentials') {
+      return json(200, { access_token: signed('app', { exp: Date.now() + 4 * 3600_000 }), expires_in: 14400, scope: '', token_type: 'bearer' });
+    }
     if (!ok) return json(400, { error: 'invalid_grant', error_description: 'the code or refresh token is not valid' });
     const exp = Date.now() + 4 * 3600_000;
     return json(200, { access_token: signed('access', { exp }), refresh_token: signed('refresh', { n: Math.random() }), expires_in: 14400, scope: 'read:vat write:vat', token_type: 'bearer' });
+  }
+  // Application-restricted: test businesses and the fraud prevention header check.
+  if (p === '/create-test-user/organisations' || p === '/test/fraud-prevention-headers/validate') {
+    const app = unsign('app', /^Bearer (.+)$/.exec(h.authorization ?? '')?.[1]);
+    if (!app || app.exp < Date.now()) return json(401, { code: 'INVALID_CREDENTIALS', message: 'Invalid Authentication information provided' });
+    if (method === 'POST' && p === '/create-test-user/organisations') {
+      let b: any; try { b = JSON.parse(raw); } catch { return json(400, { code: 'INVALID_REQUEST', message: 'Invalid request' }); }
+      if (!(b.serviceNames ?? []).includes('mtd-vat')) return json(400, { code: 'INVALID_REQUEST', message: 'serviceNames must include mtd-vat' });
+      const n = Date.now() % 1e8;
+      const vrn = String(100000000 + (n % 899999999)).slice(0, 9);
+      return json(201, { userId: String(n).padStart(12, '0'), password: 'standin', userFullName: 'Ida Standin', emailAddress: 'ida@example.com', vrn,
+        organisationDetails: { name: 'Company STANDIN', address: { line1: '1 Test Street', postcode: 'TS1 1TS' } } });
+    }
+    if (method === 'GET') {
+      const fp = fraudProblems(h);
+      return json(200, fp.length ? { specVersion: '3.3', code: 'INVALID_HEADERS', message: 'At least 1 header is invalid', errors: fp.map((message) => ({ code: 'INVALID_HEADER', message, headers: [] })) }
+        : { specVersion: '3.3', code: 'VALID_HEADERS', message: 'All headers appear to be valid' });
+    }
   }
   const m = /^\/organisations\/vat\/([^/]+)\/(obligations|returns|liabilities|payments)(?:\/([^/]+))?$/.exec(p);
   if (!m) return json(404, { code: 'MATCHING_RESOURCE_NOT_FOUND', message: 'A resource with the name in the request can not be found in the API' });
@@ -172,6 +193,10 @@ function hmrc(method: string, url: URL, h: Record<string, string>, raw: string):
 // ---------------------------------------------------------------------------
 
 function fbr(method: string, url: URL, h: Record<string, string>, raw: string): Answer {
+  if (method === 'GET' && url.pathname === '/pdi/v1/provinces') {
+    if (!/^Bearer \S{6,}$/.test(h.authorization ?? '')) return json(401, { error: 'Unauthorized' });
+    return json(200, ['BALOCHISTAN', 'AZAD JAMMU AND KASHMIR', 'CAPITAL TERRITORY', 'KHYBER PAKHTUNKHWA', 'PUNJAB', 'SINDH', 'GILGIT BALTISTAN'].map((d, i) => ({ stateProvinceCode: i + 2, stateProvinceDesc: d })));
+  }
   const m = /^\/di_data\/v1\/di\/(postinvoicedata|validateinvoicedata)(_sb)?$/.exec(url.pathname);
   if (method !== 'POST' || !m) return json(404, { error: 'not found' });
   if (!/^Bearer \S{6,}$/.test(h.authorization ?? '')) return json(401, { error: 'Unauthorized: the security token is missing or not valid' });
@@ -235,8 +260,17 @@ const irpError = (code: string, message: string) => json(200, { Status: 0, Error
 const issued = new Map<string, any>();
 
 function irp(method: string, url: URL, h: Record<string, string>, raw: string): Answer {
-  if (method !== 'POST') return json(404, { error: 'not found' });
+  if (method !== 'POST' && !(method === 'GET' && url.pathname.startsWith('/eivital/v1.04/Master/gstin/'))) return json(404, { error: 'not found' });
   if (!h.client_id || !h.client_secret || !/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(h.gstin ?? '')) return irpError('1005', 'Invalid client id, secret or GSTIN');
+  const gm = /^\/eivital\/v1\.04\/Master\/gstin\/([0-9A-Z]{15})$/.exec(url.pathname);
+  if (gm) {
+    const tok = unsign('irp', h.authtoken);
+    if (!tok || tok.exp < Date.now() || tok.g !== h.gstin || tok.u !== h.user_name) return irpError('1005', 'Invalid Token');
+    const sek = createHash('sha256').update(SEED).update(tok.u + tok.g).digest();
+    const d = { Gstin: gm[1], TradeName: 'Stand-in Trader', LegalName: 'Stand-in Trader Pvt Ltd', AddrBnm: '', AddrBno: '5', AddrFlno: '', AddrSt: 'Nariman Point', AddrLoc: 'Mumbai',
+      StateCode: Number(gm[1].slice(0, 2)), AddrPncd: 400021, TxpType: 'REG', Status: 'ACT', BlkStatus: 'U', DtReg: '2017-07-01', DtDReg: null };
+    return json(200, { Status: 1, ErrorDetails: null, Data: aesEcb(sek, Buffer.from(JSON.stringify(d))).toString('base64'), InfoDtls: null });
+  }
   let b: any; try { b = JSON.parse(raw); } catch { return irpError('2150', 'Invalid JSON'); }
   if (url.pathname === '/eivital/v1.04/auth') {
     let creds: any;

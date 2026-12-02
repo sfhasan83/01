@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Allow an application</title>
+<link rel="stylesheet" href="/connect/style.css">
+</head>
+<body>
+<header>BAATS ERP</header>
+<main>
+  <div class="card hidden" id="bad"><h1>This request cannot go ahead</h1><p class="muted" id="bad-why"></p></div>
+  <div id="ask" class="hidden">
+    <div class="card">
+      <h1><span id="app"></span> wants to use your BAATS account</h1>
+      <p class="muted">At <span id="org"></span>. It will act as you, with your roles, in:</p>
+      <ul class="list" id="scopes"></ul>
+      <p class="muted">You will be sent back to <code id="uri"></code>. You can take this back at any time under My connected apps.</p>
+    </div>
+    <div class="card">
+      <label for="email">Email</label><input type="email" id="email" autocomplete="username">
+      <label for="password">Password</label><input type="password" id="password" autocomplete="current-password">
+      <div id="totp-box" class="hidden"><label for="totp">Code from your authenticator app</label><input type="text" id="totp" inputmode="numeric" autocomplete="one-time-code"></div>
+      <div class="row"><button id="allow">Sign in and allow</button><button class="ghost" id="deny">Do not allow</button></div>
+      <div class="err" id="err"></div>
+    </div>
+  </div>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const $ = (id) => document.getElementById(id);
+const req = { clientId: q.get('client_id') || '', redirectUri: q.get('redirect_uri') || '', scope: q.get('scope') || '', state: q.get('state') || undefined,
+  codeChallenge: q.get('code_challenge') || '', codeChallengeMethod: q.get('code_challenge_method') || '' };
+let tenant = '';
+function bad(m) { $('ask').classList.add('hidden'); $('bad').classList.remove('hidden'); $('bad-why').textContent = m; }
+async function load() {
+  if (q.get('response_type') !== 'code') return bad('the application must ask with response_type=code');
+  const r = await fetch(`/v1/oauth/client?${new URLSearchParams({ client_id: req.clientId, redirect_uri: req.redirectUri, scope: req.scope })}`);
+  const v = await r.json();
+  if (!r.ok) return bad(v.message || 'unknown application');
+  tenant = v.tenant;
+  $('app').textContent = v.name; $('org').textContent = v.organization || v.tenant; $('uri').textContent = v.redirectUri;
+  for (const s of v.scopes) { const li = document.createElement('li'); li.textContent = s.description; $('scopes').appendChild(li); }
+  $('ask').classList.remove('hidden');
+}
+$('deny').onclick = () => {
+  const back = new URL(req.redirectUri); back.searchParams.set('error', 'access_denied'); if (req.state) back.searchParams.set('state', req.state);
+  location.href = back.toString();
+};
+$('allow').onclick = async () => {
+  $('err').textContent = ''; $('allow').disabled = true;
+  try {
+    const login = await fetch('/v1/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ tenant, email: $('email').value, password: $('password').value, ...($('totp').value ? { totp: $('totp').value } : {}) }) });
+    const s = await login.json();
+    if (!login.ok) {
+      if (/code|mfa|totp/i.test(s.message || '')) $('totp-box').classList.remove('hidden');
+      throw new Error(s.message || 'sign-in failed');
+    }
+    const auth = { authorization: `Bearer ${s.token}`, 'content-type': 'application/json' };
+    const r = await fetch('/v1/oauth/approve', { method: 'POST', headers: auth, body: JSON.stringify(req) });
+    const a = await r.json();
+    // The sign-in on this page was only to approve: end it, so nothing is left signed in here.
+    await fetch('/v1/auth/logout', { method: 'POST', headers: { authorization: `Bearer ${s.token}` } }).catch(() => {});
+    if (!r.ok) throw new Error(a.message || 'not allowed');
+    location.href = a.redirect;
+  } catch (e) { $('err').textContent = e.message; } finally { $('allow').disabled = false; }
+};
+load().catch((e) => bad(e.message));
+</script>
+</body>
+</html>

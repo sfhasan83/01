@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEXC Signals Dashboard</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --panel: #ffffff; --ink: #1d2430; --muted: #6b7686; --line: #e3e7ee;
+    --head: #151b26; --head2: #232c3b; --headink: #e8edf5;
+    --up: #138a4b; --upbg: #e3f5ea; --down: #c62f2f; --downbg: #fbe7e7;
+    --warn: #c25e00; --chip: #eef1f6; --accent: #2f7d32;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: var(--head); color: var(--headink); padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  header h1 { margin: 0; font-size: 22px; }
+  header .sub { color: #9aa6b8; font-size: 12.5px; }
+  .tile { background: var(--head2); border-radius: 6px; padding: 8px 14px; min-width: 140px; }
+  .tile .k { font-size: 11px; letter-spacing: .04em; color: #9aa6b8; text-transform: uppercase; }
+  .tile .v { font-size: 18px; font-weight: 600; }
+  .spacer { flex: 1; }
+  .updated { color: #9aa6b8; font-size: 13px; }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 5px; padding: 8px 14px; }
+  .refresh { background: var(--accent); color: #fff; font-weight: 600; }
+  .refresh[disabled] { opacity: .6; cursor: wait; }
+  main { padding: 14px 20px 40px; }
+  .banner { margin-bottom: 10px; }
+  .banner .swing { color: var(--warn); font-weight: 600; }
+  .banner .small { color: var(--muted); font-size: 12.5px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+  .chip { background: var(--chip); color: var(--ink); padding: 5px 11px; border-radius: 14px; font-size: 13px; }
+  .chip.on { background: var(--head2); color: #fff; }
+  .controls label { font-size: 13px; color: var(--muted); display: flex; gap: 5px; align-items: center; }
+  .strategy { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; }
+  .wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1250px; }
+  th { text-align: left; font-weight: 600; padding: 10px 10px; border-bottom: 2px solid var(--line); background: #f9fafc; position: sticky; top: 0; white-space: nowrap; cursor: pointer; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  tr.row { cursor: pointer; }
+  tr.row:hover td { background: #f7f9fc; }
+  tr.coinhead td { background: #eef1f6; font-weight: 700; padding: 6px 10px; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+  .long { color: var(--up); background: var(--upbg); }
+  .short { color: var(--down); background: var(--downbg); }
+  .up { color: var(--up); font-weight: 600; } .down { color: var(--down); font-weight: 600; }
+  .muted { color: var(--muted); }
+  .hit { background: var(--up); color: #fff; } .miss { background: var(--down); color: #fff; }
+  .tp { color: var(--up); background: var(--upbg); } .sl { color: var(--down); background: var(--downbg); }
+  .grey { color: var(--muted); background: var(--chip); }
+  .neg { color: var(--down); } .pos { color: var(--up); }
+  tr.detail td { background: #fbfcfe; }
+  .note { margin-top: 14px; color: var(--muted); font-size: 12.5px; max-width: 1100px; }
+  .err { color: var(--down); font-size: 12.5px; margin-top: 8px; }
+  svg text { font: 11px "Segoe UI", system-ui, sans-serif; }
+  @media (max-width: 700px) { header, main { padding: 10px 16px; } .tile { min-width: 0; flex: 1; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>MEXC Signals Dashboard</h1>
+    <div class="sub" id="following">Signals only, never places orders</div>
+  </div>
+  <div class="tile"><div class="k">BTC dominance</div><div class="v" id="dom">…</div></div>
+  <div class="tile"><div class="k">Fear &amp; Greed</div><div class="v" id="fng">…</div></div>
+  <div class="tile"><div class="k">Market cap 24h</div><div class="v" id="mcap">…</div></div>
+  <div class="spacer"></div>
+  <div class="updated" id="updated">Loading…</div>
+  <button class="refresh" id="refresh">&#x21bb; Refresh now</button>
+</header>
+<main>
+  <div class="banner">
+    <div class="swing" id="swing"></div>
+    <div id="bigmove"></div>
+  </div>
+  <div class="strategy" id="strategy"></div>
+  <div class="controls">
+    <span class="muted">Coins:</span><span id="coinChips"></span>
+    <span class="muted" style="margin-left:10px">Timeframes:</span><span id="tfChips"></span>
+    <label style="margin-left:10px"><input type="checkbox" id="strongOnly"> Only "bot says" calls</label>
+    <label><input type="checkbox" id="auto" checked> Auto-refresh every minute</label>
+  </div>
+  <div class="wrap">
+    <table>
+      <thead><tr>
+        <th data-k="tf">Time</th><th data-k="prediction">Prediction</th><th data-k="bot_says">Bot says</th>
+        <th data-k="confidence">Conf.</th><th data-k="tv_score">TradingView*</th><th data-k="closes">Closes</th>
+        <th>Entry</th><th>Take profit</th><th>Stop loss</th><th>TP/SL</th><th>Last call</th>
+        <th data-k="total_R">Hit rate · R</th><th>Support (bounce up)</th><th>Resistance (bounce down)</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="14" class="muted">Fetching market data from MEXC…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="err" id="errors"></div>
+  <div class="note">
+    Click a row for its chart. <b>Prediction</b> is the model's guess for the next bar; <b>Bot says</b> is UP/DOWN only when
+    confidence is at least 60%. <b>Hit rate · R</b> is measured walk-forward on the last 300 bars: hit rate of every
+    direction call, and total R of trading the "bot says" calls with the TP/SL shown, after about 0.14% fees and slippage
+    per round trip. A hit rate near 50% or a negative R means the signal has no usable edge on that timeframe.
+    *TradingView-style rating computed locally from moving averages and oscillators; it approximates, but is not, TradingView's own data.
+    <b>(lean)</b> marks a call below 60% confidence. Nothing on this page places orders.
+  </div>
+</main>
+<script>
+const state = { data: null, coins: new Set(), tfs: new Set(["5m","15m","1h"]), open: null, sortKey: null, sortDir: 1 };
+const $ = id => document.getElementById(id);
+const fmtTime = iso => iso ? new Date(iso).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : "–";
+function fmtPrice(x) {
+  if (x == null) return "–";
+  const d = x >= 1000 ? 2 : x >= 10 ? 3 : x >= 1 ? 4 : 6;
+  return "$" + x.toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d});
+}
+const pct = (x, d=1) => x == null ? "n/a" : (x*100).toFixed(d) + "%";
+const short = c => c.replace("_USDT", "");
+
+function chips(el, items, set, label) {
+  el.innerHTML = "";
+  items.forEach(v => {
+    const b = document.createElement("button");
+    b.className = "chip" + (set.has(v) ? " on" : "");
+    b.textContent = label ? label(v) : v;
+    b.onclick = () => { set.has(v) ? set.delete(v) : set.add(v); render(); };
+    el.appendChild(b);
+  });
+}
+
+function header(d) {
+  const m = d.market || {};
+  $("dom").textContent = m.btc_dominance == null ? "n/a" : m.btc_dominance.toFixed(1) + "%";
+  const f = $("fng");
+  if (m.fear_greed == null) f.textContent = "n/a";
+  else { f.textContent = m.fear_greed + " · " + m.fear_greed_label; f.style.color = m.fear_greed < 45 ? "#ff8a65" : m.fear_greed > 55 ? "#66bb6a" : "#e8edf5"; }
+  const mc = $("mcap");
+  mc.textContent = m.mcap_change_24h == null ? "n/a" : (m.mcap_change_24h > 0 ? "+" : "") + m.mcap_change_24h.toFixed(2) + "%";
+  mc.style.color = m.mcap_change_24h < 0 ? "#ff6b6b" : "#66bb6a";
+  $("updated").textContent = "Updated " + new Date(d.updated).toLocaleTimeString();
+  $("following").textContent = "Following " + d.coins.length + " coins · signals only, never places orders";
+
+  // swing windows: next occurrences in local time
+  const now = new Date(); const slots = [];
+  for (const [coin, hours] of Object.entries(d.windows_utc || {})) {
+    for (const h of hours) {
+      const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), h));
+      if (t.getTime() + 3600e3 <= now.getTime()) t.setUTCDate(t.getUTCDate() + 1);
+      slots.push({t, coin: short(coin)});
+    }
+  }
+  const byTime = {};
+  slots.sort((a, b) => a.t - b.t).forEach(s => { (byTime[s.t.getTime()] = byTime[s.t.getTime()] || []).push(s.coin); });
+  const parts = Object.entries(byTime).slice(0, 5).map(([t, cs], i) => {
+    const st = new Date(+t), en = new Date(+t + 3600e3);
+    const live = st <= now && now < en;
+    const lbl = st.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) + (live ? "–" + en.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) + " (NOW)" : "");
+    return lbl + " " + cs.join("/");
+  });
+  $("swing").textContent = parts.length ? "Next swing windows (hours with the biggest average moves, last 60 days): " + parts.join(",  ") : "";
+  const bm = d.big_move;
+  $("bigmove").innerHTML = bm ? `Last 2%+ hour: <b>${short(bm.coin)}</b> ${new Date(bm.time).toLocaleString([], {month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"})} <span class="${bm.move < 0 ? "down" : "up"}">${bm.move < 0 ? "DOWN" : "UP"} ${(bm.move*100).toFixed(2)}%</span>` : "";
+
+  // tested 4h strategy + paper account
+  const s = d.strategy || {}; let html = "<b>Tested 4h strategy</b> (the one in the backtest report): ";
+  html += Object.entries(s.signals || {}).map(([c, v]) => `${short(c)} last signal ${v.last_signal ? `<span class="${v.last_signal === "LONG" ? "up" : "down"}">${v.last_signal}</span> ${new Date(v.time).toLocaleString([], {month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"})}` : "none"}`).join(" · ");
+  if (s.paper) {
+    const p = s.paper, ret = p.equity / p.start - 1;
+    html += `<br><b>Paper account:</b> ${p.equity.toFixed(2)} USDT (<span class="${ret < 0 ? "neg" : "pos"}">${(ret*100).toFixed(2)}%</span>), ${p.closed} closed trades, ${p.closed ? Math.round(100*p.wins/p.closed) : 0}% won`;
+    html += p.open.length ? ", open: " + p.open.map(o => `${short(o.symbol)} ${o.side} @ ${fmtPrice(o.entry)} (TP ${fmtPrice(o.target)}, SL ${fmtPrice(o.stop)})`).join("; ") : ", no open positions";
+    if (p.halted) html += ' · <span class="down">circuit breaker ON</span>';
+  } else html += '<br><span class="muted">Paper account not started yet (use "MEXC Bot - Start Paper Trading").</span>';
+  $("strategy").innerHTML = html;
+  $("errors").textContent = (d.errors || []).length ? "Some data could not be loaded: " + d.errors.join("; ") : "";
+}
+
+function statusCell(r) {
+  const lc = r.last_call;
+  if (!lc) return '<span class="badge grey">–</span>';
+  const map = {tp: ['tp', 'TP ✔ hit'], sl: ['sl', 'SL ✘ hit'], expired: ['grey', 'expired'], open: ['grey', 'open']};
+  const [cls, txt] = map[lc.status] || ['grey', lc.status];
+  return `<span class="badge ${cls}" title="${lc.side} call at ${fmtTime(lc.time)}">${txt}</span>`;
+}
+function lastCallCell(r) {
+  const p = r.prev; if (!p || p.hit == null) return "–";
+  return `<span class="badge ${p.hit ? "hit" : "miss"}">${p.hit ? "YES ✔ HIT" : "NO ✘ MISSED"}${p.lean ? " (lean)" : ""}</span>`;
+}
+function level(l) { return l ? `${fmtPrice(l.price)} · ${l.bounces}/${l.touches}` : "–"; }
+
+function chart(r) {
+  const W = 900, H = 220, P = 44, ys = r.spark, n = ys.length;
+  const lv = [r.entry, r.tp, r.sl, r.support && r.support.price, r.resistance && r.resistance.price].filter(v => v != null);
+  const lo = Math.min(...ys, ...lv), hi = Math.max(...ys, ...lv), pad = (hi - lo) * 0.05 || 1;
+  const y = v => H - 20 - (v - lo + pad) / (hi - lo + 2*pad) * (H - 40);
+  const x = i => P + i * (W - P - 120) / (n - 1);
+  const path = ys.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
+  const line = (v, col, lbl, dash) => v == null ? "" : `<line x1="${P}" x2="${W-110}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.2" ${dash ? 'stroke-dasharray="5 4"' : ""}/><text x="${W-104}" y="${y(v)+4}" fill="${col}">${lbl} ${fmtPrice(v)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="price chart">
+    <path d="${path}" fill="none" stroke="#3b6fd6" stroke-width="1.6"/>
+    ${line(r.support && r.support.price, "#138a4b", "Support", true)}${line(r.resistance && r.resistance.price, "#c62f2f", "Resist.", true)}
+    ${line(r.tp, "#138a4b", "TP")}${line(r.sl, "#c62f2f", "SL")}${line(r.entry, "#555", "Entry")}
+    <text x="4" y="14" fill="#6b7686">last ${n} ${r.tf} bars</text></svg>`;
+}
+
+function render() {
+  const d = state.data; if (!d || d.status !== "ok") return;
+  if (!state.coins.size) d.coins.forEach(c => state.coins.add(c));
+  chips($("coinChips"), d.coins, state.coins, short);
+  chips($("tfChips"), ["5m","15m","1h"], state.tfs);
+  let rows = d.rows.filter(r => state.coins.has(r.coin) && state.tfs.has(r.tf) && (!$("strongOnly").checked || r.bot_says !== "NEUTRAL"));
+  if (state.sortKey) rows = rows.slice().sort((a, b) => ((a[state.sortKey] > b[state.sortKey]) - (a[state.sortKey] < b[state.sortKey])) * state.sortDir);
+  const tb = $("rows"); tb.innerHTML = "";
+  let lastCoin = null;
+  rows.forEach(r => {
+    if (!state.sortKey && r.coin !== lastCoin) {
+      lastCoin = r.coin;
+      tb.insertAdjacentHTML("beforeend", `<tr class="coinhead"><td colspan="14">${short(r.coin)} · ${fmtPrice(r.entry)}</td></tr>`);
+    }
+    const id = r.coin + r.tf;
+    const L = r.prediction === "LONG";
+    const tvCls = r.tv_score > 0.1 ? "up" : r.tv_score < -0.1 ? "down" : "muted";
+    const bs = r.bot_says === "NEUTRAL" ? '<span class="muted">NEUTRAL</span>' : `<span class="${r.bot_says === "UP" ? "up" : "down"}">${r.bot_says}</span>`;
+    const hr = r.hit_rate == null ? "–" : `<span class="${r.hit_rate < 0.5 ? "neg" : ""}">${Math.round(r.hit_rate*100)}% of ${r.calls}</span> · <span class="${r.total_R < 0 ? "neg" : "pos"}">${r.total_R >= 0 ? "+" : ""}${r.total_R.toFixed(1)}R</span> <span class="muted">(${r.trades} trades)</span>`;
+    tb.insertAdjacentHTML("beforeend", `<tr class="row" data-id="${id}">
+      <td><b>${state.sortKey ? short(r.coin) + " " : ""}${r.tf}</b></td>
+      <td><span class="badge ${L ? "long" : "short"}">${r.prediction} ${L ? "▲" : "▼"}</span></td>
+      <td>${bs}</td><td>${r.confidence == null ? "–" : Math.round(r.confidence*100) + "%"}</td>
+      <td class="${tvCls}">${r.tv_label}</td><td>${fmtTime(r.closes)}</td>
+      <td>${fmtPrice(r.entry)}</td><td class="up">${fmtPrice(r.tp)}</td><td class="down">${fmtPrice(r.sl)}</td>
+      <td>${statusCell(r)}</td><td>${lastCallCell(r)}</td><td>${hr}</td>
+      <td>${level(r.support)}</td><td class="muted">${level(r.resistance)}</td></tr>`);
+    if (state.open === id) tb.insertAdjacentHTML("beforeend", `<tr class="detail"><td colspan="14">${chart(r)}</td></tr>`);
+  });
+  if (!rows.length) tb.innerHTML = '<tr><td colspan="14" class="muted">No rows match the filters.</td></tr>';
+  tb.querySelectorAll("tr.row").forEach(tr => tr.onclick = () => { state.open = state.open === tr.dataset.id ? null : tr.dataset.id; render(); });
+}
+
+async function load() {
+  try {
+    const r = await fetch("/api/state", {cache: "no-store"});
+    const d = await r.json();
+    if (d.status === "ok") { state.data = d; header(d); render(); }
+    $("refresh").disabled = false;
+  } catch (e) { $("updated").textContent = "Dashboard server not reachable"; }
+}
+$("refresh").onclick = async () => {
+  $("refresh").disabled = true;
+  await fetch("/api/refresh", {method: "POST"});
+  setTimeout(load, 8000); setTimeout(load, 20000);
+};
+$("strongOnly").onchange = render;
+document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+  const k = th.dataset.k; state.sortDir = state.sortKey === k ? -state.sortDir : -1; state.sortKey = k; render();
+});
+load();
+setInterval(() => { if ($("auto").checked) load(); }, 60000);
+setInterval(() => { if (!state.data) load(); }, 4000);
+</script>
+</body>
+</html>

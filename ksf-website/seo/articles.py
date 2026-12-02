@@ -9,6 +9,71 @@ WA_LINK = '<a href="https://wa.me/923216806097">0321-6806097</a>'
 
 ARTICLES = [
     dict(
+        slug="tea-time-snacks-pakistan",
+        date="2026-12-02",
+        about="Tea-time snacks in Pakistan",
+        en=dict(
+            kicker="Chai time",
+            title="12 Tea-Time Snacks Pakistanis Love with Chai",
+            desc="From samosas and pakoras to nimko and masala chips, the tea-time snacks Pakistani families reach for with a hot cup of chai, especially in winter.",
+            body="""      <p>In Pakistan, chai is never just tea. It is the 4 pm break at the office, the evening gossip with neighbours and the late-night cup during exams. And every cup needs something crunchy on the side. Here are twelve tea-time snacks that families from Lahore to Karachi keep coming back to.</p>
+      <h2>Classic fried favourites</h2>
+      <ul>
+        <li><strong>Samosa:</strong> aloo or keema, with imli chutney. The king of chai time.</li>
+        <li><strong>Pakoray:</strong> besan pakoras with onion, potato or palak, best on a rainy or foggy day.</li>
+        <li><strong>Shami kabab:</strong> a winter staple, made in batches and fried fresh.</li>
+        <li><strong>Spring rolls:</strong> a Ramzan favourite that many homes now make all year.</li>
+      </ul>
+      <h2>Quick from the shop</h2>
+      <ul>
+        <li><strong>Nimko and daal moth:</strong> salty, spicy and ready in seconds.</li>
+        <li><strong>Rusk and cake rusk:</strong> made for dunking.</li>
+        <li><strong>Biscuits:</strong> zeera, nankhatai and plain digestives.</li>
+        <li><strong>Masala potato chips:</strong> <a href="/masala-chips.html">KSF Masala Chips</a> are crinkle-cut from real potatoes with a proper desi chilli kick, and they go perfectly with strong doodh patti.</li>
+      </ul>
+      <h2>Lighter options</h2>
+      <ul>
+        <li><strong>Baked corn pops:</strong> <a href="/masala-pops.html">KSF Yummy Masala Pops</a> are baked, not fried, so they feel light next to a cup of green tea or kahwa.</li>
+        <li><strong>Roasted chana and peanuts:</strong> the classic winter thela snack.</li>
+        <li><strong>Fruit chaat:</strong> a fresh bowl for guests.</li>
+        <li><strong>Cheese toast:</strong> quick, filling and loved by kids.</li>
+      </ul>
+      <h2>Make a quick chai platter for guests</h2>
+      <p>When guests arrive without warning, which happens a lot in Pakistan, a simple platter saves the day: one hot item (samosa or pakora), one sweet item (cake rusk or biscuits) and one crunchy item from a pack, like <a href="/bbq-chips.html">KSF Barbecue Chips</a> or <a href="/cheese-pops.html">Cheese Pops</a> for the kids. Every KSF snack is 100% vegetarian, with no artificial colours and no preservatives.</p>
+      <p>Shopkeepers: tea-time snacks sell all day in winter. To stock KSF in your shop, visit our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="چائے کا وقت",
+            title="چائے کے ساتھ پاکستانیوں کے 12 پسندیدہ اسنیکس",
+            desc="سموسے اور پکوڑوں سے لے کر نمکو اور مصالحہ چپس تک، وہ اسنیکس جو پاکستانی فیملیز گرم چائے کے ساتھ پسند کرتی ہیں، خاص طور پر سردیوں میں۔",
+            body="""      <p>پاکستان میں چائے صرف چائے نہیں۔ یہ دفتر کا چار بجے کا وقفہ ہے، شام کو ہمسایوں کے ساتھ گپ شپ ہے اور امتحانوں میں رات گئے کا کپ ہے۔ اور ہر کپ کے ساتھ کچھ کرنچی چاہیے۔ یہ بارہ اسنیکس لاہور سے کراچی تک ہر گھر کی چائے کا حصہ ہیں۔</p>
+      <h2>روایتی تلی ہوئی پسندیدہ چیزیں</h2>
+      <ul>
+        <li><strong>سموسہ:</strong> آلو یا قیمہ، املی کی چٹنی کے ساتھ۔ چائے کا بادشاہ۔</li>
+        <li><strong>پکوڑے:</strong> پیاز، آلو یا پالک کے بیسن والے پکوڑے، بارش یا دھند والے دن سب سے مزیدار۔</li>
+        <li><strong>شامی کباب:</strong> سردیوں کی خاص چیز، ایک ساتھ بنا کر تازہ تل لیں۔</li>
+        <li><strong>اسپرنگ رول:</strong> رمضان کا پسندیدہ، جو اب بہت سے گھروں میں سارا سال بنتا ہے۔</li>
+      </ul>
+      <h2>دکان سے فوری</h2>
+      <ul>
+        <li><strong>نمکو اور دال موٹھ:</strong> نمکین، چٹپٹی اور فوراً تیار۔</li>
+        <li><strong>رس اور کیک رس:</strong> چائے میں ڈبونے کے لیے بنے ہیں۔</li>
+        <li><strong>بسکٹ:</strong> زیرہ، نان خطائی اور سادہ بسکٹ۔</li>
+        <li><strong>مصالحہ چپس:</strong> <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a> اصلی، قدرتی آلو سے کرنکل کٹ ہیں، دیسی مرچ کے تڑکے کے ساتھ، اور کڑک دودھ پتی کے ساتھ بہترین۔</li>
+      </ul>
+      <h2>ہلکے انتخاب</h2>
+      <ul>
+        <li><strong>بیکڈ کارن پاپس:</strong> <a href="/ur/masala-pops.html">KSF یمی مصالحہ پاپس</a> فرائی نہیں بلکہ بیک کیے جاتے ہیں، اس لیے سبز چائے یا قہوے کے ساتھ ہلکے لگتے ہیں۔</li>
+        <li><strong>بھنے چنے اور مونگ پھلی:</strong> سردیوں کے ٹھیلے کا روایتی اسنیک۔</li>
+        <li><strong>فروٹ چاٹ:</strong> مہمانوں کے لیے تازہ پیالہ۔</li>
+        <li><strong>چیز ٹوسٹ:</strong> جلدی، پیٹ بھرنے والا اور بچوں کا پسندیدہ۔</li>
+      </ul>
+      <h2>مہمانوں کے لیے فوری چائے کی پلیٹ</h2>
+      <p>جب مہمان اچانک آ جائیں، جو پاکستان میں اکثر ہوتا ہے، تو ایک سادہ پلیٹ کام آتی ہے: ایک گرم چیز (سموسہ یا پکوڑا)، ایک میٹھی چیز (کیک رس یا بسکٹ) اور ایک کرنچی پیک، جیسے <a href="/ur/bbq-chips.html">KSF باربی کیو چپس</a> یا بچوں کے لیے <a href="/ur/cheese-pops.html">چیز پاپس</a>۔ KSF کا ہر اسنیک 100٪ ویجیٹیرین ہے، کوئی مصنوعی رنگ نہیں اور کوئی پریزرویٹو نہیں۔</p>
+      <p>دکاندار حضرات: سردیوں میں چائے کے اسنیکس سارا دن بکتے ہیں۔ اپنی دکان پر KSF رکھنے کے لیے ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر صفحے</a> پر جائیں یا """ + WA_LINK + """ پر واٹس ایپ کریں۔</p>""",
+        ),
+    ),
+    dict(
         slug="lunch-box-snack-ideas-pakistan",
         date="2026-11-29",
         about="School lunch box snacks in Pakistan",

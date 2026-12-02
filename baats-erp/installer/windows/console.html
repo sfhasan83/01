@@ -74,7 +74,7 @@ function clientHeaders() {
 async function api(method, path, body) {
   const h = body === undefined ? {} : { 'content-type': 'application/json' };
   if (S?.token) h.authorization = 'Bearer ' + S.token;
-  if (/\/mtd\//.test(path)) Object.assign(h, clientHeaders());
+  if (/\/mtd\/|\/tax-connections\/[^/]+\/test$/.test(path)) Object.assign(h, clientHeaders());
   const r = await fetch(path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) });
   const text = await r.text(); let data; try { data = text ? JSON.parse(text) : null; } catch { data = text; }
   if (r.status === 401 && S && path !== '/v1/auth/login') { S = null; sessionStorage.removeItem('baats'); render(); throw new Error('Your session ended. Please sign in again.'); }
@@ -3139,16 +3139,17 @@ async function mtdCard() {
   const head = `<div class="card"><h3>File with HMRC (Making Tax Digital for VAT)</h3>`;
   if (!c) return head + `<p class="muted">Connect the company to HMRC to see its VAT obligations and send each return straight from BAATS, with the boxes taken from the books. The return is posted here at the same moment and HMRC's receipt is kept with it. The trial stand-in imitates HMRC on this computer, so you can try every step without an HMRC account. For HMRC's test service or the live service, give the client ID and secret of an application registered on the HMRC Developer Hub.</p>
     <form id="f-hmrc"><div class="grid">${pick('environment', 'Service', [['standin', TAX_ENV.standin], ['sandbox', 'HMRC test service (sandbox)'], ['production', 'HMRC (live)']])}${field('identifier', 'VAT registration number (9 digits)', `required value="${esc(String(company()?.tax_registration_no || '').replace(/\D/g, ''))}"`)}${field('clientId', 'Client ID (test or live only)')}${field('clientSecret', 'Client secret (test or live only)', 'type="password"')}</div>
-    <div class="row"><button class="btn">Connect and sign in to HMRC</button></div></form></div>`;
+    <p class="muted">For HMRC's test service: on the Developer Hub add this redirect URI to the application: <code>${esc(location.origin.replace('127.0.0.1', 'localhost') + location.pathname)}</code>${location.hostname === '127.0.0.1' ? ` (HMRC takes localhost, not 127.0.0.1: <a href="${esc(location.origin.replace('127.0.0.1', 'localhost') + location.pathname)}">open BAATS at localhost</a> and sign in there before connecting)` : ''}, and subscribe it to VAT (MTD), Create Test User and Test Fraud Prevention Headers. Then "Create an HMRC test business" gives a test VAT number and the user ID and password to sign in with.</p>
+    <div class="row"><button class="btn">Connect and sign in to HMRC</button><button type="button" class="btn sec" id="hmrc-testbiz">Create an HMRC test business</button></div><div id="hmrc-testbiz-out"></div></form></div>`;
   const top = `<p>${esc(TAX_ENV[c.environment])}, VAT number ${esc(c.identifier)}. ${c.status === 'connected' ? 'Signed in.' : 'Not signed in yet.'}</p>`;
-  if (c.status !== 'connected') return head + top + `<div class="row"><button class="btn" data-hmrc-signin="${c.id}">Sign in to HMRC</button>${act('Disconnect', 'tc-retire', c.id, 1)}</div></div>`;
+  if (c.status !== 'connected') return head + top + `<div class="row"><button class="btn" data-hmrc-signin="${c.id}">Sign in to HMRC</button>${act('Test connection', 'tc-test', c.id, 1)}${act('Disconnect', 'tc-retire', c.id, 1)}</div><div id="tc-test-out"></div></div>`;
   let obs, err = '';
   try { obs = await api('GET', `/v1/fin/companies/${S.company}/mtd/obligations?from=${addDaysIso(today(), -365)}&to=${today()}`); } catch (e) { err = e.message; obs = []; }
   const subs = (await api('GET', `/v1/fin/companies/${S.company}/tax-submissions`)).filter((x) => x.authority === 'hmrc').slice(0, 8);
   return head + top + (err ? `<p style="color:var(--bad)">${esc(err)}</p>` : '') +
     `<h4>VAT obligations</h4>${obs.length ? '<div class="tbl"><table><tr><th>period key</th><th>from</th><th>to</th><th>due</th><th>status</th><th>in BAATS</th><th></th></tr>' + obs.map((o) => `<tr><td>${esc(o.periodKey)}</td><td>${esc(o.start)}</td><td>${esc(o.end)}</td><td>${esc(o.due)}</td><td>${o.status === 'O' ? 'open' : 'filed' + (o.received ? ' ' + esc(o.received) : '')}</td><td>${o.vatReturn ? `${o.vatReturn.submitted ? 'sent' : 'posted, not sent'} · net ${money(o.vatReturn.netPayable)}` : ''}</td><td>${o.status === 'O' ? act('Review and send', 'mtd-review', o.periodKey) : act('View at HMRC', 'mtd-view', o.periodKey, 1)}</td></tr>`).join('') + '</table></div>' : '<div class="empty">HMRC lists no obligations in the last year.</div>'}
     <div id="mtd-out"></div>
-    <div class="row"><button class="btn sec" id="mtd-account">What HMRC says we owe and have paid</button>${act('Disconnect', 'tc-retire', c.id, 1)}</div><div id="mtd-acct"></div>
+    <div class="row"><button class="btn sec" id="mtd-account">What HMRC says we owe and have paid</button>${act('Test connection', 'tc-test', c.id, 1)}${act('Disconnect', 'tc-retire', c.id, 1)}</div><div id="tc-test-out"></div><div id="mtd-acct"></div>
     ${subs.length ? '<h4>Sent to HMRC</h4>' + report(subs.map((x) => ({ when: when(x.submitted_at), period: x.reference, status: x.status, receipt: x.receipt || (x.response?.message ?? '') })), [['when', 'When'], ['period', 'Period key'], ['status', 'Result'], ['receipt', 'Receipt (form bundle) or reason']]) : ''}</div>`;
 }
 const addDaysIso = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
@@ -3174,6 +3175,14 @@ function bindMtd(m, ok) {
   const on = (attr, fn) => m.querySelectorAll(`[data-${attr}]`).forEach((el) => el.onclick = async () => { try { await fn(el.getAttribute(`data-${attr}`)); } catch (e) { toast(e.message, false); } });
   bindForm('f-hmrc', async (b) => { const c = await api('POST', `/v1/fin/companies/${S.company}/tax-connections`, { authority: 'hmrc', ...b }); if (await hmrcSignIn(c.id)) ok('Connected and signed in to HMRC'); });
   on('hmrc-signin', async (id) => { if (await hmrcSignIn(id)) ok('Signed in to HMRC'); });
+  on('tc-test', testTaxConnection);
+  const tb = $('#hmrc-testbiz'); if (tb) tb.onclick = async () => { try {
+    const f = form($('#f-hmrc'));
+    if (f.environment === 'production') throw new Error('Test businesses exist only in HMRC\'s test service: choose the sandbox or the stand-in');
+    const r = await api('POST', `/v1/fin/companies/${S.company}/hmrc/test-business`, { environment: f.environment, ...(f.clientId ? { clientId: f.clientId } : {}), ...(f.clientSecret ? { clientSecret: f.clientSecret } : {}) });
+    $('#f-hmrc').identifier.value = r.vrn;
+    $('#hmrc-testbiz-out').innerHTML = `<p>Test business <b>${esc(r.name)}</b>, VAT number <b>${esc(r.vrn)}</b> (filled in above). HMRC sign-in: user ID <b>${esc(r.userId)}</b>, password <b>${esc(r.password)}</b>. Note them down. ${esc(r.signInHelp)}</p>`;
+  } catch (e) { toast(e.message, false); } };
   on('tc-retire', async (id) => { if (!confirm('Disconnect from the tax authority? What was sent is kept.')) return; await api('POST', `/v1/fin/tax-connections/${id}/retire`); ok('Disconnected'); });
   on('mtd-review', async (key) => {
     const p = await api('GET', `/v1/fin/companies/${S.company}/mtd/returns/${encodeURIComponent(key)}/preview`);
@@ -3194,12 +3203,21 @@ function bindMtd(m, ok) {
     $('#mtd-acct').innerHTML = '<h4>Liabilities</h4>' + report(r.liabilities.map((l) => ({ period: `${l.taxPeriod?.from ?? ''} to ${l.taxPeriod?.to ?? ''}`, type: l.type, original: l.originalAmount, outstanding: l.outstandingAmount ?? 0, due: l.due ?? '' })), [['period', 'Period'], ['type', 'Type'], ['original', 'Amount', 1], ['outstanding', 'Outstanding', 1], ['due', 'Due']]) +
       '<h4>Payments</h4>' + report(r.payments.map((x) => ({ received: x.received ?? '', amount: x.amount })), [['received', 'Received'], ['amount', 'Amount', 1]]); } catch (e) { toast(e.message, false); } };
 }
+/** Try a tax authority connection without filing anything, and show each step's answer. */
+async function testTaxConnection(id) {
+  const out = $('#tc-test-out'); if (out) out.innerHTML = '<p class="muted">Trying the connection...</p>';
+  const r = await api('POST', `/v1/fin/tax-connections/${id}/test`);
+  const html = `<h4>${r.ok ? '<span style="color:var(--ok)">Connection works</span>' : '<span style="color:var(--bad)">Something failed</span>'} (${esc(TAX_ENV[r.environment] || r.environment)})</h4>` +
+    report(r.checks.map((x) => ({ step: x.name, result: x.ok ? 'OK' : 'failed', detail: x.detail })), [['step', 'Step'], ['result', 'Result'], ['detail', 'What the authority said']]);
+  if (out) out.innerHTML = html;
+  toast(r.ok ? 'Connection works' : 'The connection test found a problem; see the steps', r.ok);
+}
 /** Pakistan and India: the FBR or IRP connection, on the e-invoicing page. */
 function filingCard(c, IN) {
   const who = IN ? 'the IRP' : 'the FBR';
   const head = `<div class="card"><h3>Send e-invoices to ${IN ? 'the IRP (India)' : 'the FBR (Pakistan)'}</h3>`;
   if (c) return head + `<p>${esc(TAX_ENV[c.environment])}, ${IN ? 'GSTIN' : 'NTN'} ${esc(c.identifier)}. ${c.status === 'connected' ? 'Connected' : 'Not connected yet'}${c.access_expires && IN ? `; session until ${esc(when(c.access_expires))}` : ''}. "Send" ${IN ? 'registers each issued e-invoice and keeps the IRN, acknowledgement and the signed QR code' : 'posts each issued e-invoice and keeps the FBR invoice number'}, which are printed on the invoice PDF.</p>
-    <div class="row"><button class="btn" id="ei-send-all">Send all waiting to ${who}</button>${act('Disconnect', 'tc-retire', c.id, 1)}</div></div>`;
+    <div class="row"><button class="btn" id="ei-send-all">Send all waiting to ${who}</button>${act('Test connection', 'tc-test', c.id, 1)}${act('Disconnect', 'tc-retire', c.id, 1)}</div><div id="tc-test-out"></div></div>`;
   return head + `<p class="muted">${IN ? 'Direct API access to the IRP is for taxpayers registered for it on the e-invoice portal (or through a GST Suvidha Provider): give the API user name and password, the client ID and secret, and the IRP public key (.pem) for the environment.' : 'Get the security token from the FBR IRIS portal (Digital invoicing, API integration); it is valid for five years.'} The trial stand-in imitates ${who} on this computer so you can try it without an account.</p>
     <form id="f-filing"><input type="hidden" name="authority" value="${IN ? 'irp' : 'fbr'}"><div class="grid">${pick('environment', 'Service', [['standin', TAX_ENV.standin], ['sandbox', 'Sandbox (test)'], ['production', 'Live']])}${field('identifier', IN ? 'GSTIN' : 'NTN (7 digits) or CNIC', `required value="${esc(company()?.tax_registration_no || '')}"`)}
     ${IN ? `${field('username', 'API user name', 'required')}${field('password', 'API password', 'type="password" required')}${field('clientId', 'Client ID', 'required')}${field('clientSecret', 'Client secret', 'type="password" required')}${field('baseUrl', 'Live API address (live only)')}<label>IRP public key (.pem, test or live only)<textarea name="publicKey" rows="3"></textarea></label>` : field('token', 'Security token', 'type="password" required')}</div>
@@ -3211,6 +3229,7 @@ function bindFiling(m, ok) {
     if (b.authority === 'fbr') ['username', 'password', 'clientId', 'clientSecret'].forEach((k) => delete b[k]); else delete b.token;
     await api('POST', `/v1/fin/companies/${S.company}/tax-connections`, b); ok('Connected'); });
   on('tc-retire', async (id) => { if (!confirm('Disconnect? What was sent is kept.')) return; await api('POST', `/v1/fin/tax-connections/${id}/retire`); ok('Disconnected'); });
+  on('tc-test', testTaxConnection);
   on('ei-send', async (id) => { const r = await api('POST', `/v1/fin/einvoices/${id}/send`); r.status === 'accepted' ? ok(r.asp_message) : toast(`Turned down: ${r.asp_message}`, false); });
   const all = $('#ei-send-all'); if (all) all.onclick = async () => { try { const r = await api('POST', `/v1/fin/companies/${S.company}/einvoices/send-pending`); ok(r.sent ? `Sent ${r.sent}: ${r.accepted} accepted, ${r.sent - r.accepted} turned down` : 'Nothing waiting to be sent'); } catch (e) { toast(e.message, false); } };
 }

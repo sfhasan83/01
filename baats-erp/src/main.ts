@@ -14,7 +14,8 @@ const db = new Db({ connectionString: databaseUrl });
 const app = buildServer({ db, platformAdminKey: process.env.PLATFORM_ADMIN_KEY, logger: true,
   ai: { secretKey: process.env.BAATS_SECRET_KEY, allowPrivateUrls: process.env.AI_ALLOW_PRIVATE_URLS === 'true' },
   limits: { apiPerMinute: Number(process.env.API_REQUESTS_PER_MINUTE) || undefined, loginsPer5Min: Number(process.env.LOGINS_PER_5_MINUTES) || undefined },
-  connectors: { publicUrl: process.env.PUBLIC_URL, ssoAllowHttp: process.env.SSO_ALLOW_HTTP === 'true' },
+  connectors: { publicUrl: process.env.PUBLIC_URL, ssoAllowHttp: process.env.SSO_ALLOW_HTTP === 'true',
+    hmrc: process.env.HMRC_CLIENT_ID ? { clientId: process.env.HMRC_CLIENT_ID, clientSecret: process.env.HMRC_CLIENT_SECRET ?? '' } : undefined },
   trustProxy: process.env.TRUST_PROXY === 'true' ? true : process.env.TRUST_PROXY || false,
   defaultPlan: process.env.DEFAULT_PLAN || 'TRIAL', metricsToken: process.env.METRICS_TOKEN || undefined });
 

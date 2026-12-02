@@ -525,3 +525,131 @@ export async function sendPendingEinvoices(tx: Tx, ctx: Ctx, opts: FilingOptions
   return { sent: results.length, accepted: results.filter((r) => r.status === 'accepted').length, results };
 }
 
+
+// ---------------------------------------------------------------------------
+// Trying a connection, and HMRC sandbox test businesses
+// ---------------------------------------------------------------------------
+
+export interface Check { name: string; ok: boolean; detail: string }
+
+/** An HMRC application-restricted token (client credentials grant). */
+async function hmrcAppToken(opts: FilingOptions, env: FilingEnv, clientId: string, clientSecret: string): Promise<string> {
+  const a = await call(opts, env, 'hmrc', `${API.hmrc[env]}/oauth/token`, {
+    method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
+    body: new URLSearchParams({ grant_type: 'client_credentials', client_id: clientId, client_secret: clientSecret }).toString(),
+  });
+  if (!a.ok || !a.body?.access_token) throw new ValidationError(`HMRC did not accept the application's client ID and secret: ${reasons(a.body)}`);
+  return a.body.access_token;
+}
+
+/**
+ * HMRC's test service only: create a test business registered for VAT, with the
+ * Create Test User API. Returns the VAT number to connect with and the user ID
+ * and password to give on HMRC's sandbox sign-in page. Nothing is kept: these
+ * are throwaway sandbox details. The HMRC application must be subscribed to the
+ * Create Test User API.
+ */
+export async function hmrcCreateTestBusiness(tx: Tx, ctx: Ctx, opts: FilingOptions, companyId: string,
+  input: { environment: 'sandbox' | 'standin'; clientId?: string; clientSecret?: string }) {
+  await authorize(tx, ctx, 'fin.tax.manage', { unitId: companyId });
+  const env = input.environment;
+  if (env !== 'sandbox' && env !== 'standin') throw new ValidationError('test businesses exist only in HMRC\'s test service');
+  const cid = input.clientId ?? (env === 'standin' ? STANDIN_CLIENT.clientId : opts.hmrc?.clientId);
+  const cs = input.clientSecret ?? (env === 'standin' ? STANDIN_CLIENT.clientSecret : opts.hmrc?.clientSecret);
+  if (!cid || !cs) throw new ValidationError('give the client ID and secret of the HMRC sandbox application first');
+  const token = await hmrcAppToken(opts, env, cid, cs);
+  const a = await call(opts, env, 'hmrc', `${API.hmrc[env]}/create-test-user/organisations`, {
+    method: 'POST', headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.hmrc.1.0+json', 'content-type': 'application/json' },
+    body: JSON.stringify({ serviceNames: ['mtd-vat'] }),
+  });
+  if (!a.ok || !a.body?.vrn) throw new ValidationError(`HMRC did not create a test business: ${reasons(a.body)} (is the application subscribed to the Create Test User API?)`);
+  return { vrn: String(a.body.vrn), userId: String(a.body.userId), password: String(a.body.password), name: a.body.organisationDetails?.name ?? a.body.userFullName ?? '',
+    signInHelp: 'On HMRC\'s sign-in page choose "Sign in with Government Gateway" and give this user ID and password; then grant BAATS ERP authority.' };
+}
+
+/** A sample sale for the FBR's validation service: one item at 18% to an unregistered buyer, which registers nothing. */
+function fbrSample(c: any, ntn: string) {
+  return {
+    invoiceType: 'Sale Invoice', invoiceDate: new Date().toISOString().slice(0, 10),
+    sellerNTNCNIC: ntn, sellerBusinessName: c?.legal_name ?? 'BAATS test', sellerProvince: c?.province || 'Sindh', sellerAddress: [c?.street, c?.city].filter(Boolean).join(', ') || 'Karachi',
+    buyerNTNCNIC: '', buyerBusinessName: 'Walk-in customer (connection test)', buyerProvince: c?.province || 'Sindh', buyerAddress: c?.city || 'Karachi', buyerRegistrationType: 'Unregistered',
+    invoiceRefNo: '',
+    items: [{ hsCode: '0101.2100', productDescription: 'Connection test item', rate: '18%', uoM: 'Numbers, pieces, units', quantity: 1, totalValues: 1180,
+      valueSalesExcludingST: 1000, fixedNotifiedValueOrRetailPrice: 0, salesTaxApplicable: 180, salesTaxWithheldAtSource: 0, extraTax: '', furtherTax: 0,
+      sroScheduleNo: '', fedPayable: 0, discount: 0, saleType: 'Goods at standard rate (default)', sroItemSerialNo: '' }],
+  };
+}
+
+/**
+ * Try a connection without filing anything: each step says what the authority
+ * answered. HMRC: the application's credentials, the fraud prevention headers
+ * (test service only, with HMRC's Test Fraud Prevention Headers API) and, once
+ * signed in, the VAT obligations. FBR: the token on a reference list, then a
+ * sample invoice through the validation service (not registered). IRP: a fresh
+ * sign-in, then the company's own GSTIN details.
+ */
+export async function testConnection(tx: Tx, ctx: Ctx, opts: FilingOptions, id: string, client: ClientInfo) {
+  const c = await connection(tx, id);
+  await authorize(tx, ctx, 'fin.tax.manage', { unitId: c.company_id });
+  if (c.status === 'retired') throw new ConflictError('the connection is closed');
+  const env = c.environment as FilingEnv;
+  const checks: Check[] = [];
+  const step = async (name: string, fn: () => Promise<string>) => {
+    try { checks.push({ name, ok: true, detail: await fn() }); return true; } catch (e) { checks.push({ name, ok: false, detail: (e as Error).message }); return false; }
+  };
+  if (c.authority === 'hmrc') {
+    const secret = JSON.parse(open(opts.secretKey, c.secret_sealed));
+    let appToken = '';
+    await step('Application client ID and secret', async () => { appToken = await hmrcAppToken(opts, env, c.settings.clientId, secret.clientSecret); return 'HMRC issued an application token'; });
+    if (appToken && env !== 'production') await step('Fraud prevention headers', async () => {
+      const a = await call(opts, env, 'hmrc', `${API.hmrc[env]}/test/fraud-prevention-headers/validate`, {
+        method: 'GET', headers: { authorization: `Bearer ${appToken}`, accept: 'application/vnd.hmrc.1.0+json', ...fraudHeaders(ctx, opts, client) } });
+      if (!a.ok) throw new Error(`HMRC could not check them: ${reasons(a.body)} (is the application subscribed to the Test Fraud Prevention Headers API?)`);
+      const list = (k: string) => (a.body[k] ?? []).map((e: any) => `${(e.headers ?? []).join(', ')}: ${e.message}`);
+      const errs = list('errors'), warns = list('warnings');
+      if (a.body.code === 'INVALID_HEADERS' || errs.length) throw new Error(`${a.body.message ?? 'invalid'}: ${errs.join('; ')}`);
+      return `${a.body.message ?? a.body.code}${warns.length ? ` (warnings: ${warns.join('; ')})` : ''}`;
+    });
+    if (c.status === 'connected') await step('VAT obligations', async () => {
+      const a = await hmrcCall(tx, ctx, opts, c, client, 'GET', `/obligations?from=${new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10)}&to=${new Date().toISOString().slice(0, 10)}`);
+      if (NOT_FOUND(a)) return 'signed in; HMRC lists no obligations in the last year';
+      if (!a.ok) throw new Error(reasons(a.body));
+      const obs = a.body.obligations ?? [];
+      return `signed in; ${obs.length} obligation(s), ${obs.filter((o: any) => o.status === 'O').length} open`;
+    });
+    else checks.push({ name: 'VAT obligations', ok: false, detail: 'sign in to HMRC to try this' });
+  } else if (c.authority === 'fbr') {
+    const token = JSON.parse(open(opts.secretKey, c.secret_sealed)).token;
+    const sandbox = env !== 'production';
+    await step('Security token', async () => {
+      const a = await call(opts, env, 'fbr', `${API.fbr[env]}/pdi/v1/provinces`, { method: 'GET', headers: { authorization: `Bearer ${token}`, accept: 'application/json' } });
+      if (a.status === 401 || a.status === 403) throw new Error('the FBR refused the security token');
+      if (!a.ok) throw new Error(`the FBR answered ${a.status}: ${reasons(a.body)}`);
+      return `the FBR accepted the token (${Array.isArray(a.body) ? a.body.length : 0} provinces listed)`;
+    });
+    await step('Sample invoice (validated, not registered)', async () => {
+      const co = await one(tx, 'SELECT * FROM fin.companies WHERE unit_id = $1', [c.company_id]);
+      const sample = { ...fbrSample(co, c.identifier), ...(sandbox ? { scenarioId: 'SN002' } : {}) };
+      const a = await call(opts, env, 'fbr', `${API.fbr[env]}/di_data/v1/di/validateinvoicedata${sandbox ? '_sb' : ''}`, {
+        method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(sample) });
+      if (!a.ok || a.body?.validationResponse?.statusCode !== '00') throw new Error(`turned down: ${reasons(a.body)}`);
+      return 'the FBR validated a sample sale (scenario SN002)';
+    });
+  } else {
+    const sess: { v?: { token: string; sek: Buffer } } = {};
+    await step('Sign-in (user, password, client ID and secret, public key)', async () => {
+      await tx.query('UPDATE fin.tax_connections SET access_expires = NULL WHERE id = $1', [c.id]);
+      sess.v = await irpSession(tx, opts, { ...c, access_expires: null });
+      return 'the IRP signed the company in and gave a session key';
+    });
+    if (sess.v) await step('GSTIN details', async () => {
+      const secret = JSON.parse(open(opts.secretKey, c.secret_sealed));
+      const a = await call(opts, env, 'irp', `${irpBase(c)}/eivital/v1.04/Master/gstin/${c.identifier}`, {
+        method: 'GET', headers: { client_id: c.settings.clientId, client_secret: secret.clientSecret, Gstin: c.identifier, user_name: c.settings.username, AuthToken: sess.v!.token } });
+      if (!a.ok || a.body?.Status !== 1) throw new Error(reasons(a.body));
+      const d = JSON.parse(aesEcb(sess.v!.sek, Buffer.from(a.body.Data, 'base64'), true).toString('utf8'));
+      return `${d.LegalName ?? d.TradeName ?? c.identifier}, status ${d.Status ?? 'unknown'}`;
+    });
+  }
+  return { authority: c.authority, environment: env, ok: checks.every((x) => x.ok), checks };
+}

@@ -9,6 +9,97 @@ WA_LINK = '<a href="https://wa.me/923216806097">0321-6806097</a>'
 
 ARTICLES = [
     dict(
+        slug="birthday-party-snacks-kids-pakistan",
+        date="2026-12-03",
+        about="Birthday party snacks for kids in Pakistan",
+        en=dict(
+            kicker="Party ideas",
+            title="Birthday Party Snacks for Kids in Pakistan: 15 Easy Ideas",
+            desc="Planning a kids' birthday party at home? Fifteen easy snack ideas Pakistani parents love, from chicken nuggets and chaat to chips and corn pops goodie bags.",
+            body="""      <p>A kids' birthday party in Pakistan usually means a full house: cousins, school friends, aunties and a cake that gets cut twice for photos. The food has to be quick, easy for small hands and liked by every child. Here are fifteen snack ideas that work for a party at home in Lahore, Karachi, Islamabad or anywhere in between.</p>
+      <h2>Hot snacks the kids finish first</h2>
+      <ul>
+        <li><strong>Chicken nuggets:</strong> make and freeze them a day early, then fry or air-fry just before guests arrive.</li>
+        <li><strong>Mini shami kababs or chicken kababs:</strong> serve on toothpicks so children can grab them.</li>
+        <li><strong>Mini pizzas:</strong> bun halves with sauce, cheese and chicken tikka pieces, ready in ten minutes.</li>
+        <li><strong>Aloo samosa or chicken samosa:</strong> buy the frozen ones and fry them fresh.</li>
+        <li><strong>Fries:</strong> still the number one request at every party.</li>
+      </ul>
+      <h2>Desi favourites for the grown-ups too</h2>
+      <ul>
+        <li><strong>Chana chaat or dahi baray:</strong> make a big bowl in the morning and keep it cold.</li>
+        <li><strong>Fruit chaat:</strong> fresh, colourful and easy on the budget in winter with kinnow and guava.</li>
+        <li><strong>Sandwiches:</strong> chicken mayo or egg, cut into small triangles.</li>
+      </ul>
+      <h2>No-cook snacks straight from the pack</h2>
+      <ul>
+        <li><strong>Cheese corn pops:</strong> <a href="/cheese-pops.html">KSF Cheese Pops</a> are baked, not fried, and their cheesy crunch is a hit with little kids.</li>
+        <li><strong>Tomato corn pops:</strong> <a href="/tomato-pops.html">KSF Tangy Tomato Pops</a> add a sweet and sour flavour that children love.</li>
+        <li><strong>Masala chips:</strong> <a href="/masala-chips.html">KSF Masala Chips</a> for the older kids who like a bit of spice.</li>
+        <li><strong>Barbecue chips:</strong> <a href="/bbq-chips.html">KSF Barbecue Chips</a>, smoky and not too hot.</li>
+        <li><strong>Popcorn and nimko:</strong> fill paper cones for a fun party look.</li>
+      </ul>
+      <h2>Sweet treats besides the cake</h2>
+      <ul>
+        <li><strong>Cupcakes or brownies:</strong> easier to share than slices of cake.</li>
+        <li><strong>Jelly cups and custard:</strong> make them the night before in small cups.</li>
+      </ul>
+      <h2>Goodie bags that kids actually enjoy</h2>
+      <p>Instead of plastic toys, many parents now fill return gift bags with snacks. A simple mix works well: one small pack of chips, one pack of corn pops, a juice box and a chocolate. Mixing <a href="/products.html">KSF flavours</a> gives every child something they like. Every KSF snack is 100% vegetarian, with no artificial colours and no preservatives, so parents can feel good about it.</p>
+      <h2>Quick planning tips</h2>
+      <ul>
+        <li>Plan about 4 to 5 small snack items per child for a two-hour party.</li>
+        <li>Keep spicy food on a separate table for adults.</li>
+        <li>Buy packed snacks in cartons from a wholesaler or your local kiryana shop to save money.</li>
+        <li>Serve hot food in two rounds so it does not go cold.</li>
+      </ul>
+      <p>Shopkeepers: party season means bulk orders of chips and pops. To stock KSF in your shop, visit our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="پارٹی آئیڈیاز",
+            title="پاکستان میں بچوں کی سالگرہ پارٹی کے 15 آسان اسنیکس",
+            desc="گھر پر بچوں کی سالگرہ پارٹی کی تیاری؟ پاکستانی والدین کے پسندیدہ 15 آسان اسنیک آئیڈیاز، چکن نگٹس اور چاٹ سے لے کر چپس اور کارن پاپس کے گفٹ بیگز تک۔",
+            body="""      <p>پاکستان میں بچوں کی سالگرہ کا مطلب ہے بھرا ہوا گھر: کزنز، اسکول کے دوست، خالائیں اور ایک کیک جو تصویروں کے لیے دو بار کٹتا ہے۔ کھانا ایسا ہونا چاہیے جو جلدی بنے، چھوٹے ہاتھوں میں آسانی سے آئے اور ہر بچے کو پسند ہو۔ یہ پندرہ اسنیک آئیڈیاز لاہور، کراچی، اسلام آباد یا کہیں بھی گھر کی پارٹی کے لیے بہترین ہیں۔</p>
+      <h2>گرم اسنیکس جو بچے سب سے پہلے ختم کرتے ہیں</h2>
+      <ul>
+        <li><strong>چکن نگٹس:</strong> ایک دن پہلے بنا کر فریز کر لیں، مہمانوں کے آنے سے پہلے تل لیں یا ایئر فرائی کر لیں۔</li>
+        <li><strong>چھوٹے شامی کباب یا چکن کباب:</strong> ٹوتھ پک پر لگا کر رکھیں تاکہ بچے آسانی سے اٹھا سکیں۔</li>
+        <li><strong>منی پیزا:</strong> بن کے آدھے حصے پر ساس، چیز اور چکن تکہ، دس منٹ میں تیار۔</li>
+        <li><strong>آلو یا چکن سموسہ:</strong> فروزن سموسے لے کر تازہ تل لیں۔</li>
+        <li><strong>فرائز:</strong> آج بھی ہر پارٹی کی پہلی فرمائش۔</li>
+      </ul>
+      <h2>بڑوں کے لیے بھی دیسی پسندیدہ</h2>
+      <ul>
+        <li><strong>چنا چاٹ یا دہی بڑے:</strong> صبح ایک بڑا پیالہ بنا کر ٹھنڈا رکھیں۔</li>
+        <li><strong>فروٹ چاٹ:</strong> تازہ، رنگین اور سردیوں میں کینو اور امرود کے ساتھ سستی۔</li>
+        <li><strong>سینڈوچ:</strong> چکن مایو یا انڈے والے، چھوٹے تکونوں میں کاٹ کر۔</li>
+      </ul>
+      <h2>بغیر پکائے، سیدھے پیکٹ سے</h2>
+      <ul>
+        <li><strong>چیز کارن پاپس:</strong> <a href="/ur/cheese-pops.html">KSF چیز پاپس</a> تلے نہیں بلکہ بیک کیے جاتے ہیں، اور چھوٹے بچوں کو ان کا چیزی کرنچ بہت پسند ہے۔</li>
+        <li><strong>ٹماٹو کارن پاپس:</strong> <a href="/ur/tomato-pops.html">KSF ٹینگی ٹماٹو پاپس</a> کا کھٹا میٹھا ذائقہ بچوں کا پسندیدہ ہے۔</li>
+        <li><strong>مصالحہ چپس:</strong> بڑے بچوں کے لیے جو تھوڑا تیز پسند کرتے ہیں، <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a>۔</li>
+        <li><strong>باربی کیو چپس:</strong> <a href="/ur/bbq-chips.html">KSF باربی کیو چپس</a>، دھوئیں دار ذائقہ اور زیادہ تیز نہیں۔</li>
+        <li><strong>پاپ کارن اور نمکو:</strong> کاغذ کے کون میں بھر کر پارٹی کا مزہ بڑھائیں۔</li>
+      </ul>
+      <h2>کیک کے علاوہ میٹھا</h2>
+      <ul>
+        <li><strong>کپ کیک یا براؤنیز:</strong> کیک کے ٹکڑوں سے بانٹنا آسان۔</li>
+        <li><strong>جیلی کپ اور کسٹرڈ:</strong> رات کو چھوٹے کپوں میں بنا کر رکھ لیں۔</li>
+      </ul>
+      <h2>گفٹ بیگز جو بچوں کو واقعی پسند آئیں</h2>
+      <p>پلاسٹک کے کھلونوں کی جگہ اب بہت سے والدین ریٹرن گفٹ بیگ میں اسنیکس رکھتے ہیں۔ ایک آسان مکس: چپس کا ایک چھوٹا پیکٹ، کارن پاپس کا ایک پیکٹ، ایک جوس باکس اور ایک چاکلیٹ۔ مختلف <a href="/ur/products.html">KSF ذائقے</a> رکھنے سے ہر بچے کو اپنی پسند کی چیز ملتی ہے۔ KSF کے تمام اسنیکس 100 فیصد ویجیٹیرین ہیں، ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔</p>
+      <h2>منصوبہ بندی کے فوری مشورے</h2>
+      <ul>
+        <li>دو گھنٹے کی پارٹی کے لیے ہر بچے کے حساب سے 4 سے 5 چھوٹی اسنیک آئٹمز رکھیں۔</li>
+        <li>تیز مصالحے والا کھانا بڑوں کے لیے الگ میز پر رکھیں۔</li>
+        <li>پیکٹ والے اسنیکس ہول سیلر یا محلے کی کریانہ دکان سے کارٹن میں لیں، پیسے بچیں گے۔</li>
+        <li>گرم کھانا دو مرحلوں میں پیش کریں تاکہ ٹھنڈا نہ ہو۔</li>
+      </ul>
+      <p>دکاندار حضرات: پارٹی سیزن میں چپس اور پاپس کے بڑے آرڈر آتے ہیں۔ اپنی دکان پر KSF رکھنے کے لیے ہمارا <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> دیکھیں یا واٹس ایپ کریں """ + WA_LINK + """۔</p>""",
+        ),
+    ),
+    dict(
         slug="tea-time-snacks-pakistan",
         date="2026-12-02",
         about="Tea-time snacks in Pakistan",

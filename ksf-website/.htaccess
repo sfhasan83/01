@@ -2,6 +2,8 @@
 
 DirectoryIndex index.html
 Options -Indexes
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -22,6 +24,19 @@ RewriteRule ^(home|index\.php)/?$ / [L,R=301,NC]
 # /index.html is the same page as / : keep one address
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [L,R=301]
+# Same for folder index pages (/ur/index.html -> /ur/, /blog/index.html -> /blog/)
+RewriteCond %{THE_REQUEST} \s/(.+/)index\.html[\s?] [NC]
+RewriteRule ^(.+/)index\.html$ /$1 [L,R=301]
+
+# Leftovers from the old WordPress site: gone for good (410 tells Google to drop them fast)
+RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$ - [G,NC]
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php|sample-page/?|hello-world/?|privacy-policy/?)$ - [G,NC]
+# Old WordPress blog/archive and shop URLs -> matching new pages
+RewriteRule ^(feed|comments/feed|category|tag|author|page)(/.*)?$ /blog/ [L,R=301,NC]
+RewriteRule ^20[0-9][0-9]/.*$ /blog/ [L,R=301,NC]
+RewriteRule ^(product|product-category|cart|checkout|my-account)(/.*)?$ /products.html [L,R=301,NC]
+# Folder with no page of its own (was 403)
+RewriteRule ^assets/?$ / [L,R=301,NC]
 </IfModule>
 
 # Browser caching (CSS/JS are versioned with ?v=, so they can be cached long)

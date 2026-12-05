@@ -9,6 +9,65 @@ WA_LINK = '<a href="https://wa.me/923216806097">0321-6806097</a>'
 
 ARTICLES = [
     dict(
+        slug="kiryana-shop-snack-shelf-tips",
+        date="2026-12-05",
+        about="Selling chips and snacks in a kiryana shop in Pakistan",
+        en=dict(
+            kicker="Shopkeeper guide",
+            title="How to Sell More Chips in Your Kiryana Shop: 10 Tips",
+            desc="Practical tips for Pakistani kiryana and general store owners to sell more chips and snacks: shelf placement, stock rotation, winter demand and choosing a supplier.",
+            body="""      <p>Chips and snacks are one of the fastest-moving items in any kiryana or general store in Pakistan. Children buy them after school, office workers grab a pack with chai, and families pick up a few for guests. Yet many shops in Lahore, Faisalabad, Gujranwala and Multan lose sales simply because snacks are hidden, out of stock or past their best. Here are ten simple tips to sell more.</p>
+      <h2>Placement and display</h2>
+      <ul>
+        <li><strong>Keep snacks at eye level near the counter.</strong> Chips are an impulse buy. If a customer sees them while paying, they add a pack.</li>
+        <li><strong>Hang strips by the door.</strong> Small packs on hanging strips catch children's attention from outside.</li>
+        <li><strong>Group by flavour, not just by brand.</strong> Put masala next to masala and cheese next to cheese, so customers find their favourite fast.</li>
+        <li><strong>Face packs forward.</strong> A neat front row with the flavour name visible sells more than a pile in a carton.</li>
+      </ul>
+      <h2>Stock and freshness</h2>
+      <ul>
+        <li><strong>First in, first out.</strong> Put new cartons at the back and older stock in front, so nothing goes past its date.</li>
+        <li><strong>Keep packs away from direct sun and heat.</strong> Heat and light spoil the taste and fade the pack.</li>
+        <li><strong>Never let the best seller run out.</strong> Note which flavour finishes first each week and reorder it before the shelf is empty.</li>
+      </ul>
+      <h2>Choose the right mix</h2>
+      <ul>
+        <li><strong>Stock both chips and corn pops.</strong> Spicy chips like <a href="/masala-chips.html">KSF Masala Chips</a> sell to adults and teenagers, while milder <a href="/cheese-pops.html">Cheese Pops</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a> sell to small children.</li>
+        <li><strong>Follow the season.</strong> In winter, tea-time snacks sell all day; during school months, lunch box packs move in the morning; at Eid and wedding season, customers buy in bulk.</li>
+      </ul>
+      <h2>Pick a reliable supplier</h2>
+      <p>A good supplier delivers on time, replaces damaged packs and gives you a fair margin. Ask about carton sizes, delivery days and trade samples before you commit. Customers also like trust signals on the pack: every KSF snack is 100% vegetarian, with no artificial colours and no preservatives, and is made in our own factory in Lahore.</p>
+      <p>Want KSF chips and pops for your shop? See our <a href="/distributors.html">distributor page</a> for wholesale cartons, or WhatsApp """ + WA_LINK + """ to find a distributor near you.</p>""",
+        ),
+        ur=dict(
+            kicker="دکانداروں کے لیے",
+            title="کریانہ دکان پر چپس زیادہ کیسے بیچیں: 10 مشورے",
+            desc="پاکستان کے کریانہ اور جنرل اسٹور مالکان کے لیے چپس اور اسنیکس زیادہ بیچنے کے عملی مشورے: شیلف پر جگہ، اسٹاک کی ترتیب، سردیوں کی مانگ اور سپلائر کا انتخاب۔",
+            body="""      <p>پاکستان کی ہر کریانہ یا جنرل اسٹور پر چپس اور اسنیکس سب سے تیزی سے بکنے والی چیزوں میں شامل ہیں۔ بچے اسکول کے بعد لیتے ہیں، دفتر والے چائے کے ساتھ ایک پیکٹ اٹھاتے ہیں اور فیملیز مہمانوں کے لیے کچھ پیکٹ خریدتی ہیں۔ پھر بھی لاہور، فیصل آباد، گوجرانوالہ اور ملتان کی بہت سی دکانیں صرف اس لیے سیل کھو دیتی ہیں کہ اسنیکس چھپے ہوئے ہوتے ہیں، ختم ہو چکے ہوتے ہیں یا پرانے ہو جاتے ہیں۔ یہ دس آسان مشورے آپ کی سیل بڑھا سکتے ہیں۔</p>
+      <h2>جگہ اور ڈسپلے</h2>
+      <ul>
+        <li><strong>اسنیکس کاؤنٹر کے پاس آنکھ کی سطح پر رکھیں۔</strong> چپس اچانک خریدی جانے والی چیز ہے۔ پیسے دیتے وقت گاہک کی نظر پڑے تو وہ ایک پیکٹ ساتھ لے لیتا ہے۔</li>
+        <li><strong>دروازے کے پاس لڑیاں لٹکائیں۔</strong> چھوٹے پیکٹوں کی لٹکی ہوئی لڑیاں باہر سے ہی بچوں کی توجہ کھینچتی ہیں۔</li>
+        <li><strong>صرف برانڈ نہیں، ذائقے کے حساب سے رکھیں۔</strong> مصالحہ کے ساتھ مصالحہ اور چیز کے ساتھ چیز، تاکہ گاہک اپنی پسند فوراً ڈھونڈ لے۔</li>
+        <li><strong>پیکٹ کا رخ سامنے رکھیں۔</strong> ذائقے کا نام نظر آنے والی صاف قطار کارٹن میں پڑے ڈھیر سے زیادہ بکتی ہے۔</li>
+      </ul>
+      <h2>اسٹاک اور تازگی</h2>
+      <ul>
+        <li><strong>پہلے آیا، پہلے بیچا۔</strong> نئے کارٹن پیچھے اور پرانا اسٹاک آگے رکھیں تاکہ کوئی چیز تاریخ سے نہ گزرے۔</li>
+        <li><strong>پیکٹ دھوپ اور گرمی سے دور رکھیں۔</strong> گرمی اور روشنی ذائقہ خراب اور پیکٹ کا رنگ ہلکا کر دیتی ہے۔</li>
+        <li><strong>سب سے زیادہ بکنے والا ذائقہ کبھی ختم نہ ہونے دیں۔</strong> ہر ہفتے دیکھیں کون سا ذائقہ پہلے ختم ہوتا ہے اور شیلف خالی ہونے سے پہلے آرڈر کریں۔</li>
+      </ul>
+      <h2>صحیح مکس رکھیں</h2>
+      <ul>
+        <li><strong>چپس اور کارن پاپس دونوں رکھیں۔</strong> تیز ذائقے والی <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a> بڑوں اور نوجوانوں میں بکتی ہیں، جبکہ ہلکے <a href="/ur/cheese-pops.html">چیز پاپس</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> چھوٹے بچوں میں۔</li>
+        <li><strong>موسم کے ساتھ چلیں۔</strong> سردیوں میں چائے کے اسنیکس سارا دن بکتے ہیں، اسکول کے دنوں میں صبح لنچ باکس کے پیکٹ، اور عید اور شادیوں کے سیزن میں گاہک زیادہ مقدار میں خریدتے ہیں۔</li>
+      </ul>
+      <h2>قابلِ اعتماد سپلائر چنیں</h2>
+      <p>اچھا سپلائر وقت پر مال پہنچاتا ہے، خراب پیکٹ بدل دیتا ہے اور مناسب مارجن دیتا ہے۔ فیصلہ کرنے سے پہلے کارٹن کا سائز، ڈلیوری کے دن اور ٹریڈ سیمپل کے بارے میں پوچھیں۔ گاہک پیکٹ پر بھروسے کی نشانیاں بھی دیکھتے ہیں: KSF کے تمام اسنیکس 100 فیصد ویجیٹیرین ہیں، ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں، اور یہ لاہور میں ہماری اپنی فیکٹری میں بنتے ہیں۔</p>
+      <p>اپنی دکان کے لیے KSF چپس اور پاپس چاہییں؟ ہول سیل کارٹن کے لیے ہمارا <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> دیکھیں، یا قریبی ڈسٹری بیوٹر کے لیے واٹس ایپ کریں """ + WA_LINK + """۔</p>""",
+        ),
+    ),
+    dict(
         slug="birthday-party-snacks-kids-pakistan",
         date="2026-12-03",
         about="Birthday party snacks for kids in Pakistan",

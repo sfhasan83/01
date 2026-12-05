@@ -1,0 +1,372 @@
+"""KSF blog articles. Add a new dict to ARTICLES each week, then run seo/build_blog.py.
+
+Rules: Pakistan-focused; never say "organic" or آرگینک (no certificate), say natural / قدرتی;
+only claim what the packs say: 100% vegetarian, no artificial colours, no preservatives,
+real potatoes (chips), quality corn baked not fried (pops). No medical or health-cure claims.
+"""
+
+WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
+
+ARTICLES = [
+    dict(
+        slug="kiryana-shop-snack-shelf-tips",
+        date="2026-12-05",
+        about="Selling chips and snacks in a kiryana shop in Pakistan",
+        en=dict(
+            kicker="Shopkeeper guide",
+            title="How to Sell More Chips in Your Kiryana Shop: 10 Tips",
+            desc="Practical tips for Pakistani kiryana and general store owners to sell more chips and snacks: shelf placement, stock rotation, winter demand and choosing a supplier.",
+            body="""      <p>Chips and snacks are one of the fastest-moving items in any kiryana or general store in Pakistan. Children buy them after school, office workers grab a pack with chai, and families pick up a few for guests. Yet many shops in Lahore, Faisalabad, Gujranwala and Multan lose sales simply because snacks are hidden, out of stock or past their best. Here are ten simple tips to sell more.</p>
+      <h2>Placement and display</h2>
+      <ul>
+        <li><strong>Keep snacks at eye level near the counter.</strong> Chips are an impulse buy. If a customer sees them while paying, they add a pack.</li>
+        <li><strong>Hang strips by the door.</strong> Small packs on hanging strips catch children's attention from outside.</li>
+        <li><strong>Group by flavour, not just by brand.</strong> Put masala next to masala and cheese next to cheese, so customers find their favourite fast.</li>
+        <li><strong>Face packs forward.</strong> A neat front row with the flavour name visible sells more than a pile in a carton.</li>
+      </ul>
+      <h2>Stock and freshness</h2>
+      <ul>
+        <li><strong>First in, first out.</strong> Put new cartons at the back and older stock in front, so nothing goes past its date.</li>
+        <li><strong>Keep packs away from direct sun and heat.</strong> Heat and light spoil the taste and fade the pack.</li>
+        <li><strong>Never let the best seller run out.</strong> Note which flavour finishes first each week and reorder it before the shelf is empty.</li>
+      </ul>
+      <h2>Choose the right mix</h2>
+      <ul>
+        <li><strong>Stock both chips and corn pops.</strong> Spicy chips like <a href="/masala-chips.html">KSF Masala Chips</a> sell to adults and teenagers, while milder <a href="/cheese-pops.html">Cheese Pops</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a> sell to small children.</li>
+        <li><strong>Follow the season.</strong> In winter, tea-time snacks sell all day; during school months, lunch box packs move in the morning; at Eid and wedding season, customers buy in bulk.</li>
+      </ul>
+      <h2>Pick a reliable supplier</h2>
+      <p>A good supplier delivers on time, replaces damaged packs and gives you a fair margin. Ask about carton sizes, delivery days and trade samples before you commit. Customers also like trust signals on the pack: every KSF snack is 100% vegetarian, with no artificial colours and no preservatives, and is made in our own factory in Lahore.</p>
+      <p>Want KSF chips and pops for your shop? See our <a href="/distributors.html">distributor page</a> for wholesale cartons, or WhatsApp """ + WA_LINK + """ to find a distributor near you.</p>""",
+        ),
+        ur=dict(
+            kicker="دکانداروں کے لیے",
+            title="کریانہ دکان پر چپس زیادہ کیسے بیچیں: 10 مشورے",
+            desc="پاکستان کے کریانہ اور جنرل اسٹور مالکان کے لیے چپس اور اسنیکس زیادہ بیچنے کے عملی مشورے: شیلف پر جگہ، اسٹاک کی ترتیب، سردیوں کی مانگ اور سپلائر کا انتخاب۔",
+            body="""      <p>پاکستان کی ہر کریانہ یا جنرل اسٹور پر چپس اور اسنیکس سب سے تیزی سے بکنے والی چیزوں میں شامل ہیں۔ بچے اسکول کے بعد لیتے ہیں، دفتر والے چائے کے ساتھ ایک پیکٹ اٹھاتے ہیں اور فیملیز مہمانوں کے لیے کچھ پیکٹ خریدتی ہیں۔ پھر بھی لاہور، فیصل آباد، گوجرانوالہ اور ملتان کی بہت سی دکانیں صرف اس لیے سیل کھو دیتی ہیں کہ اسنیکس چھپے ہوئے ہوتے ہیں، ختم ہو چکے ہوتے ہیں یا پرانے ہو جاتے ہیں۔ یہ دس آسان مشورے آپ کی سیل بڑھا سکتے ہیں۔</p>
+      <h2>جگہ اور ڈسپلے</h2>
+      <ul>
+        <li><strong>اسنیکس کاؤنٹر کے پاس آنکھ کی سطح پر رکھیں۔</strong> چپس اچانک خریدی جانے والی چیز ہے۔ پیسے دیتے وقت گاہک کی نظر پڑے تو وہ ایک پیکٹ ساتھ لے لیتا ہے۔</li>
+        <li><strong>دروازے کے پاس لڑیاں لٹکائیں۔</strong> چھوٹے پیکٹوں کی لٹکی ہوئی لڑیاں باہر سے ہی بچوں کی توجہ کھینچتی ہیں۔</li>
+        <li><strong>صرف برانڈ نہیں، ذائقے کے حساب سے رکھیں۔</strong> مصالحہ کے ساتھ مصالحہ اور چیز کے ساتھ چیز، تاکہ گاہک اپنی پسند فوراً ڈھونڈ لے۔</li>
+        <li><strong>پیکٹ کا رخ سامنے رکھیں۔</strong> ذائقے کا نام نظر آنے والی صاف قطار کارٹن میں پڑے ڈھیر سے زیادہ بکتی ہے۔</li>
+      </ul>
+      <h2>اسٹاک اور تازگی</h2>
+      <ul>
+        <li><strong>پہلے آیا، پہلے بیچا۔</strong> نئے کارٹن پیچھے اور پرانا اسٹاک آگے رکھیں تاکہ کوئی چیز تاریخ سے نہ گزرے۔</li>
+        <li><strong>پیکٹ دھوپ اور گرمی سے دور رکھیں۔</strong> گرمی اور روشنی ذائقہ خراب اور پیکٹ کا رنگ ہلکا کر دیتی ہے۔</li>
+        <li><strong>سب سے زیادہ بکنے والا ذائقہ کبھی ختم نہ ہونے دیں۔</strong> ہر ہفتے دیکھیں کون سا ذائقہ پہلے ختم ہوتا ہے اور شیلف خالی ہونے سے پہلے آرڈر کریں۔</li>
+      </ul>
+      <h2>صحیح مکس رکھیں</h2>
+      <ul>
+        <li><strong>چپس اور کارن پاپس دونوں رکھیں۔</strong> تیز ذائقے والی <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a> بڑوں اور نوجوانوں میں بکتی ہیں، جبکہ ہلکے <a href="/ur/cheese-pops.html">چیز پاپس</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> چھوٹے بچوں میں۔</li>
+        <li><strong>موسم کے ساتھ چلیں۔</strong> سردیوں میں چائے کے اسنیکس سارا دن بکتے ہیں، اسکول کے دنوں میں صبح لنچ باکس کے پیکٹ، اور عید اور شادیوں کے سیزن میں گاہک زیادہ مقدار میں خریدتے ہیں۔</li>
+      </ul>
+      <h2>قابلِ اعتماد سپلائر چنیں</h2>
+      <p>اچھا سپلائر وقت پر مال پہنچاتا ہے، خراب پیکٹ بدل دیتا ہے اور مناسب مارجن دیتا ہے۔ فیصلہ کرنے سے پہلے کارٹن کا سائز، ڈلیوری کے دن اور ٹریڈ سیمپل کے بارے میں پوچھیں۔ گاہک پیکٹ پر بھروسے کی نشانیاں بھی دیکھتے ہیں: KSF کے تمام اسنیکس 100 فیصد ویجیٹیرین ہیں، ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں، اور یہ لاہور میں ہماری اپنی فیکٹری میں بنتے ہیں۔</p>
+      <p>اپنی دکان کے لیے KSF چپس اور پاپس چاہییں؟ ہول سیل کارٹن کے لیے ہمارا <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> دیکھیں، یا قریبی ڈسٹری بیوٹر کے لیے واٹس ایپ کریں """ + WA_LINK + """۔</p>""",
+        ),
+    ),
+    dict(
+        slug="birthday-party-snacks-kids-pakistan",
+        date="2026-12-03",
+        about="Birthday party snacks for kids in Pakistan",
+        en=dict(
+            kicker="Party ideas",
+            title="Birthday Party Snacks for Kids in Pakistan: 15 Easy Ideas",
+            desc="Planning a kids' birthday party at home? Fifteen easy snack ideas Pakistani parents love, from chicken nuggets and chaat to chips and corn pops goodie bags.",
+            body="""      <p>A kids' birthday party in Pakistan usually means a full house: cousins, school friends, aunties and a cake that gets cut twice for photos. The food has to be quick, easy for small hands and liked by every child. Here are fifteen snack ideas that work for a party at home in Lahore, Karachi, Islamabad or anywhere in between.</p>
+      <h2>Hot snacks the kids finish first</h2>
+      <ul>
+        <li><strong>Chicken nuggets:</strong> make and freeze them a day early, then fry or air-fry just before guests arrive.</li>
+        <li><strong>Mini shami kababs or chicken kababs:</strong> serve on toothpicks so children can grab them.</li>
+        <li><strong>Mini pizzas:</strong> bun halves with sauce, cheese and chicken tikka pieces, ready in ten minutes.</li>
+        <li><strong>Aloo samosa or chicken samosa:</strong> buy the frozen ones and fry them fresh.</li>
+        <li><strong>Fries:</strong> still the number one request at every party.</li>
+      </ul>
+      <h2>Desi favourites for the grown-ups too</h2>
+      <ul>
+        <li><strong>Chana chaat or dahi baray:</strong> make a big bowl in the morning and keep it cold.</li>
+        <li><strong>Fruit chaat:</strong> fresh, colourful and easy on the budget in winter with kinnow and guava.</li>
+        <li><strong>Sandwiches:</strong> chicken mayo or egg, cut into small triangles.</li>
+      </ul>
+      <h2>No-cook snacks straight from the pack</h2>
+      <ul>
+        <li><strong>Cheese corn pops:</strong> <a href="/cheese-pops.html">KSF Cheese Pops</a> are baked, not fried, and their cheesy crunch is a hit with little kids.</li>
+        <li><strong>Tomato corn pops:</strong> <a href="/tomato-pops.html">KSF Tangy Tomato Pops</a> add a sweet and sour flavour that children love.</li>
+        <li><strong>Masala chips:</strong> <a href="/masala-chips.html">KSF Masala Chips</a> for the older kids who like a bit of spice.</li>
+        <li><strong>Barbecue chips:</strong> <a href="/bbq-chips.html">KSF Barbecue Chips</a>, smoky and not too hot.</li>
+        <li><strong>Popcorn and nimko:</strong> fill paper cones for a fun party look.</li>
+      </ul>
+      <h2>Sweet treats besides the cake</h2>
+      <ul>
+        <li><strong>Cupcakes or brownies:</strong> easier to share than slices of cake.</li>
+        <li><strong>Jelly cups and custard:</strong> make them the night before in small cups.</li>
+      </ul>
+      <h2>Goodie bags that kids actually enjoy</h2>
+      <p>Instead of plastic toys, many parents now fill return gift bags with snacks. A simple mix works well: one small pack of chips, one pack of corn pops, a juice box and a chocolate. Mixing <a href="/products.html">KSF flavours</a> gives every child something they like. Every KSF snack is 100% vegetarian, with no artificial colours and no preservatives, so parents can feel good about it.</p>
+      <h2>Quick planning tips</h2>
+      <ul>
+        <li>Plan about 4 to 5 small snack items per child for a two-hour party.</li>
+        <li>Keep spicy food on a separate table for adults.</li>
+        <li>Buy packed snacks in cartons from a wholesaler or your local kiryana shop to save money.</li>
+        <li>Serve hot food in two rounds so it does not go cold.</li>
+      </ul>
+      <p>Shopkeepers: party season means bulk orders of chips and pops. To stock KSF in your shop, visit our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="پارٹی آئیڈیاز",
+            title="پاکستان میں بچوں کی سالگرہ پارٹی کے 15 آسان اسنیکس",
+            desc="گھر پر بچوں کی سالگرہ پارٹی کی تیاری؟ پاکستانی والدین کے پسندیدہ 15 آسان اسنیک آئیڈیاز، چکن نگٹس اور چاٹ سے لے کر چپس اور کارن پاپس کے گفٹ بیگز تک۔",
+            body="""      <p>پاکستان میں بچوں کی سالگرہ کا مطلب ہے بھرا ہوا گھر: کزنز، اسکول کے دوست، خالائیں اور ایک کیک جو تصویروں کے لیے دو بار کٹتا ہے۔ کھانا ایسا ہونا چاہیے جو جلدی بنے، چھوٹے ہاتھوں میں آسانی سے آئے اور ہر بچے کو پسند ہو۔ یہ پندرہ اسنیک آئیڈیاز لاہور، کراچی، اسلام آباد یا کہیں بھی گھر کی پارٹی کے لیے بہترین ہیں۔</p>
+      <h2>گرم اسنیکس جو بچے سب سے پہلے ختم کرتے ہیں</h2>
+      <ul>
+        <li><strong>چکن نگٹس:</strong> ایک دن پہلے بنا کر فریز کر لیں، مہمانوں کے آنے سے پہلے تل لیں یا ایئر فرائی کر لیں۔</li>
+        <li><strong>چھوٹے شامی کباب یا چکن کباب:</strong> ٹوتھ پک پر لگا کر رکھیں تاکہ بچے آسانی سے اٹھا سکیں۔</li>
+        <li><strong>منی پیزا:</strong> بن کے آدھے حصے پر ساس، چیز اور چکن تکہ، دس منٹ میں تیار۔</li>
+        <li><strong>آلو یا چکن سموسہ:</strong> فروزن سموسے لے کر تازہ تل لیں۔</li>
+        <li><strong>فرائز:</strong> آج بھی ہر پارٹی کی پہلی فرمائش۔</li>
+      </ul>
+      <h2>بڑوں کے لیے بھی دیسی پسندیدہ</h2>
+      <ul>
+        <li><strong>چنا چاٹ یا دہی بڑے:</strong> صبح ایک بڑا پیالہ بنا کر ٹھنڈا رکھیں۔</li>
+        <li><strong>فروٹ چاٹ:</strong> تازہ، رنگین اور سردیوں میں کینو اور امرود کے ساتھ سستی۔</li>
+        <li><strong>سینڈوچ:</strong> چکن مایو یا انڈے والے، چھوٹے تکونوں میں کاٹ کر۔</li>
+      </ul>
+      <h2>بغیر پکائے، سیدھے پیکٹ سے</h2>
+      <ul>
+        <li><strong>چیز کارن پاپس:</strong> <a href="/ur/cheese-pops.html">KSF چیز پاپس</a> تلے نہیں بلکہ بیک کیے جاتے ہیں، اور چھوٹے بچوں کو ان کا چیزی کرنچ بہت پسند ہے۔</li>
+        <li><strong>ٹماٹو کارن پاپس:</strong> <a href="/ur/tomato-pops.html">KSF ٹینگی ٹماٹو پاپس</a> کا کھٹا میٹھا ذائقہ بچوں کا پسندیدہ ہے۔</li>
+        <li><strong>مصالحہ چپس:</strong> بڑے بچوں کے لیے جو تھوڑا تیز پسند کرتے ہیں، <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a>۔</li>
+        <li><strong>باربی کیو چپس:</strong> <a href="/ur/bbq-chips.html">KSF باربی کیو چپس</a>، دھوئیں دار ذائقہ اور زیادہ تیز نہیں۔</li>
+        <li><strong>پاپ کارن اور نمکو:</strong> کاغذ کے کون میں بھر کر پارٹی کا مزہ بڑھائیں۔</li>
+      </ul>
+      <h2>کیک کے علاوہ میٹھا</h2>
+      <ul>
+        <li><strong>کپ کیک یا براؤنیز:</strong> کیک کے ٹکڑوں سے بانٹنا آسان۔</li>
+        <li><strong>جیلی کپ اور کسٹرڈ:</strong> رات کو چھوٹے کپوں میں بنا کر رکھ لیں۔</li>
+      </ul>
+      <h2>گفٹ بیگز جو بچوں کو واقعی پسند آئیں</h2>
+      <p>پلاسٹک کے کھلونوں کی جگہ اب بہت سے والدین ریٹرن گفٹ بیگ میں اسنیکس رکھتے ہیں۔ ایک آسان مکس: چپس کا ایک چھوٹا پیکٹ، کارن پاپس کا ایک پیکٹ، ایک جوس باکس اور ایک چاکلیٹ۔ مختلف <a href="/ur/products.html">KSF ذائقے</a> رکھنے سے ہر بچے کو اپنی پسند کی چیز ملتی ہے۔ KSF کے تمام اسنیکس 100 فیصد ویجیٹیرین ہیں، ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔</p>
+      <h2>منصوبہ بندی کے فوری مشورے</h2>
+      <ul>
+        <li>دو گھنٹے کی پارٹی کے لیے ہر بچے کے حساب سے 4 سے 5 چھوٹی اسنیک آئٹمز رکھیں۔</li>
+        <li>تیز مصالحے والا کھانا بڑوں کے لیے الگ میز پر رکھیں۔</li>
+        <li>پیکٹ والے اسنیکس ہول سیلر یا محلے کی کریانہ دکان سے کارٹن میں لیں، پیسے بچیں گے۔</li>
+        <li>گرم کھانا دو مرحلوں میں پیش کریں تاکہ ٹھنڈا نہ ہو۔</li>
+      </ul>
+      <p>دکاندار حضرات: پارٹی سیزن میں چپس اور پاپس کے بڑے آرڈر آتے ہیں۔ اپنی دکان پر KSF رکھنے کے لیے ہمارا <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> دیکھیں یا واٹس ایپ کریں """ + WA_LINK + """۔</p>""",
+        ),
+    ),
+    dict(
+        slug="tea-time-snacks-pakistan",
+        date="2026-12-02",
+        about="Tea-time snacks in Pakistan",
+        en=dict(
+            kicker="Chai time",
+            title="12 Tea-Time Snacks Pakistanis Love with Chai",
+            desc="From samosas and pakoras to nimko and masala chips, the tea-time snacks Pakistani families reach for with a hot cup of chai, especially in winter.",
+            body="""      <p>In Pakistan, chai is never just tea. It is the 4 pm break at the office, the evening gossip with neighbours and the late-night cup during exams. And every cup needs something crunchy on the side. Here are twelve tea-time snacks that families from Lahore to Karachi keep coming back to.</p>
+      <h2>Classic fried favourites</h2>
+      <ul>
+        <li><strong>Samosa:</strong> aloo or keema, with imli chutney. The king of chai time.</li>
+        <li><strong>Pakoray:</strong> besan pakoras with onion, potato or palak, best on a rainy or foggy day.</li>
+        <li><strong>Shami kabab:</strong> a winter staple, made in batches and fried fresh.</li>
+        <li><strong>Spring rolls:</strong> a Ramzan favourite that many homes now make all year.</li>
+      </ul>
+      <h2>Quick from the shop</h2>
+      <ul>
+        <li><strong>Nimko and daal moth:</strong> salty, spicy and ready in seconds.</li>
+        <li><strong>Rusk and cake rusk:</strong> made for dunking.</li>
+        <li><strong>Biscuits:</strong> zeera, nankhatai and plain digestives.</li>
+        <li><strong>Masala potato chips:</strong> <a href="/masala-chips.html">KSF Masala Chips</a> are crinkle-cut from real potatoes with a proper desi chilli kick, and they go perfectly with strong doodh patti.</li>
+      </ul>
+      <h2>Lighter options</h2>
+      <ul>
+        <li><strong>Baked corn pops:</strong> <a href="/masala-pops.html">KSF Yummy Masala Pops</a> are baked, not fried, so they feel light next to a cup of green tea or kahwa.</li>
+        <li><strong>Roasted chana and peanuts:</strong> the classic winter thela snack.</li>
+        <li><strong>Fruit chaat:</strong> a fresh bowl for guests.</li>
+        <li><strong>Cheese toast:</strong> quick, filling and loved by kids.</li>
+      </ul>
+      <h2>Make a quick chai platter for guests</h2>
+      <p>When guests arrive without warning, which happens a lot in Pakistan, a simple platter saves the day: one hot item (samosa or pakora), one sweet item (cake rusk or biscuits) and one crunchy item from a pack, like <a href="/bbq-chips.html">KSF Barbecue Chips</a> or <a href="/cheese-pops.html">Cheese Pops</a> for the kids. Every KSF snack is 100% vegetarian, with no artificial colours and no preservatives.</p>
+      <p>Shopkeepers: tea-time snacks sell all day in winter. To stock KSF in your shop, visit our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="چائے کا وقت",
+            title="چائے کے ساتھ پاکستانیوں کے 12 پسندیدہ اسنیکس",
+            desc="سموسے اور پکوڑوں سے لے کر نمکو اور مصالحہ چپس تک، وہ اسنیکس جو پاکستانی فیملیز گرم چائے کے ساتھ پسند کرتی ہیں، خاص طور پر سردیوں میں۔",
+            body="""      <p>پاکستان میں چائے صرف چائے نہیں۔ یہ دفتر کا چار بجے کا وقفہ ہے، شام کو ہمسایوں کے ساتھ گپ شپ ہے اور امتحانوں میں رات گئے کا کپ ہے۔ اور ہر کپ کے ساتھ کچھ کرنچی چاہیے۔ یہ بارہ اسنیکس لاہور سے کراچی تک ہر گھر کی چائے کا حصہ ہیں۔</p>
+      <h2>روایتی تلی ہوئی پسندیدہ چیزیں</h2>
+      <ul>
+        <li><strong>سموسہ:</strong> آلو یا قیمہ، املی کی چٹنی کے ساتھ۔ چائے کا بادشاہ۔</li>
+        <li><strong>پکوڑے:</strong> پیاز، آلو یا پالک کے بیسن والے پکوڑے، بارش یا دھند والے دن سب سے مزیدار۔</li>
+        <li><strong>شامی کباب:</strong> سردیوں کی خاص چیز، ایک ساتھ بنا کر تازہ تل لیں۔</li>
+        <li><strong>اسپرنگ رول:</strong> رمضان کا پسندیدہ، جو اب بہت سے گھروں میں سارا سال بنتا ہے۔</li>
+      </ul>
+      <h2>دکان سے فوری</h2>
+      <ul>
+        <li><strong>نمکو اور دال موٹھ:</strong> نمکین، چٹپٹی اور فوراً تیار۔</li>
+        <li><strong>رس اور کیک رس:</strong> چائے میں ڈبونے کے لیے بنے ہیں۔</li>
+        <li><strong>بسکٹ:</strong> زیرہ، نان خطائی اور سادہ بسکٹ۔</li>
+        <li><strong>مصالحہ چپس:</strong> <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a> اصلی، قدرتی آلو سے کرنکل کٹ ہیں، دیسی مرچ کے تڑکے کے ساتھ، اور کڑک دودھ پتی کے ساتھ بہترین۔</li>
+      </ul>
+      <h2>ہلکے انتخاب</h2>
+      <ul>
+        <li><strong>بیکڈ کارن پاپس:</strong> <a href="/ur/masala-pops.html">KSF یمی مصالحہ پاپس</a> فرائی نہیں بلکہ بیک کیے جاتے ہیں، اس لیے سبز چائے یا قہوے کے ساتھ ہلکے لگتے ہیں۔</li>
+        <li><strong>بھنے چنے اور مونگ پھلی:</strong> سردیوں کے ٹھیلے کا روایتی اسنیک۔</li>
+        <li><strong>فروٹ چاٹ:</strong> مہمانوں کے لیے تازہ پیالہ۔</li>
+        <li><strong>چیز ٹوسٹ:</strong> جلدی، پیٹ بھرنے والا اور بچوں کا پسندیدہ۔</li>
+      </ul>
+      <h2>مہمانوں کے لیے فوری چائے کی پلیٹ</h2>
+      <p>جب مہمان اچانک آ جائیں، جو پاکستان میں اکثر ہوتا ہے، تو ایک سادہ پلیٹ کام آتی ہے: ایک گرم چیز (سموسہ یا پکوڑا)، ایک میٹھی چیز (کیک رس یا بسکٹ) اور ایک کرنچی پیک، جیسے <a href="/ur/bbq-chips.html">KSF باربی کیو چپس</a> یا بچوں کے لیے <a href="/ur/cheese-pops.html">چیز پاپس</a>۔ KSF کا ہر اسنیک 100٪ ویجیٹیرین ہے، کوئی مصنوعی رنگ نہیں اور کوئی پریزرویٹو نہیں۔</p>
+      <p>دکاندار حضرات: سردیوں میں چائے کے اسنیکس سارا دن بکتے ہیں۔ اپنی دکان پر KSF رکھنے کے لیے ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر صفحے</a> پر جائیں یا """ + WA_LINK + """ پر واٹس ایپ کریں۔</p>""",
+        ),
+    ),
+    dict(
+        slug="lunch-box-snack-ideas-pakistan",
+        date="2026-11-29",
+        about="School lunch box snacks in Pakistan",
+        en=dict(
+            kicker="Family snacks",
+            title="10 Lunch Box Snack Ideas for School Kids in Pakistan",
+            desc="Easy, kid-approved lunch box snack ideas for Pakistani school mornings, from fruit and paratha rolls to a small pack of baked corn pops.",
+            body="""      <p>Every Pakistani parent knows the 7 am question: what goes in the lunch box today? Kids want something tasty, parents want something they can pack in two minutes. Here are ten simple ideas that work for school days in Lahore, Karachi, Islamabad or anywhere in Pakistan.</p>
+      <h2>1. Mini paratha roll</h2>
+      <p>Last night's paratha rolled with a little egg, chicken or aloo filling. Cut it into two small rolls so it is easy to hold.</p>
+      <h2>2. Seasonal fruit box</h2>
+      <p>Kinnow segments in winter, guava slices, apple or chikoo. Add a squeeze of lemon to apple so it doesn't turn brown.</p>
+      <h2>3. Chana chaat cup</h2>
+      <p>Boiled chickpeas with chopped tomato, onion and a pinch of chaat masala. Pack it in a small box with a spoon.</p>
+      <h2>4. Sandwich triangles</h2>
+      <p>Chicken spread, egg or cheese and cucumber. Cutting into triangles makes it feel like a treat.</p>
+      <h2>5. Homemade shami kabab</h2>
+      <p>One shami kabab in a small bun or with a slice of bread is filling and easy to make in batches on the weekend.</p>
+      <h2>6. A small pack of baked corn pops</h2>
+      <p>Kids love a crunchy snack at break time. <a href="/cheese-pops.html">KSF Cheese Pops</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a> are corn puffs that are baked, not fried, 100% vegetarian, with no artificial colours and no preservatives. One small pack next to fruit makes a happy lunch box.</p>
+      <h2>7. Yogurt with honey or fruit</h2>
+      <p>Plain dahi with a little honey or chopped fruit, in a leak-proof container.</p>
+      <h2>8. Dry fruit mix</h2>
+      <p>A few almonds, raisins and walnuts in winter. Check your school's nut policy first.</p>
+      <h2>9. Vegetable pakora or cutlet</h2>
+      <p>Leftover pakoras or a potato cutlet from the evening chai stay tasty at room temperature.</p>
+      <h2>10. Mild potato chips for fussy eaters</h2>
+      <p>For kids who don't like spice, <a href="/yogurt-herbs-chips.html">KSF Yogurt &amp; Herbs Chips</a> are made from real potatoes with cool yogurt and herbs, no chilli heat.</p>
+      <h2>Quick lunch box tips</h2>
+      <ul>
+        <li>Pack the night before and keep the box in the fridge.</li>
+        <li>Mix one filling item, one fruit and one small crunchy treat.</li>
+        <li>Send water, not fizzy drinks.</li>
+        <li>Let kids choose between two options. They eat more when they pick.</li>
+      </ul>
+      <p>Looking for KSF snacks near you in Pakistan? Ask your local shop, or WhatsApp us on """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="فیملی اسنیکس",
+            title="پاکستان میں اسکول کے بچوں کے لیے لنچ باکس کے 10 آئیڈیاز",
+            desc="پاکستانی اسکول کی صبحوں کے لیے آسان اور بچوں کے پسندیدہ لنچ باکس آئیڈیاز، پھل اور پراٹھا رول سے لے کر بیکڈ کارن پاپس کے چھوٹے پیک تک۔",
+            body="""      <p>ہر پاکستانی ماں باپ صبح سات بجے یہی سوچتے ہیں: آج لنچ باکس میں کیا رکھیں؟ بچے مزیدار چیز چاہتے ہیں اور والدین ایسی چیز جو دو منٹ میں پیک ہو جائے۔ یہ دس آسان آئیڈیاز لاہور، کراچی، اسلام آباد یا پاکستان میں کہیں بھی اسکول کے دنوں کے لیے بہترین ہیں۔</p>
+      <h2>1. چھوٹا پراٹھا رول</h2>
+      <p>رات کا پراٹھا، اس میں تھوڑا انڈا، چکن یا آلو بھر کر رول بنا لیں۔ دو چھوٹے رول کاٹ لیں تاکہ پکڑنا آسان ہو۔</p>
+      <h2>2. موسمی پھلوں کا ڈبہ</h2>
+      <p>سردیوں میں کینو، امرود، سیب یا چیکو۔ سیب پر تھوڑا لیموں لگا دیں تاکہ رنگ نہ بدلے۔</p>
+      <h2>3. چنا چاٹ</h2>
+      <p>اُبلے ہوئے چنے، کٹا ٹماٹر، پیاز اور چٹکی بھر چاٹ مصالحہ۔ چمچ کے ساتھ چھوٹے ڈبے میں رکھیں۔</p>
+      <h2>4. سینڈوچ</h2>
+      <p>چکن اسپریڈ، انڈا یا چیز اور کھیرا۔ تکونے کاٹیں تو بچوں کو اور مزہ آتا ہے۔</p>
+      <h2>5. گھر کا شامی کباب</h2>
+      <p>ایک شامی کباب بن یا ڈبل روٹی کے ساتھ، پیٹ بھرنے والا اور ہفتے کے آخر میں ایک ساتھ بنانا آسان۔</p>
+      <h2>6. بیکڈ کارن پاپس کا چھوٹا پیک</h2>
+      <p>بریک میں بچوں کو کرنچی اسنیک بہت پسند ہے۔ <a href="/ur/cheese-pops.html">KSF چیز پاپس</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> کارن پفس ہیں جو فرائی نہیں بلکہ بیک کیے جاتے ہیں، 100٪ ویجیٹیرین، کوئی مصنوعی رنگ نہیں اور کوئی پریزرویٹو نہیں۔ پھل کے ساتھ ایک چھوٹا پیک لنچ باکس کو خوشگوار بنا دیتا ہے۔</p>
+      <h2>7. دہی اور شہد یا پھل</h2>
+      <p>سادہ دہی میں تھوڑا شہد یا کٹا پھل، ایسے ڈبے میں جو لیک نہ ہو۔</p>
+      <h2>8. خشک میوہ</h2>
+      <p>سردیوں میں چند بادام، کشمش اور اخروٹ۔ پہلے اسکول کی پالیسی ضرور دیکھ لیں۔</p>
+      <h2>9. سبزی پکوڑا یا کٹلس</h2>
+      <p>شام کی چائے کے بچے ہوئے پکوڑے یا آلو کا کٹلس کمرے کے درجہ حرارت پر بھی مزیدار رہتے ہیں۔</p>
+      <h2>10. نخریلے بچوں کے لیے ہلکے چپس</h2>
+      <p>جو بچے مرچ پسند نہیں کرتے ان کے لیے <a href="/ur/yogurt-herbs-chips.html">KSF یوگرٹ اینڈ ہربز چپس</a> اصلی، قدرتی آلو سے بنے ہیں، ٹھنڈے دہی اور ہربز کے ذائقے کے ساتھ، بغیر مرچ کے۔</p>
+      <h2>لنچ باکس کے آسان مشورے</h2>
+      <ul>
+        <li>رات کو ہی پیک کر کے فریج میں رکھ دیں۔</li>
+        <li>ایک بھرنے والی چیز، ایک پھل اور ایک چھوٹا کرنچی اسنیک رکھیں۔</li>
+        <li>کولڈ ڈرنک کی بجائے پانی دیں۔</li>
+        <li>بچوں کو دو چیزوں میں سے انتخاب کرنے دیں، وہ اپنی پسند کی چیز زیادہ کھاتے ہیں۔</li>
+      </ul>
+      <p>اپنے قریب KSF اسنیکس ڈھونڈ رہے ہیں؟ اپنی قریبی دکان سے پوچھیں یا ہمیں """ + WA_LINK + """ پر واٹس ایپ کریں۔</p>""",
+        ),
+    ),
+    dict(
+        slug="chips-distributor-lahore-guide",
+        date="2026-11-29",
+        about="Snack distribution business in Pakistan",
+        en=dict(
+            kicker="For distributors",
+            title="How to Start a Chips and Snacks Distribution Business in Lahore",
+            desc="A practical guide for traders in Lahore and Punjab who want to distribute chips and snacks: what you need, how margins work and how to choose a brand.",
+            body="""      <p>Chips and snacks sell every day in every mohalla of Pakistan, from small kiryana shops to big marts. That makes snack distribution one of the steadiest trade businesses you can start in Lahore. Here is what you need to know before you begin.</p>
+      <h2>What a snacks distributor does</h2>
+      <p>A distributor buys cartons from the factory, stores them, and supplies shops in a fixed area on a regular route. You take orders, deliver, collect payment and make sure shelves never run empty.</p>
+      <h2>What you need to start</h2>
+      <ul>
+        <li><strong>Storage:</strong> a clean, dry godown or room. Chips are light but bulky.</li>
+        <li><strong>Delivery:</strong> a loader rickshaw, Suzuki pickup or van, depending on your area.</li>
+        <li><strong>A shop network:</strong> 100 to 300 retail shops you can visit every week.</li>
+        <li><strong>An order taker:</strong> one person who visits shops and books orders, often on WhatsApp.</li>
+        <li><strong>Working capital:</strong> enough to buy your first stock and give short credit to trusted shops.</li>
+      </ul>
+      <h2>How to choose a snack brand</h2>
+      <ul>
+        <li><strong>Protected territory:</strong> make sure no other distributor of the same brand sells in your area.</li>
+        <li><strong>Steady supply:</strong> a local factory means faster, fresher deliveries.</li>
+        <li><strong>Range:</strong> a mix of spicy and mild flavours, chips and pops, covers more shoppers.</li>
+        <li><strong>Marketing support:</strong> posters, shelf displays and social media help stock move faster.</li>
+      </ul>
+      <h2>Simple steps to start</h2>
+      <ol>
+        <li>Map the shops in your area and note which snacks sell fastest.</li>
+        <li>Shortlist brands and ask for trade prices and samples.</li>
+        <li>Start with a small first order and a tight route.</li>
+        <li>Visit every shop weekly and track what sells.</li>
+        <li>Grow your route once stock is moving.</li>
+      </ol>
+      <h2>Become a KSF distributor</h2>
+      <p>KSF Food Industries makes potato chips and baked corn pops in Lahore, in six flavours: Masala, Barbecue and Yogurt &amp; Herbs chips, and Yummy Masala, Cheese and Tangy Tomato pops. We are appointing distributors in Lahore first, then across Punjab, Islamabad, Karachi and the rest of Pakistan, with protected territories and launch support.</p>
+      <p><a href="/distributors.html">Apply on our distributor page</a> or WhatsApp our sales team on """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="ڈسٹری بیوٹرز کے لیے",
+            title="لاہور میں چپس اور اسنیکس ڈسٹری بیوشن کا کاروبار کیسے شروع کریں",
+            desc="لاہور اور پنجاب کے تاجروں کے لیے عملی گائیڈ جو چپس اور اسنیکس کی ڈسٹری بیوشن کرنا چاہتے ہیں: کیا چاہیے، مارجن کیسے بنتا ہے اور برانڈ کیسے چنیں۔",
+            body="""      <p>چپس اور اسنیکس پاکستان کے ہر محلے میں روزانہ بکتے ہیں، چھوٹی کریانہ دکان سے بڑے مارٹ تک۔ اسی لیے اسنیکس کی ڈسٹری بیوشن لاہور میں شروع کیے جانے والے سب سے مستحکم کاروباروں میں سے ایک ہے۔ شروع کرنے سے پہلے یہ باتیں جان لیں۔</p>
+      <h2>اسنیکس ڈسٹری بیوٹر کیا کرتا ہے</h2>
+      <p>ڈسٹری بیوٹر فیکٹری سے کارٹن خریدتا ہے، انہیں اسٹور کرتا ہے اور ایک مقررہ علاقے کی دکانوں کو باقاعدہ روٹ پر سپلائی کرتا ہے۔ آپ آرڈر لیتے ہیں، ڈیلیوری کرتے ہیں، پیمنٹ وصول کرتے ہیں اور یقینی بناتے ہیں کہ شیلف کبھی خالی نہ ہو۔</p>
+      <h2>شروع کرنے کے لیے کیا چاہیے</h2>
+      <ul>
+        <li><strong>اسٹوریج:</strong> صاف اور خشک گودام یا کمرہ۔ چپس ہلکے ہوتے ہیں مگر جگہ زیادہ لیتے ہیں۔</li>
+        <li><strong>ڈیلیوری:</strong> لوڈر رکشہ، سوزوکی پک اپ یا وین، اپنے علاقے کے حساب سے۔</li>
+        <li><strong>دکانوں کا نیٹ ورک:</strong> 100 سے 300 دکانیں جہاں آپ ہر ہفتے جا سکیں۔</li>
+        <li><strong>آرڈر بُکر:</strong> ایک بندہ جو دکانوں پر جا کر آرڈر لے، اکثر واٹس ایپ پر۔</li>
+        <li><strong>سرمایہ:</strong> پہلا اسٹاک خریدنے اور بھروسے والی دکانوں کو تھوڑا ادھار دینے کے لیے کافی رقم۔</li>
+      </ul>
+      <h2>اسنیک برانڈ کیسے چنیں</h2>
+      <ul>
+        <li><strong>محفوظ علاقہ:</strong> یقینی بنائیں کہ آپ کے علاقے میں اسی برانڈ کا کوئی اور ڈسٹری بیوٹر نہ ہو۔</li>
+        <li><strong>بروقت سپلائی:</strong> مقامی فیکٹری کا مطلب ہے جلدی اور تازہ ڈیلیوری۔</li>
+        <li><strong>رینج:</strong> تیز اور ہلکے ذائقے، چپس اور پاپس، زیادہ گاہکوں تک پہنچتے ہیں۔</li>
+        <li><strong>مارکیٹنگ سپورٹ:</strong> پوسٹرز، شیلف ڈسپلے اور سوشل میڈیا سے مال جلدی بکتا ہے۔</li>
+      </ul>
+      <h2>شروع کرنے کے آسان قدم</h2>
+      <ol>
+        <li>اپنے علاقے کی دکانوں کی فہرست بنائیں اور دیکھیں کون سے اسنیکس سب سے زیادہ بکتے ہیں۔</li>
+        <li>چند برانڈز چنیں اور ان سے ٹریڈ ریٹ اور سیمپل مانگیں۔</li>
+        <li>چھوٹے پہلے آرڈر اور مختصر روٹ سے شروع کریں۔</li>
+        <li>ہر ہفتے ہر دکان پر جائیں اور دیکھیں کیا بک رہا ہے۔</li>
+        <li>مال چلنے لگے تو اپنا روٹ بڑھائیں۔</li>
+      </ol>
+      <h2>KSF ڈسٹری بیوٹر بنیں</h2>
+      <p>KSF فوڈ انڈسٹریز لاہور میں آلو چپس اور بیکڈ کارن پاپس چھ ذائقوں میں بناتی ہے: مصالحہ، باربی کیو اور یوگرٹ اینڈ ہربز چپس، اور یمی مصالحہ، چیز اور ٹینگی ٹماٹو پاپس۔ ہم پہلے لاہور میں، پھر پنجاب، اسلام آباد، کراچی اور باقی پاکستان میں محفوظ علاقوں اور لانچ سپورٹ کے ساتھ ڈسٹری بیوٹرز مقرر کر رہے ہیں۔</p>
+      <p><a href="/ur/distributors.html">ڈسٹری بیوٹر صفحے پر درخواست دیں</a> یا ہماری سیلز ٹیم کو """ + WA_LINK + """ پر واٹس ایپ کریں۔</p>""",
+        ),
+    ),
+]

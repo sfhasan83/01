@@ -5,7 +5,7 @@ only claim what the packs say: 100% vegetarian, no artificial colours, no preser
 real potatoes (chips), quality corn baked not fried (pops). No medical or health-cure claims.
 """
 
-WA_LINK = '<a href="https://wa.me/923216806097">0321-6806097</a>'
+WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(

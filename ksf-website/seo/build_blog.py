@@ -11,7 +11,7 @@ from articles import ARTICLES  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ksffood.com"
-WA = "https://wa.me/923216806097"
+WA = "https://wa.me/923037473217"
 
 
 def rd(p): return open(os.path.join(ROOT, p), encoding="utf-8").read()

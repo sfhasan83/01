@@ -294,7 +294,7 @@
     var body = lines.join("\n");
     var note = form.querySelector(".note");
     if (via === "whatsapp") {
-      window.open("https://wa.me/923216806097?text=" + encodeURIComponent(body), "_blank", "noopener");
+      window.open("https://wa.me/923037473217?text=" + encodeURIComponent(body), "_blank", "noopener");
       if (note) note.textContent = UR ? "واٹس ایپ میں آپ کا پیغام تیار ہے، بس بھیج دیں۔" : "WhatsApp has opened with your application ready. Just press send.";
     } else {
       var subject = "Distributor application: " + d.get("name") + " (" + d.get("city") + ")";

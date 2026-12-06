@@ -9,6 +9,81 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="cricket-match-snacks-pakistan",
+        date="2026-12-06",
+        about="Snacks for watching cricket in Pakistan",
+        en=dict(
+            kicker="Match night",
+            title="Cricket Match Snacks: What Pakistanis Eat on Match Day",
+            desc="From chips and pakoras to chaat and chai, the best snacks for watching a Pakistan cricket match with family and friends, plus a simple match-day snack plan.",
+            body="""      <p>When Pakistan plays, the whole country stops. Shops pull a TV onto the counter, offices find a reason to take a break and families gather in one room, from Lahore and Karachi to Peshawar and Quetta. A long match needs snacks that are easy to grab without taking your eyes off the screen. Here is what Pakistanis reach for on match day.</p>
+      <h2>Grab-and-crunch snacks</h2>
+      <ul>
+        <li><strong>Masala chips:</strong> <a href="/masala-chips.html">KSF Masala Chips</a> bring the desi spice that suits a tense last over.</li>
+        <li><strong>Barbecue chips:</strong> <a href="/bbq-chips.html">KSF Barbecue Chips</a>, smoky and moreish, for the slow middle overs.</li>
+        <li><strong>Corn pops for the kids:</strong> <a href="/cheese-pops.html">KSF Cheese Pops</a> are baked, not fried, and easy for small hands.</li>
+        <li><strong>Nimko and daal moth:</strong> a bowl that never seems to stay full.</li>
+        <li><strong>Roasted peanuts and chana:</strong> perfect for a winter day match.</li>
+      </ul>
+      <h2>Hot snacks for the big moments</h2>
+      <ul>
+        <li><strong>Pakoray:</strong> fry a fresh batch at the innings break.</li>
+        <li><strong>Samosay:</strong> buy frozen and fry them when the openers walk out.</li>
+        <li><strong>Chicken rolls or shawarma:</strong> order in for a night match.</li>
+        <li><strong>Chai:</strong> doodh patti in a big pot, because one cup is never enough.</li>
+      </ul>
+      <h2>Fresh and lighter</h2>
+      <ul>
+        <li><strong>Chana chaat:</strong> make it before the toss and keep it cold.</li>
+        <li><strong>Fruit chaat:</strong> kinnow, guava and banana in winter.</li>
+        <li><strong>Raita with chips:</strong> try <a href="/yogurt-herbs-chips.html">KSF Yogurt &amp; Herbs Chips</a> for a cooler, tangy crunch.</li>
+      </ul>
+      <h2>A simple match-day snack plan</h2>
+      <ul>
+        <li><strong>Before the toss:</strong> fill bowls with chips, pops and nimko so nobody has to get up.</li>
+        <li><strong>Innings break:</strong> serve the hot food, pakoras or samosas, with fresh chai.</li>
+        <li><strong>Final overs:</strong> keep a few unopened packs ready, because nerves make everyone hungry.</li>
+        <li>Mix flavours so there is something spicy for adults and something mild for children. Every KSF snack is 100% vegetarian, with no artificial colours and no preservatives.</li>
+      </ul>
+      <p>Shopkeepers: snack sales jump on match days. Keep chips and pops near the counter and the TV. To stock KSF in your shop, visit our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="میچ کی رات",
+            title="کرکٹ میچ کے اسنیکس: میچ والے دن پاکستانی کیا کھاتے ہیں",
+            desc="چپس اور پکوڑوں سے لے کر چاٹ اور چائے تک، فیملی اور دوستوں کے ساتھ پاکستان کا کرکٹ میچ دیکھنے کے بہترین اسنیکس، اور میچ والے دن کا آسان پلان۔",
+            body="""      <p>جب پاکستان کھیلتا ہے تو پورا ملک رک جاتا ہے۔ دکاندار کاؤنٹر پر ٹی وی رکھ لیتے ہیں، دفتروں میں وقفے کا بہانہ مل جاتا ہے اور لاہور، کراچی سے پشاور اور کوئٹہ تک فیملیز ایک کمرے میں جمع ہو جاتی ہیں۔ لمبے میچ کے لیے ایسے اسنیکس چاہییں جو اسکرین سے نظر ہٹائے بغیر اٹھائے جا سکیں۔ یہ ہیں وہ چیزیں جو میچ والے دن پاکستانیوں کی پسند ہیں۔</p>
+      <h2>اٹھائیں اور کھائیں</h2>
+      <ul>
+        <li><strong>مصالحہ چپس:</strong> <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a> کا دیسی تیز ذائقہ آخری اوور کے تناؤ کے لیے بہترین۔</li>
+        <li><strong>باربی کیو چپس:</strong> <a href="/ur/bbq-chips.html">KSF باربی کیو چپس</a>، دھوئیں دار ذائقہ، درمیانی اوورز کے لیے۔</li>
+        <li><strong>بچوں کے لیے کارن پاپس:</strong> <a href="/ur/cheese-pops.html">KSF چیز پاپس</a> تلے نہیں بلکہ بیک کیے جاتے ہیں، چھوٹے ہاتھوں کے لیے آسان۔</li>
+        <li><strong>نمکو اور دال موٹھ:</strong> ایسا پیالہ جو کبھی بھرا نہیں رہتا۔</li>
+        <li><strong>بھنی مونگ پھلی اور چنے:</strong> سردیوں کے دن کے میچ کے لیے بہترین۔</li>
+      </ul>
+      <h2>بڑے لمحوں کے لیے گرم اسنیکس</h2>
+      <ul>
+        <li><strong>پکوڑے:</strong> اننگز کے وقفے میں تازہ تلیں۔</li>
+        <li><strong>سموسے:</strong> فروزن لے لیں اور اوپنرز کے آتے ہی تل لیں۔</li>
+        <li><strong>چکن رول یا شوارما:</strong> رات کے میچ کے لیے منگوا لیں۔</li>
+        <li><strong>چائے:</strong> بڑے پتیلے میں دودھ پتی، کیونکہ ایک کپ کبھی کافی نہیں ہوتا۔</li>
+      </ul>
+      <h2>تازہ اور ہلکا</h2>
+      <ul>
+        <li><strong>چنا چاٹ:</strong> ٹاس سے پہلے بنا کر ٹھنڈی رکھیں۔</li>
+        <li><strong>فروٹ چاٹ:</strong> سردیوں میں کینو، امرود اور کیلا۔</li>
+        <li><strong>ٹھنڈا اور کھٹا ذائقہ:</strong> <a href="/ur/yogurt-herbs-chips.html">KSF یوگرٹ اینڈ ہربز چپس</a> آزمائیں۔</li>
+      </ul>
+      <h2>میچ والے دن کا آسان پلان</h2>
+      <ul>
+        <li><strong>ٹاس سے پہلے:</strong> چپس، پاپس اور نمکو کے پیالے بھر دیں تاکہ کسی کو اٹھنا نہ پڑے۔</li>
+        <li><strong>اننگز کا وقفہ:</strong> پکوڑے یا سموسے تازہ چائے کے ساتھ پیش کریں۔</li>
+        <li><strong>آخری اوورز:</strong> چند بند پیکٹ تیار رکھیں، کیونکہ گھبراہٹ میں سب کو بھوک لگتی ہے۔</li>
+        <li>ذائقے ملا کر رکھیں تاکہ بڑوں کے لیے تیز اور بچوں کے لیے ہلکا کچھ ہو۔ KSF کے تمام اسنیکس 100 فیصد ویجیٹیرین ہیں، ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔</li>
+      </ul>
+      <p>دکاندار حضرات: میچ والے دن اسنیکس کی سیل بڑھ جاتی ہے۔ چپس اور پاپس کاؤنٹر اور ٹی وی کے قریب رکھیں۔ اپنی دکان پر KSF رکھنے کے لیے ہمارا <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> دیکھیں یا واٹس ایپ کریں """ + WA_LINK + """۔</p>""",
+        ),
+    ),
+    dict(
         slug="kiryana-shop-snack-shelf-tips",
         date="2026-12-05",
         about="Selling chips and snacks in a kiryana shop in Pakistan",

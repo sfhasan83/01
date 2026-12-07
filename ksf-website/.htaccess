@@ -31,8 +31,10 @@ RewriteRule ^(.+/)index\.html$ /$1 [L,R=301]
 # Leftovers from the old WordPress site: gone for good (410 tells Google to drop them fast)
 RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$ - [G,NC]
 RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php|sample-page/?|hello-world/?|privacy-policy/?)$ - [G,NC]
+# Old WordPress author pages (personal names/emails): gone, so Google drops them
+RewriteRule ^author(/.*)?$ - [G,NC]
 # Old WordPress blog/archive and shop URLs -> matching new pages
-RewriteRule ^(feed|comments/feed|category|tag|author|page)(/.*)?$ /blog/ [L,R=301,NC]
+RewriteRule ^(feed|comments/feed|category|tag|page)(/.*)?$ /blog/ [L,R=301,NC]
 RewriteRule ^20[0-9][0-9]/.*$ /blog/ [L,R=301,NC]
 RewriteRule ^(product|product-category|cart|checkout|my-account)(/.*)?$ /products.html [L,R=301,NC]
 # Folder with no page of its own (was 403)

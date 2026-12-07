@@ -9,6 +9,97 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="pakistani-snacks-list",
+        date="2026-12-07",
+        about="Popular Pakistani snacks",
+        en=dict(
+            kicker="Snack guide",
+            title="Pakistani Snacks List: 20 Desi Snacks Everyone Loves",
+            desc="A list of 20 popular Pakistani snacks, from samosa, pakora and chaat to nimko, aloo chips and corn pops, with where each one fits: chai, school, guests or travel.",
+            body="""      <p>Pakistan has one of the richest snack cultures in the world. Some snacks are fried fresh at home, some come from the thela on the corner and some come in a packet from the kiryana shop. Here is a list of twenty Pakistani snacks that families from Lahore to Karachi, Islamabad to Multan, keep coming back to.</p>
+      <h2>Street and home-made snacks</h2>
+      <ol>
+        <li><strong>Samosa:</strong> aloo or keema, the classic partner of chai.</li>
+        <li><strong>Pakora:</strong> besan fritters with onion, potato or spinach.</li>
+        <li><strong>Chana chaat:</strong> chickpeas with onion, tomato, imli and chaat masala.</li>
+        <li><strong>Dahi baray:</strong> soft lentil dumplings in spiced yogurt.</li>
+        <li><strong>Gol gappay:</strong> crisp shells filled with tangy water.</li>
+        <li><strong>Shami kabab:</strong> a winter favourite made in big batches.</li>
+        <li><strong>Spring rolls:</strong> a Ramzan staple that many homes now make all year.</li>
+        <li><strong>Fruit chaat:</strong> seasonal fruit with chaat masala.</li>
+        <li><strong>Bun kabab:</strong> Karachi's favourite street burger.</li>
+        <li><strong>Roasted chana and peanuts:</strong> the winter thela snack.</li>
+      </ol>
+      <h2>Packaged snacks from the shop</h2>
+      <ol start="11">
+        <li><strong>Aloo chips (potato chips):</strong> the most popular packaged snack in Pakistan. <a href="/masala-chips.html">KSF Masala Chips</a> bring a proper desi chilli kick, <a href="/bbq-chips.html">Barbecue</a> is smoky and <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs</a> is cool and tangy.</li>
+        <li><strong>Corn pops and corn puffs:</strong> light, airy and loved by children. <a href="/cheese-pops.html">KSF Cheese Pops</a> are like cheese balls but baked, not fried.</li>
+        <li><strong>Nimko and daal moth:</strong> salty, spicy and ready in seconds.</li>
+        <li><strong>Slims and potato sticks:</strong> a school canteen classic.</li>
+        <li><strong>Rusk and cake rusk:</strong> made for dunking in tea.</li>
+        <li><strong>Biscuits:</strong> zeera, nankhatai and digestives.</li>
+        <li><strong>Popcorn:</strong> salted or caramel, for movie nights.</li>
+      </ol>
+      <h2>Sweet snacks</h2>
+      <ol start="18">
+        <li><strong>Jalebi:</strong> hot and syrupy on a winter evening.</li>
+        <li><strong>Gajar ka halwa:</strong> the winter dessert-snack.</li>
+        <li><strong>Mithai:</strong> barfi, gulab jamun and laddu for every celebration.</li>
+      </ol>
+      <h2>Which snack for which moment?</h2>
+      <ul>
+        <li><strong>With chai:</strong> samosa, pakora, rusk or masala chips. See our <a href="/blog/tea-time-snacks-pakistan.html">tea-time snacks guide</a>.</li>
+        <li><strong>School lunch box:</strong> small packs of chips or corn pops with a sandwich. See <a href="/blog/lunch-box-snack-ideas-pakistan.html">lunch box ideas</a>.</li>
+        <li><strong>Guests and parties:</strong> chaat, kababs and bowls of chips and pops. See <a href="/blog/birthday-party-snacks-kids-pakistan.html">party snack ideas</a>.</li>
+        <li><strong>Match day and travel:</strong> packaged snacks that need no plate. See <a href="/blog/cricket-match-snacks-pakistan.html">cricket match snacks</a>.</li>
+      </ul>
+      <p>Every KSF snack is made in our own factory in Lahore and is 100% vegetarian, with no artificial colours and no preservatives. See all <a href="/products.html">KSF flavours</a>. Shopkeepers can stock KSF through our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="اسنیک گائیڈ",
+            title="پاکستانی اسنیکس کی فہرست: 20 دیسی اسنیکس جو سب کو پسند ہیں",
+            desc="20 مشہور پاکستانی اسنیکس کی فہرست، سموسے، پکوڑے اور چاٹ سے لے کر نمکو، آلو چپس اور کارن پاپس تک، اور کون سا اسنیک کس موقع کے لیے: چائے، اسکول، مہمان یا سفر۔",
+            body="""      <p>پاکستان کا اسنیک کلچر دنیا کے امیر ترین کلچرز میں سے ہے۔ کچھ اسنیکس گھر میں تازہ تلے جاتے ہیں، کچھ نکڑ کے ٹھیلے سے آتے ہیں اور کچھ کریانہ دکان سے پیکٹ میں۔ یہ ہیں بیس پاکستانی اسنیکس جو لاہور سے کراچی اور اسلام آباد سے ملتان تک ہر گھر کی پسند ہیں۔</p>
+      <h2>گلی محلے اور گھر کے اسنیکس</h2>
+      <ol>
+        <li><strong>سموسہ:</strong> آلو یا قیمہ، چائے کا پکا ساتھی۔</li>
+        <li><strong>پکوڑے:</strong> پیاز، آلو یا پالک کے بیسن والے پکوڑے۔</li>
+        <li><strong>چنا چاٹ:</strong> چنے، پیاز، ٹماٹر، املی اور چاٹ مصالحہ۔</li>
+        <li><strong>دہی بڑے:</strong> مصالحے دار دہی میں نرم بڑے۔</li>
+        <li><strong>گول گپے:</strong> کرارے گول گپے اور کھٹا پانی۔</li>
+        <li><strong>شامی کباب:</strong> سردیوں کی خاص چیز۔</li>
+        <li><strong>اسپرنگ رول:</strong> رمضان کا پسندیدہ، اب سارا سال۔</li>
+        <li><strong>فروٹ چاٹ:</strong> موسمی پھل اور چاٹ مصالحہ۔</li>
+        <li><strong>بن کباب:</strong> کراچی کا پسندیدہ اسٹریٹ برگر۔</li>
+        <li><strong>بھنے چنے اور مونگ پھلی:</strong> سردیوں کے ٹھیلے کا اسنیک۔</li>
+      </ol>
+      <h2>دکان سے پیکٹ والے اسنیکس</h2>
+      <ol start="11">
+        <li><strong>آلو چپس:</strong> پاکستان کا سب سے مقبول پیکٹ اسنیک۔ <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a> میں دیسی تیزی، <a href="/ur/bbq-chips.html">باربی کیو</a> میں دھوئیں دار ذائقہ اور <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز</a> میں ٹھنڈا کھٹا مزہ۔</li>
+        <li><strong>کارن پاپس:</strong> ہلکے، کرارے اور بچوں کے پسندیدہ۔ <a href="/ur/cheese-pops.html">KSF چیز پاپس</a> چیز بالز جیسے ہیں مگر تلے نہیں بلکہ بیک کیے جاتے ہیں۔</li>
+        <li><strong>نمکو اور دال موٹھ:</strong> نمکین، تیز اور فوراً تیار۔</li>
+        <li><strong>سلمز اور آلو اسٹکس:</strong> اسکول کینٹین کا کلاسک۔</li>
+        <li><strong>رس اور کیک رس:</strong> چائے میں ڈبونے کے لیے۔</li>
+        <li><strong>بسکٹ:</strong> زیرہ، نان خطائی اور ڈائجسٹو۔</li>
+        <li><strong>پاپ کارن:</strong> نمکین یا کیریمل، فلم کی رات کے لیے۔</li>
+      </ol>
+      <h2>میٹھے اسنیکس</h2>
+      <ol start="18">
+        <li><strong>جلیبی:</strong> سردیوں کی شام کو گرم گرم۔</li>
+        <li><strong>گاجر کا حلوہ:</strong> سردیوں کی میٹھی سوغات۔</li>
+        <li><strong>مٹھائی:</strong> برفی، گلاب جامن اور لڈو ہر خوشی کے لیے۔</li>
+      </ol>
+      <h2>کون سا اسنیک کس موقع پر؟</h2>
+      <ul>
+        <li><strong>چائے کے ساتھ:</strong> سموسہ، پکوڑے، رس یا مصالحہ چپس۔ ہماری <a href="/ur/blog/tea-time-snacks-pakistan.html">چائے کے اسنیکس گائیڈ</a> دیکھیں۔</li>
+        <li><strong>اسکول لنچ باکس:</strong> سینڈوچ کے ساتھ چپس یا کارن پاپس کا چھوٹا پیکٹ۔ <a href="/ur/blog/lunch-box-snack-ideas-pakistan.html">لنچ باکس آئیڈیاز</a> دیکھیں۔</li>
+        <li><strong>مہمان اور پارٹی:</strong> چاٹ، کباب اور چپس و پاپس کے پیالے۔ <a href="/ur/blog/birthday-party-snacks-kids-pakistan.html">پارٹی اسنیکس</a> دیکھیں۔</li>
+        <li><strong>میچ اور سفر:</strong> پیکٹ والے اسنیکس جن کے لیے پلیٹ نہ چاہیے۔ <a href="/ur/blog/cricket-match-snacks-pakistan.html">کرکٹ میچ اسنیکس</a> دیکھیں۔</li>
+      </ul>
+      <p>KSF کے تمام اسنیکس لاہور میں ہماری اپنی فیکٹری میں بنتے ہیں، 100 فیصد ویجیٹیرین ہیں اور ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ تمام <a href="/ur/products.html">KSF ذائقے</a> دیکھیں۔ دکاندار ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> یا واٹس ایپ """ + WA_LINK + """ کے ذریعے KSF منگوا سکتے ہیں۔</p>""",
+        ),
+    ),
+    dict(
         slug="cricket-match-snacks-pakistan",
         date="2026-12-06",
         about="Snacks for watching cricket in Pakistan",

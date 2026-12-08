@@ -9,6 +9,71 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="cheese-balls-vs-corn-pops",
+        date="2026-12-08",
+        about="Cheese balls and corn pops",
+        en=dict(
+            kicker="Snack guide",
+            title="Cheese Balls vs Corn Pops: What's the Difference?",
+            desc="Cheese balls, corn puffs and corn pops all start with corn, but they are not the same. How they are made, how they taste and which one to pick for kids, chai or parties in Pakistan.",
+            body="""      <p>Walk into any kiryana shop in Pakistan and you will see rows of round, crunchy corn snacks. Some are called cheese balls, some corn puffs and some corn pops. Children ask for them by colour and shape, but what is actually different? Here is a simple guide.</p>
+      <h2>They all start with corn</h2>
+      <p>Cheese balls, corn puffs and corn pops are all <strong>extruded corn snacks</strong>. Corn grits are cooked under heat and pressure in a machine called an extruder. When the hot dough leaves the machine, the sudden drop in pressure makes it puff up, light and full of air. The shape of the die decides whether you get balls, rings, curls or pops.</p>
+      <h2>The big difference: fried or baked</h2>
+      <p>After puffing, the snack still needs to be dried and crisped. This is where the paths split:</p>
+      <ul>
+        <li><strong>Fried cheese balls</strong> are dropped into hot oil, then coated with cheese seasoning. They taste rich and leave orange dust on your fingers.</li>
+        <li><strong>Baked corn pops</strong> are dried in an oven instead of oil, then seasoned. They are lighter, airier and crunch more cleanly.</li>
+      </ul>
+      <p><a href="/cheese-pops.html">KSF Cheese Pops</a> are made the second way. They give you the cheesy taste of cheese balls, but they are <strong>baked, not fried</strong>.</p>
+      <h2>Taste and texture</h2>
+      <ul>
+        <li><strong>Cheese balls:</strong> dense, oily crunch with strong cheese powder.</li>
+        <li><strong>Corn puffs:</strong> softer and melt quickly in the mouth.</li>
+        <li><strong>Baked corn pops:</strong> light, airy crunch with the flavour on the outside. KSF makes three: <a href="/cheese-pops.html">Cheese</a>, <a href="/masala-pops.html">Yummy Masala</a> and <a href="/tomato-pops.html">Tangy Tomato</a>.</li>
+      </ul>
+      <h2>Which one when?</h2>
+      <ul>
+        <li><strong>School lunch box:</strong> a small pack of baked pops fits easily and does not leave the bag oily. See <a href="/blog/lunch-box-snack-ideas-pakistan.html">lunch box ideas</a>.</li>
+        <li><strong>Birthday parties:</strong> mix cheese, masala and tomato pops in one big bowl so every child finds a favourite. See <a href="/blog/birthday-party-snacks-kids-pakistan.html">party snack ideas</a>.</li>
+        <li><strong>With chai:</strong> masala pops or <a href="/masala-chips.html">masala aloo chips</a> for a spicy kick. See <a href="/blog/tea-time-snacks-pakistan.html">tea-time snacks</a>.</li>
+      </ul>
+      <h2>How to read the pack</h2>
+      <p>Before you buy any corn snack, turn the pack over. Check whether it says fried or baked, whether it uses artificial colours, and whether it is vegetarian. KSF pops are made from quality corn in our own factory in Lahore, are 100% vegetarian and have no artificial colours and no preservatives.</p>
+      <p>Want to try them? See all <a href="/products.html">KSF flavours</a>. Shopkeepers can stock KSF pops through our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="اسنیک گائیڈ",
+            title="چیز بالز اور کارن پاپس: فرق کیا ہے؟",
+            desc="چیز بالز، کارن پفس اور کارن پاپس سب مکئی سے بنتے ہیں مگر ایک جیسے نہیں۔ یہ کیسے بنتے ہیں، ذائقے میں کیا فرق ہے اور بچوں، چائے یا پارٹی کے لیے کون سا چنیں۔",
+            body="""      <p>پاکستان کی کسی بھی کریانہ دکان پر گول اور کرارے کارن اسنیکس کی قطاریں نظر آتی ہیں۔ کسی کو چیز بالز کہتے ہیں، کسی کو کارن پفس اور کسی کو کارن پاپس۔ بچے رنگ اور شکل دیکھ کر مانگتے ہیں، مگر اصل فرق کیا ہے؟ یہ رہی آسان گائیڈ۔</p>
+      <h2>سب مکئی سے شروع ہوتے ہیں</h2>
+      <p>چیز بالز، کارن پفس اور کارن پاپس سب <strong>ایکسٹروڈڈ کارن اسنیکس</strong> ہیں۔ مکئی کا دلیہ ایک مشین (ایکسٹروڈر) میں گرمی اور دباؤ سے پکایا جاتا ہے۔ مشین سے نکلتے ہی دباؤ کم ہونے سے یہ پھول جاتا ہے، ہلکا اور ہوا سے بھرا۔ ڈائی کی شکل طے کرتی ہے کہ گیند بنے گی، رنگ یا پاپ۔</p>
+      <h2>اصل فرق: تلا ہوا یا بیک کیا ہوا</h2>
+      <p>پھولنے کے بعد اسنیک کو سکھا کر کرارا کرنا ہوتا ہے۔ یہیں راستے الگ ہوتے ہیں:</p>
+      <ul>
+        <li><strong>تلے ہوئے چیز بالز</strong> گرم تیل میں ڈالے جاتے ہیں، پھر چیز مصالحہ لگتا ہے۔ ذائقہ بھاری اور انگلیوں پر نارنجی پاؤڈر۔</li>
+        <li><strong>بیک کیے گئے کارن پاپس</strong> تیل کے بجائے اوون میں سکھائے جاتے ہیں، پھر مصالحہ لگتا ہے۔ یہ ہلکے، ہوا دار اور صاف کرنچ والے ہوتے ہیں۔</li>
+      </ul>
+      <p><a href="/ur/cheese-pops.html">KSF چیز پاپس</a> دوسرے طریقے سے بنتے ہیں۔ ذائقہ چیز بالز جیسا، مگر <strong>تلے نہیں، بیک کیے ہوئے</strong>۔</p>
+      <h2>ذائقہ اور کرنچ</h2>
+      <ul>
+        <li><strong>چیز بالز:</strong> بھاری، تیل والا کرنچ اور تیز چیز پاؤڈر۔</li>
+        <li><strong>کارن پفس:</strong> نرم اور منہ میں جلدی گھل جانے والے۔</li>
+        <li><strong>بیک کارن پاپس:</strong> ہلکا ہوا دار کرنچ اور باہر ذائقہ۔ KSF کے تین ذائقے: <a href="/ur/cheese-pops.html">چیز</a>، <a href="/ur/masala-pops.html">یمی مصالحہ</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو</a>۔</li>
+      </ul>
+      <h2>کب کون سا؟</h2>
+      <ul>
+        <li><strong>اسکول لنچ باکس:</strong> بیک پاپس کا چھوٹا پیکٹ آسانی سے آ جاتا ہے اور بیگ چکنا نہیں ہوتا۔ <a href="/ur/blog/lunch-box-snack-ideas-pakistan.html">لنچ باکس آئیڈیاز</a> دیکھیں۔</li>
+        <li><strong>سالگرہ پارٹی:</strong> چیز، مصالحہ اور ٹماٹو پاپس ایک بڑے پیالے میں ملا دیں تاکہ ہر بچے کو اپنا پسندیدہ ملے۔ <a href="/ur/blog/birthday-party-snacks-kids-pakistan.html">پارٹی اسنیکس</a> دیکھیں۔</li>
+        <li><strong>چائے کے ساتھ:</strong> مصالحہ پاپس یا <a href="/ur/masala-chips.html">مصالحہ آلو چپس</a>۔ <a href="/ur/blog/tea-time-snacks-pakistan.html">چائے کے اسنیکس</a> دیکھیں۔</li>
+      </ul>
+      <h2>پیکٹ کیسے پڑھیں</h2>
+      <p>کوئی بھی کارن اسنیک خریدنے سے پہلے پیکٹ پلٹ کر دیکھیں: تلا ہوا ہے یا بیک، مصنوعی رنگ تو نہیں، اور ویجیٹیرین ہے یا نہیں۔ KSF پاپس لاہور میں ہماری اپنی فیکٹری میں اچھی مکئی سے بنتے ہیں، 100 فیصد ویجیٹیرین ہیں اور ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔</p>
+      <p>آزمانا چاہتے ہیں؟ تمام <a href="/ur/products.html">KSF ذائقے</a> دیکھیں۔ دکاندار ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> یا واٹس ایپ """ + WA_LINK + """ کے ذریعے KSF پاپس منگوا سکتے ہیں۔</p>""",
+        ),
+    ),
+    dict(
         slug="pakistani-snacks-list",
         date="2026-12-07",
         about="Popular Pakistani snacks",

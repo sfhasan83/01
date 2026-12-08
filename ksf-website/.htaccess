@@ -30,7 +30,8 @@ RewriteRule ^(.+/)index\.html$ /$1 [L,R=301]
 
 # Leftovers from the old WordPress site: gone for good (410 tells Google to drop them fast)
 RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$ - [G,NC]
-RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php|sample-page/?|hello-world/?|privacy-policy/?)$ - [G,NC]
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php|sample-page/?|privacy-policy/?)$ - [G,NC]
+RewriteRule ^(hello-world(-[0-9]+)?|franchise|comments)(/.*)?$ - [G,NC]
 # Old WordPress author pages (personal names/emails): gone, so Google drops them
 RewriteRule ^author(/.*)?$ - [G,NC]
 # Old WordPress blog/archive and shop URLs -> matching new pages

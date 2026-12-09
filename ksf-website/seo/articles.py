@@ -9,6 +9,83 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="90s-childhood-snacks-pakistan",
+        date="2026-12-09",
+        about="90s childhood snacks in Pakistan",
+        en=dict(
+            kicker="Nostalgia",
+            title="90s Childhood Snacks in Pakistan: 15 Memories From the School Tuck Shop",
+            desc="Imli, chooran, chana jor garam, gola ganda and the first packet of aloo chips: 15 snacks every Pakistani 90s kid remembers, and what children snack on today.",
+            body="""      <p>If you grew up in Pakistan in the 1990s, your pocket money had one job: the school tuck shop, the khokha outside the gate or the thela in the gali after Asr. A five-rupee coin felt like a fortune. Here are fifteen snacks every 90s kid from Lahore, Karachi, Pindi or Multan will remember.</p>
+      <h2>From the khokha and tuck shop</h2>
+      <ol>
+        <li><strong>Imli and imli candy:</strong> sour enough to make your eyes close.</li>
+        <li><strong>Chooran:</strong> tiny packets of tangy powder, licked straight off the finger.</li>
+        <li><strong>Khatti meethi goliyan:</strong> sweet and sour sweets sold loose from glass jars.</li>
+        <li><strong>Bubble gum with a sticker inside:</strong> the sticker mattered more than the gum.</li>
+        <li><strong>Packets of aloo chips:</strong> the first crunchy treat bought with your own money, shared with the whole row in class.</li>
+        <li><strong>Corn puffs and rings:</strong> worn on every finger before eating them one by one.</li>
+        <li><strong>Nimko and daal moth:</strong> a handful in a paper cone.</li>
+        <li><strong>Cream rolls and patties:</strong> from the bakery next to the school.</li>
+      </ol>
+      <h2>From the thela and the gali</h2>
+      <ol start="9">
+        <li><strong>Chana jor garam:</strong> flattened spicy chana with onion and lemon.</li>
+        <li><strong>Gola ganda:</strong> crushed ice with bright syrup on summer afternoons.</li>
+        <li><strong>Bhuttay:</strong> roasted corn rubbed with lemon and masala.</li>
+        <li><strong>Moongphali and rewri:</strong> the winter evening combination.</li>
+        <li><strong>Gajak and chikki:</strong> peanut and gur slabs that stuck to your teeth.</li>
+        <li><strong>Pheeni and khajla:</strong> Ramzan and winter treats from the halwai.</li>
+        <li><strong>Kulfi from the cycle wala:</strong> you heard the bell before you saw him.</li>
+      </ol>
+      <h2>Why these snacks stay with us</h2>
+      <p>None of these snacks were fancy. What made them special was the moment: the bell after the last period, sharing a packet with friends, the cricket match in the street and the walk home with salty fingers. That is why a crunchy packet of chips still feels like a small celebration.</p>
+      <h2>What children snack on today</h2>
+      <p>Children today still love the same things: crunch, a bold flavour and something to share. The difference is that parents now read the pack more carefully. KSF snacks are made in our own factory in Lahore and are 100% vegetarian, with no artificial colours and no preservatives.</p>
+      <ul>
+        <li><strong>For the tuck-shop chips feeling:</strong> <a href="/masala-chips.html">Masala Chips</a>, <a href="/bbq-chips.html">Barbecue Chips</a> or <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs Chips</a>, made from real potatoes.</li>
+        <li><strong>For the corn puff lovers:</strong> <a href="/cheese-pops.html">Cheese Pops</a>, <a href="/masala-pops.html">Yummy Masala Pops</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a>, baked, not fried. Wondering how pops differ from cheese balls? Read <a href="/blog/cheese-balls-vs-corn-pops.html">cheese balls vs corn pops</a>.</li>
+      </ul>
+      <p>Building today's lunch box? See our <a href="/blog/lunch-box-snack-ideas-pakistan.html">lunch box snack ideas</a> and the full <a href="/blog/pakistani-snacks-list.html">Pakistani snacks list</a>. Shopkeepers and school canteens can stock KSF through our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="یادیں",
+            title="90 کی دہائی کے بچپن کے اسنیکس: اسکول کینٹین کی 15 یادیں",
+            desc="املی، چورن، چنا جور گرم، گولا گنڈا اور آلو چپس کا پہلا پیکٹ: 15 اسنیکس جو ہر پاکستانی 90s کا بچہ یاد رکھتا ہے، اور آج کے بچے کیا کھاتے ہیں۔",
+            body="""      <p>اگر آپ کا بچپن 1990 کی دہائی میں پاکستان میں گزرا ہے تو جیب خرچ کا ایک ہی کام تھا: اسکول کینٹین، گیٹ کے باہر کا کھوکھا یا عصر کے بعد گلی میں آنے والا ٹھیلا۔ پانچ روپے کا سکہ خزانہ لگتا تھا۔ یہ ہیں پندرہ اسنیکس جو لاہور، کراچی، پنڈی یا ملتان کے ہر 90s کے بچے کو یاد ہوں گے۔</p>
+      <h2>کھوکھے اور کینٹین سے</h2>
+      <ol>
+        <li><strong>املی اور املی کی گولی:</strong> اتنی کھٹی کہ آنکھیں بند ہو جائیں۔</li>
+        <li><strong>چورن:</strong> چھوٹی پڑیوں میں کھٹا مصالحہ، انگلی سے چاٹا جاتا۔</li>
+        <li><strong>کھٹی میٹھی گولیاں:</strong> شیشے کے مرتبانوں سے کھلی بکتی تھیں۔</li>
+        <li><strong>اسٹیکر والی ببل گم:</strong> گم سے زیادہ اسٹیکر کی اہمیت تھی۔</li>
+        <li><strong>آلو چپس کے پیکٹ:</strong> اپنے پیسوں سے خریدی پہلی کرنچی چیز، جو پوری قطار میں بٹتی تھی۔</li>
+        <li><strong>کارن پفس اور رنگز:</strong> پہلے ہر انگلی میں پہنے جاتے، پھر ایک ایک کر کے کھائے جاتے۔</li>
+        <li><strong>نمکو اور دال موٹھ:</strong> کاغذ کی پڑیا میں مٹھی بھر۔</li>
+        <li><strong>کریم رول اور پیٹیز:</strong> اسکول کے ساتھ والی بیکری سے۔</li>
+      </ol>
+      <h2>ٹھیلے اور گلی سے</h2>
+      <ol start="9">
+        <li><strong>چنا جور گرم:</strong> پیاز اور لیموں کے ساتھ چپٹے تیز چنے۔</li>
+        <li><strong>گولا گنڈا:</strong> گرمیوں کی دوپہر میں رنگین شربت والی برف۔</li>
+        <li><strong>بھٹے:</strong> لیموں اور مصالحہ لگی بھنی مکئی۔</li>
+        <li><strong>مونگ پھلی اور ریوڑی:</strong> سردیوں کی شام کی جوڑی۔</li>
+        <li><strong>گچک اور چکی:</strong> مونگ پھلی اور گڑ کی ٹکیاں جو دانتوں سے چپک جاتیں۔</li>
+        <li><strong>پھینی اور کھجلا:</strong> رمضان اور سردیوں میں حلوائی سے۔</li>
+        <li><strong>سائیکل والے کی قلفی:</strong> وہ نظر آنے سے پہلے اس کی گھنٹی سنائی دیتی۔</li>
+      </ol>
+      <h2>یہ اسنیکس کیوں یاد رہتے ہیں</h2>
+      <p>ان میں سے کوئی بھی اسنیک خاص مہنگا نہیں تھا۔ خاص تھا وہ لمحہ: آخری پیریڈ کی گھنٹی، دوستوں کے ساتھ پیکٹ بانٹنا، گلی کا کرکٹ میچ اور نمکین انگلیوں کے ساتھ گھر واپسی۔ اسی لیے چپس کا کرنچی پیکٹ آج بھی چھوٹا سا جشن لگتا ہے۔</p>
+      <h2>آج کے بچے کیا کھاتے ہیں</h2>
+      <p>آج کے بچوں کو بھی وہی چیزیں پسند ہیں: کرنچ، تیز ذائقہ اور بانٹنے والی چیز۔ فرق یہ ہے کہ اب والدین پیکٹ زیادہ غور سے پڑھتے ہیں۔ KSF اسنیکس لاہور میں ہماری اپنی فیکٹری میں بنتے ہیں، 100 فیصد ویجیٹیرین ہیں اور ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔</p>
+      <ul>
+        <li><strong>کینٹین والے چپس کا مزہ:</strong> <a href="/ur/masala-chips.html">مصالحہ چپس</a>، <a href="/ur/bbq-chips.html">باربی کیو چپس</a> یا <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز چپس</a>، اصلی آلو سے۔</li>
+        <li><strong>کارن پفس کے شوقین:</strong> <a href="/ur/cheese-pops.html">چیز پاپس</a>، <a href="/ur/masala-pops.html">یمی مصالحہ پاپس</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a>، تلے نہیں بیک کیے ہوئے۔ پاپس اور چیز بالز کا فرق جاننا ہو تو <a href="/ur/blog/cheese-balls-vs-corn-pops.html">چیز بالز اور کارن پاپس</a> پڑھیں۔</li>
+      </ul>
+      <p>آج کا لنچ باکس بنا رہے ہیں؟ ہمارے <a href="/ur/blog/lunch-box-snack-ideas-pakistan.html">لنچ باکس آئیڈیاز</a> اور مکمل <a href="/ur/blog/pakistani-snacks-list.html">پاکستانی اسنیکس کی فہرست</a> دیکھیں۔ دکاندار اور اسکول کینٹین ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> یا واٹس ایپ """ + WA_LINK + """ کے ذریعے KSF منگوا سکتے ہیں۔</p>""",
+        ),
+    ),
+    dict(
         slug="cheese-balls-vs-corn-pops",
         date="2026-12-08",
         about="Cheese balls and corn pops",

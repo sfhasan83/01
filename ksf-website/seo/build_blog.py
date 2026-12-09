@@ -93,6 +93,30 @@ def cta(L):
             f'<a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">{L["wa"]}</a></div>\n    </div>\n  </div>\n</section>\n')
 
 
+def home_block(arts):
+    """Write a 'From our blog' block of the latest 3 articles into the EN and UR home pages."""
+    import re
+    for lang, f, eyebrow, h2, allt in (
+            ("en", "index.html", "From our blog", "Snack ideas &amp; <em>guides.</em>", "All articles"),
+            ("ur", "ur/index.html", "ہمارا بلاگ", "اسنیک آئیڈیاز اور <em>گائیڈز</em>", "تمام مضامین")):
+        pre = T[lang]["pre"]
+        cards = "\n".join(
+            f'      <a class="p-card post-card reveal" href="/{pre}blog/{a["slug"]}.html"><span class="num">{a[lang]["kicker"]}</span>'
+            f'<h3>{a[lang]["title"]}</h3><p>{a[lang]["desc"]}</p><span class="read">{T[lang]["read"]} {ARROW}</span></a>' for a in arts[:3])
+        block = (f'<!-- blog:start -->\n<section class="pad" style="padding-top:0" id="blog">\n  <div class="wrap">\n    <div class="section-head split">\n'
+                 f'      <div class="reveal"><span class="eyebrow">{eyebrow}</span><h2 class="section-title">{h2}</h2></div>\n'
+                 f'      <p class="lede reveal d1"><a href="/{pre}blog/" style="color:var(--gold)">{allt} {ARROW}</a></p>\n    </div>\n'
+                 f'    <div class="partner post-list">\n{cards}\n    </div>\n  </div>\n</section>\n<!-- blog:end -->\n')
+        h = rd(f)
+        if "<!-- blog:start -->" in h:
+            h = re.sub(r"<!-- blog:start -->.*?<!-- blog:end -->\n", lambda m: block, h, flags=re.S)
+        else:
+            anchor = '<section class="pad" style="padding-top:0" id="trade">' if lang == "en" else '<section class="pad" id="trade">'
+            assert h.count(anchor) == 1, f
+            h = h.replace(anchor, block + anchor)
+        wr(f, h)
+
+
 def build():
     urls = []
     arts = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
@@ -146,7 +170,8 @@ def build():
                 f'<xhtml:link rel="alternate" hreflang="en-PK" href="{SITE}/{en}"/><xhtml:link rel="alternate" hreflang="ur-PK" href="{SITE}/{ur}"/>'
                 f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{en}"/></url>\n')
     wr("sitemap.xml", sm.replace("</urlset>", add + "</urlset>"))
-    print("built", len(urls), "pages")
+    home_block(arts)
+    print("built", len(urls), "pages + home blog block")
 
 
 if __name__ == "__main__":

@@ -105,7 +105,7 @@ def home_block(arts):
             f'<h3>{a[lang]["title"]}</h3><p>{a[lang]["desc"]}</p><span class="read">{T[lang]["read"]} {ARROW}</span></a>' for a in arts[:3])
         block = (f'<!-- blog:start -->\n<section class="pad" style="padding-top:0" id="blog">\n  <div class="wrap">\n    <div class="section-head split">\n'
                  f'      <div class="reveal"><span class="eyebrow">{eyebrow}</span><h2 class="section-title">{h2}</h2></div>\n'
-                 f'      <p class="lede reveal d1"><a href="/{pre}blog/" style="color:var(--gold)">{allt} {ARROW}</a></p>\n    </div>\n'
+                 f'      <p class="lede reveal d1"><a href="/{pre}blog/" style="color:var(--gold)">{allt} &rarr;</a></p>\n    </div>\n'
                  f'    <div class="partner post-list">\n{cards}\n    </div>\n  </div>\n</section>\n<!-- blog:end -->\n')
         h = rd(f)
         if "<!-- blog:start -->" in h:

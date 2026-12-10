@@ -9,6 +9,75 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="snacks-wholesale-business-pakistan",
+        date="2026-12-10",
+        about="Starting a snacks wholesale business in Pakistan",
+        en=dict(
+            kicker="Trade guide",
+            title="How to Start a Snacks Wholesale Business in Pakistan",
+            desc="A practical guide to starting a chips and snacks wholesale business in Pakistan: choosing your area, storage, credit to shops, delivery routes and picking the right brands to stock.",
+            body="""      <p>Chips, corn pops and nimko sell every single day in every mohalla of Pakistan. That steady demand is why so many people in Lahore, Faisalabad, Gujranwala and Multan start a snacks wholesale or supply business. Here is a step-by-step guide to doing it properly.</p>
+      <h2>1. Pick your area first</h2>
+      <p>Start small and local. Count the kiryana shops, general stores, school canteens, tuck shops and small marts within a few kilometres of your godown. A tight area means shorter delivery routes, faster restocking and more time to build trust with each shopkeeper. You can always add a second route once the first one runs smoothly.</p>
+      <h2>2. Arrange clean, dry storage</h2>
+      <p>Snacks are light but bulky, and packets crush or go stale if stored badly. You need:</p>
+      <ul>
+        <li>A dry godown away from direct sun, with cartons kept off the floor on pallets or racks.</li>
+        <li>Clear space to rotate stock, so older batches always go out first.</li>
+        <li>A simple register or phone app to note what came in, what went out and expiry dates.</li>
+      </ul>
+      <h2>3. Plan your delivery</h2>
+      <p>Most snack distributors start with a loader rickshaw, Suzuki pickup or even a motorcycle with a carrier. Fix a weekly day for each market so shopkeepers know when you will come. Reliability matters more than speed: a shop that never runs out of your stock will keep ordering.</p>
+      <h2>4. Decide your credit policy</h2>
+      <p>Credit (udhaar) is part of the trade, but it is also where most new wholesalers lose money. Start with cash or very short credit for new shops, write every amount in a khata or app, and collect on the same weekly visit. Extend more credit only to shops that pay on time.</p>
+      <h2>5. Choose brands that shops can sell</h2>
+      <p>Stock a mix that covers every customer at the counter:</p>
+      <ul>
+        <li><strong>Potato chips:</strong> a spicy flavour, a smoky one and a mild one. KSF offers <a href="/masala-chips.html">Masala</a>, <a href="/bbq-chips.html">Barbecue</a> and <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs</a>.</li>
+        <li><strong>Corn pops for children:</strong> <a href="/cheese-pops.html">Cheese</a>, <a href="/masala-pops.html">Yummy Masala</a> and <a href="/tomato-pops.html">Tangy Tomato</a>, baked, not fried.</li>
+      </ul>
+      <p>When you compare suppliers, ask about regular supply, fresh batch dates, damage replacement, shop display support and how quickly they answer the phone. A newer brand that gives you an exclusive area can grow with you.</p>
+      <h2>6. Help your shops sell more</h2>
+      <p>Your profit grows when your shops sell faster. Share simple tips with them: keep chips at eye level near the counter, hang strips by the cash box and stock up before winter evenings and cricket matches. Our <a href="/blog/kiryana-shop-snack-shelf-tips.html">kiryana shelf tips</a> are a good guide to pass on.</p>
+      <h2>7. Paperwork</h2>
+      <p>Register your business name, keep proper bills and talk to a local tax adviser about NTN and sales tax for your situation. Clean records also make it easier to get stock on credit from manufacturers.</p>
+      <h2>Become a KSF distributor</h2>
+      <p>KSF Food Industries makes potato chips and baked corn pops in our own factory in Kot Lakhpat, Lahore. Every pack is 100% vegetarian, with no artificial colours and no preservatives. We are appointing distributors in Lahore first, then across Punjab and Pakistan. Read our <a href="/blog/chips-distributor-lahore-guide.html">distributor guide</a>, apply on the <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="تجارتی گائیڈ",
+            title="پاکستان میں اسنیکس ہول سیل کا کاروبار کیسے شروع کریں",
+            desc="پاکستان میں چپس اور اسنیکس کا ہول سیل کاروبار شروع کرنے کی عملی گائیڈ: علاقے کا انتخاب، گودام، دکانوں کو ادھار، ڈلیوری روٹ اور صحیح برانڈز کا انتخاب۔",
+            body="""      <p>چپس، کارن پاپس اور نمکو پاکستان کے ہر محلے میں روز بکتے ہیں۔ اسی مستقل مانگ کی وجہ سے لاہور، فیصل آباد، گوجرانوالہ اور ملتان میں بہت سے لوگ اسنیکس کا ہول سیل یا سپلائی کا کام شروع کرتے ہیں۔ یہ رہی اسے صحیح طریقے سے کرنے کی مرحلہ وار گائیڈ۔</p>
+      <h2>1. پہلے اپنا علاقہ چنیں</h2>
+      <p>چھوٹے اور مقامی پیمانے سے شروع کریں۔ اپنے گودام کے چند کلومیٹر کے اندر کریانہ دکانیں، جنرل اسٹور، اسکول کینٹین اور چھوٹے مارٹ گنیں۔ چھوٹا علاقہ یعنی کم فاصلے، جلد ری اسٹاک اور ہر دکاندار سے اعتماد بنانے کا زیادہ وقت۔ پہلا روٹ ٹھیک چل جائے تو دوسرا شامل کریں۔</p>
+      <h2>2. صاف اور خشک گودام</h2>
+      <p>اسنیکس ہلکے مگر جگہ زیادہ لیتے ہیں، اور غلط رکھنے سے پیکٹ دب جاتے یا باسی ہو جاتے ہیں۔ آپ کو چاہیے:</p>
+      <ul>
+        <li>دھوپ سے دور خشک گودام، کارٹن فرش سے اوپر ریک یا پیلٹ پر۔</li>
+        <li>اسٹاک گھمانے کی جگہ تاکہ پرانا مال پہلے نکلے۔</li>
+        <li>ایک سادہ رجسٹر یا موبائل ایپ جس میں آمد، روانگی اور ایکسپائری تاریخیں درج ہوں۔</li>
+      </ul>
+      <h2>3. ڈلیوری کا منصوبہ</h2>
+      <p>زیادہ تر اسنیکس ڈسٹری بیوٹر لوڈر رکشہ، سوزوکی پک اپ یا کیریئر والی موٹر سائیکل سے شروع کرتے ہیں۔ ہر مارکیٹ کا ہفتہ وار دن مقرر کریں تاکہ دکاندار کو پتا ہو آپ کب آئیں گے۔ تیزی سے زیادہ اہم بھروسا ہے: جس دکان پر آپ کا مال کبھی ختم نہ ہو، وہ آرڈر دیتی رہے گی۔</p>
+      <h2>4. ادھار کی پالیسی طے کریں</h2>
+      <p>ادھار اس کاروبار کا حصہ ہے، مگر زیادہ تر نئے ہول سیلر یہیں نقصان اٹھاتے ہیں۔ نئی دکانوں کے ساتھ نقد یا بہت کم ادھار سے شروع کریں، ہر رقم کھاتے یا ایپ میں لکھیں اور اسی ہفتہ وار چکر میں وصولی کریں۔ زیادہ ادھار صرف وقت پر ادائیگی کرنے والی دکانوں کو دیں۔</p>
+      <h2>5. ایسے برانڈ چنیں جو دکان پر بکیں</h2>
+      <p>ایسا مکس رکھیں جو کاؤنٹر پر ہر گاہک کو پورا کرے:</p>
+      <ul>
+        <li><strong>آلو چپس:</strong> ایک تیز، ایک دھوئیں دار اور ایک ہلکا ذائقہ۔ KSF کے پاس <a href="/ur/masala-chips.html">مصالحہ</a>، <a href="/ur/bbq-chips.html">باربی کیو</a> اور <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز</a> ہیں۔</li>
+        <li><strong>بچوں کے لیے کارن پاپس:</strong> <a href="/ur/cheese-pops.html">چیز</a>، <a href="/ur/masala-pops.html">یمی مصالحہ</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو</a>، تلے نہیں بیک کیے ہوئے۔</li>
+      </ul>
+      <p>سپلائرز کا موازنہ کرتے وقت پوچھیں: باقاعدہ سپلائی، تازہ بیچ کی تاریخ، خراب مال کی واپسی، دکان پر ڈسپلے کی مدد اور فون پر کتنی جلدی جواب ملتا ہے۔ جو نیا برانڈ آپ کو خاص علاقہ دے، وہ آپ کے ساتھ بڑھ سکتا ہے۔</p>
+      <h2>6. اپنی دکانوں کی فروخت بڑھائیں</h2>
+      <p>آپ کا منافع تب بڑھتا ہے جب دکانیں جلدی بیچتی ہیں۔ انہیں آسان مشورے دیں: چپس کاؤنٹر کے پاس آنکھوں کی سطح پر رکھیں، کیش باکس کے پاس لڑیاں لٹکائیں اور سردیوں کی شاموں اور کرکٹ میچوں سے پہلے اسٹاک بڑھائیں۔ ہمارے <a href="/ur/blog/kiryana-shop-snack-shelf-tips.html">کریانہ شیلف کے مشورے</a> آگے بتانے کے لیے اچھی گائیڈ ہیں۔</p>
+      <h2>7. کاغذی کارروائی</h2>
+      <p>کاروبار کا نام رجسٹر کرائیں، باقاعدہ بل رکھیں اور اپنی صورتحال کے مطابق این ٹی این اور سیلز ٹیکس کے بارے میں مقامی ٹیکس ایڈوائزر سے بات کریں۔ صاف ریکارڈ سے مینوفیکچررز سے ادھار پر مال لینا بھی آسان ہوتا ہے۔</p>
+      <h2>KSF ڈسٹری بیوٹر بنیں</h2>
+      <p>KSF فوڈ انڈسٹریز کوٹ لکھپت، لاہور میں اپنی فیکٹری میں آلو چپس اور بیک کارن پاپس بناتی ہے۔ ہر پیکٹ 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ ہم پہلے لاہور، پھر پنجاب اور پورے پاکستان میں ڈسٹری بیوٹر مقرر کر رہے ہیں۔ ہماری <a href="/ur/blog/chips-distributor-lahore-guide.html">ڈسٹری بیوٹر گائیڈ</a> پڑھیں، <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> پر درخواست دیں یا واٹس ایپ کریں """ + WA_LINK + """۔</p>""",
+        ),
+    ),
+    dict(
         slug="90s-childhood-snacks-pakistan",
         date="2026-12-09",
         about="90s childhood snacks in Pakistan",

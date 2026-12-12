@@ -9,6 +9,85 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="winter-snacks-pakistan",
+        date="2026-12-12",
+        about="Winter snacks in Pakistan",
+        en=dict(
+            kicker="Winter guide",
+            title="Winter Snacks in Pakistan: 12 Favourites for Cold Evenings",
+            desc="Moongphali, chikki, pakoras, soup and a hot cup of chai: 12 winter snacks Pakistani families love, plus easy ideas for foggy evenings, guests and long nights in.",
+            body="""      <p>When the fog rolls into Lahore and the evenings get dark by six, every Pakistani home changes its snack routine. The razai comes out, the chai gets stronger and the snack plate gets bigger. Here are twelve winter favourites from Lahore, Pindi, Peshawar, Multan and beyond.</p>
+      <h2>From the thela and the bazaar</h2>
+      <ol>
+        <li><strong>Moongphali:</strong> hot roasted peanuts in a paper bag, shelled in front of the heater.</li>
+        <li><strong>Chilgoza and dry fruit:</strong> the special winter treat when guests come over.</li>
+        <li><strong>Rewri and gajak:</strong> sesame, gur and peanut sweets that only taste right in December.</li>
+        <li><strong>Bhuttay:</strong> roasted corn with lemon and masala on the roadside coals.</li>
+        <li><strong>Shakarkandi:</strong> roasted sweet potato with chaat masala and lemon.</li>
+      </ol>
+      <h2>From the home kitchen</h2>
+      <ol start="6">
+        <li><strong>Pakoras:</strong> the first rainy or foggy evening always means pakoras.</li>
+        <li><strong>Chicken corn soup:</strong> the street-style winter favourite, now made at home too.</li>
+        <li><strong>Gajar ka halwa:</strong> winter's sweet star.</li>
+        <li><strong>Aloo tikki and samosa:</strong> with green chutney and hot chai.</li>
+        <li><strong>Pinni and panjiri:</strong> made in big batches by mothers and grandmothers.</li>
+      </ol>
+      <h2>From the snack shelf</h2>
+      <ol start="11">
+        <li><strong>Masala chips with chai:</strong> a spicy crunch next to a hot cup is hard to beat. Try <a href="/masala-chips.html">KSF Masala Chips</a>, or <a href="/bbq-chips.html">Barbecue</a> if you like it smoky.</li>
+        <li><strong>Corn pops for movie nights:</strong> light, crunchy and easy to share under the razai. <a href="/cheese-pops.html">Cheese Pops</a> and <a href="/masala-pops.html">Yummy Masala Pops</a> are baked, not fried.</li>
+      </ol>
+      <h2>Easy winter snack ideas</h2>
+      <ul>
+        <li><strong>The foggy evening plate:</strong> chai, a bowl of masala chips and a few pakoras. See more in our <a href="/blog/tea-time-snacks-pakistan.html">tea-time snacks guide</a>.</li>
+        <li><strong>Guests at short notice:</strong> dry fruit, rewri and a mixed bowl of chips and corn pops on the table in two minutes.</li>
+        <li><strong>Family movie night:</strong> soup first, then a big bowl of cheese and tomato pops for the children.</li>
+        <li><strong>Winter cricket:</strong> packaged snacks for the stands or the rooftop. See <a href="/blog/cricket-match-snacks-pakistan.html">cricket match snacks</a>.</li>
+      </ul>
+      <h2>For shopkeepers: winter is snack season</h2>
+      <p>Longer evenings mean more snacking at home, so chips and pops sell faster in winter. Keep extra stock, put chips near the tea and biscuit shelf and restock before weekends. Our <a href="/blog/kiryana-shop-snack-shelf-tips.html">kiryana shelf tips</a> explain more.</p>
+      <p>All KSF snacks are made in our own factory in Lahore and are 100% vegetarian, with no artificial colours and no preservatives. See all <a href="/products.html">KSF flavours</a>. Shopkeepers and distributors can order through our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="سردیوں کی گائیڈ",
+            title="سردیوں کے اسنیکس: ٹھنڈی شاموں کی 12 پسندیدہ چیزیں",
+            desc="مونگ پھلی، چکی، پکوڑے، سوپ اور گرم چائے: 12 سردیوں کے اسنیکس جو پاکستانی گھرانوں کو پسند ہیں، اور دھند والی شاموں، مہمانوں اور لمبی راتوں کے لیے آسان آئیڈیاز۔",
+            body="""      <p>جب لاہور میں دھند اترتی ہے اور شام چھ بجے ہی اندھیرا ہو جاتا ہے تو ہر پاکستانی گھر کا اسنیک کا معمول بدل جاتا ہے۔ رضائی نکل آتی ہے، چائے تیز ہو جاتی ہے اور اسنیک کی پلیٹ بڑی۔ یہ ہیں لاہور، پنڈی، پشاور، ملتان اور ہر جگہ کی بارہ سردیوں کی پسندیدہ چیزیں۔</p>
+      <h2>ٹھیلے اور بازار سے</h2>
+      <ol>
+        <li><strong>مونگ پھلی:</strong> کاغذ کے لفافے میں گرم بھنی مونگ پھلی، ہیٹر کے سامنے چھیل کر۔</li>
+        <li><strong>چلغوزے اور خشک میوہ:</strong> مہمانوں کے آنے پر سردیوں کی خاص سوغات۔</li>
+        <li><strong>ریوڑی اور گچک:</strong> تل، گڑ اور مونگ پھلی کی مٹھائیاں جن کا مزہ دسمبر میں ہی آتا ہے۔</li>
+        <li><strong>بھٹے:</strong> سڑک کنارے کوئلوں پر بھنی مکئی، لیموں اور مصالحے کے ساتھ۔</li>
+        <li><strong>شکرقندی:</strong> چاٹ مصالحہ اور لیموں والی بھنی شکرقندی۔</li>
+      </ol>
+      <h2>گھر کے کچن سے</h2>
+      <ol start="6">
+        <li><strong>پکوڑے:</strong> پہلی بارش یا دھند والی شام کا مطلب ہے پکوڑے۔</li>
+        <li><strong>چکن کارن سوپ:</strong> گلی کا پسندیدہ سوپ، اب گھر میں بھی۔</li>
+        <li><strong>گاجر کا حلوہ:</strong> سردیوں کی میٹھی شان۔</li>
+        <li><strong>آلو ٹکی اور سموسہ:</strong> ہری چٹنی اور گرم چائے کے ساتھ۔</li>
+        <li><strong>پنی اور پنجیری:</strong> امی اور نانی کے ہاتھ کی، بڑی مقدار میں۔</li>
+      </ol>
+      <h2>اسنیک شیلف سے</h2>
+      <ol start="11">
+        <li><strong>چائے کے ساتھ مصالحہ چپس:</strong> گرم کپ کے ساتھ تیز کرنچ کا جواب نہیں۔ <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a> آزمائیں، یا دھوئیں دار ذائقے کے لیے <a href="/ur/bbq-chips.html">باربی کیو</a>۔</li>
+        <li><strong>فلم کی رات کے لیے کارن پاپس:</strong> ہلکے، کرارے اور رضائی میں بانٹنے میں آسان۔ <a href="/ur/cheese-pops.html">چیز پاپس</a> اور <a href="/ur/masala-pops.html">یمی مصالحہ پاپس</a> تلے نہیں، بیک کیے ہوئے ہیں۔</li>
+      </ol>
+      <h2>سردیوں کے آسان اسنیک آئیڈیاز</h2>
+      <ul>
+        <li><strong>دھند والی شام کی پلیٹ:</strong> چائے، مصالحہ چپس کا پیالہ اور چند پکوڑے۔ مزید ہماری <a href="/ur/blog/tea-time-snacks-pakistan.html">چائے کے اسنیکس گائیڈ</a> میں۔</li>
+        <li><strong>اچانک مہمان:</strong> خشک میوہ، ریوڑی اور چپس و کارن پاپس کا ملا جلا پیالہ، دو منٹ میں میز پر۔</li>
+        <li><strong>فیملی فلم نائٹ:</strong> پہلے سوپ، پھر بچوں کے لیے چیز اور ٹماٹو پاپس کا بڑا پیالہ۔</li>
+        <li><strong>سردیوں کی کرکٹ:</strong> اسٹینڈ یا چھت کے لیے پیکٹ اسنیکس۔ <a href="/ur/blog/cricket-match-snacks-pakistan.html">کرکٹ میچ اسنیکس</a> دیکھیں۔</li>
+      </ul>
+      <h2>دکانداروں کے لیے: سردی اسنیکس کا موسم ہے</h2>
+      <p>لمبی شاموں میں گھر پر زیادہ اسنیکس کھائے جاتے ہیں، اس لیے سردیوں میں چپس اور پاپس تیزی سے بکتے ہیں۔ اضافی اسٹاک رکھیں، چپس کو چائے اور بسکٹ کی شیلف کے پاس رکھیں اور ہفتے کے آخر سے پہلے اسٹاک پورا کریں۔ ہمارے <a href="/ur/blog/kiryana-shop-snack-shelf-tips.html">کریانہ شیلف کے مشورے</a> مزید بتاتے ہیں۔</p>
+      <p>KSF کے تمام اسنیکس لاہور میں ہماری اپنی فیکٹری میں بنتے ہیں، 100 فیصد ویجیٹیرین ہیں اور ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ تمام <a href="/ur/products.html">KSF ذائقے</a> دیکھیں۔ دکاندار اور ڈسٹری بیوٹر ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> یا واٹس ایپ """ + WA_LINK + """ کے ذریعے آرڈر کر سکتے ہیں۔</p>""",
+        ),
+    ),
+    dict(
         slug="snacks-wholesale-business-pakistan",
         date="2026-12-10",
         about="Starting a snacks wholesale business in Pakistan",

@@ -9,6 +9,67 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="local-chips-in-pakistan",
+        date="2026-12-13",
+        about="Local chips made in Pakistan",
+        en=dict(
+            kicker="Snack guide",
+            title="Local Chips in Pakistan: Why Try Pakistani-Made Snacks",
+            desc="Local chips in Pakistan are made for desi taste, close to home. What makes Pakistani-made chips and corn pops different, how to judge a pack and where KSF fits in.",
+            body="""      <p>Walk into any shop in Pakistan and you will find chips from big factories and from newer local makers side by side. More and more families are trying local chips, made right here in Pakistan, and many end up preferring them. Here is what makes Pakistani-made snacks worth a try, and how to pick a good packet.</p>
+      <h2>1. Flavours made for desi taste</h2>
+      <p>A local maker tastes its chips with the same chai, the same weather and the same mehman as you. That is why local flavours lean towards what Pakistanis actually love: a proper chilli kick, tangy imli-style notes and smoky barbecue. <a href="/masala-chips.html">KSF Masala Chips</a> are seasoned for desi taste, while <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs</a> gives a cool, raita-like contrast.</p>
+      <h2>2. Fresher from factory to shop</h2>
+      <p>When the factory is in Lahore and the shop is in Lahore, Gujranwala or Faisalabad, packets spend less time on trucks and in godowns. Shorter routes mean fresher stock on the shelf. Always check the manufacturing and expiry dates printed on the pack.</p>
+      <h2>3. Supporting Pakistani jobs</h2>
+      <p>Every packet of local chips supports Pakistani farmers who grow potatoes and corn, factory workers, packaging suppliers, distributors and the kiryana shop at the end of the chain. Buying local keeps that money moving at home.</p>
+      <h2>4. How to judge any packet of chips</h2>
+      <ul>
+        <li><strong>Read the ingredients:</strong> real potatoes or quality corn should come first.</li>
+        <li><strong>Check colours and preservatives:</strong> look for "no artificial colours" and "no preservatives" on the pack.</li>
+        <li><strong>Vegetarian mark:</strong> useful if you serve guests or children with dietary needs.</li>
+        <li><strong>Fried or baked:</strong> corn snacks can be fried or baked. KSF <a href="/cheese-pops.html">Cheese</a>, <a href="/masala-pops.html">Yummy Masala</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a> are baked, not fried. See <a href="/blog/cheese-balls-vs-corn-pops.html">cheese balls vs corn pops</a>.</li>
+        <li><strong>Crunch test:</strong> a good chip snaps cleanly and doesn't feel oily or soft.</li>
+      </ul>
+      <h2>5. Where local chips fit in your day</h2>
+      <ul>
+        <li><strong>With chai:</strong> masala chips or <a href="/bbq-chips.html">Barbecue Chips</a>. See <a href="/blog/tea-time-snacks-pakistan.html">tea-time snacks</a>.</li>
+        <li><strong>School lunch box:</strong> a small pack of corn pops. See <a href="/blog/lunch-box-snack-ideas-pakistan.html">lunch box ideas</a>.</li>
+        <li><strong>Winter nights and cricket:</strong> a big shared bowl. See <a href="/blog/winter-snacks-pakistan.html">winter snacks</a>.</li>
+      </ul>
+      <h2>About KSF</h2>
+      <p>KSF Food Industries makes potato chips and baked corn pops in our own factory in Kot Lakhpat, Lahore. Every KSF snack is 100% vegetarian, with no artificial colours and no preservatives. Crunch You Can Trust. See all <a href="/products.html">KSF flavours</a> and the full <a href="/blog/pakistani-snacks-list.html">Pakistani snacks list</a>. Shopkeepers and distributors can stock KSF through our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="اسنیک گائیڈ",
+            title="پاکستان کے لوکل چپس: پاکستانی اسنیکس کیوں آزمائیں",
+            desc="پاکستان کے لوکل چپس دیسی ذائقے کے لیے، گھر کے قریب بنتے ہیں۔ پاکستانی چپس اور کارن پاپس میں کیا فرق ہے، پیکٹ کیسے پرکھیں اور KSF کہاں فٹ ہوتا ہے۔",
+            body="""      <p>پاکستان کی کسی بھی دکان میں بڑی فیکٹریوں اور نئے لوکل بنانے والوں کے چپس ساتھ ساتھ ملتے ہیں۔ زیادہ سے زیادہ گھرانے یہیں پاکستان میں بنے لوکل چپس آزما رہے ہیں، اور بہت سے انہیں ہی پسند کرنے لگتے ہیں۔ یہ ہیں وہ وجوہات جن کی بنا پر پاکستانی اسنیکس آزمانے کے لائق ہیں، اور اچھا پیکٹ چننے کا طریقہ۔</p>
+      <h2>1. دیسی ذائقے کے لیے بنے فلیور</h2>
+      <p>لوکل بنانے والا اپنے چپس اسی چائے، اسی موسم اور انہی مہمانوں کے ساتھ چکھتا ہے جن کے ساتھ آپ۔ اسی لیے لوکل فلیور وہی ہوتے ہیں جو پاکستانیوں کو پسند ہیں: اچھی مرچ، کھٹا مزہ اور دھوئیں دار باربی کیو۔ <a href="/ur/masala-chips.html">KSF مصالحہ چپس</a> دیسی ذائقے کے مطابق ہیں، جبکہ <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز</a> رائتے جیسا ٹھنڈا مزہ دیتے ہیں۔</p>
+      <h2>2. فیکٹری سے دکان تک زیادہ تازہ</h2>
+      <p>جب فیکٹری لاہور میں ہو اور دکان لاہور، گوجرانوالہ یا فیصل آباد میں، تو پیکٹ ٹرکوں اور گوداموں میں کم وقت گزارتے ہیں۔ کم فاصلہ یعنی شیلف پر زیادہ تازہ مال۔ پیکٹ پر چھپی تیاری اور ایکسپائری کی تاریخ ضرور دیکھیں۔</p>
+      <h2>3. پاکستانی روزگار کی مدد</h2>
+      <p>لوکل چپس کا ہر پیکٹ آلو اور مکئی اگانے والے کسانوں، فیکٹری ورکرز، پیکجنگ سپلائرز، ڈسٹری بیوٹرز اور آخر میں کریانہ دکان کی مدد کرتا ہے۔ لوکل خریدنے سے یہ پیسہ ملک میں ہی گردش کرتا ہے۔</p>
+      <h2>4. چپس کا پیکٹ کیسے پرکھیں</h2>
+      <ul>
+        <li><strong>اجزا پڑھیں:</strong> اصلی آلو یا اچھی مکئی سب سے پہلے ہونی چاہیے۔</li>
+        <li><strong>رنگ اور پریزرویٹو:</strong> پیکٹ پر "کوئی مصنوعی رنگ نہیں" اور "کوئی پریزرویٹو نہیں" دیکھیں۔</li>
+        <li><strong>ویجیٹیرین نشان:</strong> مہمانوں اور بچوں کے لیے مفید۔</li>
+        <li><strong>تلا ہوا یا بیک:</strong> کارن اسنیکس تلے یا بیک کیے جا سکتے ہیں۔ KSF کے <a href="/ur/cheese-pops.html">چیز</a>، <a href="/ur/masala-pops.html">یمی مصالحہ</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> تلے نہیں، بیک کیے ہوئے ہیں۔ <a href="/ur/blog/cheese-balls-vs-corn-pops.html">چیز بالز اور کارن پاپس</a> دیکھیں۔</li>
+        <li><strong>کرنچ ٹیسٹ:</strong> اچھا چپ صاف ٹوٹتا ہے اور چکنا یا نرم نہیں لگتا۔</li>
+      </ul>
+      <h2>5. لوکل چپس دن میں کہاں</h2>
+      <ul>
+        <li><strong>چائے کے ساتھ:</strong> مصالحہ چپس یا <a href="/ur/bbq-chips.html">باربی کیو چپس</a>۔ <a href="/ur/blog/tea-time-snacks-pakistan.html">چائے کے اسنیکس</a> دیکھیں۔</li>
+        <li><strong>اسکول لنچ باکس:</strong> کارن پاپس کا چھوٹا پیکٹ۔ <a href="/ur/blog/lunch-box-snack-ideas-pakistan.html">لنچ باکس آئیڈیاز</a> دیکھیں۔</li>
+        <li><strong>سردیوں کی راتیں اور کرکٹ:</strong> سب کے لیے ایک بڑا پیالہ۔ <a href="/ur/blog/winter-snacks-pakistan.html">سردیوں کے اسنیکس</a> دیکھیں۔</li>
+      </ul>
+      <h2>KSF کے بارے میں</h2>
+      <p>KSF فوڈ انڈسٹریز کوٹ لکھپت، لاہور میں اپنی فیکٹری میں آلو چپس اور بیک کارن پاپس بناتی ہے۔ KSF کا ہر اسنیک 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ تمام <a href="/ur/products.html">KSF ذائقے</a> اور مکمل <a href="/ur/blog/pakistani-snacks-list.html">پاکستانی اسنیکس کی فہرست</a> دیکھیں۔ دکاندار اور ڈسٹری بیوٹر ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> یا واٹس ایپ """ + WA_LINK + """ کے ذریعے KSF منگوا سکتے ہیں۔</p>""",
+        ),
+    ),
+    dict(
         slug="winter-snacks-pakistan",
         date="2026-12-12",
         about="Winter snacks in Pakistan",

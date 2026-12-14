@@ -34,7 +34,7 @@ ARTICLES = [
       </ul>
       <h3>Filling food</h3>
       <ul>
-        <li><strong>Sandwiches or parathas rolls:</strong> wrapped in foil, eaten in the first two hours.</li>
+        <li><strong>Sandwiches or paratha rolls:</strong> wrapped in foil, eaten in the first two hours.</li>
         <li><strong>Boiled eggs:</strong> peeled at home and packed in a box.</li>
         <li><strong>Bananas, oranges and kinnow:</strong> winter fruit that needs no knife.</li>
       </ul>

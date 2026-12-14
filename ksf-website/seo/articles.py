@@ -9,6 +9,101 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="road-trip-snacks-pakistan",
+        date="2026-12-14",
+        about="Road trip snacks in Pakistan",
+        en=dict(
+            kicker="Travel guide",
+            title="Road Trip Snacks: Packing for Pakistan's Winter Holidays",
+            desc="Driving to Murree, Islamabad or your village for the winter holidays? A simple road trip snack plan for Pakistani families: what to pack, what to skip and how to keep kids happy.",
+            body="""      <p>Winter holidays mean one thing for many Pakistani families: a long drive. Lahore to Islamabad on the motorway, Karachi to Hyderabad, Multan to the village or the trip up to Murree to see the snow. A good snack bag keeps the children quiet, saves money at expensive stops and makes the journey part of the fun. Here is a simple plan.</p>
+      <h2>The golden rules of road trip snacks</h2>
+      <ul>
+        <li><strong>No mess:</strong> skip anything with gravy, syrup or chutney that can spill on the seats.</li>
+        <li><strong>Small portions:</strong> single packets are easier than one big bag that gets crushed or stale.</li>
+        <li><strong>Mix salty and sweet:</strong> it stops everyone getting bored halfway.</li>
+        <li><strong>Plenty of water:</strong> carry more bottles than you think you need, especially with salty snacks.</li>
+        <li><strong>A rubbish bag:</strong> keep the car clean and never throw wrappers out of the window.</li>
+      </ul>
+      <h2>What to pack</h2>
+      <h3>Crunchy and salty</h3>
+      <ul>
+        <li><strong>Potato chips:</strong> one small pack per person per leg of the journey. <a href="/masala-chips.html">Masala Chips</a> for the spice lovers, <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs</a> for a milder taste and <a href="/bbq-chips.html">Barbecue</a> for the smoky fans.</li>
+        <li><strong>Corn pops for children:</strong> light, easy to hold and less crumbly in the back seat. <a href="/cheese-pops.html">Cheese Pops</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a> are baked, not fried.</li>
+        <li><strong>Nimko and roasted chana:</strong> in a small box with a lid.</li>
+      </ul>
+      <h3>Filling food</h3>
+      <ul>
+        <li><strong>Sandwiches or parathas rolls:</strong> wrapped in foil, eaten in the first two hours.</li>
+        <li><strong>Boiled eggs:</strong> peeled at home and packed in a box.</li>
+        <li><strong>Bananas, oranges and kinnow:</strong> winter fruit that needs no knife.</li>
+      </ul>
+      <h3>Sweet and warm</h3>
+      <ul>
+        <li><strong>Rewri, gajak and biscuits:</strong> the winter travel classics.</li>
+        <li><strong>A flask of chai:</strong> stop at a rest area, pour a cup and open a pack of chips. See our <a href="/blog/tea-time-snacks-pakistan.html">tea-time snacks guide</a>.</li>
+      </ul>
+      <h2>A simple snack plan for a 5-hour drive</h2>
+      <ol>
+        <li><strong>Hour 1:</strong> sandwiches or paratha rolls while they are fresh.</li>
+        <li><strong>Hour 2:</strong> fruit and water.</li>
+        <li><strong>Hour 3:</strong> chips and corn pops, one pack each.</li>
+        <li><strong>Hour 4:</strong> rest stop with chai, rewri and biscuits.</li>
+        <li><strong>Hour 5:</strong> the last packet saved for "are we there yet?"</li>
+      </ol>
+      <h2>Keep the children busy</h2>
+      <p>Turn snacks into games: guess the flavour with eyes closed, count the trucks before the next packet opens, or let each child choose the snack for one hour. It works better than any screen. For more ideas for children, see our <a href="/blog/lunch-box-snack-ideas-pakistan.html">lunch box ideas</a> and the <a href="/blog/winter-snacks-pakistan.html">winter snacks list</a>.</p>
+      <h2>For shopkeepers on the highway</h2>
+      <p>Petrol pump marts and roadside shops sell far more chips and pops during the winter holidays. Stock up before school closes, keep small packs near the counter and restock before weekends. Our <a href="/blog/kiryana-shop-snack-shelf-tips.html">shelf tips</a> help.</p>
+      <p>Every KSF snack is made in our own factory in Lahore and is 100% vegetarian, with no artificial colours and no preservatives. See all <a href="/products.html">KSF flavours</a>. Shops and distributors can order through our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """. Safe travels!</p>""",
+        ),
+        ur=dict(
+            kicker="سفری گائیڈ",
+            title="سفر کے اسنیکس: سردیوں کی چھٹیوں کی تیاری",
+            desc="سردیوں کی چھٹیوں میں مری، اسلام آباد یا گاؤں جا رہے ہیں؟ پاکستانی فیملیز کے لیے سفر کے اسنیکس کا آسان پلان: کیا ساتھ لیں، کیا نہ لیں اور بچوں کو کیسے خوش رکھیں۔",
+            body="""      <p>بہت سے پاکستانی گھرانوں کے لیے سردیوں کی چھٹیوں کا مطلب ہے لمبا سفر۔ موٹروے پر لاہور سے اسلام آباد، کراچی سے حیدرآباد، ملتان سے گاؤں یا برف دیکھنے مری کا سفر۔ اچھا اسنیک بیگ بچوں کو خوش رکھتا ہے، مہنگے اسٹاپس پر پیسے بچاتا ہے اور سفر کو بھی مزے کا بنا دیتا ہے۔ یہ رہا آسان پلان۔</p>
+      <h2>سفر کے اسنیکس کے سنہری اصول</h2>
+      <ul>
+        <li><strong>گندگی نہیں:</strong> شوربے، شیرے یا چٹنی والی چیزیں نہ لیں جو سیٹوں پر گر جائیں۔</li>
+        <li><strong>چھوٹے پیکٹ:</strong> ایک بڑے تھیلے سے بہتر الگ الگ پیکٹ جو نہ دبیں نہ باسی ہوں۔</li>
+        <li><strong>نمکین اور میٹھا ملا کر:</strong> تاکہ آدھے راستے میں کوئی بور نہ ہو۔</li>
+        <li><strong>زیادہ پانی:</strong> اندازے سے زیادہ بوتلیں رکھیں، خاص طور پر نمکین اسنیکس کے ساتھ۔</li>
+        <li><strong>کچرے کا تھیلا:</strong> گاڑی صاف رکھیں اور کبھی کھڑکی سے ریپر نہ پھینکیں۔</li>
+      </ul>
+      <h2>کیا ساتھ لیں</h2>
+      <h3>کرارے اور نمکین</h3>
+      <ul>
+        <li><strong>آلو چپس:</strong> سفر کے ہر حصے کے لیے فی فرد ایک چھوٹا پیکٹ۔ تیز کے شوقین کے لیے <a href="/ur/masala-chips.html">مصالحہ چپس</a>، ہلکے ذائقے کے لیے <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز</a> اور دھوئیں دار ذائقے کے لیے <a href="/ur/bbq-chips.html">باربی کیو</a>۔</li>
+        <li><strong>بچوں کے لیے کارن پاپس:</strong> ہلکے، پکڑنے میں آسان اور پچھلی سیٹ پر کم بکھرنے والے۔ <a href="/ur/cheese-pops.html">چیز پاپس</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> تلے نہیں، بیک کیے ہوئے ہیں۔</li>
+        <li><strong>نمکو اور بھنے چنے:</strong> ڈھکن والے چھوٹے ڈبے میں۔</li>
+      </ul>
+      <h3>پیٹ بھرنے والا کھانا</h3>
+      <ul>
+        <li><strong>سینڈوچ یا پراٹھا رول:</strong> فوائل میں لپیٹ کر، پہلے دو گھنٹوں میں کھائیں۔</li>
+        <li><strong>ابلے انڈے:</strong> گھر سے چھیل کر ڈبے میں۔</li>
+        <li><strong>کیلے، مالٹے اور کینو:</strong> سردیوں کا پھل جس کے لیے چھری نہیں چاہیے۔</li>
+      </ul>
+      <h3>میٹھا اور گرم</h3>
+      <ul>
+        <li><strong>ریوڑی، گچک اور بسکٹ:</strong> سردیوں کے سفر کی پرانی ساتھی۔</li>
+        <li><strong>چائے کا تھرماس:</strong> ریسٹ ایریا پر رکیں، کپ بھریں اور چپس کا پیکٹ کھولیں۔ ہماری <a href="/ur/blog/tea-time-snacks-pakistan.html">چائے کے اسنیکس گائیڈ</a> دیکھیں۔</li>
+      </ul>
+      <h2>5 گھنٹے کے سفر کا آسان پلان</h2>
+      <ol>
+        <li><strong>پہلا گھنٹہ:</strong> سینڈوچ یا پراٹھا رول، جب تک تازہ ہیں۔</li>
+        <li><strong>دوسرا گھنٹہ:</strong> پھل اور پانی۔</li>
+        <li><strong>تیسرا گھنٹہ:</strong> چپس اور کارن پاپس، ہر ایک کا ایک پیکٹ۔</li>
+        <li><strong>چوتھا گھنٹہ:</strong> ریسٹ اسٹاپ پر چائے، ریوڑی اور بسکٹ۔</li>
+        <li><strong>پانچواں گھنٹہ:</strong> آخری پیکٹ "ابھی کتنا رہ گیا؟" کے لیے۔</li>
+      </ol>
+      <h2>بچوں کو مصروف رکھیں</h2>
+      <p>اسنیکس کو کھیل بنا دیں: آنکھیں بند کر کے ذائقہ پہچانیں، اگلا پیکٹ کھلنے سے پہلے ٹرک گنیں، یا ہر بچے کو ایک گھنٹے کا اسنیک چننے دیں۔ یہ کسی بھی اسکرین سے بہتر کام کرتا ہے۔ بچوں کے لیے مزید آئیڈیاز کے لیے ہمارے <a href="/ur/blog/lunch-box-snack-ideas-pakistan.html">لنچ باکس آئیڈیاز</a> اور <a href="/ur/blog/winter-snacks-pakistan.html">سردیوں کے اسنیکس</a> دیکھیں۔</p>
+      <h2>ہائی وے کے دکانداروں کے لیے</h2>
+      <p>سردیوں کی چھٹیوں میں پیٹرول پمپ مارٹ اور سڑک کنارے دکانوں پر چپس اور پاپس کہیں زیادہ بکتے ہیں۔ اسکول بند ہونے سے پہلے اسٹاک بڑھائیں، چھوٹے پیکٹ کاؤنٹر کے پاس رکھیں اور ہفتے کے آخر سے پہلے اسٹاک پورا کریں۔ ہمارے <a href="/ur/blog/kiryana-shop-snack-shelf-tips.html">شیلف کے مشورے</a> مدد کریں گے۔</p>
+      <p>KSF کا ہر اسنیک لاہور میں ہماری اپنی فیکٹری میں بنتا ہے، 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ تمام <a href="/ur/products.html">KSF ذائقے</a> دیکھیں۔ دکانیں اور ڈسٹری بیوٹر ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> یا واٹس ایپ """ + WA_LINK + """ کے ذریعے آرڈر کر سکتے ہیں۔ سفر مبارک!</p>""",
+        ),
+    ),
+    dict(
         slug="local-chips-in-pakistan",
         date="2026-12-13",
         about="Local chips made in Pakistan",

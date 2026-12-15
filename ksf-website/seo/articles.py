@@ -9,6 +9,75 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="how-potato-chips-are-made",
+        date="2026-12-15",
+        about="How potato chips are made",
+        en=dict(
+            kicker="Inside the factory",
+            title="How Potato Chips Are Made: From Field to Packet",
+            desc="Ever wondered how a potato becomes a crunchy packet of chips? The 8 steps of potato chip making, from washing and slicing to seasoning and nitrogen-filled packs, explained simply.",
+            body="""      <p>A packet of aloo chips looks simple, but a lot happens between the potato field and the shop shelf. Here is how potato chips are made in a modern snack factory, step by step, and what to look for on the pack.</p>
+      <h2>1. Choosing the right potatoes</h2>
+      <p>Not every potato makes a good chip. Chip makers look for potatoes with low sugar and the right amount of starch, so slices fry golden instead of turning dark brown. Pakistan grows a lot of potatoes, especially in Punjab around Okara, Sahiwal and Pakpattan, so good chip potatoes are close at hand.</p>
+      <h2>2. Washing and peeling</h2>
+      <p>Potatoes arrive with soil on them. They are washed in water, then peeled, usually by rollers that rub the skin off. Damaged or green potatoes are removed by hand on an inspection belt.</p>
+      <h2>3. Slicing</h2>
+      <p>Slicers cut each potato into thin, even slices, usually around one to two millimetres thick. Even thickness matters: thin parts burn and thick parts stay soft. Some machines cut ridges or waves for a different crunch.</p>
+      <h2>4. Rinsing off extra starch</h2>
+      <p>The fresh slices are rinsed to wash away surface starch, which stops them sticking together and helps them crisp evenly.</p>
+      <h2>5. Frying</h2>
+      <p>The slices travel through a long fryer of hot oil for a few minutes. The water inside each slice turns to steam and escapes, and that is what makes the chip crisp. Temperature and time are controlled carefully for the right colour and crunch.</p>
+      <h2>6. Removing extra oil and checking</h2>
+      <p>After frying, extra oil drains and is shaken off. Chips pass under lights or cameras, and burnt or broken pieces are removed.</p>
+      <h2>7. Seasoning</h2>
+      <p>The warm chips tumble in a rotating drum while seasoning is dusted on, so every chip gets coated. This is where flavour is born: masala, barbecue, yogurt and herbs, and many more. Try <a href="/masala-chips.html">KSF Masala</a>, <a href="/bbq-chips.html">Barbecue</a> and <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs</a> to taste the difference seasoning makes.</p>
+      <h2>8. Packing with nitrogen</h2>
+      <p>Chips are weighed and sealed in packets filled with nitrogen gas instead of normal air. Nitrogen keeps out the oxygen that makes chips stale and also cushions them so fewer break on the way to the shop. That is why a chips packet looks "puffed up": it is protection, not cheating.</p>
+      <h2>What about corn pops?</h2>
+      <p>Corn pops are made differently. Instead of slicing a vegetable, corn grits are cooked under pressure and puffed in an extruder, then dried and seasoned. KSF <a href="/cheese-pops.html">Cheese</a>, <a href="/masala-pops.html">Yummy Masala</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a> are baked, not fried. Read <a href="/blog/cheese-balls-vs-corn-pops.html">cheese balls vs corn pops</a> for the full story.</p>
+      <h2>What to look for on a packet</h2>
+      <ul>
+        <li>Real potatoes listed first in the ingredients.</li>
+        <li>Manufacturing and expiry dates clearly printed.</li>
+        <li>"No artificial colours" and "no preservatives" if that matters to you.</li>
+        <li>A firm, puffed packet: a flat packet may have leaked and gone stale.</li>
+      </ul>
+      <p>KSF chips are made from real potatoes in our own factory in Kot Lakhpat, Lahore, and every KSF snack is 100% vegetarian, with no artificial colours and no preservatives. See all <a href="/products.html">KSF flavours</a> and our guide to <a href="/blog/local-chips-in-pakistan.html">local chips in Pakistan</a>. Shopkeepers and distributors can order through our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="فیکٹری کے اندر",
+            title="آلو چپس کیسے بنتے ہیں: کھیت سے پیکٹ تک",
+            desc="کبھی سوچا ہے کہ آلو کرارے چپس کا پیکٹ کیسے بنتا ہے؟ دھونے اور کاٹنے سے لے کر مصالحہ لگانے اور نائٹروجن والے پیکٹ تک، آلو چپس بنانے کے 8 مراحل آسان الفاظ میں۔",
+            body="""      <p>آلو چپس کا پیکٹ سادہ لگتا ہے، مگر آلو کے کھیت سے دکان کی شیلف تک بہت کچھ ہوتا ہے۔ یہ رہا جدید اسنیک فیکٹری میں آلو چپس بننے کا مرحلہ وار طریقہ، اور پیکٹ پر کیا دیکھنا چاہیے۔</p>
+      <h2>1. صحیح آلو کا انتخاب</h2>
+      <p>ہر آلو اچھا چپ نہیں بنتا۔ چپس بنانے والے کم شکر اور مناسب نشاستے والے آلو چنتے ہیں تاکہ قتلے گہرے بھورے نہیں بلکہ سنہری تلیں۔ پاکستان میں خاص طور پر پنجاب کے اوکاڑہ، ساہیوال اور پاکپتن میں بہت آلو اگتا ہے، اس لیے اچھے آلو قریب ہی ملتے ہیں۔</p>
+      <h2>2. دھلائی اور چھلائی</h2>
+      <p>آلو مٹی کے ساتھ آتے ہیں۔ انہیں پانی سے دھویا جاتا ہے، پھر عام طور پر رولرز کے ذریعے چھلکا اتارا جاتا ہے۔ خراب یا ہرے آلو معائنے والی بیلٹ پر ہاتھ سے نکال دیے جاتے ہیں۔</p>
+      <h2>3. کٹائی</h2>
+      <p>مشینیں ہر آلو کو پتلے اور برابر قتلوں میں کاٹتی ہیں، عموماً ایک سے دو ملی میٹر موٹے۔ برابر موٹائی ضروری ہے: پتلا حصہ جل جاتا ہے اور موٹا نرم رہ جاتا ہے۔ کچھ مشینیں لہریں دار قتلے بھی کاٹتی ہیں۔</p>
+      <h2>4. اضافی نشاستہ دھونا</h2>
+      <p>تازہ قتلوں کو دھویا جاتا ہے تاکہ اوپر کا نشاستہ نکل جائے، قتلے آپس میں نہ چپکیں اور برابر کرارے ہوں۔</p>
+      <h2>5. تلنا</h2>
+      <p>قتلے گرم تیل کے لمبے فرائر میں چند منٹ گزارتے ہیں۔ ہر قتلے کا پانی بھاپ بن کر نکل جاتا ہے، اور یہی چپ کو کرارا بناتا ہے۔ صحیح رنگ اور کرنچ کے لیے درجہ حرارت اور وقت احتیاط سے کنٹرول ہوتے ہیں۔</p>
+      <h2>6. اضافی تیل نکالنا اور جانچ</h2>
+      <p>تلنے کے بعد اضافی تیل نکال دیا جاتا ہے۔ چپس روشنیوں یا کیمروں کے نیچے سے گزرتے ہیں اور جلے یا ٹوٹے ٹکڑے نکال دیے جاتے ہیں۔</p>
+      <h2>7. مصالحہ</h2>
+      <p>گرم چپس گھومتے ڈرم میں الٹتے پلٹتے ہیں اور ان پر مصالحہ چھڑکا جاتا ہے تاکہ ہر چپ پر لگے۔ یہیں ذائقہ بنتا ہے: مصالحہ، باربی کیو، یوگرٹ اینڈ ہربز اور بہت کچھ۔ مصالحے کا فرق چکھنے کے لیے <a href="/ur/masala-chips.html">KSF مصالحہ</a>، <a href="/ur/bbq-chips.html">باربی کیو</a> اور <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز</a> آزمائیں۔</p>
+      <h2>8. نائٹروجن کے ساتھ پیکنگ</h2>
+      <p>چپس تول کر ایسے پیکٹوں میں بند کیے جاتے ہیں جن میں عام ہوا کے بجائے نائٹروجن گیس ہوتی ہے۔ نائٹروجن آکسیجن کو دور رکھتی ہے جو چپس کو باسی کرتی ہے، اور چپس کو گدی کی طرح بچاتی ہے تاکہ راستے میں کم ٹوٹیں۔ اسی لیے پیکٹ پھولا ہوا لگتا ہے: یہ حفاظت ہے، دھوکا نہیں۔</p>
+      <h2>اور کارن پاپس؟</h2>
+      <p>کارن پاپس الگ طریقے سے بنتے ہیں۔ سبزی کاٹنے کے بجائے مکئی کا دلیہ ایکسٹروڈر میں دباؤ سے پکا کر پھلایا جاتا ہے، پھر سکھا کر مصالحہ لگایا جاتا ہے۔ KSF کے <a href="/ur/cheese-pops.html">چیز</a>، <a href="/ur/masala-pops.html">یمی مصالحہ</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> تلے نہیں، بیک کیے ہوئے ہیں۔ پوری کہانی کے لیے <a href="/ur/blog/cheese-balls-vs-corn-pops.html">چیز بالز اور کارن پاپس</a> پڑھیں۔</p>
+      <h2>پیکٹ پر کیا دیکھیں</h2>
+      <ul>
+        <li>اجزا میں سب سے پہلے اصلی آلو۔</li>
+        <li>تیاری اور ایکسپائری کی واضح تاریخیں۔</li>
+        <li>اگر آپ کے لیے اہم ہو تو "کوئی مصنوعی رنگ نہیں" اور "کوئی پریزرویٹو نہیں"۔</li>
+        <li>مضبوط پھولا ہوا پیکٹ: پچکا ہوا پیکٹ لیک ہو کر باسی ہو سکتا ہے۔</li>
+      </ul>
+      <p>KSF چپس کوٹ لکھپت، لاہور میں ہماری اپنی فیکٹری میں اصلی آلو سے بنتے ہیں، اور KSF کا ہر اسنیک 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ تمام <a href="/ur/products.html">KSF ذائقے</a> اور ہماری <a href="/ur/blog/local-chips-in-pakistan.html">پاکستان کے لوکل چپس</a> گائیڈ دیکھیں۔ دکاندار اور ڈسٹری بیوٹر ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> یا واٹس ایپ """ + WA_LINK + """ کے ذریعے آرڈر کر سکتے ہیں۔</p>""",
+        ),
+    ),
+    dict(
         slug="road-trip-snacks-pakistan",
         date="2026-12-14",
         about="Road trip snacks in Pakistan",

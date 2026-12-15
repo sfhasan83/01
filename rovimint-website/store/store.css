@@ -2,7 +2,7 @@
 .header{background:#0d241c;border-bottom:1px solid #ffffff14;color:#f5f8f1}
 .header .brand{color:#f5f8f1}.header .brand svg{color:#a8e6cf!important}.header .brand-dot{color:#a8e6cf}
 .header .nav{gap:34px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.header .nav a{color:#c9dcd1}.header .nav a:hover{color:#a8e6cf}
+.header .nav a{color:#c9dcd1;white-space:nowrap}.header .nav a:hover{color:#a8e6cf}
 .header .icon-btn{color:#e7f2ea}.header .icon-btn:hover{background:#ffffff12;border-color:#ffffff22}
 .header .count{background:#e0475b;color:#fff}
 .cart-pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff2e;background:#ffffff08;color:#f5f8f1;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;position:relative}

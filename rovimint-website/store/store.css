@@ -1,0 +1,24 @@
+/* Rovimint store: dark header, cart pill, quantity controls. Loaded after the main styles. */
+.header{background:#0d241c;border-bottom:1px solid #ffffff14;color:#f5f8f1}
+.header .brand{color:#f5f8f1}.header .brand svg{color:#a8e6cf!important}.header .brand-dot{color:#a8e6cf}
+.header .nav{gap:34px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.header .nav a{color:#c9dcd1}.header .nav a:hover{color:#a8e6cf}
+.header .icon-btn{color:#e7f2ea}.header .icon-btn:hover{background:#ffffff12;border-color:#ffffff22}
+.header .count{background:#e0475b;color:#fff}
+.cart-pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff2e;background:#ffffff08;color:#f5f8f1;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;position:relative}
+.cart-pill:hover{background:#ffffff14;border-color:#a8e6cf80}.cart-pill svg{width:19px;height:19px}
+.cart-pill .count{position:static;min-width:20px;height:20px;border-radius:10px;font-size:10px;letter-spacing:0}
+.shop-pill{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px;border-radius:999px;border:1px solid #ffffff2e;background:#a8e6cf;color:#0d241c;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.shop-pill:hover{background:#c4f0dd}.shop-pill svg{width:15px;height:15px}
+.header .nav-mobile a{color:#e7f2ea;border-color:#ffffff1a}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{width:30px;height:30px;border:0;background:none;font-size:16px;line-height:1;text-decoration:none!important}
+.qty span{min-width:22px;text-align:center;font-size:13px;font-weight:700}
+.cart-summary{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.cart-row{display:flex;justify-content:space-between;font-size:14px}.cart-row strong{font-size:17px}
+.cart-summary .btn{width:100%}.cart-summary .small-note{text-align:center}
+.drawer-item .line{font-size:13px;font-weight:700;color:var(--ink);text-align:right}
+@media(max-width:1050px){.shop-pill{display:none}}
+@media(max-width:760px){.cart-pill{height:38px;padding:0 11px;gap:6px}.cart-pill .label{display:none}}
+.btn.paypal{background:#ffc439;color:#111;border-color:#ffc439}.btn.paypal:hover{background:#f2b52e}.btn.paypal b{font-style:italic;color:#003087;font-weight:800}.btn.paypal:disabled,.btn.primary:disabled{opacity:.5;cursor:not-allowed}
+.btn.soon{background:#e9efe9;color:#53685f;border-color:#e9efe9;cursor:default;pointer-events:none}

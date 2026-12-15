@@ -1,0 +1,62 @@
+[
+ {
+  "id": "rv-snuffle-mat",
+  "sku": "RV-PET-001",
+  "name": "Dog Snuffle Mat",
+  "category": "Pets",
+  "availability": "Coming soon",
+  "image": "",
+  "amazonUrl": "",
+  "description": "A washable fleece foraging mat that turns mealtime into a sniffing game. Hide kibble or treats in the folds to slow fast eaters and keep curious dogs busy."
+ },
+ {
+  "id": "rv-car-kit",
+  "sku": "RV-CAR-001",
+  "name": "Car Detailing Kit, 16 Pieces",
+  "category": "Car Care",
+  "availability": "Coming soon",
+  "image": "",
+  "amazonUrl": "",
+  "description": "Microfiber towels, a wash mitt, detailing brushes and applicator pads in a zip storage bag. No liquids, so you can use your favorite cleaners."
+ },
+ {
+  "id": "rv-card-binder",
+  "sku": "RV-HOB-001",
+  "name": "Trading Card Binder, 9-Pocket",
+  "category": "Hobbies",
+  "availability": "Coming soon",
+  "image": "",
+  "amazonUrl": "",
+  "description": "A zip-around binder with side-loading 9-pocket pages that keep standard-size trading cards flat, sorted and protected."
+ },
+ {
+  "id": "rv-tracker-holder",
+  "sku": "RV-ACC-001",
+  "name": "Tracker Holder for AirTag, 4-Pack",
+  "category": "Accessories",
+  "availability": "Coming soon",
+  "image": "",
+  "amazonUrl": "",
+  "description": "Slim, scratch-resistant holders that clip an AirTag to keys, bags, luggage or a pet collar. AirTag not included."
+ },
+ {
+  "id": "rv-food-bags",
+  "sku": "RV-KIT-001",
+  "name": "Reusable Silicone Food Bags, Set of 6",
+  "category": "Kitchen",
+  "availability": "Coming soon",
+  "image": "",
+  "amazonUrl": "",
+  "description": "Leak-resistant, food-grade silicone bags in three sizes for snacks, leftovers and meal prep. Dishwasher safe."
+ },
+ {
+  "id": "rv-cable-kit",
+  "sku": "RV-OFF-001",
+  "name": "Cable Management Kit",
+  "category": "Home Office",
+  "availability": "Coming soon",
+  "image": "",
+  "amazonUrl": "",
+  "description": "Adhesive clips, reusable cable ties and a cord sleeve to tidy the cables behind your desk, TV or nightstand."
+ }
+]

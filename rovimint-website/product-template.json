@@ -1,0 +1,17 @@
+[
+  {
+    "id": "snuffle-mat-01",
+    "name": "Rovimint Dog Snuffle Mat, Machine Washable Puzzle Feeder",
+    "category": "Pets",
+    "price": 24.99,
+    "availability": "InStock",
+    "description": "Short, factual description for US shoppers: what it is, size, material, who it is for.",
+    "image": "https://m.media-amazon.com/images/I/EXAMPLE.jpg",
+    "amazonUrl": "https://www.amazon.com/dp/ASIN0000000",
+    "sku": "RVM-SNUF-01",
+    "gtin": "000000000000",
+    "brand": "Rovimint",
+    "color": "Green",
+    "material": "Polyester felt"
+  }
+]

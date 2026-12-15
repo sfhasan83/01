@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sign a document</title>
+<link rel="stylesheet" href="/connect/style.css">
+</head>
+<body>
+<header>BAATS signature</header>
+<main>
+  <div class="card" id="loading">Opening the document...</div>
+  <div class="card hidden" id="gone"><h1>This link does not work</h1><p class="muted" id="gone-why"></p></div>
+  <div id="doc" class="hidden">
+    <div class="card">
+      <h1 id="title"></h1>
+      <div class="muted" id="from"></div>
+      <p id="message" class="hidden"></p>
+      <p class="muted">File: <span id="file"></span><br>SHA-256: <code id="sha"></code></p>
+      <div class="row"><button class="ghost" id="open">Open the document</button></div>
+      <p class="muted" id="who"></p>
+    </div>
+    <div class="card" id="signbox">
+      <label for="name">Type your full name to sign</label>
+      <input type="text" id="name" autocomplete="name">
+      <div class="check"><input type="checkbox" id="agree"><label for="agree" style="margin:0;color:inherit">I have read the document, and I agree that typing my name here is my electronic signature on it.</label></div>
+      <div class="row"><button id="sign">Sign</button><button class="ghost" id="decline-open">I will not sign</button></div>
+      <div id="decline-box" class="hidden">
+        <label for="reason">Tell the sender why</label>
+        <textarea id="reason" rows="3"></textarea>
+        <div class="row"><button class="ghost" id="decline">Decline to sign</button></div>
+      </div>
+      <div class="err" id="err"></div>
+    </div>
+    <div class="card hidden" id="done"><h1 class="ok" id="done-title">Signed</h1><p id="done-text"></p></div>
+  </div>
+</main>
+<script>
+const token = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+// The token stays in the page: take it out of the address bar and history.
+history.replaceState(null, '', location.pathname);
+const $ = (id) => document.getElementById(id);
+async function call(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, ...body }) });
+  if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.message || `error ${r.status}`); }
+  return r;
+}
+function fail(e) { $('loading').classList.add('hidden'); $('doc').classList.add('hidden'); $('gone').classList.remove('hidden'); $('gone-why').textContent = e.message; }
+async function load() {
+  if (!token) return fail(new Error('the link is incomplete: open it again from the email'));
+  try {
+    const v = await (await call('/v1/sign/view', {})).json();
+    $('title').textContent = v.title;
+    $('from').textContent = `From ${v.from || ''}${v.organization ? `, ${v.organization}` : ''}. For ${v.signer} (${v.email}). Open until ${String(v.expiresAt).slice(0, 10)}.`;
+    if (v.message) { $('message').textContent = v.message; $('message').classList.remove('hidden'); }
+    $('file').textContent = `${v.file.name} (${Math.max(1, Math.round(v.file.size / 1024))} KB)`;
+    $('sha').textContent = v.file.sha256;
+    $('who').textContent = v.signers.length > 1 ? 'Signing in this order: ' + v.signers.map((s) => `${s.position}. ${s.name} (${s.status === 'signed' ? 'signed' : s.status === 'pending' ? 'now' : 'after'})`).join(', ') : '';
+    $('loading').classList.add('hidden'); $('doc').classList.remove('hidden');
+  } catch (e) { fail(e); }
+}
+$('open').onclick = async () => {
+  try {
+    const r = await call('/v1/sign/file', {});
+    const url = URL.createObjectURL(await r.blob());
+    const w = window.open(url, '_blank', 'noopener');
+    if (!w) { const a = document.createElement('a'); a.href = url; a.download = $('file').textContent.replace(/ \(.*$/, ''); a.click(); }
+  } catch (e) { $('err').textContent = e.message; }
+};
+$('sign').onclick = async () => {
+  $('err').textContent = ''; $('sign').disabled = true;
+  try {
+    const r = await (await call('/v1/sign/sign', { typedName: $('name').value, agree: $('agree').checked })).json();
+    $('signbox').classList.add('hidden'); $('done').classList.remove('hidden');
+    $('done-text').textContent = r.status === 'completed' ? 'Everyone has signed. The sender has the signature certificate.' : `Thank you. ${r.next} signs next.`;
+  } catch (e) { $('err').textContent = e.message; } finally { $('sign').disabled = false; }
+};
+$('decline-open').onclick = () => $('decline-box').classList.toggle('hidden');
+$('decline').onclick = async () => {
+  $('err').textContent = '';
+  try {
+    await call('/v1/sign/decline', { reason: $('reason').value });
+    $('signbox').classList.add('hidden'); $('done').classList.remove('hidden');
+    $('done-title').textContent = 'Not signed'; $('done-title').classList.remove('ok'); $('done-text').textContent = 'The sender has been told.';
+  } catch (e) { $('err').textContent = e.message; }
+};
+load();
+</script>
+</body>
+</html>

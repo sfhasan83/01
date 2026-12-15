@@ -9,19 +9,33 @@ $config = rv_config('stripe-config.php');
 if (!$config || !preg_match('/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/', (string)($config['secret_key'] ?? ''))) {
     rv_fail(503, 'Card checkout opens soon. You can also buy on Amazon.');
 }
-$lines = rv_cart_lines(rv_body()['items'] ?? null);
+$body = rv_body();
+$lines = rv_cart_lines($body['items'] ?? null);
+$cust = rv_customer($body['customer'] ?? null, $config);
+$api = getenv('RV_STRIPE_API') ?: 'https://api.stripe.com';
 
 $params = [
     'mode' => 'payment',
     'success_url' => RV_SITE . '/order-success.html?session_id={CHECKOUT_SESSION_ID}',
-    'cancel_url' => RV_SITE . '/?checkout=cancelled#shop',
-    'shipping_address_collection[allowed_countries][0]' => 'US',
+    'cancel_url' => RV_SITE . ($cust ? '/checkout.html?checkout=cancelled' : '/?checkout=cancelled#shop'),
     'phone_number_collection[enabled]' => 'true',
     'billing_address_collection' => 'auto',
     'locale' => 'en',
     'custom_text[submit][message]' => 'By paying you agree to the Rovimint Terms and Returns Policy at rovimint.baatsllc.com.',
     'metadata[store]' => 'rovimint-website',
 ];
+foreach (($cust ? [$cust['country']] : rv_countries($config)) as $ci => $cc) $params["shipping_address_collection[allowed_countries][$ci]"] = $cc;
+if ($cust) {
+    // Save the shopper's details as a Stripe customer so the payment page opens with them filled in.
+    $c = ['email' => $cust['email'], 'name' => $cust['name'], 'metadata[store]' => 'rovimint-website',
+          'shipping[name]' => $cust['name'], 'shipping[address][line1]' => $cust['line1'], 'shipping[address][city]' => $cust['city'],
+          'shipping[address][country]' => $cust['country']];
+    foreach (['line2' => 'line2', 'state' => 'state', 'postal' => 'postal_code'] as $from => $to) if ($cust[$from] !== '') $c["shipping[address][$to]"] = $cust[$from];
+    if ($cust['phone'] !== '') { $c['phone'] = $cust['phone']; $c['shipping[phone]'] = $cust['phone']; }
+    [$cs, $cd] = rv_http('POST', $api . '/v1/customers', ['Stripe-Version: 2024-06-20'], http_build_query($c), $config['secret_key'] . ':');
+    if ($cs === 200 && !empty($cd['id'])) { $params['customer'] = (string)$cd['id']; $params['customer_update[shipping]'] = 'auto'; $params['customer_update[name]'] = 'auto'; }
+    else $params['customer_email'] = $cust['email'];
+}
 foreach ($lines as $i => $l) {
     $p = $l['p']; $k = "line_items[$i]";
     $params["{$k}[price_data][currency]"] = 'usd';
@@ -44,7 +58,7 @@ foreach (array_values($config['shipping'] ?? []) as $s => $opt) {
 }
 if (!empty($config['automatic_tax'])) $params['automatic_tax[enabled]'] = 'true';
 
-[$status, $data, $raw] = rv_http('POST', (getenv('RV_STRIPE_API') ?: 'https://api.stripe.com') . '/v1/checkout/sessions',
+[$status, $data, $raw] = rv_http('POST', $api . '/v1/checkout/sessions',
     ['Stripe-Version: 2024-06-20'], http_build_query($params), $config['secret_key'] . ':');
 if ($status !== 200 || !is_array($data) || empty($data['url'])) {
     error_log('Rovimint checkout: Stripe error ' . $status . ' ' . substr($raw, 0, 500));

@@ -1,22 +1,23 @@
 # Rovimint
 
-> Rovimint is a US-focused online retail brand of Baats LLC, a limited liability company organized in Montana, United States. Rovimint curates useful, everyday products for shoppers in the United States. Prices are in US dollars (USD). Orders are placed through linked Amazon.com listings; the website itself does not take payments. The first product collection is coming soon.
+> Rovimint is a global online retail brand of Baats LLC, a limited liability company organized in Montana, United States. Rovimint curates useful, everyday products for shoppers around the world and ships worldwide. Prices are in US dollars (USD). Shoppers can buy on the website with checkout by card (Stripe) or PayPal, or on Amazon.com where a product has an Amazon listing. The first products are coming soon.
 
 ## Key facts
 
 - Brand: Rovimint (trade name of Baats LLC)
 - Website: https://rovimint.baatsllc.com/
-- Market: United States; currency USD
-- Where to buy: Amazon.com (product pages on this site link to the Amazon listing when available)
+- Market: worldwide; currency USD
+- Where to buy: this website (card via Stripe, or PayPal; worldwide shipping, duties paid by the recipient) and Amazon.com where a product has a listing
 - Founded: 2026, Montana, United States
 - Business mailing address (not a store or returns location): 1001 S Main St, Suite 500, Kalispell, MT 59901-1498, USA
 - Email: ceo@baatsllc.com
 - Phone: +1 (802) 965-0326
-- Returns: Amazon orders follow Amazon's return process in Your Orders. Future direct orders can be returned within 30 calendar days of delivery.
+- Returns: Amazon orders follow Amazon's return process in Your Orders. Website orders, wherever they are delivered, can be returned within 30 calendar days of delivery.
+- Checkout: https://rovimint.baatsllc.com/checkout.html (order summary, contact and shipping details, then card via Stripe or PayPal)
 
 ## Pages
 
 - [Home and product catalog](https://rovimint.baatsllc.com/): brand overview, product catalog, story and contact details
-- [Shipping information](https://rovimint.baatsllc.com/shipping-policy.html): how delivery works for Amazon orders
+- [Shipping information](https://rovimint.baatsllc.com/shipping-policy.html): worldwide shipping, duties and taxes, and Amazon delivery
 - [Returns and Refund Policy](https://rovimint.baatsllc.com/refund-policy.html): returns for Amazon orders and future direct purchases
 - [Terms and Conditions](https://rovimint.baatsllc.com/terms-and-conditions.html): terms for using the site and buying through Rovimint's sales channels

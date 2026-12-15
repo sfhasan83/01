@@ -26,6 +26,7 @@ $body = rv_body();
 
 if ($action === 'create') {
     $lines = rv_cart_lines($body['items'] ?? null);
+    $cust = rv_customer($body['customer'] ?? null, $config);
     $items = []; $itemTotal = 0;
     foreach ($lines as $l) {
         $itemTotal += $l['cents'] * $l['qty'];
@@ -44,10 +45,18 @@ if ($action === 'create') {
                                          'shipping' => ['currency_code' => 'USD', 'value' => money2($ship)]]],
         ]],
         'payment_source' => ['paypal' => ['experience_context' => [
-            'brand_name' => 'Rovimint', 'locale' => 'en-US', 'shipping_preference' => 'GET_FROM_FILE', 'user_action' => 'PAY_NOW',
-            'return_url' => RV_SITE . '/order-success.html?paypal=1', 'cancel_url' => RV_SITE . '/?checkout=cancelled#shop',
+            'brand_name' => 'Rovimint', 'locale' => 'en-US', 'shipping_preference' => $cust ? 'SET_PROVIDED_ADDRESS' : 'GET_FROM_FILE', 'user_action' => 'PAY_NOW',
+            'return_url' => RV_SITE . '/order-success.html?paypal=1', 'cancel_url' => RV_SITE . ($cust ? '/checkout.html?checkout=cancelled' : '/?checkout=cancelled#shop'),
         ]]],
     ];
+    if ($cust) {
+        $addr = ['address_line_1' => $cust['line1'], 'admin_area_2' => $cust['city'], 'country_code' => $cust['country']];
+        if ($cust['line2'] !== '') $addr['address_line_2'] = $cust['line2'];
+        if ($cust['state'] !== '') $addr['admin_area_1'] = $cust['state'];
+        if ($cust['postal'] !== '') $addr['postal_code'] = $cust['postal'];
+        $order['purchase_units'][0]['shipping'] = ['type' => 'SHIPPING', 'name' => ['full_name' => $cust['name']], 'address' => $addr];
+        $order['payment_source']['paypal']['email_address'] = $cust['email'];
+    }
     $tok = pp_token($api, $config);
     [$s, $d, $raw] = rv_http('POST', $api . '/v2/checkout/orders', ['Content-Type: application/json', 'Authorization: Bearer ' . $tok, 'PayPal-Request-Id: rv-' . bin2hex(random_bytes(12))], json_encode($order));
     $url = '';
@@ -69,7 +78,7 @@ if ($action === 'capture') {
     if (($d['status'] ?? '') === 'COMPLETED') { echo json_encode(['status' => 'COMPLETED']); exit; }
     if (($d['status'] ?? '') !== 'APPROVED') rv_fail(409, 'This PayPal payment was not approved.');
     $country = $pu['shipping']['address']['country_code'] ?? '';
-    if ($country !== 'US') rv_fail(400, 'Rovimint ships to United States addresses only. You have not been charged.');
+    if (!in_array($country, rv_countries($config), true)) rv_fail(400, 'Sorry, we do not ship to this country yet. You have not been charged.');
     [$s, $d, $raw] = rv_http('POST', $api . '/v2/checkout/orders/' . $id . '/capture', array_merge($auth, ['PayPal-Request-Id: rv-cap-' . $id]), '{}');
     $st = $d['status'] ?? '';
     if (($s !== 200 && $s !== 201) || $st !== 'COMPLETED') { error_log('Rovimint PayPal: capture error ' . $s . ' ' . substr($raw, 0, 500)); rv_fail(502, 'Your PayPal payment could not be completed. You have not been charged.'); }

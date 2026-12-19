@@ -9,6 +9,87 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="shaadi-season-snacks-pakistan",
+        date="2026-12-19",
+        about="Snacks for Pakistani weddings, dholki and mehndi",
+        en=dict(
+            kicker="Shaadi season",
+            title="Shaadi Season Snacks: Dholki and Mehndi Ideas",
+            desc="December is shaadi season in Pakistan. Easy snack ideas for dholki nights, mehndi rehearsals and wedding-week guests, with a simple snack table plan and shopping list.",
+            body="""      <p>December in Pakistan means one thing in almost every family: shaadi season. Before the big days come weeks of dholki nights, dance rehearsals, relatives arriving from other cities and a house that never seems to empty. Feeding everyone between the main meals is a job of its own. Here are easy snack ideas that keep the dholki going.</p>
+      <h2>Dholki nights: snacks that travel around the circle</h2>
+      <p>At a dholki everyone sits on the floor around the dhol, singing tappay and boliyan late into the night. Snacks here need to be easy to pass from hand to hand:</p>
+      <ul>
+        <li><strong>Big bowls of chips:</strong> fill a few bowls with <a href="/masala-chips.html">Masala Chips</a> and <a href="/bbq-chips.html">Barbecue Chips</a> and keep them moving around the circle.</li>
+        <li><strong>Corn pops for the children:</strong> cousins run around all night, and <a href="/cheese-pops.html">Cheese Pops</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a> are light and easy to grab. They are baked, not fried.</li>
+        <li><strong>Nimko and dry fruit:</strong> in small plates so nobody has to stand up.</li>
+        <li><strong>Doodh patti on repeat:</strong> keep a big pot going in the kitchen.</li>
+      </ul>
+      <h2>Mehndi rehearsals: energy snacks for the dancers</h2>
+      <p>Practising the mehndi dances every evening is hungry work. Set out a snack corner the dancers can visit between songs:</p>
+      <ul>
+        <li>Single-serve chip and pop packets, so nobody's hands get messy before touching the decorations.</li>
+        <li>Fruit chaat and kinnow slices.</li>
+        <li>Plenty of water and juice.</li>
+      </ul>
+      <h2>Wedding-week guests at home</h2>
+      <p>Relatives from Karachi, Islamabad or abroad often stay for the whole week. Keep a ready tray for unexpected arrivals:</p>
+      <ul>
+        <li>Mithai from the halwai and a box of biscuits.</li>
+        <li>A mixed bowl of <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs Chips</a> and <a href="/masala-pops.html">Yummy Masala Pops</a>, one mild and one spicy.</li>
+        <li>Samosas and pakoras from the freezer for the evening chai. See our <a href="/blog/tea-time-snacks-pakistan.html">tea-time snacks guide</a>.</li>
+      </ul>
+      <h2>A simple snack table plan</h2>
+      <ol>
+        <li><strong>Salty corner:</strong> chips, corn pops and nimko in bowls with small paper plates.</li>
+        <li><strong>Sweet corner:</strong> mithai, gajar ka halwa and rewri. Winter weddings deserve them. See <a href="/blog/winter-snacks-pakistan.html">winter snacks</a>.</li>
+        <li><strong>Fresh corner:</strong> fruit chaat and kinnow.</li>
+        <li><strong>Drinks corner:</strong> chai, kashmiri chai and water.</li>
+      </ol>
+      <h2>Shopping tip: buy in cartons</h2>
+      <p>For a whole wedding week, buying single packets from the corner shop every day adds up. Ask your local shop or a snack distributor for a carton of mixed flavours. You get fresher stock in one go and never run out halfway through the dholki. Shopkeepers: wedding season is a great time to stock extra, see our <a href="/blog/kiryana-shop-snack-shelf-tips.html">shelf tips</a>.</p>
+      <p>Every KSF snack is made in our own factory in Lahore and is 100% vegetarian, with no artificial colours and no preservatives, so it suits every guest at the table. See all <a href="/products.html">KSF flavours</a>. For carton orders, contact a distributor through our <a href="/distributors.html">distributor page</a> or WhatsApp """ + WA_LINK + """. Shaadi mubarak!</p>""",
+        ),
+        ur=dict(
+            kicker="شادیوں کا موسم",
+            title="شادیوں کے موسم کے اسنیکس: ڈھولکی اور مہندی کے آئیڈیاز",
+            desc="دسمبر پاکستان میں شادیوں کا موسم ہے۔ ڈھولکی کی راتوں، مہندی کی ریہرسل اور شادی کے ہفتے کے مہمانوں کے لیے آسان اسنیک آئیڈیاز، اسنیک ٹیبل کا پلان اور خریداری کی فہرست۔",
+            body="""      <p>پاکستان میں دسمبر کا مطلب تقریباً ہر خاندان میں ایک ہی ہے: شادیوں کا موسم۔ بڑے دنوں سے پہلے ہفتوں تک ڈھولکی کی راتیں، ڈانس کی ریہرسل، دوسرے شہروں سے آنے والے رشتہ دار اور کبھی خالی نہ ہونے والا گھر۔ کھانوں کے درمیان سب کو کچھ کھلاتے رہنا اپنا ہی کام ہے۔ یہ رہے آسان اسنیک آئیڈیاز جو ڈھولکی کو جاری رکھیں۔</p>
+      <h2>ڈھولکی کی راتیں: دائرے میں گھومنے والے اسنیکس</h2>
+      <p>ڈھولکی میں سب ڈھول کے گرد فرش پر بیٹھ کر رات دیر تک ٹپے اور بولیاں گاتے ہیں۔ یہاں ایسے اسنیکس چاہییں جو ہاتھوں ہاتھ آگے بڑھ سکیں:</p>
+      <ul>
+        <li><strong>چپس کے بڑے پیالے:</strong> چند پیالے <a href="/ur/masala-chips.html">مصالحہ چپس</a> اور <a href="/ur/bbq-chips.html">باربی کیو چپس</a> سے بھریں اور دائرے میں گھماتے رہیں۔</li>
+        <li><strong>بچوں کے لیے کارن پاپس:</strong> کزنز ساری رات بھاگتے ہیں، اور <a href="/ur/cheese-pops.html">چیز پاپس</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> ہلکے اور اٹھانے میں آسان ہیں۔ یہ تلے نہیں، بیک کیے ہوئے ہیں۔</li>
+        <li><strong>نمکو اور خشک میوہ:</strong> چھوٹی پلیٹوں میں تاکہ کسی کو اٹھنا نہ پڑے۔</li>
+        <li><strong>بار بار دودھ پتی:</strong> کچن میں بڑی دیگچی چڑھی رہے۔</li>
+      </ul>
+      <h2>مہندی کی ریہرسل: ڈانسرز کے لیے توانائی</h2>
+      <p>ہر شام مہندی کے ڈانس کی مشق بھوک لگا دیتی ہے۔ ایک اسنیک کارنر بنائیں جہاں ڈانسر گانوں کے بیچ آ سکیں:</p>
+      <ul>
+        <li>چپس اور پاپس کے الگ الگ پیکٹ، تاکہ سجاوٹ چھونے سے پہلے کسی کے ہاتھ گندے نہ ہوں۔</li>
+        <li>فروٹ چاٹ اور کینو کی قاشیں۔</li>
+        <li>وافر پانی اور جوس۔</li>
+      </ul>
+      <h2>شادی کے ہفتے میں گھر کے مہمان</h2>
+      <p>کراچی، اسلام آباد یا بیرون ملک سے آئے رشتہ دار اکثر پورا ہفتہ رکتے ہیں۔ اچانک آنے والوں کے لیے ایک تیار ٹرے رکھیں:</p>
+      <ul>
+        <li>حلوائی کی مٹھائی اور بسکٹ کا ڈبہ۔</li>
+        <li><a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز چپس</a> اور <a href="/ur/masala-pops.html">یمی مصالحہ پاپس</a> کا ملا جلا پیالہ، ایک ہلکا اور ایک تیز۔</li>
+        <li>شام کی چائے کے لیے فریزر سے سموسے اور پکوڑے۔ ہماری <a href="/ur/blog/tea-time-snacks-pakistan.html">چائے کے اسنیکس گائیڈ</a> دیکھیں۔</li>
+      </ul>
+      <h2>اسنیک ٹیبل کا آسان پلان</h2>
+      <ol>
+        <li><strong>نمکین کونا:</strong> پیالوں میں چپس، کارن پاپس اور نمکو، ساتھ کاغذ کی چھوٹی پلیٹیں۔</li>
+        <li><strong>میٹھا کونا:</strong> مٹھائی، گاجر کا حلوہ اور ریوڑی۔ سردیوں کی شادی میں یہ تو بنتا ہے۔ <a href="/ur/blog/winter-snacks-pakistan.html">سردیوں کے اسنیکس</a> دیکھیں۔</li>
+        <li><strong>تازہ کونا:</strong> فروٹ چاٹ اور کینو۔</li>
+        <li><strong>مشروبات کا کونا:</strong> چائے، کشمیری چائے اور پانی۔</li>
+      </ol>
+      <h2>خریداری کا مشورہ: کارٹن میں خریدیں</h2>
+      <p>پورے شادی کے ہفتے میں روز نکڑ کی دکان سے الگ پیکٹ خریدنا مہنگا پڑتا ہے۔ اپنی مقامی دکان یا اسنیکس ڈسٹری بیوٹر سے ملے جلے ذائقوں کا کارٹن مانگیں۔ ایک ہی بار میں تازہ مال ملے گا اور ڈھولکی کے بیچ ختم نہیں ہوگا۔ دکاندار حضرات: شادیوں کا موسم اضافی اسٹاک رکھنے کا بہترین وقت ہے، ہمارے <a href="/ur/blog/kiryana-shop-snack-shelf-tips.html">شیلف کے مشورے</a> دیکھیں۔</p>
+      <p>KSF کا ہر اسنیک لاہور میں ہماری اپنی فیکٹری میں بنتا ہے، 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں، اس لیے ہر مہمان کے لیے موزوں ہے۔ تمام <a href="/ur/products.html">KSF ذائقے</a> دیکھیں۔ کارٹن آرڈر کے لیے ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> یا واٹس ایپ """ + WA_LINK + """ پر رابطہ کریں۔ شادی مبارک!</p>""",
+        ),
+    ),
+    dict(
         slug="how-potato-chips-are-made",
         date="2026-12-15",
         about="How potato chips are made",

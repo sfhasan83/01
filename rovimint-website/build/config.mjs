@@ -7,8 +7,8 @@ export const SITE_ORIGIN = `https://${SITE_HOST}`;
 // Inline <style> stays allowed: CSS cannot run code, and the pages use it heavily.
 export const CSP = [
   "default-src 'self'",
-  "script-src 'self' https://*.googletagmanager.com",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+  "script-src 'self' https://*.googletagmanager.com https://static.cloudflareinsights.com",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com",
   "img-src 'self' data: https:",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",

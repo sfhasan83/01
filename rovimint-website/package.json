@@ -1,0 +1,16 @@
+{
+  "name": "rovimint-website",
+  "private": true,
+  "type": "module",
+  "description": "Rovimint storefront: hardened production build (minify, obfuscate, strip symbols, CSP-ready).",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node build/test.mjs"
+  },
+  "devDependencies": {
+    "clean-css": "5.3.3",
+    "html-minifier-terser": "7.2.0",
+    "javascript-obfuscator": "5.12.1",
+    "terser": "5.51.4"
+  }
+}

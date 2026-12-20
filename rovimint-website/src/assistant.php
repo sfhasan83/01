@@ -5,7 +5,7 @@
 // Without that file the assistant answers {"ready":false} and the chat window shows a "coming soon" note.
 declare(strict_types=1);
 require __DIR__ . '/store-lib.php';
-rv_start(20, 600, 'assistant', 'You are sending messages very quickly. Please wait a few minutes and try again.');
+rv_start(10, 600, 'assistant', 'You are sending messages very quickly. Please wait a few minutes and try again.');
 
 const RV_AI_SOON = 'Our AI assistant is coming soon. Until then, see the FAQ on our home page or email ceo@baatsllc.com.';
 const RV_AI_BUSY = 'The assistant is not available right now. Please try again later, or email ceo@baatsllc.com.';

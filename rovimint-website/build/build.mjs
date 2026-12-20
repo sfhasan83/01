@@ -4,8 +4,8 @@
 //
 // What it does:
 //   1. Moves every inline <script> into its own file, so the strict CSP can forbid inline code.
-//   2. Minifies JS with Terser (comments, console.log and local names stripped), then obfuscates it
-//      (string encryption, control-flow flattening, self-defending code, lock to the real domain).
+//   2. Minifies JS with Terser: comments, console.log calls and local variable names are stripped.
+//      No source maps are produced, so the readable code stays in src/ only.
 //   3. Minifies CSS and HTML. Page text, JSON-LD schema and the product catalog stay readable,
 //      so search engines and AI assistants see exactly the same content.
 //   4. Gives every JS/CSS file a content-hash name and an SRI integrity hash (tamper evidence:
@@ -22,8 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { minify as terser } from 'terser';
 import { minify as minifyHtml } from 'html-minifier-terser';
 import CleanCSS from 'clean-css';
-import JavaScriptObfuscator from 'javascript-obfuscator';
-import { SITE_HOST, SECURITY_HEADERS, HOTLINK_ALLOW, OBFUSCATOR } from './config.mjs';
+import { SITE_HOST, SECURITY_HEADERS, HOTLINK_ALLOW } from './config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
@@ -38,19 +37,16 @@ const rel = (fromFile, toFile) => path.relative(path.dirname(fromFile), toFile).
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
 
-let prefixCount = 0;
 async function protectJs(code, name) {
   const min = await terser(code, {
     ecma: 2020,
     compress: { passes: 2, pure_funcs: ['console.log', 'console.debug', 'console.info'] },
-    mangle: true, // local names only: page scripts share globals with each other
+    mangle: true, // local names only: page scripts share global names with each other
     format: { comments: false },
     sourceMap: false,
   });
   if (min.code === undefined) throw new Error(`terser failed on ${name}`);
-  // Each file gets its own prefix so helper names never clash between scripts on one page.
-  const prefix = '_r' + (prefixCount++).toString(36);
-  return JavaScriptObfuscator.obfuscate(min.code, { ...OBFUSCATOR, identifiersPrefix: prefix, seed: short(Buffer.from(name)).slice(0, 8) }).getObfuscatedCode();
+  return min.code;
 }
 
 const isExecutable = (attrs) => {
@@ -90,7 +86,7 @@ async function main() {
       let html = fs.readFileSync(f, 'utf8');
       const base = r.replace(/\.html$/, '').split(path.sep).join('-');
       let n = 0;
-      // 1. Inline scripts -> protected external files.
+      // 1. Inline scripts -> minified external files.
       const parts = [];
       const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi;
       let last = 0, m;

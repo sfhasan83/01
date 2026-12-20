@@ -36,35 +36,3 @@ export const HOTLINK_ALLOW = [
   'facebook\\.com', 'instagram\\.com', 'pinterest\\.', 'x\\.com', 'twitter\\.com', 'linkedin\\.com',
   'whatsapp\\.', 'telegram\\.', 'chatgpt\\.com', 'openai\\.com', 'perplexity\\.ai', 'claude\\.ai', 'amazon\\.',
 ];
-
-// Obfuscation settings. Chosen to make the code hard to read and to rewrite, while
-// staying fast and working under the strict CSP above (target browser-no-eval).
-export const OBFUSCATOR = {
-  target: 'browser-no-eval',
-  compact: true,
-  simplify: true,
-  identifierNamesGenerator: 'hexadecimal',
-  renameGlobals: false,
-  stringArray: true,
-  stringArrayThreshold: 0.8,
-  stringArrayEncoding: ['base64'],
-  stringArrayRotate: true,
-  stringArrayShuffle: true,
-  stringArrayWrappersCount: 2,
-  stringArrayWrappersType: 'function',
-  splitStrings: true,
-  splitStringsChunkLength: 8,
-  controlFlowFlattening: true,
-  controlFlowFlatteningThreshold: 0.4,
-  deadCodeInjection: true,
-  deadCodeInjectionThreshold: 0.2,
-  numbersToExpressions: true,
-  transformObjectKeys: false,
-  selfDefending: true,
-  debugProtection: false,
-  disableConsoleOutput: false,
-  unicodeEscapeSequence: false,
-  sourceMap: false,
-  domainLock: [SITE_HOST],
-  domainLockRedirectUrl: `${SITE_ORIGIN}/`,
-};

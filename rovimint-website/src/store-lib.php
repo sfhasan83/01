@@ -38,9 +38,45 @@ function rv_start(): void {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
+    header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') rv_fail(405, 'Method not allowed.');
+    $dev = getenv('RV_DEV') === '1';
+    // Only our own pages may call checkout: browsers send Origin and Sec-Fetch-Site on fetch().
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-    if ($origin !== '' && $origin !== RV_SITE && getenv('RV_DEV') !== '1') rv_fail(403, 'Not allowed.');
+    if ($origin !== '' && $origin !== RV_SITE && !$dev) rv_reject(403, 'origin');
+    $site = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '';
+    if ($site !== '' && $site !== 'same-origin' && !$dev) rv_reject(403, 'fetch-site');
+    if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) rv_reject(415, 'content-type');
+    if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 20000) rv_reject(413, 'size');
+    rv_rate_limit(20, 600);
+}
+
+// Refuses a request that does not look like it came from our checkout page, and logs why.
+function rv_reject(int $code, string $why, string $msg = 'Not allowed.'): void {
+    error_log('Rovimint checkout: rejected (' . $why . ') from ' . ($_SERVER['REMOTE_ADDR'] ?? '?'));
+    rv_fail($code, $msg);
+}
+
+// Simple per-visitor limit: at most $max checkout requests per $window seconds from one IP address.
+// Counters are kept in the private folder (outside public_html), or the system temp folder if that is not writable.
+function rv_rate_limit(int $max, int $window): void {
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    if ($ip === '') return;
+    $base = getenv('RV_PRIVATE_DIR') ?: dirname(__DIR__, 4) . '/rovimint-private';
+    $dir = (is_dir($base) && is_writable($base) ? $base : sys_get_temp_dir()) . '/rv-rate';
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true)) return;
+    $file = $dir . '/' . hash('sha256', $ip . '|' . __DIR__) . '.json';
+    $now = time();
+    $fh = @fopen($file, 'c+');
+    if (!$fh) return;
+    flock($fh, LOCK_EX);
+    $hits = json_decode((string)stream_get_contents($fh), true);
+    $hits = array_values(array_filter(is_array($hits) ? $hits : [], fn($t) => is_int($t) && $t > $now - $window));
+    $over = count($hits) >= $max;
+    if (!$over) $hits[] = $now;
+    ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($hits));
+    flock($fh, LOCK_UN); fclose($fh);
+    if ($over) { header('Retry-After: ' . $window); rv_reject(429, 'rate', 'Too many checkout attempts. Please wait a few minutes and try again.'); }
 }
 
 // Private settings live OUTSIDE public_html: /home/<user>/rovimint-private/<name>

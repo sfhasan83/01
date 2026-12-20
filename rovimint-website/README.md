@@ -40,12 +40,12 @@ Upload everything in `dist/` (including `.htaccess` and `assets/`) to `domains/b
 Every page except checkout shows an "Ask Rovimint AI" button. It opens a small chat that answers shopper questions about products, shipping, returns and payment.
 
 - `assistant.js` / `assistant.css`: the chat window. No inline code; it only talks to `assistant.php` on this site, so the CSP did not need to change. Replies are shown as plain text (links are built as elements, never as HTML).
-- `assistant.php`: calls the Claude API (model `claude-opus-5-5`, low effort, prompt caching, server-side refusal fallback). Same Origin / Sec-Fetch-Site / size checks as checkout, 10 messages per visitor per 10 minutes, and a site-wide daily cap (300 answers by default).
+- `assistant.php`: calls the Claude API (model `claude-opus-5-5`, low effort, prompt caching, server-side refusal fallback). Same Origin / Sec-Fetch-Site / size checks as checkout, 10 messages per visitor per 10 minutes, and a site-wide daily cap (1440 answers by default, about one a minute).
 - What it knows: the text of the home page, product list and policy pages (`assistant-kb.php`, written by the build and blocked from direct download), plus the live catalog in `index.html` and `llms.txt`, read on each request. It is told not to invent prices, stock or policies and to send order questions to ceo@baatsllc.com.
 - API key: create `/home/<user>/rovimint-private/anthropic-config.php` (outside `public_html`):
 
   ```php
-  <?php return ['api_key' => 'sk-ant-...'];   // optional: 'daily_limit' => 300
+  <?php return ['api_key' => 'sk-ant-...'];   // optional: 'daily_limit' => 1440
   ```
 
   Until that file exists, the chat shows "Our AI assistant is coming soon" and makes no API calls.

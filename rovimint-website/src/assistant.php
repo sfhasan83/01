@@ -1,7 +1,7 @@
 <?php
 // Rovimint shopping assistant: answers shopper questions from the store's own content, using the Claude API.
 // API key: /home/<user>/rovimint-private/anthropic-config.php (outside public_html), for example:
-//   <?php return ['api_key' => 'sk-ant-...'];          optional: 'daily_limit' => 1440, 'model' => 'claude-opus-5-5'
+//   <?php return ['api_key' => 'sk-ant-...'];          optional: 'daily_limit' => 300, 'model' => 'claude-opus-5-5'
 // Without that file the assistant answers {"ready":false} and the chat window shows a "coming soon" note.
 declare(strict_types=1);
 require __DIR__ . '/store-lib.php';
@@ -33,7 +33,7 @@ foreach (array_slice(array_values($in), -12) as $m) {
 while ($msgs && $msgs[0]['role'] !== 'user') array_shift($msgs);
 if (!$msgs || end($msgs)['role'] !== 'user') rv_fail(400, 'Please type a question.');
 
-rv_ai_daily_cap(max(1, (int)($config['daily_limit'] ?? 1440)));
+rv_ai_daily_cap(max(1, (int)($config['daily_limit'] ?? 300)));
 
 [$status, $data, $raw] = rv_http('POST', (getenv('RV_ANTHROPIC_API') ?: 'https://api.anthropic.com') . '/v1/messages', [
     'Content-Type: application/json',

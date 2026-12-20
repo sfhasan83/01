@@ -9,6 +9,103 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="school-canteen-snacks-supply-pakistan",
+        date="2026-12-20",
+        about="Snack supply guide for school canteens and tuck shops in Pakistan",
+        en=dict(
+            kicker="Trade guide",
+            title="School Canteen Snacks: A Supply Guide for Tuck Shops",
+            desc="Running a school canteen or tuck shop in Pakistan? How to plan snack stock for the new term in January, pick pack sizes and flavours children ask for, store cartons and order from a distributor.",
+            body="""      <p>Schools across Punjab and most of Pakistan close for winter holidays in late December and reopen in January. For school canteen contractors and tuck shop owners, these weeks are the best time to plan stock for the new term. Here is a simple supply guide for the snack shelf.</p>
+      <h2>1. Know your break-time rush</h2>
+      <p>A school canteen does most of its sales in two short windows: the morning break and the end of the day. In those ten or fifteen minutes, speed matters more than anything:</p>
+      <ul>
+        <li><strong>Keep a small set of fast sellers at the front:</strong> children decide in seconds, so the flavours they already know should be easy to see and reach.</li>
+        <li><strong>Use single-serve packets:</strong> no cutting, no weighing, just hand over and take payment.</li>
+        <li><strong>Pre-count change:</strong> keep coins and small notes ready before the bell rings.</li>
+      </ul>
+      <h2>2. Pick flavours children ask for</h2>
+      <p>Most canteens do well with a mix of spicy, mild and cheesy:</p>
+      <ul>
+        <li><strong>Spicy:</strong> <a href="/masala-chips.html">Masala Chips</a> and <a href="/masala-pops.html">Yummy Masala Pops</a> for the older classes.</li>
+        <li><strong>Mild:</strong> <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs Chips</a> for children who don't like it hot.</li>
+        <li><strong>Cheesy and tangy:</strong> <a href="/cheese-pops.html">Cheese Pops</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a> are favourites with the junior classes. Corn pops are baked, not fried.</li>
+        <li><strong>Smoky:</strong> <a href="/bbq-chips.html">Barbecue Chips</a> as a sixth option once the first five are moving.</li>
+      </ul>
+      <p>Not sure how chips and pops differ? Read <a href="/blog/cheese-balls-vs-corn-pops.html">cheese balls vs corn pops</a>.</p>
+      <h2>3. Plan stock for the first weeks of term</h2>
+      <ol>
+        <li><strong>Look at last term:</strong> which flavours ran out first, and which sat on the shelf?</li>
+        <li><strong>Order in cartons:</strong> one carton per fast flavour is a good start for a small school, more for a large one.</li>
+        <li><strong>Keep one week of back stock:</strong> enough that a delivery delay never leaves the shelf empty during break.</li>
+        <li><strong>Re-order on a fixed day:</strong> for example every Thursday, so stock arrives before Monday.</li>
+      </ol>
+      <h2>4. Store cartons the right way</h2>
+      <ul>
+        <li>Keep cartons off the floor, on a shelf or pallet, away from damp walls.</li>
+        <li>Keep them out of direct sunlight and away from the tea stove.</li>
+        <li>Sell old stock first: put new cartons at the back.</li>
+        <li>Check the dates on every carton when it arrives.</li>
+      </ul>
+      <h2>5. Follow school rules</h2>
+      <p>Many schools have their own canteen rules on what can be sold and at which times. Agree the snack list with the school administration before term starts, and keep the canteen clean and tidy. Every KSF snack is 100% vegetarian, with no artificial colours and no preservatives, so the ingredients are easy to explain to the school and to parents.</p>
+      <h2>6. Find a reliable supplier</h2>
+      <p>A canteen can't afford a missed delivery in the middle of term. Ask for a distributor who:</p>
+      <ul>
+        <li>Delivers on a fixed day each week.</li>
+        <li>Supplies fresh stock with clear dates.</li>
+        <li>Can send a mixed carton when you only need a few flavours.</li>
+      </ul>
+      <p>KSF snacks are made in our own factory in Lahore. For canteen and tuck shop supply, see our <a href="/distributors.html">distributor page</a>, read the <a href="/blog/snacks-wholesale-business-pakistan.html">snacks wholesale guide</a>, or WhatsApp """ + WA_LINK + """. Good luck for the new term!</p>""",
+        ),
+        ur=dict(
+            kicker="تجارتی گائیڈ",
+            title="اسکول کینٹین کے اسنیکس: ٹک شاپ کے لیے سپلائی گائیڈ",
+            desc="پاکستان میں اسکول کینٹین یا ٹک شاپ چلاتے ہیں؟ جنوری میں نئے ٹرم کے لیے اسنیکس کا اسٹاک کیسے پلان کریں، بچوں کے پسندیدہ ذائقے کیسے چنیں، کارٹن کیسے رکھیں اور ڈسٹری بیوٹر سے کیسے منگوائیں۔",
+            body="""      <p>پنجاب اور پاکستان کے زیادہ تر علاقوں میں اسکول دسمبر کے آخر میں سردیوں کی چھٹیوں کے لیے بند ہوتے ہیں اور جنوری میں دوبارہ کھلتے ہیں۔ اسکول کینٹین کے ٹھیکیداروں اور ٹک شاپ والوں کے لیے یہی ہفتے نئے ٹرم کا اسٹاک پلان کرنے کا بہترین وقت ہیں۔ یہ رہی اسنیکس کے شیلف کے لیے آسان سپلائی گائیڈ۔</p>
+      <h2>1. بریک کے رش کو سمجھیں</h2>
+      <p>اسکول کینٹین کی زیادہ تر بکری دو مختصر وقفوں میں ہوتی ہے: صبح کی بریک اور چھٹی کے وقت۔ ان دس پندرہ منٹ میں رفتار سب سے اہم ہے:</p>
+      <ul>
+        <li><strong>تیزی سے بکنے والی چیزیں سامنے رکھیں:</strong> بچے سیکنڈوں میں فیصلہ کرتے ہیں، اس لیے جانے پہچانے ذائقے آسانی سے نظر آئیں اور ہاتھ آئیں۔</li>
+        <li><strong>سنگل پیکٹ رکھیں:</strong> نہ کاٹنا، نہ تولنا، بس پکڑائیں اور پیسے لیں۔</li>
+        <li><strong>کھلے پیسے پہلے سے تیار رکھیں:</strong> گھنٹی بجنے سے پہلے سکے اور چھوٹے نوٹ تیار ہوں۔</li>
+      </ul>
+      <h2>2. بچوں کے پسندیدہ ذائقے چنیں</h2>
+      <p>زیادہ تر کینٹینز میں تیز، ہلکے اور چیزی ذائقوں کا ملاپ اچھا چلتا ہے:</p>
+      <ul>
+        <li><strong>تیز:</strong> بڑی کلاسوں کے لیے <a href="/ur/masala-chips.html">مصالحہ چپس</a> اور <a href="/ur/masala-pops.html">یمی مصالحہ پاپس</a>۔</li>
+        <li><strong>ہلکا:</strong> جو بچے تیز پسند نہیں کرتے ان کے لیے <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز چپس</a>۔</li>
+        <li><strong>چیزی اور کھٹا:</strong> <a href="/ur/cheese-pops.html">چیز پاپس</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> چھوٹی کلاسوں کے پسندیدہ ہیں۔ کارن پاپس تلے نہیں، بیک کیے ہوئے ہیں۔</li>
+        <li><strong>اسموکی:</strong> پہلے پانچ ذائقے چل پڑیں تو چھٹے کے طور پر <a href="/ur/bbq-chips.html">باربی کیو چپس</a>۔</li>
+      </ul>
+      <p>چپس اور پاپس میں فرق جاننا ہے؟ <a href="/ur/blog/cheese-balls-vs-corn-pops.html">چیز بالز بمقابلہ کارن پاپس</a> پڑھیں۔</p>
+      <h2>3. ٹرم کے پہلے ہفتوں کا اسٹاک پلان کریں</h2>
+      <ol>
+        <li><strong>پچھلا ٹرم دیکھیں:</strong> کون سے ذائقے پہلے ختم ہوئے اور کون سے شیلف پر پڑے رہے؟</li>
+        <li><strong>کارٹن میں منگوائیں:</strong> چھوٹے اسکول کے لیے ہر تیز بکنے والے ذائقے کا ایک کارٹن اچھی شروعات ہے، بڑے اسکول کے لیے زیادہ۔</li>
+        <li><strong>ایک ہفتے کا اضافی اسٹاک رکھیں:</strong> اتنا کہ ڈیلیوری میں تاخیر ہو تو بھی بریک میں شیلف خالی نہ ہو۔</li>
+        <li><strong>ایک مقررہ دن آرڈر دیں:</strong> مثلاً ہر جمعرات، تاکہ مال پیر سے پہلے پہنچ جائے۔</li>
+      </ol>
+      <h2>4. کارٹن صحیح طریقے سے رکھیں</h2>
+      <ul>
+        <li>کارٹن فرش پر نہیں، شیلف یا پیلٹ پر رکھیں، سیلن والی دیواروں سے دور۔</li>
+        <li>براہ راست دھوپ اور چائے کے چولہے سے دور رکھیں۔</li>
+        <li>پرانا مال پہلے بیچیں: نئے کارٹن پیچھے رکھیں۔</li>
+        <li>ہر کارٹن آنے پر اس کی تاریخیں چیک کریں۔</li>
+      </ul>
+      <h2>5. اسکول کے قوانین پر عمل کریں</h2>
+      <p>بہت سے اسکولوں کے اپنے کینٹین قوانین ہوتے ہیں کہ کیا اور کب بیچا جا سکتا ہے۔ ٹرم شروع ہونے سے پہلے اسنیکس کی فہرست اسکول انتظامیہ سے طے کر لیں اور کینٹین صاف ستھری رکھیں۔ KSF کا ہر اسنیک 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں، اس لیے اسکول اور والدین کو اجزاء بتانا آسان ہے۔</p>
+      <h2>6. قابل اعتماد سپلائر ڈھونڈیں</h2>
+      <p>ٹرم کے بیچ میں ڈیلیوری رہ جائے تو کینٹین کا نقصان ہوتا ہے۔ ایسا ڈسٹری بیوٹر ڈھونڈیں جو:</p>
+      <ul>
+        <li>ہر ہفتے ایک مقررہ دن ڈیلیوری دے۔</li>
+        <li>واضح تاریخوں کے ساتھ تازہ مال دے۔</li>
+        <li>چند ذائقے چاہییں تو ملا جلا کارٹن بھیج سکے۔</li>
+      </ul>
+      <p>KSF اسنیکس لاہور میں ہماری اپنی فیکٹری میں بنتے ہیں۔ کینٹین اور ٹک شاپ سپلائی کے لیے ہمارا <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> دیکھیں، <a href="/ur/blog/snacks-wholesale-business-pakistan.html">اسنیکس ہول سیل گائیڈ</a> پڑھیں، یا واٹس ایپ """ + WA_LINK + """ پر رابطہ کریں۔ نئے ٹرم کے لیے نیک خواہشات!</p>""",
+        ),
+    ),
+    dict(
         slug="shaadi-season-snacks-pakistan",
         date="2026-12-19",
         about="Snacks for Pakistani weddings, dholki and mehndi",

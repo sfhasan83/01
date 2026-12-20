@@ -126,8 +126,13 @@ class Checker:
             self.add("ERROR", "robots.txt", f"robots.txt returned {code}")
         else:
             txt = robots.decode("utf-8", "ignore")
-            if re.search(r"(?im)^disallow:\s*/\s*$", txt):
+            # Only the "User-agent: *" group matters for Google/Bing; AI-training bots are blocked on purpose
+            star = re.search(r"(?ims)^user-agent:\s*\*\s*$(.*?)(?=^user-agent:|\Z)", txt)
+            if star and re.search(r"(?im)^disallow:\s*/\s*$", star.group(1)):
                 self.add("ERROR", "robots.txt", "robots.txt blocks the whole site")
+            for bot in ("Googlebot", "Bingbot"):
+                if re.search(r"(?im)^user-agent:\s*" + bot + r"\s*$", txt):
+                    self.add("WARN", "robots.txt", f"robots.txt has a rule group for {bot}; check it is not blocked")
             if "sitemap:" not in txt.lower():
                 self.add("WARN", "robots.txt", "robots.txt does not point to the sitemap")
 

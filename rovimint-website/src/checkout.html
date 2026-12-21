@@ -41,7 +41,53 @@ footer{background:#102c22;color:#e8f9ec;padding:26px 0;font-size:13px}footer .wr
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}aside.card{position:static;order:-1}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}.row,.row3{grid-template-columns:1fr;gap:0}.card{padding:20px}.secure span{display:none}}
-</style></head><body>
+</style><style>#rv-cookie-banner{position:fixed;z-index:9999;bottom:18px;right:18px;left:auto;width:min(540px,calc(100% - 36px));padding:22px;background:#F8F9F5;color:#174938;border:1px solid #174938;border-radius:18px;box-shadow:0 12px 48px #17493830;font:15px/1.55 system-ui,sans-serif;text-align:left}#rv-cookie-banner[hidden]{display:none}#rv-cookie-banner h2{font:700 20px/1.3 system-ui,sans-serif;margin:0 0 8px;color:inherit}#rv-cookie-banner p{margin:0 0 12px;color:inherit}#rv-cookie-banner a{color:inherit;text-decoration:underline}#rv-cookie-banner .rv-actions{display:flex;gap:10px;flex-wrap:wrap}#rv-cookie-banner button{font:600 14px system-ui,sans-serif;flex:1;min-width:130px;border:1px solid #174938;border-radius:9px;padding:12px 10px;cursor:pointer;background:#F8F9F5;color:#174938}#rv-cookie-banner button[data-rv-choice="yes"]{background:#174938;color:#F8F9F5}#rv-cookie-banner button:focus-visible,[data-rv-settings]:focus-visible{outline:3px solid #56987f;outline-offset:3px}footer [data-rv-settings]{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}html[data-theme="dark"] #rv-cookie-banner{background:#174938;color:#F8F9F5;border-color:#F8F9F5}html[data-theme="dark"] #rv-cookie-banner button{border-color:#F8F9F5}html[data-theme="dark"] #rv-cookie-banner button[data-rv-choice="yes"]{background:#F8F9F5;color:#174938}</style><script id="rv-analytics">
+(function(){
+'use strict';
+const id='G-HVV3BEEXGS', key='rovimint-analytics-consent-v1', cookiePrefix='rovimint';
+let active=false, preference=null;
+try { preference=localStorage.getItem(key); } catch(e) {}
+if(preference!=='yes' && preference!=='no') preference=null;
+function enable(){
+ if(active) return;
+ active=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+ window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ window.gtag('js',new Date());
+ window.gtag('config',id,{cookie_domain:'none',cookie_prefix:cookiePrefix,cookie_flags:'SameSite=Lax;Secure',allow_google_signals:false,allow_ad_personalization_signals:false});
+ const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(script);
+}
+function clearCookies(){
+ document.cookie.split(';').forEach(function(item){const name=item.split('=')[0].trim();if(name.startsWith(cookiePrefix+'_')||name.startsWith('_'+cookiePrefix+'_'))document.cookie=name+'=; Max-Age=0; Path=/; SameSite=Lax; Secure';});
+}
+window['ga-disable-'+id]=true;
+if(preference==='yes')enable();
+function init(){
+ const banner=document.getElementById('rv-cookie-banner');
+ if(!banner)return;
+ const title=document.getElementById('rv-cookie-title');
+ banner.hidden=preference!==null;
+ function choose(value){
+  const wasActive=active;
+  preference=value;
+  try{localStorage.setItem(key,value);}catch(e){}
+  banner.hidden=true;
+  if(value==='yes'){enable();}else{
+   window['ga-disable-'+id]=true;
+   clearCookies();
+   if(wasActive){location.reload();}
+  }
+ }
+ banner.querySelectorAll('[data-rv-choice]').forEach(function(b){b.addEventListener('click',function(){choose(b.dataset.rvChoice);});});
+ document.querySelectorAll('[data-rv-settings]').forEach(function(b){b.addEventListener('click',function(){banner.hidden=false;title.focus();});});
+ window.addEventListener('storage',function(e){if(e.key===key&&e.newValue!==preference){window['ga-disable-'+id]=true;location.reload();}});
+}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M11 29V10h10c5.7 0 9 3 9 7.5S27 25 21.8 25h-1l9.3 5.8h-7L16 25v4zm5-14v5.3h5c2.4 0 4-1 4-2.7S23.4 15 21 15z" fill="#0d241c"/></symbol><symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18m0-18a14 14 0 0 0 0 18"/></symbol><symbol id="return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol></defs></svg>
 <div class="announce">Shipping worldwide &nbsp;·&nbsp; Prices in USD</div>
 <header><div class="wrap"><a class="brand" href="index.html" aria-label="Rovimint home"><svg><use href="#logo"/></svg><span>rovimint<b>.</b></span></a><div class="secure"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#lock"/></svg><span>Secure checkout</span></div></div></header>
@@ -75,7 +121,7 @@ footer{background:#102c22;color:#e8f9ec;padding:26px 0;font-size:13px}footer .wr
 <aside class="card" aria-labelledby="sumTitle"><h2 id="sumTitle">Order summary</h2><div id="items"></div><div class="sum" id="sum"></div>
 <div class="trust"><div><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#lock"/></svg>Payments processed by Stripe and PayPal.</div><div><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#globe"/></svg>We ship worldwide. <a href="shipping-policy.html">Shipping information</a></div><div><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#return"/></svg>30-day returns on eligible items. <a href="refund-policy.html">Returns policy</a></div></div></aside>
 </div></main>
-<footer><div class="wrap"><span>© <span id="year">2026</span> BAATS LLC, trading as Rovimint.</span><span><a href="shipping-policy.html">Shipping</a><a href="refund-policy.html">Returns &amp; Refunds</a><a href="terms-and-conditions.html">Terms</a><a href="index.html#contact">Contact</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="year">2026</span> BAATS LLC, trading as Rovimint.</span><span><a href="shipping-policy.html">Shipping</a><a href="refund-policy.html">Returns &amp; Refunds</a><a href="terms-and-conditions.html">Terms</a><a href="index.html#contact">Contact</a><button type="button" data-rv-settings>Cookie settings</button></span></div></footer>
 <script>
 (function(){'use strict';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -131,4 +177,4 @@ fetch('index.html',{cache:'no-cache'}).then(r=>r.text()).then(t=>{const doc=new 
  products=(Array.isArray(raw)?raw:[]).filter(p=>p&&p.id&&p.name);const ids=new Set(products.map(p=>String(p.id)));bag=bag.filter(x=>ids.has(String(x)));render()})
  .catch(()=>{banner('We could not load your cart. Please refresh the page.');document.querySelectorAll('[data-method]').forEach(b=>b.disabled=true)});
 })();
-</script></body></html>
+</script><aside id="rv-cookie-banner" role="region" aria-labelledby="rv-cookie-title" hidden><h2 id="rv-cookie-title" tabindex="-1">Your privacy choices</h2><p>We use optional analytics to understand how visitors use Rovimint. You can accept or reject analytics and change your choice any time in Cookie settings. Essential browser storage works either way.</p><p><a href="index.html#privacy-notice">Privacy notice</a></p><div class="rv-actions"><button type="button" data-rv-choice="no">Reject analytics</button><button type="button" data-rv-choice="yes">Accept analytics</button></div></aside></body></html>

@@ -133,17 +133,29 @@
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200);
   }
 
+  /* ---------- SEO tags ---------- */
+  function seo(o) {
+    const head = document.head;
+    const tag = (sel, make) => head.querySelector(sel) || head.appendChild(make());
+    if (o.title) document.title = o.title;
+    if (o.desc) tag('meta[name="description"]', () => Object.assign(document.createElement("meta"), { name: "description" })).setAttribute("content", o.desc);
+    if (o.path !== undefined) tag('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" })).setAttribute("href", location.origin + "/" + o.path);
+    if (o.noindex) tag('meta[name="robots"]', () => Object.assign(document.createElement("meta"), { name: "robots" })).setAttribute("content", "noindex, follow");
+    if (o.jsonld) { const j = document.createElement("script"); j.type = "application/ld+json"; j.textContent = JSON.stringify(o.jsonld); head.appendChild(j); }
+  }
+
   /* ---------- header & footer ---------- */
   function header() {
     const el = document.getElementById("site-header");
-    if (!el) return;
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = "1";
     const here = location.pathname.split("/").pop() || "index.html";
     const cat = qs("cat");
     el.innerHTML = `
       <div class="announce">Complimentary delivery on orders over ${money(S.freeShippingOver)} · Use code <b>WELCOME10</b> for 10% off your first order</div>
       <div class="nav-wrap">
         <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-        <a href="index.html" class="logo">${esc(S.brand)}</a>
+        <a href="./" class="logo">${esc(S.brand)}</a>
         <nav class="main-nav" aria-label="Main">
           <a href="shop.html" class="${here === "shop.html" && !cat ? "active" : ""}">Shop All</a>
           ${window.CATEGORIES.map((c) => `<a href="shop.html?cat=${c.id}" class="${cat === c.id ? "active" : ""}">${esc(c.name.split(",")[0])}</a>`).join("")}
@@ -164,13 +176,14 @@
 
   function footer() {
     const el = document.getElementById("site-footer");
-    if (!el) return;
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = "1";
     el.innerHTML = `
       <div class="footer-grid container">
-        <div><a href="index.html" class="logo">${esc(S.brand)}</a><p class="muted">${esc(S.tagline)}. Cruelty-free, thoughtfully formulated, made for every skin tone.</p></div>
-        <div><h4>Shop</h4>${window.CATEGORIES.map((c) => `<a href="shop.html?cat=${c.id}">${esc(c.name)}</a>`).join("")}</div>
-        <div><h4>Help</h4><a href="index.html#shipping">Shipping & returns</a><a href="index.html#faq">FAQ</a><a href="cart.html">Your bag</a><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><a href="tel:${esc(S.phone.replace(/[^+0-9]/g, ""))}">${esc(S.phone)}</a></div>
-        <div><h4>Join the inner circle</h4><p class="muted small">New launches, artistry tips and private offers.</p>
+        <div><a href="./" class="logo">${esc(S.brand)}</a><p class="muted">${esc(S.tagline)}. Cruelty-free, thoughtfully formulated, made for every skin tone.</p></div>
+        <div><h2 class="foot-h">Shop</h2>${window.CATEGORIES.map((c) => `<a href="shop.html?cat=${c.id}">${esc(c.name)}</a>`).join("")}</div>
+        <div><h2 class="foot-h">Help</h2><a href="./#shipping">Shipping & returns</a><a href="./#faq">FAQ</a><a href="cart.html">Your bag</a><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><a href="tel:${esc(S.phone.replace(/[^+0-9]/g, ""))}">${esc(S.phone)}</a></div>
+        <div><h2 class="foot-h">Join the inner circle</h2><p class="muted small">New launches, artistry tips and private offers.</p>
           <form class="newsletter" data-newsletter><input type="email" required placeholder="Email address" aria-label="Email address"><button class="btn btn-sm">Join</button></form></div>
       </div>
       <div class="container legal"><span>© ${new Date().getFullYear()} ${esc(S.brand)}, a brand of ${esc(S.company)} · ${esc(S.address)}</span><span>Prices include ${Math.round(S.vatRate * 100)}% VAT</span></div>`;
@@ -189,5 +202,5 @@
     header(); footer(); updateBadge();
   });
 
-  window.Store = { Cart, Promo, totals, money, esc, qs, byId, catName, priceFor, minPrice, art, card, toast, shadeHex };
+  window.Store = { header: () => { header(); updateBadge(); }, footer, seo, Cart, Promo, totals, money, esc, qs, byId, catName, priceFor, minPrice, art, card, toast, shadeHex };
 })();

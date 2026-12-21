@@ -2,27 +2,29 @@
 <html lang="en">
 <head>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-592PGZX1SJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-592PGZX1SJ');
+  addEventListener("load", function () { setTimeout(function () { var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-592PGZX1SJ"; document.head.appendChild(s); }, 0); });
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261221b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<script src="assets/js/config.js?v=20261221b"></script>
-<script src="assets/js/products.js?v=20261221b"></script>
-<script src="assets/js/store.js?v=20261221b"></script>
+<script src="assets/js/config.js?v=20261222a"></script>
+<script src="assets/js/products.js?v=20261222a"></script>
+<script src="assets/js/store.js?v=20261222a"></script>
 <title>Product | Silkara</title>
+<meta name="description" content="Discover Silkara luxury makeup: cruelty-free formulas, refined shades and professional tools, delivered to your door.">
 </head>
 <body>
 <header id="site-header"></header>
+<script>Store.header()</script>
 <main class="container" id="pdp-root"></main>
 <section class="section" style="padding-top:0">
   <div class="container">
@@ -31,25 +33,44 @@
   </div>
 </section>
 <footer id="site-footer"></footer>
+<script>Store.footer()</script>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   const { qs, esc, money, art, card, priceFor, Cart, toast, catName } = Store;
   const root = document.getElementById("pdp-root");
   const p = Store.byId(qs("id"));
   if (!p) {
+    Store.seo({ noindex: true });
     root.innerHTML = `<div class="empty section"><h1>Product not found</h1><p class="muted">It may have moved.</p><a class="btn" href="shop.html">Back to shop</a></div>`;
     document.getElementById("related").innerHTML = PRODUCTS.filter(x => x.badge).slice(0, 4).map(card).join("");
     return;
   }
-  document.title = `${p.name} | ${STORE.brand}`;
+  {
+    const from = Store.minPrice(p);
+    let desc = `${p.name} by Silkara: ${p.desc} Cruelty-free, from ${money(from)}.`;
+    if (desc.length > 160) desc = `${p.name} by Silkara: ${p.tagline}. Cruelty-free, from ${money(from)}.`;
+    if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, "") + "…";
+    Store.seo({
+      title: `${p.name} – ${catName(p.cat)} | Silkara`,
+      desc,
+      path: `product.html?id=${encodeURIComponent(p.id)}`,
+      jsonld: {
+        "@context": "https://schema.org", "@type": "Product",
+        name: p.name, description: p.desc, category: catName(p.cat), sku: p.id,
+        brand: { "@type": "Brand", name: "Silkara" },
+        url: `${location.origin}/product.html?id=${encodeURIComponent(p.id)}`,
+        offers: { "@type": "Offer", priceCurrency: STORE.currency, price: from, availability: "https://schema.org/InStock", url: `${location.origin}/product.html?id=${encodeURIComponent(p.id)}` }
+      }
+    });
+  }
   if (window.gtag) gtag("event", "view_item", { currency: STORE.currency, value: p.price, items: [{ item_id: p.id, item_name: p.name, item_category: catName(p.cat), price: p.price }] });
 
   let variant = p.variants ? p.variants[0] : "";
   let shade = p.shades ? p.shades[0].name : "";
 
   root.innerHTML = `
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?cat=${p.cat}">${esc(catName(p.cat))}</a> / ${esc(p.name)}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?cat=${p.cat}">${esc(catName(p.cat))}</a> / ${esc(p.name)}</nav>
     <div class="pdp">
       <div class="pdp-media" id="pdp-art">${art(p, shade)}</div>
       <div>
@@ -104,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id);
   const extra = PRODUCTS.filter(x => x.cat !== p.cat && x.badge);
   document.getElementById("related").innerHTML = related.concat(extra).slice(0, 4).map(card).join("");
-});
+})();
 </script>
 </body>
 </html>

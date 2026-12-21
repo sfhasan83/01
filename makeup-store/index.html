@@ -2,29 +2,31 @@
 <html lang="en">
 <head>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-592PGZX1SJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-592PGZX1SJ');
+  addEventListener("load", function () { setTimeout(function () { var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-592PGZX1SJ"; document.head.appendChild(s); }, 0); });
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261221b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<script src="assets/js/config.js?v=20261221b"></script>
-<script src="assets/js/products.js?v=20261221b"></script>
-<script src="assets/js/store.js?v=20261221b"></script>
+<script src="assets/js/config.js?v=20261222a"></script>
+<script src="assets/js/products.js?v=20261222a"></script>
+<script src="assets/js/store.js?v=20261222a"></script>
 <title>Silkara | Luxury Makeup</title>
 <meta name="claude:search" content="Online store for a luxury makeup brand with shop-by-category browsing, product pages with shade swatches, a shopping bag and a checkout page. Soft blush and cream design with elegant serif type and illustrated product art. Similar to a high-end beauty e-commerce site.">
-<meta name="description" content="Silkara luxury makeup: face, cheeks, eyes, brows, lips, tools and accessories. Shop online with fast delivery.">
+<meta name="description" content="Silkara luxury makeup: cruelty-free foundation, blush, eyeshadow, brows, lipstick, brushes and more. Shop online with fast delivery.">
+<link rel="canonical" href="https://silkara.baatsllc.com/">
 </head>
 <body>
 <header id="site-header"></header>
+<script>Store.header()</script>
 
 <main>
   <section class="hero">
@@ -95,7 +97,7 @@
     <div class="container">
       <div class="section-head">
         <div><p class="eyebrow">Just landed</p><h2>New arrivals</h2></div>
-        <a href="shop.html?sort=new" class="link-arrow">See what's new</a>
+        <a href="shop.html" class="link-arrow">See what's new</a>
       </div>
       <div class="grid" id="new-grid"></div>
     </div>
@@ -117,9 +119,10 @@
 </main>
 
 <footer id="site-footer"></footer>
+<script>Store.footer()</script>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   const { card, art, money } = Store;
   document.querySelectorAll("[data-free]").forEach(el => el.textContent = money(STORE.freeShippingOver));
 
@@ -138,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("featured").innerHTML = PRODUCTS.filter(p => p.badge === "Bestseller" || p.badge === "Signature").slice(0, 8).map(card).join("");
   document.getElementById("new-grid").innerHTML = PRODUCTS.filter(p => p.badge === "New").concat(PRODUCTS.filter(p => ["setting-spray", "skin-tint"].includes(p.id))).slice(0, 4).map(card).join("");
-});
+})();
 </script>
 </body>
 </html>

@@ -9,6 +9,103 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="winter-vacation-kids-activities-pakistan",
+        date="2026-12-21",
+        about="Winter vacation activity and snack ideas for children in Pakistan",
+        en=dict(
+            kicker="Winter vacations",
+            title="Winter Vacation Ideas for Kids: Activities and Snacks at Home",
+            desc="Schools are closed for winter vacations in Pakistan. Easy at-home activity ideas for children, from carrom tournaments to kite making, with a simple snack plan for each day.",
+            body="""      <p>Winter vacations have started in most of Pakistan, and children are at home all day for the next couple of weeks. After the first lazy morning, the question every parent hears is: "Ammi, ab kya karein?" Here are easy activity ideas for cold days at home, each with a snack that fits.</p>
+      <h2>1. Carrom and Ludo tournament</h2>
+      <p>Set up a family tournament with a simple chart on the wall. Cousins, siblings and even Dada Abu can join.</p>
+      <ul>
+        <li><strong>Snack idea:</strong> small bowls of <a href="/cheese-pops.html">Cheese Pops</a> next to the board. Keep a napkin handy so the carrom powder stays clean.</li>
+      </ul>
+      <h2>2. Rooftop sun and storytime</h2>
+      <p>On a sunny afternoon, take a dari up to the roof. Grandparents can tell stories from their own childhood while everyone soaks up the winter sun.</p>
+      <ul>
+        <li><strong>Snack idea:</strong> peanuts, kinnow and a shared bowl of <a href="/masala-chips.html">Masala Chips</a>. Our <a href="/blog/90s-childhood-snacks-pakistan.html">90s childhood snacks</a> list is a good conversation starter.</li>
+      </ul>
+      <h2>3. Make a kite or paper craft</h2>
+      <p>Paper, glue, thin sticks and some string are all you need to make simple kites or paper lanterns. Older children can help the younger ones.</p>
+      <ul>
+        <li><strong>Snack idea:</strong> single packets of <a href="/tomato-pops.html">Tangy Tomato Pops</a>, so craft tables stay tidy.</li>
+      </ul>
+      <h2>4. Kitchen helper day</h2>
+      <p>Let children help with easy jobs: washing vegetables, rolling rotis, setting the dastarkhwan. They learn, and lunch gets ready faster.</p>
+      <ul>
+        <li><strong>Snack idea:</strong> while the food cooks, a small plate of <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs Chips</a> keeps hungry helpers going.</li>
+      </ul>
+      <h2>5. Family movie night</h2>
+      <p>Pick a film the whole family can watch together, switch off the lights and pull out the blankets.</p>
+      <ul>
+        <li><strong>Snack idea:</strong> one big bowl of <a href="/bbq-chips.html">Barbecue Chips</a> and another of <a href="/masala-pops.html">Yummy Masala Pops</a>, with chai for the adults. More ideas in our <a href="/blog/winter-snacks-pakistan.html">winter snacks</a> guide.</li>
+      </ul>
+      <h2>6. Holiday homework hour</h2>
+      <p>Most schools send vacation homework. Fix one hour each morning for it, so the last two days of the holidays aren't a rush.</p>
+      <ul>
+        <li><strong>Snack idea:</strong> keep snacks as a small reward after the hour is done.</li>
+      </ul>
+      <h2>A simple weekly plan</h2>
+      <ol>
+        <li><strong>Monday:</strong> carrom tournament.</li>
+        <li><strong>Tuesday:</strong> rooftop storytime.</li>
+        <li><strong>Wednesday:</strong> kite and craft day.</li>
+        <li><strong>Thursday:</strong> kitchen helper day.</li>
+        <li><strong>Friday:</strong> family movie night.</li>
+        <li><strong>Weekend:</strong> visit relatives or a park.</li>
+      </ol>
+      <p>Every KSF snack is made in our own factory in Lahore and is 100% vegetarian, with no artificial colours and no preservatives. Our corn pops are baked, not fried. See all <a href="/products.html">KSF flavours</a>, find a shop near you on our <a href="/distributors.html">distributor page</a>, or WhatsApp """ + WA_LINK + """. Happy holidays!</p>""",
+        ),
+        ur=dict(
+            kicker="سردیوں کی چھٹیاں",
+            title="بچوں کے لیے سردیوں کی چھٹیوں کے آئیڈیاز: گھر پر سرگرمیاں اور اسنیکس",
+            desc="پاکستان میں اسکول سردیوں کی چھٹیوں کے لیے بند ہیں۔ بچوں کے لیے گھر پر آسان سرگرمیاں، کیرم ٹورنامنٹ سے پتنگ بنانے تک، اور ہر دن کے لیے اسنیکس کا آسان پلان۔",
+            body="""      <p>پاکستان کے زیادہ تر علاقوں میں سردیوں کی چھٹیاں شروع ہو چکی ہیں اور اگلے دو ہفتے بچے سارا دن گھر پر ہیں۔ پہلی سست صبح کے بعد ہر والدین یہی سوال سنتے ہیں: "امی، اب کیا کریں؟" یہ رہے ٹھنڈے دنوں کے لیے گھر پر آسان سرگرمیوں کے آئیڈیاز، ہر ایک کے ساتھ مناسب اسنیک۔</p>
+      <h2>1. کیرم اور لوڈو ٹورنامنٹ</h2>
+      <p>دیوار پر ایک سادہ چارٹ لگا کر خاندانی ٹورنامنٹ کریں۔ کزنز، بہن بھائی اور دادا ابو بھی شامل ہو سکتے ہیں۔</p>
+      <ul>
+        <li><strong>اسنیک آئیڈیا:</strong> بورڈ کے پاس <a href="/ur/cheese-pops.html">چیز پاپس</a> کے چھوٹے پیالے۔ ساتھ نیپکن رکھیں تاکہ کیرم کا پاؤڈر صاف رہے۔</li>
+      </ul>
+      <h2>2. چھت پر دھوپ اور کہانیاں</h2>
+      <p>دھوپ والی دوپہر میں دری لے کر چھت پر جائیں۔ دادا دادی اپنے بچپن کی کہانیاں سنائیں اور سب سردیوں کی دھوپ کا مزہ لیں۔</p>
+      <ul>
+        <li><strong>اسنیک آئیڈیا:</strong> مونگ پھلی، کینو اور <a href="/ur/masala-chips.html">مصالحہ چپس</a> کا مشترکہ پیالہ۔ ہماری <a href="/ur/blog/90s-childhood-snacks-pakistan.html">90 کی دہائی کے اسنیکس</a> کی فہرست بات چیت شروع کرنے کے لیے اچھی ہے۔</li>
+      </ul>
+      <h2>3. پتنگ یا کاغذ کی دستکاری</h2>
+      <p>کاغذ، گوند، پتلی تیلیاں اور کچھ دھاگا، بس اتنا ہی چاہیے سادہ پتنگیں یا کاغذ کی لالٹینیں بنانے کے لیے۔ بڑے بچے چھوٹوں کی مدد کر سکتے ہیں۔</p>
+      <ul>
+        <li><strong>اسنیک آئیڈیا:</strong> <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> کے الگ الگ پیکٹ، تاکہ دستکاری کی میز صاف رہے۔</li>
+      </ul>
+      <h2>4. کچن کے مددگار کا دن</h2>
+      <p>بچوں کو آسان کاموں میں ہاتھ بٹانے دیں: سبزیاں دھونا، روٹی بیلنا، دسترخوان لگانا۔ وہ سیکھتے ہیں اور کھانا بھی جلدی تیار ہوتا ہے۔</p>
+      <ul>
+        <li><strong>اسنیک آئیڈیا:</strong> کھانا پکنے تک <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز چپس</a> کی چھوٹی پلیٹ بھوکے مددگاروں کو چلاتی رہے گی۔</li>
+      </ul>
+      <h2>5. فیملی مووی نائٹ</h2>
+      <p>ایسی فلم چنیں جو سارا گھر مل کر دیکھ سکے، بتیاں بجھائیں اور کمبل نکال لیں۔</p>
+      <ul>
+        <li><strong>اسنیک آئیڈیا:</strong> ایک بڑا پیالہ <a href="/ur/bbq-chips.html">باربی کیو چپس</a> اور دوسرا <a href="/ur/masala-pops.html">یمی مصالحہ پاپس</a> کا، بڑوں کے لیے چائے کے ساتھ۔ مزید آئیڈیاز ہماری <a href="/ur/blog/winter-snacks-pakistan.html">سردیوں کے اسنیکس</a> گائیڈ میں۔</li>
+      </ul>
+      <h2>6. چھٹیوں کے ہوم ورک کا گھنٹہ</h2>
+      <p>زیادہ تر اسکول چھٹیوں کا کام دیتے ہیں۔ ہر صبح اس کے لیے ایک گھنٹہ مقرر کریں تاکہ چھٹیوں کے آخری دو دن افراتفری نہ ہو۔</p>
+      <ul>
+        <li><strong>اسنیک آئیڈیا:</strong> گھنٹہ پورا ہونے پر اسنیکس کو چھوٹا سا انعام بنا دیں۔</li>
+      </ul>
+      <h2>ہفتے کا آسان پلان</h2>
+      <ol>
+        <li><strong>پیر:</strong> کیرم ٹورنامنٹ۔</li>
+        <li><strong>منگل:</strong> چھت پر کہانیاں۔</li>
+        <li><strong>بدھ:</strong> پتنگ اور دستکاری کا دن۔</li>
+        <li><strong>جمعرات:</strong> کچن کے مددگار کا دن۔</li>
+        <li><strong>جمعہ:</strong> فیملی مووی نائٹ۔</li>
+        <li><strong>ویک اینڈ:</strong> رشتہ داروں سے ملیں یا پارک جائیں۔</li>
+      </ol>
+      <p>KSF کا ہر اسنیک لاہور میں ہماری اپنی فیکٹری میں بنتا ہے، 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ ہمارے کارن پاپس تلے نہیں، بیک کیے ہوئے ہیں۔ تمام <a href="/ur/products.html">KSF ذائقے</a> دیکھیں، ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> پر قریبی دکان ڈھونڈیں، یا واٹس ایپ """ + WA_LINK + """ پر رابطہ کریں۔ چھٹیاں مبارک!</p>""",
+        ),
+    ),
+    dict(
         slug="school-canteen-snacks-supply-pakistan",
         date="2026-12-20",
         about="Snack supply guide for school canteens and tuck shops in Pakistan",

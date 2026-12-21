@@ -86,7 +86,27 @@ function rv_config(string $name): ?array {
     $dir = getenv('RV_PRIVATE_DIR') ?: dirname(__DIR__, 4) . '/rovimint-private';
     $file = $dir . '/' . $name;
     $c = is_file($file) ? require $file : null;
-    return is_array($c) ? $c : null;
+    if (is_array($c)) return $c;
+    return rv_shared_payment_config($name);
+}
+
+// Fallback: reuse the live Stripe and PayPal keys of the owner's other store (The Toys), read at run time
+// from its private settings file OUTSIDE public_html, so no key is copied into Rovimint's files or the repo.
+// A rovimint-private/<name> file, when present, always wins over this.
+function rv_shared_payment_config(string $name): ?array {
+    $file = getenv('RV_SHARED_SETTINGS') ?: dirname(__DIR__, 2) . '/thetoys-private/settings.json';
+    if (!is_file($file)) return null;
+    $s = json_decode((string)file_get_contents($file), true);
+    if (!is_array($s)) return null;
+    $shipUsd = 5.99; // flat worldwide shipping, same for card and PayPal
+    if ($name === 'stripe-config.php' && !empty($s['stripe'])) {
+        return ['secret_key' => (string)$s['stripe'], 'automatic_tax' => false,
+                'shipping' => [['name' => 'Standard worldwide shipping', 'amount' => $shipUsd]]];
+    }
+    if ($name === 'paypal-config.php' && !empty($s['paypal']) && !empty($s['secret'])) {
+        return ['client_id' => (string)$s['paypal'], 'client_secret' => (string)$s['secret'], 'mode' => 'live', 'shipping' => $shipUsd];
+    }
+    return null;
 }
 
 function rv_body(): array {

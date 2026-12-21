@@ -14,8 +14,14 @@ window.STORE = {
   },
   vatRate: 0.05,                   // prices shown include VAT at this rate
   promoCodes: { WELCOME10: 0.10 }, // code: discount fraction
-  email: "hello@silkara.baatsllc.com",
-  phone: "+971 00 000 0000",
-  instagram: "#",
-  tiktok: "#"
+  // Payment methods offered at checkout. Card stays off until a payment
+  // provider (e.g. Stripe, PayTabs, Telr) is connected.
+  payments: { card: false, cod: true },
+  // Where checkout sends orders (order.php saves them on the server and
+  // emails them). Set to "" to run checkout in demo mode with no server.
+  orderEndpoint: "order.php",
+  company: "BAATS LLC",
+  address: "1001 S Main St, Suite 500, Kalispell, MT 59901-1498, USA",
+  email: "ceo@baatsllc.com",
+  phone: "+1 (802) 965-0326"
 };

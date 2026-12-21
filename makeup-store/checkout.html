@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <section class="co-section">
         <h2><span class="num">4</span>Payment</h2>
-        <div class="demo-note"><b>Demo checkout.</b> No payment is taken and card details are never saved. Connect a payment provider (for example Stripe, PayTabs or Telr) before going live.</div>
+        ${STORE.payments.card ? `<div class="demo-note"><b>Demo checkout.</b> No payment is taken and card details are never saved.</div>
         <label class="radio-card"><input type="radio" name="pay" value="card" checked><span class="grow">Credit / debit card<small>Visa, Mastercard, American Express</small></span></label>
         <div class="card-fields" id="card-fields">
           ${field("cardname", "Name on card", 'autocomplete="cc-name"')}
@@ -84,9 +84,9 @@ document.addEventListener("DOMContentLoaded", () => {
             ${field("exp", "Expiry (MM/YY)", 'inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"', "Enter a valid future date")}
             ${field("cvc", "Security code", 'inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4"', "3 or 4 digits")}
           </div>
-        </div>
-        <label class="radio-card"><input type="radio" name="pay" value="applepay"><span class="grow">Apple Pay<small>Confirm with Face ID or Touch ID</small></span></label>
-        <label class="radio-card"><input type="radio" name="pay" value="cod"><span class="grow">Cash on delivery<small>Pay by cash or card when your order arrives</small></span></label>
+        </div>` : ""}
+        <label class="radio-card"><input type="radio" name="pay" value="cod" ${STORE.payments.card ? "" : "checked"}><span class="grow">Cash on delivery<small>Pay by cash or card when your order arrives. We'll call to confirm your order.</small></span></label>
+        ${STORE.payments.card ? "" : `<label class="radio-card" style="opacity:.55;cursor:default"><input type="radio" disabled><span class="grow">Online card payment & Apple Pay<small>Coming soon</small></span></label>`}
         <label class="check" style="margin-top:16px"><input type="checkbox" name="terms" id="terms"> I agree to the terms of sale and returns policy</label>
         <span class="error" id="terms-err" style="color:var(--danger);font-size:.8rem;display:none">Please accept the terms to continue</span>
       </section>
@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   form.addEventListener("change", (e) => {
-    if (e.target.name === "pay") document.getElementById("card-fields").hidden = pay() !== "card";
+    if (e.target.name === "pay" && document.getElementById("card-fields")) document.getElementById("card-fields").hidden = pay() !== "card";
     if (e.target.name === "ship" || e.target.name === "pay") renderSummary();
     if (e.target.closest(".field")) validateField(e.target);
     if (e.target.id === "terms" && e.target.checked) document.getElementById("terms-err").style.display = "none";
@@ -143,9 +143,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* input formatting */
+  if (form.cardnum) {
   form.cardnum.addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 19).replace(/(\d{4})(?=\d)/g, "$1 "); });
   form.exp.addEventListener("input", (e) => { const d = e.target.value.replace(/\D/g, "").slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d; });
   form.cvc.addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+  }
 
   const luhn = (n) => { let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return s % 10 === 0; };
   const cardRules = {
@@ -194,12 +196,24 @@ document.addEventListener("DOMContentLoaded", () => {
       lines: Cart.lines().map(l => ({ id: l.id, name: l.product.name, variant: l.variant, shade: l.shade, qty: l.qty, unit: l.unit, total: l.total })),
       totals: t
     };
-    // Card number, expiry and security code are never stored.
-    setTimeout(() => {
-      localStorage.setItem("silkara_last_order", JSON.stringify(order));
+    // Card number, expiry and security code are never stored or sent.
+    const done = (o) => {
+      try { localStorage.setItem("silkara_last_order", JSON.stringify(o)); } catch (err) {}
       Cart.clear(); Promo.set("");
       location.href = "confirmation.html";
-    }, 900);
+    };
+    if (!STORE.orderEndpoint) { setTimeout(() => done(order), 900); return; }
+    fetch(STORE.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order) })
+      .then(r => r.json())
+      .then(res => {
+        if (!res || !res.ok) throw new Error((res && res.error) || "failed");
+        order.number = res.number || order.number;
+        done(order);
+      })
+      .catch(() => {
+        btn.disabled = false; renderSummary();
+        toast(`Sorry, we couldn't place your order. Please try again or call ${esc(STORE.phone)}.`);
+      });
   });
 
   renderSummary();

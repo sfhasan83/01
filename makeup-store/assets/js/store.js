@@ -169,11 +169,11 @@
       <div class="footer-grid container">
         <div><a href="index.html" class="logo">${esc(S.brand)}</a><p class="muted">${esc(S.tagline)}. Cruelty-free, thoughtfully formulated, made for every skin tone.</p></div>
         <div><h4>Shop</h4>${window.CATEGORIES.map((c) => `<a href="shop.html?cat=${c.id}">${esc(c.name)}</a>`).join("")}</div>
-        <div><h4>Help</h4><a href="index.html#shipping">Shipping & returns</a><a href="index.html#faq">FAQ</a><a href="cart.html">Your bag</a><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><span class="muted">${esc(S.phone)}</span></div>
+        <div><h4>Help</h4><a href="index.html#shipping">Shipping & returns</a><a href="index.html#faq">FAQ</a><a href="cart.html">Your bag</a><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><a href="tel:${esc(S.phone.replace(/[^+0-9]/g, ""))}">${esc(S.phone)}</a></div>
         <div><h4>Join the inner circle</h4><p class="muted small">New launches, artistry tips and private offers.</p>
           <form class="newsletter" data-newsletter><input type="email" required placeholder="Email address" aria-label="Email address"><button class="btn btn-sm">Join</button></form></div>
       </div>
-      <div class="container legal"><span>© ${new Date().getFullYear()} ${esc(S.brand)}. All rights reserved.</span><span>Prices include ${Math.round(S.vatRate * 100)}% VAT</span></div>`;
+      <div class="container legal"><span>© ${new Date().getFullYear()} ${esc(S.brand)}, a brand of ${esc(S.company)} · ${esc(S.address)}</span><span>Prices include ${Math.round(S.vatRate * 100)}% VAT</span></div>`;
   }
 
   document.addEventListener("submit", (e) => {

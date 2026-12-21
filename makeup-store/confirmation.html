@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="tick">✓</div>
     <p class="eyebrow">Order ${esc(o.number)}</p>
     <h1>Thank you, ${esc(o.name.split(" ")[0])}.</h1>
-    <p class="muted">Your order is confirmed. We've sent a receipt to <b>${esc(o.email)}</b>.</p>
+    <p class="muted">We've received your order. Our team will call you on <b>${esc(o.phone)}</b> to confirm delivery.</p>
     <div class="box">
       ${o.lines.map(l => `<div class="sum-row"><span>${l.qty} × ${esc(l.name)}<br><span class="muted small">${[l.variant, l.shade].filter(Boolean).map(esc).join(" · ")}</span></span><span>${money(l.total)}</span></div>`).join("")}
       <div class="sum-row" style="border-top:1px solid var(--line);margin-top:10px;padding-top:14px"><span>Subtotal</span><span>${money(o.totals.subtotal)}</span></div>

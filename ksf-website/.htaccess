@@ -1,0 +1,97 @@
+# KSF Foods static site
+
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# --- Security: block website-copier tools and AI scrapers that ignore robots.txt ---
+# (Googlebot, Bingbot and normal browsers are NOT affected)
+RewriteCond %{HTTP_USER_AGENT} (HTTrack|WebCopier|WebZIP|Offline\ Explorer|SiteSnagger|Teleport|WebStripper|WebReaper|SiteSucker|website\ extractor|Website\ Downloader|BlackWidow|Bytespider|ImagesiftBot|Scrapy|PetalBot|MJ12bot|DotBot|SemrushBot-BA|Diffbot|omgili|Timpibot|img2dataset) [NC]
+RewriteRule .* - [F,L]
+
+# --- Security: stop other websites embedding our product photos (hotlinking) ---
+# Allows: our own site, no referrer (direct, apps, crawlers), search engines and social networks
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)*ksffood\.com [NC]
+RewriteCond %{HTTP_REFERER} !(google|bing|yahoo|duckduckgo|yandex|baidu|facebook|fbcdn|instagram|whatsapp|linkedin|twitter|x\.com|t\.co|tiktok|youtube|pinterest|metricool|chatgpt|openai|perplexity|hostinger|hstgr) [NC]
+RewriteRule \.(jpe?g|png|webp|gif|svg)$ - [F,NC,L]
+
+# --- Security: never serve source/config files even if uploaded by mistake ---
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+RewriteRule \.(py|pyc|md|log|sh|bak|old|orig|sql|ini|env|json\.bak|swp)$ - [F,NC,L]
+RewriteRule ^(seo|assets/src)(/.*)?$ - [F,NC,L]
+
+# One address for Google: https://ksffood.com (no www, always HTTPS)
+RewriteCond %{HTTP_HOST} ^www\.ksffood\.com$ [NC,OR]
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://ksffood.com%{REQUEST_URI} [L,R=301]
+
+# Old website addresses -> new pages (permanent redirects)
+RewriteRule ^(about|about-us|our-story)/?$ /about.html [L,R=301,NC]
+RewriteRule ^(offers|offer|shop|products|product|flavours|flavors|menu)/?$ /products.html [L,R=301,NC]
+RewriteRule ^(contact|contact-us)/?$ /contact.html [L,R=301,NC]
+RewriteRule ^(distributor|distributors|become-a-distributor|wholesale)/?$ /distributors.html [L,R=301,NC]
+RewriteRule ^urdu/?$ /ur/ [L,R=301,NC]
+RewriteRule ^(home|index\.php)/?$ / [L,R=301,NC]
+# /index.html is the same page as / : keep one address
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [L,R=301]
+# Same for folder index pages (/ur/index.html -> /ur/, /blog/index.html -> /blog/)
+RewriteCond %{THE_REQUEST} \s/(.+/)index\.html[\s?] [NC]
+RewriteRule ^(.+/)index\.html$ /$1 [L,R=301]
+
+# Leftovers from the old WordPress site: gone for good (410 tells Google to drop them fast)
+RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$ - [G,NC]
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php|sample-page/?|privacy-policy/?)$ - [G,NC]
+RewriteRule ^(hello-world(-[0-9]+)?|franchise|comments)(/.*)?$ - [G,NC]
+# Old WordPress author pages (personal names/emails): gone, so Google drops them
+RewriteRule ^author(/.*)?$ - [G,NC]
+# Old WordPress blog/archive and shop URLs -> matching new pages
+RewriteRule ^(feed|comments/feed|category|tag|page)(/.*)?$ - [G,NC]
+RewriteRule ^20[0-9][0-9]/.*$ - [G,NC]
+RewriteRule ^(product|product-category|cart|checkout|my-account)(/.*)?$ /products.html [L,R=301,NC]
+# Folder with no page of its own (was 403)
+RewriteRule ^assets/?$ / [L,R=301,NC]
+</IfModule>
+
+# Browser caching (CSS/JS are versioned with ?v=, so they can be cached long)
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType application/x-javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType image/webp "access plus 6 months"
+ExpiresByType image/jpeg "access plus 6 months"
+ExpiresByType image/png "access plus 6 months"
+ExpiresByType image/svg+xml "access plus 6 months"
+ExpiresByType image/x-icon "access plus 6 months"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType application/xml "access plus 1 hour"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/x-javascript text/javascript application/ld+json image/svg+xml
+</IfModule>
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+# Only HTTPS for a year (not preloaded, so it can be undone)
+Header always set Strict-Transport-Security "max-age=31536000"
+# Nobody can show ksffood.com inside their own site (anti-clickjacking / anti-framing)
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+Header always set Cross-Origin-Opener-Policy "same-origin"
+# Only our own files, Google Analytics/Tag Manager, Metricool and Google Fonts may run or load
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://tracker.metricool.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://*.google.com.pk https://metricool.com https://*.metricool.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src 'self' https://www.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none'; upgrade-insecure-requests"
+Header always set X-Copyright "(c) KSF Food Industries, Lahore. All rights reserved. Copying this website is not permitted."
+Header unset X-Powered-By
+</IfModule>

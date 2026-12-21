@@ -30,28 +30,38 @@
 document.addEventListener("DOMContentLoaded", () => {
   const { money, esc } = Store;
   const root = document.getElementById("confirm-root");
-  let o = null;
-  try { o = JSON.parse(localStorage.getItem("silkara_last_order")); } catch (e) {}
-  if (!o) {
-    root.innerHTML = `<h1>No recent order</h1><p class="muted">Looks like there's nothing to show here yet.</p><a class="btn" href="shop.html">Start shopping</a>`;
+  const { Cart, Promo, qs } = Store;
+  const empty = () => { root.innerHTML = `<h1>No recent order</h1><p class="muted">Looks like there's nothing to show here yet.</p><a class="btn" href="shop.html">Start shopping</a>`; };
+  const num = qs("order"), key = qs("k");
+  if (num && key) {
+    root.innerHTML = `<p class="muted">Confirming your payment…</p>`;
+    const check = (tries) => fetch(`confirm.php?order=${encodeURIComponent(num)}&k=${encodeURIComponent(key)}`)
+      .then(r => r.json()).then(res => {
+        if (!res || !res.ok) return empty();
+        if (res.order.status === "paid") {
+          Cart.clear(); Promo.set("");
+          try { localStorage.setItem("silkara_last_order", JSON.stringify(res.order)); } catch (e) {}
+          return render(res.order);
+        }
+        if (tries > 0) return setTimeout(() => check(tries - 1), 2500);
+        root.innerHTML = `<h1>We're still confirming your payment</h1><p class="muted">Order ${esc(num)}. This can take a minute. Please refresh this page shortly and don't pay twice. Questions? Email ${esc(STORE.email)} or call ${esc(STORE.phone)}.</p><a class="btn" href="javascript:location.reload()">Refresh</a>`;
+      }).catch(() => { root.innerHTML = `<h1>We couldn't load your order</h1><p class="muted">Please refresh this page. Order ${esc(num)}.</p>`; });
+    check(3);
     return;
   }
-  const m = STORE.shipping[o.shipping];
-  try {
-    if (localStorage.getItem("silkara_tracked_order") !== o.number) {
-      gtag("event", "purchase", {
-        transaction_id: o.number, currency: STORE.currency, value: o.totals.total,
-        shipping: o.totals.shipping, tax: Math.round(o.totals.vat * 100) / 100, coupon: o.totals.code || undefined,
-        items: o.lines.map(l => ({ item_id: l.id, item_name: l.name, item_variant: [l.variant, l.shade].filter(Boolean).join(" / "), price: l.unit, quantity: l.qty }))
-      });
-      localStorage.setItem("silkara_tracked_order", o.number);
-    }
-  } catch (e) {}
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("silkara_last_order")); } catch (e) {}
+  if (!saved || !saved.number) return empty();
+  render(saved);
+
+  function render(o) {
+  const m = STORE.shipping[o.shipping] || STORE.shipping.standard;
+  const paid = o.status === "paid";
   root.innerHTML = `
     <div class="tick">✓</div>
     <p class="eyebrow">Order ${esc(o.number)}</p>
     <h1>Thank you, ${esc(o.name.split(" ")[0])}.</h1>
-    <p class="muted">We've received your order. Our team will call you on <b>${esc(o.phone)}</b> to confirm delivery.</p>
+    <p class="muted">${paid ? "Your payment has been received and we're preparing your order." : `We've received your order. Our team will call you on <b>${esc(o.phone)}</b> to confirm delivery.`} A confirmation has been sent to <b>${esc(o.email)}</b>.</p>
     <div class="box">
       ${o.lines.map(l => `<div class="sum-row"><span>${l.qty} × ${esc(l.name)}<br><span class="muted small">${[l.variant, l.shade].filter(Boolean).map(esc).join(" · ")}</span></span><span>${money(l.total)}</span></div>`).join("")}
       <div class="sum-row" style="border-top:1px solid var(--line);margin-top:10px;padding-top:14px"><span>Subtotal</span><span>${money(o.totals.subtotal)}</span></div>
@@ -64,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div><p class="eyebrow">Delivery</p><p>${esc(m.label)}<br><span class="muted">${esc(m.eta)}</span></p><p class="eyebrow">Payment</p><p>${esc(o.payment)}</p></div>
     </div>
     <a class="btn" href="shop.html">Continue shopping</a>`;
+  }
 });
 </script>
 </body>

@@ -288,3 +288,4 @@ input, select, textarea { font: inherit; color: var(--ink); }
   .card-foot .btn { width: 100%; }
   .steps { display: none; }
 }
+.radio-card[hidden] { display: none; }

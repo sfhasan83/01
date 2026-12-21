@@ -83,18 +83,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <section class="co-section">
         <h2><span class="num">4</span>Payment</h2>
-        ${STORE.payments.card ? `<div class="demo-note"><b>Demo checkout.</b> No payment is taken and card details are never saved.</div>
-        <label class="radio-card"><input type="radio" name="pay" value="card" checked><span class="grow">Credit / debit card<small>Visa, Mastercard, American Express</small></span></label>
-        <div class="card-fields" id="card-fields">
-          ${field("cardname", "Name on card", 'autocomplete="cc-name"')}
-          ${field("cardnum", "Card number", 'inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23"', "Enter a valid card number")}
-          <div class="row">
-            ${field("exp", "Expiry (MM/YY)", 'inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"', "Enter a valid future date")}
-            ${field("cvc", "Security code", 'inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4"', "3 or 4 digits")}
-          </div>
-        </div>` : ""}
-        <label class="radio-card"><input type="radio" name="pay" value="cod" ${STORE.payments.card ? "" : "checked"}><span class="grow">Cash on delivery<small>Pay by cash or card when your order arrives. We'll call to confirm your order.</small></span></label>
-        ${STORE.payments.card ? "" : `<label class="radio-card" style="opacity:.55;cursor:default"><input type="radio" disabled><span class="grow">Online card payment & Apple Pay<small>Coming soon</small></span></label>`}
+        <label class="radio-card" data-method="stripe" hidden><input type="radio" name="pay" value="stripe"><span class="grow">Credit / debit card<small>Visa, Mastercard, Amex, Apple Pay and Google Pay, on Stripe's secure page</small></span></label>
+        <label class="radio-card" data-method="paypal" hidden><input type="radio" name="pay" value="paypal"><span class="grow">PayPal<small>Pay with your PayPal account (charged in US dollars at the fixed AED rate)</small></span></label>
+        <label class="radio-card" data-method="cod"><input type="radio" name="pay" value="cod" checked><span class="grow">Cash on delivery<small>Pay by cash or card when your order arrives. We'll call to confirm your order.</small></span></label>
         <label class="check" style="margin-top:16px"><input type="checkbox" name="terms" id="terms"> I agree to the terms of sale and returns policy</label>
         <span class="error" id="terms-err" style="color:var(--danger);font-size:.8rem;display:none">Please accept the terms to continue</span>
       </section>
@@ -132,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const tt = totals(k);
       document.querySelector(`[data-ship-price="${k}"]`).textContent = tt.shipping ? money(tt.shipping) : "Free";
     });
-    document.getElementById("place").textContent = `${pay() === "cod" ? "Place order" : "Pay"} · ${money(t.total)}`;
+    document.getElementById("place").textContent = `${pay() === "cod" ? "Place order" : pay() === "paypal" ? "Continue to PayPal" : "Continue to payment"} · ${money(t.total)}`;
   }
 
   form.addEventListener("change", (e) => {
@@ -190,39 +181,39 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = document.getElementById("place");
     btn.disabled = true; btn.textContent = "Processing…";
 
-    const t = totals(ship());
     const order = {
-      number: "SK-" + Date.now().toString(36).toUpperCase().slice(-6),
-      date: new Date().toISOString(),
       email: form.email.value.trim(),
       phone: form.phone.value.trim(),
       name: `${form.first.value.trim()} ${form.last.value.trim()}`,
       address: [form.address.value, form.address2.value, form.city.value, form.region.value, form.postal.value, form.country.value].map(s => s.trim()).filter(Boolean),
       notes: form.notes.value.trim(),
       shipping: ship(),
-      payment: pay() === "card" ? "Card ending " + form.cardnum.value.replace(/\s/g, "").slice(-4) : pay() === "applepay" ? "Apple Pay" : "Cash on delivery",
-      lines: Cart.lines().map(l => ({ id: l.id, name: l.product.name, variant: l.variant, shade: l.shade, qty: l.qty, unit: l.unit, total: l.total })),
-      totals: t
+      payment: pay(),
+      promo: Promo.get(),
+      lines: Cart.items().map(i => ({ id: i.id, variant: i.variant, shade: i.shade, qty: i.qty }))
     };
-    // Card number, expiry and security code are never stored or sent.
-    const done = (o) => {
-      try { localStorage.setItem("silkara_last_order", JSON.stringify(o)); } catch (err) {}
-      Cart.clear(); Promo.set("");
-      location.href = "confirmation.html";
+    const fail = (msg) => {
+      btn.disabled = false; renderSummary();
+      toast(esc(msg || `Sorry, we couldn't place your order. Please try again or call ${STORE.phone}.`));
     };
-    if (!STORE.orderEndpoint) { setTimeout(() => done(order), 900); return; }
+    if (!STORE.orderEndpoint) { fail("Online ordering is switched off."); return; }
     fetch(STORE.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order) })
       .then(r => r.json())
       .then(res => {
-        if (!res || !res.ok) throw new Error((res && res.error) || "failed");
-        order.number = res.number || order.number;
-        done(order);
+        if (!res || !res.ok) return fail(res && res.error);
+        if (res.redirect) { btn.textContent = "Taking you to secure payment…"; location.href = res.redirect; return; }
+        try { localStorage.setItem("silkara_last_order", JSON.stringify(res.order)); } catch (err) {}
+        Cart.clear(); Promo.set("");
+        location.href = "confirmation.html";
       })
-      .catch(() => {
-        btn.disabled = false; renderSummary();
-        toast(`Sorry, we couldn't place your order. Please try again or call ${esc(STORE.phone)}.`);
-      });
+      .catch(() => fail());
   });
+
+  /* show the payment methods that are switched on, on the server */
+  if (STORE.orderEndpoint) fetch(STORE.orderEndpoint).then(r => r.json()).then(res => {
+    Object.entries((res && res.methods) || {}).forEach(([m, on]) => { const el = form.querySelector(`[data-method="${m}"]`); if (el) el.hidden = !on; });
+  }).catch(() => {});
+  if (Store.qs("cancelled")) toast("Payment was cancelled. Your bag is saved, so you can try again.");
 
   renderSummary();
   if (window.gtag) { const t0 = totals(ship()); gtag("event", "begin_checkout", { currency: STORE.currency, value: t0.total, coupon: t0.code || undefined, items: Cart.lines().map(l => ({ item_id: l.id, item_name: l.product.name, price: l.unit, quantity: l.qty })) }); }

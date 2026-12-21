@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/store.js"></script>
+<title>Shop | Silkara</title>
+<meta name="description" content="Shop Silkara makeup by category: Face & Base, Cheeks & Sculpting, Eyes, Brows, Lips, Extras, Tools & Accessories.">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Products</p>
+      <h1 id="shop-title">Shop All</h1>
+      <p id="shop-blurb">Our full collection of luxury makeup, tools and accessories.</p>
+    </div>
+  </section>
+
+  <div class="container shop-layout">
+    <aside class="filters" aria-label="Categories">
+      <h4>Categories</h4>
+      <div id="filter-links" style="display:contents"></div>
+    </aside>
+    <section>
+      <div class="toolbar">
+        <span class="muted small" id="result-count"></span>
+        <label class="small">Sort by
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div id="results"></div>
+    </section>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { qs, esc, card, minPrice } = Store;
+  const cat = qs("cat");
+  const q = (qs("q") || "").trim().toLowerCase();
+  const sortSel = document.getElementById("sort");
+  const current = CATEGORIES.find(c => c.id === cat);
+
+  if (current) {
+    document.getElementById("shop-title").textContent = current.name;
+    document.getElementById("shop-blurb").textContent = current.blurb;
+    document.title = current.name + " | " + STORE.brand;
+  } else if (q) {
+    document.getElementById("shop-title").textContent = `Results for “${qs("q")}”`;
+    document.getElementById("shop-blurb").textContent = "";
+  }
+
+  document.getElementById("filter-links").innerHTML =
+    `<a href="shop.html" class="${!cat ? "active" : ""}">All products <span>${PRODUCTS.length}</span></a>` +
+    CATEGORIES.map(c => `<a href="shop.html?cat=${c.id}" class="${cat === c.id ? "active" : ""}">${esc(c.name)} <span>${PRODUCTS.filter(p => p.cat === c.id).length}</span></a>`).join("");
+
+  function matches(p) {
+    if (current && p.cat !== cat) return false;
+    if (!q) return true;
+    const hay = [p.name, p.tagline, p.desc, Store.catName(p.cat), ...(p.variants || []), ...(p.shades || []).map(s => s.name)].join(" ").toLowerCase();
+    return q.split(/\s+/).every(w => hay.includes(w));
+  }
+  function sorted(list) {
+    const s = sortSel.value, l = list.slice();
+    if (s === "price-asc") l.sort((a, b) => minPrice(a) - minPrice(b));
+    if (s === "price-desc") l.sort((a, b) => minPrice(b) - minPrice(a));
+    if (s === "name") l.sort((a, b) => a.name.localeCompare(b.name));
+    return l;
+  }
+  function render() {
+    const list = PRODUCTS.filter(matches);
+    const out = document.getElementById("results");
+    document.getElementById("result-count").textContent = `${list.length} product${list.length === 1 ? "" : "s"}`;
+    if (!list.length) {
+      out.innerHTML = `<div class="empty"><h2>Nothing found</h2><p class="muted">Try another word, or browse all products.</p><a class="btn" href="shop.html">Shop all</a></div>`;
+      return;
+    }
+    if (current || q || sortSel.value !== "featured") {
+      out.innerHTML = `<div class="grid">${sorted(list).map(card).join("")}</div>`;
+    } else {
+      out.innerHTML = CATEGORIES.map(c => {
+        const items = list.filter(p => p.cat === c.id);
+        return `<div class="subcat" id="${c.id}"><div class="section-head"><h2>${esc(c.name)}</h2><a class="link-arrow" href="shop.html?cat=${c.id}">View all</a></div><div class="grid">${items.map(card).join("")}</div></div>`;
+      }).join("");
+    }
+  }
+  sortSel.addEventListener("change", render);
+  render();
+});
+</script>
+</body>
+</html>

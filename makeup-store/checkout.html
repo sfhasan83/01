@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/store.js"></script>
+<title>Checkout | Silkara</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div class="checkout-head">
+  <div class="container">
+    <a href="index.html" class="logo" data-brand>SILKARA</a>
+    <div class="steps"><a href="cart.html">Bag</a> › <b>Details & payment</b> › <span>Confirmation</span></div>
+    <span class="small muted">🔒 Secure checkout</span>
+  </div>
+</div>
+
+<main class="container" id="co-root"></main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { Cart, Promo, totals, money, esc, art, shadeHex, toast } = Store;
+  const root = document.getElementById("co-root");
+  document.querySelector("[data-brand]").textContent = STORE.brand;
+
+  if (!Cart.lines().length) {
+    root.innerHTML = `<div class="empty section"><h1>Your bag is empty</h1><p class="muted">Add something beautiful before checking out.</p><a class="btn" href="shop.html">Shop now</a></div>`;
+    return;
+  }
+
+  const countries = ["United Arab Emirates", "Saudi Arabia", "Kuwait", "Qatar", "Bahrain", "Oman"];
+  const field = (id, label, attrs = "", err = "Please fill this in") =>
+    `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" ${attrs}><span class="error">${err}</span></div>`;
+
+  root.innerHTML = `<form class="checkout-layout" id="co-form" novalidate>
+    <div>
+      <section class="co-section">
+        <h2><span class="num">1</span>Contact</h2>
+        <div class="row">
+          ${field("email", "Email", 'type="email" autocomplete="email" required', "Enter a valid email address")}
+          ${field("phone", "Mobile number", 'type="tel" autocomplete="tel" required placeholder="+971 5x xxx xxxx"', "Enter a valid phone number")}
+        </div>
+        <label class="check"><input type="checkbox" name="news" checked> Email me about new launches and exclusive offers</label>
+      </section>
+
+      <section class="co-section">
+        <h2><span class="num">2</span>Delivery address</h2>
+        <div class="row">
+          ${field("first", "First name", 'autocomplete="given-name" required')}
+          ${field("last", "Last name", 'autocomplete="family-name" required')}
+        </div>
+        ${field("address", "Street address", 'autocomplete="address-line1" required')}
+        ${field("address2", "Apartment, villa, building (optional)", 'autocomplete="address-line2"')}
+        <div class="row-3">
+          ${field("city", "City / Area", 'autocomplete="address-level2" required')}
+          ${field("region", "Emirate / Region", 'autocomplete="address-level1" required')}
+          ${field("postal", "Postal code (optional)", 'autocomplete="postal-code"')}
+        </div>
+        <div class="field"><label for="country">Country</label><select id="country" name="country" autocomplete="country-name">${countries.map(c => `<option>${c}</option>`).join("")}</select></div>
+        <div class="field"><label for="notes">Delivery notes (optional)</label><textarea id="notes" name="notes" rows="2" placeholder="e.g. call on arrival"></textarea></div>
+      </section>
+
+      <section class="co-section">
+        <h2><span class="num">3</span>Delivery method</h2>
+        ${Object.entries(STORE.shipping).map(([k, m], i) => `<label class="radio-card"><input type="radio" name="ship" value="${k}" ${i === 0 ? "checked" : ""}><span class="grow">${esc(m.label)}<small>${esc(m.eta)}</small></span><b data-ship-price="${k}"></b></label>`).join("")}
+      </section>
+
+      <section class="co-section">
+        <h2><span class="num">4</span>Payment</h2>
+        <div class="demo-note"><b>Demo checkout.</b> No payment is taken and card details are never saved. Connect a payment provider (for example Stripe, PayTabs or Telr) before going live.</div>
+        <label class="radio-card"><input type="radio" name="pay" value="card" checked><span class="grow">Credit / debit card<small>Visa, Mastercard, American Express</small></span></label>
+        <div class="card-fields" id="card-fields">
+          ${field("cardname", "Name on card", 'autocomplete="cc-name"')}
+          ${field("cardnum", "Card number", 'inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23"', "Enter a valid card number")}
+          <div class="row">
+            ${field("exp", "Expiry (MM/YY)", 'inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"', "Enter a valid future date")}
+            ${field("cvc", "Security code", 'inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4"', "3 or 4 digits")}
+          </div>
+        </div>
+        <label class="radio-card"><input type="radio" name="pay" value="applepay"><span class="grow">Apple Pay<small>Confirm with Face ID or Touch ID</small></span></label>
+        <label class="radio-card"><input type="radio" name="pay" value="cod"><span class="grow">Cash on delivery<small>Pay by cash or card when your order arrives</small></span></label>
+        <label class="check" style="margin-top:16px"><input type="checkbox" name="terms" id="terms"> I agree to the terms of sale and returns policy</label>
+        <span class="error" id="terms-err" style="color:var(--danger);font-size:.8rem;display:none">Please accept the terms to continue</span>
+      </section>
+    </div>
+
+    <aside class="summary" style="top:24px">
+      <h2>Your order</h2>
+      <div id="co-lines"></div>
+      <div class="promo" id="co-promo"><input placeholder="Promo code" aria-label="Promo code"><button type="button" class="btn btn-sm btn-outline">Apply</button></div>
+      <div id="co-totals"></div>
+      <button class="btn btn-block" id="place" type="submit" style="margin-top:16px">Place order</button>
+      <p class="secure">🔒 Your information is protected with SSL encryption</p>
+      <p class="center small"><a class="link-btn" href="cart.html">Edit bag</a></p>
+    </aside>
+  </form>`;
+
+  const form = document.getElementById("co-form");
+  const ship = () => form.querySelector('[name="ship"]:checked').value;
+  const pay = () => form.querySelector('[name="pay"]:checked').value;
+
+  function renderSummary() {
+    const t = totals(ship());
+    document.getElementById("co-lines").innerHTML = Cart.lines().map(l => `<div class="mini-line">
+      <div class="thumb">${art(l.product, l.shade)}<b>${l.qty}</b></div>
+      <div><h4>${esc(l.product.name)}</h4><p>${[l.variant, l.shade].filter(Boolean).map(esc).join(" · ")}</p></div>
+      <span class="small">${money(l.total)}</span></div>`).join("");
+    document.querySelector("#co-promo input").value = t.code;
+    document.getElementById("co-totals").innerHTML = `
+      <div class="sum-row" style="margin-top:12px"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+      ${t.discount ? `<div class="sum-row discount"><span>Discount (${esc(t.code)})</span><span>−${money(t.discount)}</span></div>` : ""}
+      <div class="sum-row"><span>${esc(STORE.shipping[ship()].label)}</span><span>${t.shipping ? money(t.shipping) : "Free"}</span></div>
+      <div class="sum-row total"><span>Total</span><span>${money(t.total)}</span></div>
+      <p class="muted small">Includes ${money(t.vat)} VAT</p>`;
+    Object.keys(STORE.shipping).forEach(k => {
+      const tt = totals(k);
+      document.querySelector(`[data-ship-price="${k}"]`).textContent = tt.shipping ? money(tt.shipping) : "Free";
+    });
+    document.getElementById("place").textContent = `${pay() === "cod" ? "Place order" : "Pay"} · ${money(t.total)}`;
+  }
+
+  form.addEventListener("change", (e) => {
+    if (e.target.name === "pay") document.getElementById("card-fields").hidden = pay() !== "card";
+    if (e.target.name === "ship" || e.target.name === "pay") renderSummary();
+    if (e.target.closest(".field")) validateField(e.target);
+    if (e.target.id === "terms" && e.target.checked) document.getElementById("terms-err").style.display = "none";
+  });
+
+  document.querySelector("#co-promo button").addEventListener("click", () => {
+    const code = document.querySelector("#co-promo input").value.trim().toUpperCase();
+    if (!code) Promo.set("");
+    else if (Promo.rate(code)) { Promo.set(code); toast(`Code ${esc(code)} applied`); }
+    else toast("That code isn't valid");
+    renderSummary();
+  });
+
+  /* input formatting */
+  form.cardnum.addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 19).replace(/(\d{4})(?=\d)/g, "$1 "); });
+  form.exp.addEventListener("input", (e) => { const d = e.target.value.replace(/\D/g, "").slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d; });
+  form.cvc.addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+
+  const luhn = (n) => { let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return s % 10 === 0; };
+  const cardRules = {
+    cardname: (v) => v.trim().length > 1,
+    cardnum: (v) => { const n = v.replace(/\s/g, ""); return n.length >= 13 && luhn(n); },
+    exp: (v) => { const m = v.match(/^(\d{2})\/(\d{2})$/); if (!m) return false; const mo = +m[1], yr = 2000 + +m[2]; if (mo < 1 || mo > 12) return false; const now = new Date(); return yr > now.getFullYear() || (yr === now.getFullYear() && mo >= now.getMonth() + 1); },
+    cvc: (v) => /^\d{3,4}$/.test(v)
+  };
+  const otherRules = { phone: (v) => v.replace(/[^0-9]/g, "").length >= 8 };
+  function validateField(input) {
+    const wrap = input.closest(".field");
+    if (!wrap) return true;
+    let ok;
+    if (cardRules[input.name]) ok = pay() !== "card" || cardRules[input.name](input.value);
+    else if (otherRules[input.name]) ok = otherRules[input.name](input.value);
+    else ok = input.checkValidity() && (!input.required || input.value.trim() !== "");
+    wrap.classList.toggle("invalid", !ok);
+    return ok;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inputs = [...form.querySelectorAll(".field input")];
+    const bad = inputs.filter(i => !validateField(i));
+    const terms = document.getElementById("terms").checked;
+    document.getElementById("terms-err").style.display = terms ? "none" : "block";
+    if (bad.length || !terms) {
+      (bad[0] || document.getElementById("terms")).focus();
+      toast("Please check the highlighted fields");
+      return;
+    }
+    const btn = document.getElementById("place");
+    btn.disabled = true; btn.textContent = "Processing…";
+
+    const t = totals(ship());
+    const order = {
+      number: "SK-" + Date.now().toString(36).toUpperCase().slice(-6),
+      date: new Date().toISOString(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      name: `${form.first.value.trim()} ${form.last.value.trim()}`,
+      address: [form.address.value, form.address2.value, form.city.value, form.region.value, form.postal.value, form.country.value].map(s => s.trim()).filter(Boolean),
+      notes: form.notes.value.trim(),
+      shipping: ship(),
+      payment: pay() === "card" ? "Card ending " + form.cardnum.value.replace(/\s/g, "").slice(-4) : pay() === "applepay" ? "Apple Pay" : "Cash on delivery",
+      lines: Cart.lines().map(l => ({ id: l.id, name: l.product.name, variant: l.variant, shade: l.shade, qty: l.qty, unit: l.unit, total: l.total })),
+      totals: t
+    };
+    // Card number, expiry and security code are never stored.
+    setTimeout(() => {
+      localStorage.setItem("silkara_last_order", JSON.stringify(order));
+      Cart.clear(); Promo.set("");
+      location.href = "confirmation.html";
+    }, 900);
+  });
+
+  renderSummary();
+});
+</script>
+</body>
+</html>

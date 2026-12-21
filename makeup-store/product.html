@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/store.js"></script>
+<title>Product | Silkara</title>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container" id="pdp-root"></main>
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">Complete the look</p><h2>You may also love</h2></div></div>
+    <div class="grid" id="related"></div>
+  </div>
+</section>
+<footer id="site-footer"></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { qs, esc, money, art, card, priceFor, Cart, toast, catName } = Store;
+  const root = document.getElementById("pdp-root");
+  const p = Store.byId(qs("id"));
+  if (!p) {
+    root.innerHTML = `<div class="empty section"><h1>Product not found</h1><p class="muted">It may have moved.</p><a class="btn" href="shop.html">Back to shop</a></div>`;
+    document.getElementById("related").innerHTML = PRODUCTS.filter(x => x.badge).slice(0, 4).map(card).join("");
+    return;
+  }
+  document.title = `${p.name} | ${STORE.brand}`;
+
+  let variant = p.variants ? p.variants[0] : "";
+  let shade = p.shades ? p.shades[0].name : "";
+
+  root.innerHTML = `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?cat=${p.cat}">${esc(catName(p.cat))}</a> / ${esc(p.name)}</nav>
+    <div class="pdp">
+      <div class="pdp-media" id="pdp-art">${art(p, shade)}</div>
+      <div>
+        <p class="eyebrow">${esc(catName(p.cat))}${p.badge ? " · " + esc(p.badge) : ""}</p>
+        <h1>${esc(p.name)}</h1>
+        <p class="muted">${esc(p.tagline)}</p>
+        <span class="price" id="pdp-price"></span>
+        <p>${esc(p.desc)}</p>
+        ${p.variants ? `<div class="opt-label">${esc(p.variantLabel || "Option")}: <span id="v-name"></span></div>
+          <div class="chips" role="group" aria-label="${esc(p.variantLabel || "Option")}">${p.variants.map(v => `<button type="button" class="chip" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>` : ""}
+        ${p.shades ? `<div class="opt-label">Shade: <span id="s-name"></span></div>
+          <div class="swatches" role="group" aria-label="Shade">${p.shades.map(s => `<button type="button" class="swatch" data-s="${esc(s.name)}" style="background:${s.hex}" title="${esc(s.name)}" aria-label="${esc(s.name)}"></button>`).join("")}</div>` : ""}
+        <div class="buy-row">
+          <div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="qty" type="number" min="1" max="20" value="1" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>
+          <button class="btn btn-block" id="add">Add to bag</button>
+        </div>
+        <div class="perks">
+          <span>✓ Free standard delivery over ${money(STORE.freeShippingOver)}</span>
+          <span>✓ Cruelty-free · never tested on animals</span>
+          <span>✓ 14-day returns on unopened items</span>
+        </div>
+        <div class="tabs" style="margin-top:20px">
+          <details open><summary>Details</summary><p class="muted small" style="margin-top:10px">${esc(p.desc)} Available options: ${esc((p.variants || ["One size"]).join(", "))}.</p></details>
+          <details><summary>How to use</summary><p class="muted small" style="margin-top:10px">Apply to clean, prepped skin with fingertips, a brush or a damp sponge. Build in thin layers for your desired intensity.</p></details>
+          <details><summary>Shipping & returns</summary><p class="muted small" style="margin-top:10px">${esc(STORE.shipping.standard.label)} (${esc(STORE.shipping.standard.eta)}) or ${esc(STORE.shipping.express.label.toLowerCase())} (${esc(STORE.shipping.express.eta.toLowerCase())}). Unopened items can be returned within 14 days.</p></details>
+        </div>
+      </div>
+    </div>`;
+
+  function refresh() {
+    document.getElementById("pdp-price").textContent = money(priceFor(p, variant));
+    root.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === variant));
+    root.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === shade));
+    const vn = document.getElementById("v-name"); if (vn) vn.textContent = variant;
+    const sn = document.getElementById("s-name"); if (sn) sn.textContent = shade;
+    document.getElementById("pdp-art").innerHTML = art(p, shade);
+  }
+  root.addEventListener("click", (e) => {
+    const v = e.target.closest("[data-v]"), s = e.target.closest("[data-s]"), q = e.target.closest("[data-q]");
+    if (v) { variant = v.dataset.v; refresh(); }
+    if (s) { shade = s.dataset.s; refresh(); }
+    if (q) { const i = document.getElementById("qty"); i.value = Math.max(1, Math.min(20, (+i.value || 1) + +q.dataset.q)); }
+  });
+  document.getElementById("add").addEventListener("click", () => {
+    const qty = Math.max(1, Math.min(20, parseInt(document.getElementById("qty").value, 10) || 1));
+    Cart.add(p.id, variant, shade, qty);
+    toast(`Added to your bag: ${esc(p.name)} <a href="cart.html">View bag</a> <a href="checkout.html">Checkout</a>`);
+  });
+  refresh();
+
+  const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id);
+  const extra = PRODUCTS.filter(x => x.cat !== p.cat && x.badge);
+  document.getElementById("related").innerHTML = related.concat(extra).slice(0, 4).map(card).join("");
+});
+</script>
+</body>
+</html>

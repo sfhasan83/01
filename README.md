@@ -15,3 +15,7 @@ Latest report: [daily-reports/2026-12-20.md](daily-reports/2026-12-20.md)
 ## Grocery shop software
 
 [grocery-app/](grocery-app/) holds **Shop Books**, an offline accounting and stock app for the Sharjah grocery shop. Open `grocery-app/shop-books.html` in a browser. Instructions are in [grocery-app/README.md](grocery-app/README.md).
+
+## Silkara makeup store
+
+[makeup-store/](makeup-store/) is the e-commerce website for the **Silkara** makeup brand (silkara.baatsllc.com): shop by category, product pages, bag and checkout. Open `makeup-store/index.html` in a browser. Details in [makeup-store/README.md](makeup-store/README.md).

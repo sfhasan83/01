@@ -55,6 +55,21 @@ const isExecutable = (attrs) => {
   return !t || /^(text\/javascript|application\/javascript|module)$/i.test(t[1]);
 };
 
+// Readable text of a page for the assistant: no scripts, styles, icons or cookie banner.
+function pageText(html) {
+  const ents = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', copy: '©' };
+  return html
+    .replace(/<(script|style|svg|noscript|template|head)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<aside id="rv-cookie-banner"[\s\S]*?<\/aside>/gi, ' ')
+    .replace(/<a\b[^>]*href="(https?:[^"]+|mailto:[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (all, href, t) => `${t} (${href.replace(/^mailto:/, '')})`)
+    .replace(/<\/?(p|div|section|article|header|footer|main|nav|h[1-6]|li|ul|ol|tr|table|br|details|summary|dt|dd|blockquote)\b[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(#x?[0-9a-f]+|\w+);/gi, (all, e) => e[0] === '#' ? String.fromCodePoint(parseInt(e.slice(1).replace(/^x/i, ''), /^#x/i.test(e) ? 16 : 10)) : (ents[e.toLowerCase()] ?? all))
+    .replace(/[ \t\r\f\v]+/g, ' ')
+    .replace(/ *\n[ \n]*/g, '\n')
+    .trim();
+}
+
 async function main() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
@@ -133,6 +148,16 @@ async function main() {
       fs.copyFileSync(f, target);
     }
   }
+
+  // Knowledge for the shopping assistant (assistant.php): the visible text of the main pages, so its
+  // answers follow the same wording as the site. The live catalog and llms.txt are read at request time.
+  const KB_PAGES = ['index.html', 'products/index.html', 'shipping-policy.html', 'refund-policy.html', 'terms-and-conditions.html'];
+  const kb = KB_PAGES.filter((p) => fs.existsSync(path.join(SRC, p))).map((p) =>
+    `--- ${p === 'index.html' ? 'home page' : p} (https://${SITE_HOST}/${p === 'index.html' ? '' : p}) ---\n${pageText(fs.readFileSync(path.join(SRC, p), 'utf8'))}`).join('\n\n');
+  const phpStr = (t) => "'" + t.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+  fs.writeFileSync(path.join(DIST, 'assistant-kb.php'),
+    `<?php\nif (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'assistant-kb.php') { http_response_code(404); exit; }\nreturn ${phpStr(kb)};\n`);
+  execFileSync('php', ['-l', path.join(DIST, 'assistant-kb.php')], { stdio: 'pipe' });
 
   // .htaccess from config, so the test server and Apache/LiteSpeed send the same headers.
   const esc = (v) => v.replace(/"/g, '\\"');

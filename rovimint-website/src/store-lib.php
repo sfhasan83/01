@@ -34,7 +34,9 @@ function rv_customer($c, array $config): ?array {
 
 function rv_fail(int $code, string $msg): void { http_response_code($code); echo json_encode(['error' => $msg]); exit; }
 
-function rv_start(): void {
+// Common checks for our JSON endpoints. $max/$window: per-visitor request limit; $bucket keeps
+// separate counters for checkout and the shopping assistant.
+function rv_start(int $max = 20, int $window = 600, string $bucket = 'checkout', string $limitMsg = 'Too many checkout attempts. Please wait a few minutes and try again.'): void {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
@@ -48,7 +50,7 @@ function rv_start(): void {
     if ($site !== '' && $site !== 'same-origin' && !$dev) rv_reject(403, 'fetch-site');
     if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) rv_reject(415, 'content-type');
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 20000) rv_reject(413, 'size');
-    rv_rate_limit(20, 600);
+    rv_rate_limit($max, $window, $bucket, $limitMsg);
 }
 
 // Refuses a request that does not look like it came from our checkout page, and logs why.
@@ -59,13 +61,13 @@ function rv_reject(int $code, string $why, string $msg = 'Not allowed.'): void {
 
 // Simple per-visitor limit: at most $max checkout requests per $window seconds from one IP address.
 // Counters are kept in the private folder (outside public_html), or the system temp folder if that is not writable.
-function rv_rate_limit(int $max, int $window): void {
+function rv_rate_limit(int $max, int $window, string $bucket = 'checkout', string $msg = 'Too many checkout attempts. Please wait a few minutes and try again.'): void {
     $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
     if ($ip === '') return;
     $base = getenv('RV_PRIVATE_DIR') ?: dirname(__DIR__, 4) . '/rovimint-private';
     $dir = (is_dir($base) && is_writable($base) ? $base : sys_get_temp_dir()) . '/rv-rate';
     if (!is_dir($dir) && !@mkdir($dir, 0700, true)) return;
-    $file = $dir . '/' . hash('sha256', $ip . '|' . __DIR__) . '.json';
+    $file = $dir . '/' . hash('sha256', $ip . '|' . __DIR__ . ($bucket === 'checkout' ? '' : '|' . $bucket)) . '.json';
     $now = time();
     $fh = @fopen($file, 'c+');
     if (!$fh) return;
@@ -76,7 +78,7 @@ function rv_rate_limit(int $max, int $window): void {
     if (!$over) $hits[] = $now;
     ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($hits));
     flock($fh, LOCK_UN); fclose($fh);
-    if ($over) { header('Retry-After: ' . $window); rv_reject(429, 'rate', 'Too many checkout attempts. Please wait a few minutes and try again.'); }
+    if ($over) { header('Retry-After: ' . $window); rv_reject(429, 'rate', $msg); }
 }
 
 // Private settings live OUTSIDE public_html: /home/<user>/rovimint-private/<name>
@@ -116,9 +118,9 @@ function rv_cart_lines($items): array {
     return $lines;
 }
 
-function rv_http(string $method, string $url, array $headers, ?string $body, ?string $userpwd = null): array {
+function rv_http(string $method, string $url, array $headers, ?string $body, ?string $userpwd = null, int $timeout = 20): array {
     $ch = curl_init($url);
-    $opt = [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HTTPHEADER => $headers];
+    $opt = [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $timeout, CURLOPT_HTTPHEADER => $headers];
     if ($body !== null) $opt[CURLOPT_POSTFIELDS] = $body;
     if ($userpwd !== null) $opt[CURLOPT_USERPWD] = $userpwd;
     curl_setopt_array($ch, $opt);

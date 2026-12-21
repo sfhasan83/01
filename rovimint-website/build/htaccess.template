@@ -17,7 +17,7 @@ DirectoryIndex index.html
 </IfModule>
 
 # Files that must never be downloaded: server code libraries, examples, dotfiles, maps, notes, backups.
-<FilesMatch "(^\.|\.(map|md|log|bak|old|orig|swp|sql|ini|sh|dist|lock)$|\.example\.php$|^store-lib\.php$|^(composer|package)(-lock)?\.json$)">
+<FilesMatch "(^\.|\.(map|md|log|bak|old|orig|swp|sql|ini|sh|dist|lock)$|\.example\.php$|^store-lib\.php$|^assistant-kb\.php$|^(composer|package)(-lock)?\.json$)">
   Require all denied
 </FilesMatch>
 

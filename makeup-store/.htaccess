@@ -6,6 +6,11 @@ DirectoryIndex index.html
 RewriteEngine On
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
 RewriteRule ^index\.html$ / [R=301,L]
+# Old query-string product and category addresses -> static pages
+RewriteCond %{QUERY_STRING} ^id=([a-z0-9-]+)$
+RewriteRule ^product\.html$ /products/%1.html? [R=301,L]
+RewriteCond %{QUERY_STRING} ^cat=([a-z]+)$
+RewriteRule ^shop\.html$ /shop/%1.html? [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

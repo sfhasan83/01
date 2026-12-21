@@ -1,0 +1,154 @@
+#!/usr/bin/env node
+/*
+ * Builds static, crawlable pages so search engines see real content
+ * without running JavaScript:
+ *   products/<id>.html  one page per product (from product.html)
+ *   shop/<cat>.html     one page per category (from shop.html)
+ *   shop.html           all products pre-rendered in place
+ *   sitemap.xml         every indexable page
+ * The pages still load the same scripts, so shade pickers, the bag and
+ * checkout work as before. Run after editing products, prices or config:
+ *   node tools/build-pages.js && node tools/build-catalog.js
+ */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ORIGIN = "https://silkara.baatsllc.com";
+const root = path.join(__dirname, "..");
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), s); };
+
+/* ---- load the store's own data and helpers ---- */
+const ctx = { window: {}, document: { addEventListener() {}, querySelectorAll: () => [] }, location: { search: "", pathname: "/" }, URLSearchParams };
+ctx.window.window = ctx.window;
+vm.createContext(ctx);
+for (const f of ["assets/js/config.js", "assets/js/products.js", "assets/js/store.js"]) {
+  vm.runInContext(read(f), ctx, { filename: f });
+}
+// store.js reads globals like `window.PRODUCTS`; expose them on the context too
+const W = ctx.window;
+const S = W.STORE, PRODUCTS = W.PRODUCTS, CATEGORIES = W.CATEGORIES, St = W.Store;
+const { esc, money, art, card, catName, minPrice, productUrl, catUrl } = St;
+
+const today = new Date().toISOString().slice(0, 10);
+const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
+const jsonld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+
+function head({ title, desc, url, type, ld }) {
+  return [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(desc)}">`,
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:site_name" content="Silkara">`,
+    `<meta property="og:type" content="${type}">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:url" content="${url}">`,
+    ...ld.map(jsonld)
+  ].join("\n");
+}
+
+/* Swap the template's <title> + description (and any robots/canonical) for page-specific tags */
+function setHead(html, tags, pageVar) {
+  html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">');
+  html = html.replace(/<title>[\s\S]*?<\/head>/, `${tags}\n<script>${pageVar}</script>\n</head>`);
+  return html;
+}
+
+const crumbs = (items) => ({
+  "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: url }))
+});
+
+/* ---------------- product pages ---------------- */
+const productTpl = read("product.html");
+for (const p of PRODUCTS) {
+  const url = `${ORIGIN}/${productUrl(p.id)}`;
+  const from = minPrice(p);
+  const cat = catName(p.cat);
+  let desc = `${p.name} by Silkara: ${p.desc} Cruelty-free, from ${money(from)}, delivered across the UAE.`;
+  if (desc.length > 160) desc = `${p.name} by Silkara: ${p.tagline}. Cruelty-free, from ${money(from)}, delivered across the UAE.`;
+  desc = clip(desc, 160);
+  const ld = [{
+    "@context": "https://schema.org", "@type": "Product",
+    name: p.name, description: p.desc, category: cat, sku: p.id,
+    brand: { "@type": "Brand", name: "Silkara" }, url,
+    offers: { "@type": "Offer", priceCurrency: S.currency, price: from, availability: "https://schema.org/InStock", url, seller: { "@type": "Organization", name: "Silkara" } }
+  }, crumbs([["Home", `${ORIGIN}/`], ["Shop", `${ORIGIN}/shop.html`], [cat, `${ORIGIN}/${catUrl(p.cat)}`], [p.name, url]])];
+
+  const variant = p.variants ? p.variants[0] : "";
+  const shade = p.shades ? p.shades[0].name : "";
+  const body = `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> / <a href="shop.html">Shop</a> / <a href="${catUrl(p.cat)}">${esc(cat)}</a> / ${esc(p.name)}</nav>
+    <div class="pdp">
+      <div class="pdp-media" id="pdp-art">${art(p, shade)}</div>
+      <div>
+        <p class="eyebrow">${esc(cat)}${p.badge ? " · " + esc(p.badge) : ""}</p>
+        <h1>${esc(p.name)}</h1>
+        <p class="muted">${esc(p.tagline)}</p>
+        <span class="price" id="pdp-price">${money(St.priceFor(p, variant))}</span>
+        <p>${esc(p.desc)}</p>
+        ${p.variants ? `<div class="opt-label">${esc(p.variantLabel || "Option")}: <span id="v-name">${esc(variant)}</span></div>
+          <div class="chips">${p.variants.map((v) => `<span class="chip">${esc(v)}</span>`).join("")}</div>` : ""}
+        ${p.shades ? `<div class="opt-label">Shade: <span id="s-name">${esc(shade)}</span></div>
+          <div class="swatches">${p.shades.map((s) => `<span class="swatch" style="background:${s.hex}" title="${esc(s.name)}"></span>`).join("")}</div>
+          <p class="muted small">Shades: ${p.shades.map((s) => esc(s.name)).join(", ")}.</p>` : ""}
+        <div class="perks">
+          <span>✓ Free standard delivery over ${money(S.freeShippingOver)}</span>
+          <span>✓ Cruelty-free · never tested on animals</span>
+          <span>✓ 14-day returns on unopened items</span>
+        </div>
+      </div>
+    </div>`;
+  const related = PRODUCTS.filter((x) => x.cat === p.cat && x.id !== p.id).concat(PRODUCTS.filter((x) => x.cat !== p.cat && x.badge)).slice(0, 4);
+
+  let html = setHead(productTpl, head({ title: `${p.name} – ${cat} | Silkara`, desc, url, type: "product", ld }), `window.PAGE_PRODUCT=${JSON.stringify(p.id)}`);
+  html = html.replace('<main class="container" id="pdp-root"></main>', `<main class="container" id="pdp-root">${body}</main>`);
+  html = html.replace('<div class="grid" id="related"></div>', `<div class="grid" id="related">${related.map(card).join("")}</div>`);
+  if (!html.includes(`<h1>${esc(p.name)}</h1>`) || html.includes('name="robots"')) throw new Error(`product page ${p.id} did not build`);
+  write(productUrl(p.id), html);
+}
+
+/* ---------------- shop + category pages ---------------- */
+const shopTpl = read("shop.html");
+const fill = (html, name, inner) => html.replace(new RegExp(`<!--prerender:${name}-->[\\s\\S]*?<!--/prerender:${name}-->`), `<!--prerender:${name}-->${inner}<!--/prerender:${name}-->`);
+const filters = (cat) =>
+  `<a href="shop.html" class="${!cat ? "active" : ""}">All products <span>${PRODUCTS.length}</span></a>` +
+  CATEGORIES.map((c) => `<a href="${catUrl(c.id)}" class="${cat === c.id ? "active" : ""}">${esc(c.name)} <span>${PRODUCTS.filter((p) => p.cat === c.id).length}</span></a>`).join("");
+const itemList = (list) => ({
+  "@context": "https://schema.org", "@type": "ItemList",
+  itemListElement: list.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/${productUrl(p.id)}`, name: p.name }))
+});
+
+// shop.html: all products, grouped by category, rendered into the file itself
+let shop = fill(shopTpl, "filters", filters(null));
+shop = fill(shop, "results", CATEGORIES.map((c) => {
+  const items = PRODUCTS.filter((p) => p.cat === c.id);
+  return `<div class="subcat" id="${c.id}"><div class="section-head"><h2>${esc(c.name)}</h2><a class="link-arrow" href="${catUrl(c.id)}">View all</a></div><div class="grid">${items.map(card).join("")}</div></div>`;
+}).join(""));
+write("shop.html", shop);
+
+for (const c of CATEGORIES) {
+  const inCat = PRODUCTS.filter((p) => p.cat === c.id);
+  const url = `${ORIGIN}/${catUrl(c.id)}`;
+  const desc = clip(`Shop Silkara ${c.name}: ${c.blurb} ${inCat.length} cruelty-free products from ${money(Math.min(...inCat.map(minPrice)))}, delivered across the UAE.`, 160);
+  const ld = [crumbs([["Home", `${ORIGIN}/`], ["Shop", `${ORIGIN}/shop.html`], [c.name, url]]), itemList(inCat)];
+  let html = setHead(shopTpl, head({ title: `${c.name} | Silkara Luxury Makeup`, desc, url, type: "website", ld }), `window.PAGE_CAT=${JSON.stringify(c.id)}`);
+  html = html.replace('<h1 id="shop-title">Shop All</h1>', `<h1 id="shop-title">${esc(c.name)}</h1>`);
+  html = html.replace(/<p id="shop-blurb">[^<]*<\/p>/, `<p id="shop-blurb">${esc(c.blurb)}</p>`);
+  html = fill(html, "filters", filters(c.id));
+  html = fill(html, "results", `<div class="grid">${inCat.map(card).join("")}</div>`);
+  html = html.replace('<span class="muted small" id="result-count"></span>', `<span class="muted small" id="result-count">${inCat.length} products</span>`);
+  if (!html.includes(`<h1 id="shop-title">${esc(c.name)}</h1>`)) throw new Error(`category page ${c.id} did not build`);
+  write(catUrl(c.id), html);
+}
+
+/* ---------------- sitemap ---------------- */
+const urls = ["", "shop.html", ...CATEGORIES.map((c) => catUrl(c.id)), ...PRODUCTS.map((p) => productUrl(p.id))];
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${ORIGIN}/${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+console.log(`built ${PRODUCTS.length} product pages, ${CATEGORIES.length} category pages, shop.html and sitemap.xml (${urls.length} URLs)`);

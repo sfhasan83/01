@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-592PGZX1SJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-592PGZX1SJ');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,6 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   renderSummary();
+  if (window.gtag) { const t0 = totals(ship()); gtag("event", "begin_checkout", { currency: STORE.currency, value: t0.total, coupon: t0.code || undefined, items: Cart.lines().map(l => ({ item_id: l.id, item_name: l.product.name, price: l.unit, quantity: l.qty })) }); }
 });
 </script>
 </body>

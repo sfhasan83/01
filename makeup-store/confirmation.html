@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-592PGZX1SJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-592PGZX1SJ');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +37,16 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
   const m = STORE.shipping[o.shipping];
+  try {
+    if (localStorage.getItem("silkara_tracked_order") !== o.number) {
+      gtag("event", "purchase", {
+        transaction_id: o.number, currency: STORE.currency, value: o.totals.total,
+        shipping: o.totals.shipping, tax: Math.round(o.totals.vat * 100) / 100, coupon: o.totals.code || undefined,
+        items: o.lines.map(l => ({ item_id: l.id, item_name: l.name, item_variant: [l.variant, l.shade].filter(Boolean).join(" / "), price: l.unit, quantity: l.qty }))
+      });
+      localStorage.setItem("silkara_tracked_order", o.number);
+    }
+  } catch (e) {}
   root.innerHTML = `
     <div class="tick">✓</div>
     <p class="eyebrow">Order ${esc(o.number)}</p>

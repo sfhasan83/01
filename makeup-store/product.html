@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-592PGZX1SJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-592PGZX1SJ');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
   document.title = `${p.name} | ${STORE.brand}`;
+  if (window.gtag) gtag("event", "view_item", { currency: STORE.currency, value: p.price, items: [{ item_id: p.id, item_name: p.name, item_category: catName(p.cat), price: p.price }] });
 
   let variant = p.variants ? p.variants[0] : "";
   let shade = p.shades ? p.shades[0].name : "";
@@ -87,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("add").addEventListener("click", () => {
     const qty = Math.max(1, Math.min(20, parseInt(document.getElementById("qty").value, 10) || 1));
     Cart.add(p.id, variant, shade, qty);
+    if (window.gtag) gtag("event", "add_to_cart", { currency: STORE.currency, value: priceFor(p, variant) * qty, items: [{ item_id: p.id, item_name: p.name, item_category: catName(p.cat), item_variant: [variant, shade].filter(Boolean).join(" / "), price: priceFor(p, variant), quantity: qty }] });
     toast(`Added to your bag: ${esc(p.name)} <a href="cart.html">View bag</a> <a href="checkout.html">Checkout</a>`);
   });
   refresh();

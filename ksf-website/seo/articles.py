@@ -9,6 +9,105 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="chips-flavours-guide-pakistan",
+        date="2026-12-22",
+        about="Guide to potato chips and corn pops flavours in Pakistan",
+        en=dict(
+            kicker="Flavour guide",
+            title="Chips Flavours Guide: Which One Should You Pick?",
+            desc="Masala, Barbecue or Yogurt & Herbs? Cheese, Tomato or Masala pops? A simple guide to chips and corn pops flavours in Pakistan: how each one tastes, who likes it and what it goes with.",
+            body="""      <p>Stand in front of any snack shelf in Pakistan and the same question comes up: which flavour? Spicy, smoky, tangy or cheesy, everyone in the family has a favourite. Here is a simple guide to the six KSF flavours, how each one tastes and when to pick it.</p>
+      <h2>Potato chips flavours</h2>
+      <h3>Masala Chips: the desi favourite</h3>
+      <p><a href="/masala-chips.html">Masala Chips</a> bring the warm, spicy taste of desi masala to thin, crunchy potato slices. Pick them if you like a bit of heat, with chai or at a cricket match.</p>
+      <ul>
+        <li><strong>Taste:</strong> spicy and savoury.</li>
+        <li><strong>Who likes it:</strong> teenagers and grown-ups who enjoy chatpata snacks.</li>
+        <li><strong>Goes with:</strong> doodh patti, cold drinks and <a href="/blog/cricket-match-snacks-pakistan.html">match day</a>.</li>
+      </ul>
+      <h3>Barbecue Chips: smoky and bold</h3>
+      <p><a href="/bbq-chips.html">Barbecue Chips</a> have a smoky, slightly sweet taste that reminds you of a winter BBQ night.</p>
+      <ul>
+        <li><strong>Taste:</strong> smoky with a touch of sweetness.</li>
+        <li><strong>Who likes it:</strong> anyone who wants something different from masala.</li>
+        <li><strong>Goes with:</strong> movie nights and <a href="/blog/road-trip-snacks-pakistan.html">road trips</a>.</li>
+      </ul>
+      <h3>Yogurt &amp; Herbs Chips: cool and mild</h3>
+      <p><a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs Chips</a> are the mild choice, with a cool, tangy yogurt taste and a hint of herbs.</p>
+      <ul>
+        <li><strong>Taste:</strong> mild, tangy and fresh.</li>
+        <li><strong>Who likes it:</strong> children and anyone who doesn't like it hot.</li>
+        <li><strong>Goes with:</strong> <a href="/blog/lunch-box-snack-ideas-pakistan.html">lunch boxes</a> and family gatherings.</li>
+      </ul>
+      <h2>Corn pops flavours</h2>
+      <p>KSF corn pops are made from quality corn and are baked, not fried. They are light, airy and easy for small hands to hold.</p>
+      <h3>Cheese Pops: the kids' choice</h3>
+      <p><a href="/cheese-pops.html">Cheese Pops</a> have a rich, cheesy taste that children love. Read how they compare in <a href="/blog/cheese-balls-vs-corn-pops.html">cheese balls vs corn pops</a>.</p>
+      <h3>Tangy Tomato Pops: sweet and sour</h3>
+      <p><a href="/tomato-pops.html">Tangy Tomato Pops</a> mix a sweet and sour tomato taste, like a ketchup-style snack in pop form.</p>
+      <h3>Yummy Masala Pops: light and spicy</h3>
+      <p><a href="/masala-pops.html">Yummy Masala Pops</a> give you desi masala in a lighter, airy bite.</p>
+      <h2>Quick picker</h2>
+      <ol>
+        <li><strong>You want spicy:</strong> Masala Chips or Yummy Masala Pops.</li>
+        <li><strong>You want mild:</strong> Yogurt &amp; Herbs Chips.</li>
+        <li><strong>You want something different:</strong> Barbecue Chips.</li>
+        <li><strong>For young children:</strong> Cheese Pops or Tangy Tomato Pops.</li>
+        <li><strong>For a party bowl:</strong> mix one chips flavour and one pops flavour. See our <a href="/blog/pakistani-snacks-list.html">Pakistani snacks list</a> for more ideas.</li>
+      </ol>
+      <h2>For shopkeepers: stock all six</h2>
+      <p>Different customers walk in for different flavours. A shelf with all six, spicy at eye level and kids' flavours lower down, covers everyone. More tips in our <a href="/blog/kiryana-shop-snack-shelf-tips.html">kiryana shelf guide</a>.</p>
+      <p>Every KSF flavour is made in our own factory in Lahore from real potatoes or quality corn, is 100% vegetarian and has no artificial colours and no preservatives. See all <a href="/products.html">KSF products</a>, find a distributor on our <a href="/distributors.html">distributor page</a>, or WhatsApp """ + WA_LINK + """. Which flavour is yours?</p>""",
+        ),
+        ur=dict(
+            kicker="ذائقوں کی گائیڈ",
+            title="چپس کے ذائقوں کی گائیڈ: آپ کون سا چنیں؟",
+            desc="مصالحہ، باربی کیو یا یوگرٹ اینڈ ہربز؟ چیز، ٹماٹو یا مصالحہ پاپس؟ پاکستان میں چپس اور کارن پاپس کے ذائقوں کی آسان گائیڈ: ہر ایک کا ذائقہ کیسا ہے، کسے پسند ہے اور کس کے ساتھ اچھا لگتا ہے۔",
+            body="""      <p>پاکستان میں کسی بھی اسنیک شیلف کے سامنے کھڑے ہوں تو ایک ہی سوال آتا ہے: کون سا ذائقہ؟ تیز، اسموکی، کھٹا یا چیزی، گھر میں ہر ایک کا اپنا پسندیدہ ہے۔ یہ رہی KSF کے چھ ذائقوں کی آسان گائیڈ، ہر ایک کا ذائقہ کیسا ہے اور کب چنیں۔</p>
+      <h2>آلو چپس کے ذائقے</h2>
+      <h3>مصالحہ چپس: دیسی پسند</h3>
+      <p><a href="/ur/masala-chips.html">مصالحہ چپس</a> پتلی کرسپی آلو کی قاشوں میں دیسی مصالحے کا گرم، تیز ذائقہ لاتے ہیں۔ اگر آپ کو ہلکی سی تیزی پسند ہے تو چائے کے ساتھ یا کرکٹ میچ پر انہیں چنیں۔</p>
+      <ul>
+        <li><strong>ذائقہ:</strong> تیز اور نمکین۔</li>
+        <li><strong>کسے پسند ہے:</strong> چٹ پٹے اسنیکس پسند کرنے والے نوجوان اور بڑے۔</li>
+        <li><strong>کس کے ساتھ:</strong> دودھ پتی، ٹھنڈی بوتل اور <a href="/ur/blog/cricket-match-snacks-pakistan.html">میچ کا دن</a>۔</li>
+      </ul>
+      <h3>باربی کیو چپس: اسموکی اور زبردست</h3>
+      <p><a href="/ur/bbq-chips.html">باربی کیو چپس</a> کا اسموکی، ہلکا میٹھا ذائقہ سردیوں کی باربی کیو رات یاد دلاتا ہے۔</p>
+      <ul>
+        <li><strong>ذائقہ:</strong> اسموکی، ہلکی مٹھاس کے ساتھ۔</li>
+        <li><strong>کسے پسند ہے:</strong> جو مصالحے سے ہٹ کر کچھ چاہتے ہیں۔</li>
+        <li><strong>کس کے ساتھ:</strong> مووی نائٹ اور <a href="/ur/blog/road-trip-snacks-pakistan.html">سفر</a>۔</li>
+      </ul>
+      <h3>یوگرٹ اینڈ ہربز چپس: ٹھنڈا اور ہلکا</h3>
+      <p><a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز چپس</a> ہلکا انتخاب ہیں، دہی کے ٹھنڈے کھٹے ذائقے اور جڑی بوٹیوں کی خوشبو کے ساتھ۔</p>
+      <ul>
+        <li><strong>ذائقہ:</strong> ہلکا، کھٹا اور تازہ۔</li>
+        <li><strong>کسے پسند ہے:</strong> بچے اور جو تیز پسند نہیں کرتے۔</li>
+        <li><strong>کس کے ساتھ:</strong> <a href="/ur/blog/lunch-box-snack-ideas-pakistan.html">لنچ باکس</a> اور خاندانی محفلیں۔</li>
+      </ul>
+      <h2>کارن پاپس کے ذائقے</h2>
+      <p>KSF کارن پاپس معیاری مکئی سے بنتے ہیں اور تلے نہیں، بیک کیے جاتے ہیں۔ یہ ہلکے پھلکے ہیں اور چھوٹے ہاتھوں میں آسانی سے آتے ہیں۔</p>
+      <h3>چیز پاپس: بچوں کی پسند</h3>
+      <p><a href="/ur/cheese-pops.html">چیز پاپس</a> کا بھرپور چیزی ذائقہ بچوں کو بہت پسند ہے۔ موازنہ <a href="/ur/blog/cheese-balls-vs-corn-pops.html">چیز بالز بمقابلہ کارن پاپس</a> میں پڑھیں۔</p>
+      <h3>ٹینگی ٹماٹو پاپس: کھٹا میٹھا</h3>
+      <p><a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> میں ٹماٹر کا کھٹا میٹھا ذائقہ ہے، جیسے کیچپ والا اسنیک پاپس کی شکل میں۔</p>
+      <h3>یمی مصالحہ پاپس: ہلکا اور تیز</h3>
+      <p><a href="/ur/masala-pops.html">یمی مصالحہ پاپس</a> دیسی مصالحہ ہلکے پھلکے نوالے میں دیتے ہیں۔</p>
+      <h2>جلدی انتخاب</h2>
+      <ol>
+        <li><strong>تیز چاہیے:</strong> مصالحہ چپس یا یمی مصالحہ پاپس۔</li>
+        <li><strong>ہلکا چاہیے:</strong> یوگرٹ اینڈ ہربز چپس۔</li>
+        <li><strong>کچھ مختلف چاہیے:</strong> باربی کیو چپس۔</li>
+        <li><strong>چھوٹے بچوں کے لیے:</strong> چیز پاپس یا ٹینگی ٹماٹو پاپس۔</li>
+        <li><strong>پارٹی کے پیالے کے لیے:</strong> ایک چپس اور ایک پاپس کا ذائقہ ملا لیں۔ مزید آئیڈیاز ہماری <a href="/ur/blog/pakistani-snacks-list.html">پاکستانی اسنیکس کی فہرست</a> میں۔</li>
+      </ol>
+      <h2>دکانداروں کے لیے: چھ کے چھ رکھیں</h2>
+      <p>مختلف گاہک مختلف ذائقوں کے لیے آتے ہیں۔ چھ کے چھ ذائقوں والا شیلف، تیز ذائقے آنکھ کی سطح پر اور بچوں والے نیچے، ہر ایک کو پورا کرتا ہے۔ مزید مشورے ہماری <a href="/ur/blog/kiryana-shop-snack-shelf-tips.html">کریانہ شیلف گائیڈ</a> میں۔</p>
+      <p>KSF کا ہر ذائقہ لاہور میں ہماری اپنی فیکٹری میں اصلی آلو یا معیاری مکئی سے بنتا ہے، 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ تمام <a href="/ur/products.html">KSF پراڈکٹس</a> دیکھیں، ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> پر ڈسٹری بیوٹر ڈھونڈیں، یا واٹس ایپ """ + WA_LINK + """ پر رابطہ کریں۔ آپ کا ذائقہ کون سا ہے؟</p>""",
+        ),
+    ),
+    dict(
         slug="winter-vacation-kids-activities-pakistan",
         date="2026-12-21",
         about="Winter vacation activity and snack ideas for children in Pakistan",

@@ -13,6 +13,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const COPY = require("./seo-copy.js");
 
 const ORIGIN = "https://silkara.baatsllc.com";
 const root = path.join(__dirname, "..");
@@ -33,9 +34,24 @@ const { esc, money, art, card, catName, minPrice, productUrl, catUrl } = St;
 
 const today = new Date().toISOString().slice(0, 10);
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
+/* product pictures rendered by tools/render-images.js */
+const imageFor = (p) => (fs.existsSync(path.join(root, `assets/img/products/${p.id}.jpg`)) ? `${ORIGIN}/assets/img/products/${p.id}.jpg` : null);
+const SHIPPING = {
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: S.shipping.standard.price, currency: S.currency },
+  shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE" },
+  deliveryTime: { "@type": "ShippingDeliveryTime",
+    handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+    transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 4, unitCode: "DAY" } }
+};
+const RETURNS = {
+  "@type": "MerchantReturnPolicy", applicableCountry: "AE",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 14,
+  returnMethod: "https://schema.org/ReturnByMail"
+};
 const jsonld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
-function head({ title, desc, url, type, ld }) {
+function head({ title, desc, url, type, ld, image }) {
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}">`,
@@ -45,6 +61,7 @@ function head({ title, desc, url, type, ld }) {
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${url}">`,
+    ...(image ? [`<meta property="og:image" content="${image}">`] : []),
     ...ld.map(jsonld)
   ].join("\n");
 }
@@ -67,14 +84,17 @@ for (const p of PRODUCTS) {
   const url = `${ORIGIN}/${productUrl(p.id)}`;
   const from = minPrice(p);
   const cat = catName(p.cat);
-  let desc = `${p.name} by Silkara: ${p.desc} Cruelty-free, from ${money(from)}, delivered across the UAE.`;
-  if (desc.length > 160) desc = `${p.name} by Silkara: ${p.tagline}. Cruelty-free, from ${money(from)}, delivered across the UAE.`;
-  desc = clip(desc, 160);
+  const copy = COPY.products[p.id];
+  if (!copy) throw new Error(`no search copy for ${p.id} in tools/seo-copy.js`);
+  const tail = ` From ${money(from)}, delivered across the UAE.`;
+  const desc = clip(copy.about[0], 160 - tail.length) + tail;
+  const image = imageFor(p);
   const ld = [{
     "@context": "https://schema.org", "@type": "Product",
     name: p.name, description: p.desc, category: cat, sku: p.id,
-    brand: { "@type": "Brand", name: "Silkara" }, url,
-    offers: { "@type": "Offer", priceCurrency: S.currency, price: from, availability: "https://schema.org/InStock", url, seller: { "@type": "Organization", name: "Silkara" } }
+    brand: { "@type": "Brand", name: "Silkara" }, url, ...(image ? { image } : {}),
+    offers: { "@type": "Offer", priceCurrency: S.currency, price: from, availability: "https://schema.org/InStock", url, itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: "Silkara" }, shippingDetails: SHIPPING, hasMerchantReturnPolicy: RETURNS }
   }, crumbs([["Home", `${ORIGIN}/`], ["Shop", `${ORIGIN}/shop.html`], [cat, `${ORIGIN}/${catUrl(p.cat)}`], [p.name, url]])];
 
   const variant = p.variants ? p.variants[0] : "";
@@ -103,7 +123,8 @@ for (const p of PRODUCTS) {
     </div>`;
   const related = PRODUCTS.filter((x) => x.cat === p.cat && x.id !== p.id).concat(PRODUCTS.filter((x) => x.cat !== p.cat && x.badge)).slice(0, 4);
 
-  let html = setHead(productTpl, head({ title: `${p.name} – ${cat} | Silkara`, desc, url, type: "product", ld }), `window.PAGE_PRODUCT=${JSON.stringify(p.id)}`);
+  let html = setHead(productTpl, head({ title: copy.title, desc, url, type: "product", ld, image }), `window.PAGE_PRODUCT=${JSON.stringify(p.id)}`);
+  html = html.replace('<section class="section" style="padding-top:0">', `<section class="container seo-copy" aria-labelledby="about-h"><h2 id="about-h">About ${esc(p.name)}</h2>${copy.about.map((t) => `<p>${esc(t)}</p>`).join("")}<p>${esc(COPY.delivery)}</p></section>\n<section class="section" style="padding-top:0">`);
   html = html.replace('<main class="container" id="pdp-root"></main>', `<main class="container" id="pdp-root">${body}</main>`);
   html = html.replace('<div class="grid" id="related"></div>', `<div class="grid" id="related">${related.map(card).join("")}</div>`);
   if (!html.includes(`<h1>${esc(p.name)}</h1>`) || html.includes('name="robots"')) throw new Error(`product page ${p.id} did not build`);
@@ -132,12 +153,16 @@ write("shop.html", shop);
 for (const c of CATEGORIES) {
   const inCat = PRODUCTS.filter((p) => p.cat === c.id);
   const url = `${ORIGIN}/${catUrl(c.id)}`;
-  const desc = clip(`Shop Silkara ${c.name}: ${c.blurb} ${inCat.length} cruelty-free products from ${money(Math.min(...inCat.map(minPrice)))}, delivered across the UAE.`, 160);
+  const cc = COPY.categories[c.id];
+  if (!cc) throw new Error(`no search copy for category ${c.id} in tools/seo-copy.js`);
+  const tail = ` From ${money(Math.min(...inCat.map(minPrice)))}, delivered across the UAE.`;
+  const desc = clip(cc.intro, 160 - tail.length) + tail;
   const ld = [crumbs([["Home", `${ORIGIN}/`], ["Shop", `${ORIGIN}/shop.html`], [c.name, url]]), itemList(inCat)];
-  let html = setHead(shopTpl, head({ title: `${c.name} | Silkara Luxury Makeup`, desc, url, type: "website", ld }), `window.PAGE_CAT=${JSON.stringify(c.id)}`);
+  let html = setHead(shopTpl, head({ title: cc.title, desc, url, type: "website", ld }), `window.PAGE_CAT=${JSON.stringify(c.id)}`);
   html = html.replace('<h1 id="shop-title">Shop All</h1>', `<h1 id="shop-title">${esc(c.name)}</h1>`);
   html = html.replace(/<p id="shop-blurb">[^<]*<\/p>/, `<p id="shop-blurb">${esc(c.blurb)}</p>`);
   html = fill(html, "filters", filters(c.id));
+  html = html.replace("</main>", `<section class="container seo-copy"><p>${esc(cc.intro)}</p><p>${esc(COPY.delivery)}</p></section>\n</main>`);
   html = fill(html, "results", `<div class="grid">${inCat.map(card).join("")}</div>`);
   html = html.replace('<span class="muted small" id="result-count"></span>', `<span class="muted small" id="result-count">${inCat.length} products</span>`);
   if (!html.includes(`<h1 id="shop-title">${esc(c.name)}</h1>`)) throw new Error(`category page ${c.id} did not build`);

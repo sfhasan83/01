@@ -289,3 +289,8 @@ input, select, textarea { font: inherit; color: var(--ink); }
   .steps { display: none; }
 }
 .radio-card[hidden] { display: none; }
+
+/* About / search copy on product and category pages */
+.seo-copy { max-width: 760px; margin: 8px auto 48px; color: var(--ink-soft); }
+.seo-copy h2 { font-size: 1.6rem; margin-bottom: 12px; color: inherit; }
+.seo-copy p { margin: 0 0 12px; line-height: 1.7; }

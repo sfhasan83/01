@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript: no build step, no server code. Open `index.html`
 ## Editing
 - **Brand, currency, delivery prices, VAT, promo codes, contact details:** `assets/js/config.js`
 - **Products, prices, variants and shades:** `assets/js/products.js` (31 products across 7 categories)
-- **After editing products, prices or config:** run `node tools/build-pages.js && node tools/build-catalog.js`. This rebuilds the static product pages (`products/<id>.html`), category pages (`shop/<cat>.html`), the pre-rendered `shop.html` and `sitemap.xml`, so search engines see real content without running JavaScript.
+- **After editing products, prices or config:** run `node tools/build-pages.js && node tools/build-catalog.js` (and `node tools/render-images.js` first if the product art changed). Search titles and "About" copy for each page live in `tools/seo-copy.js`. This rebuilds the static product pages (`products/<id>.html`), category pages (`shop/<cat>.html`), the pre-rendered `shop.html` and `sitemap.xml`, so search engines see real content without running JavaScript.
 - **Colours and fonts:** the variables at the top of `assets/css/style.css`
 
 Product images are drawn illustrations coloured by the selected shade. Replace them with real photos when product photography is ready.

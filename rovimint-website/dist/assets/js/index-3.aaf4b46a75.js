@@ -1,0 +1,1 @@
+!function(){function c(){document.querySelector('button[data-policy="privacy"]').click()}document.querySelector("[data-rv-privacy]").addEventListener("click",function(t){t.preventDefault(),c()}),"#privacy-notice"===location.hash&&c()}();

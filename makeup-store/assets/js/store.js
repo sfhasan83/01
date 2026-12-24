@@ -13,6 +13,9 @@
   const catName = (id) => (window.CATEGORIES.find((c) => c.id === id) || {}).name || "";
   const priceFor = (p, variant) => (p.variantPrices && variant && p.variantPrices[variant]) || p.price;
   const minPrice = (p) => Math.min(p.price, ...Object.values(p.variantPrices || {}));
+  /* static, crawlable page addresses (built by tools/build-pages.js) */
+  const productUrl = (id) => `products/${encodeURIComponent(id)}.html`;
+  const catUrl = (id) => `shop/${encodeURIComponent(id)}.html`;
 
   /* ---------- cart ---------- */
   const Cart = {
@@ -113,14 +116,14 @@
     const from = p.variantPrices ? "From " : "";
     const swatches = p.shades ? `<div class="mini-swatches">${p.shades.slice(0, 6).map((s) => `<span style="background:${s.hex}" title="${esc(s.name)}"></span>`).join("")}${p.shades.length > 6 ? `<em>+${p.shades.length - 6}</em>` : ""}</div>` : "";
     return `<article class="card">
-      <a href="product.html?id=${encodeURIComponent(p.id)}" class="card-media">${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}${art(p)}</a>
+      <a href="${productUrl(p.id)}" class="card-media">${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}${art(p)}</a>
       <div class="card-body">
         <p class="eyebrow">${esc(catName(p.cat))}</p>
-        <h3><a href="product.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>
+        <h3><a href="${productUrl(p.id)}">${esc(p.name)}</a></h3>
         <p class="muted small">${esc(p.tagline)}</p>
         ${swatches}
         <div class="card-foot"><span class="price">${from}${money(minPrice(p))}</span>
-          <a class="btn btn-sm btn-outline" href="product.html?id=${encodeURIComponent(p.id)}">Choose</a></div>
+          <a class="btn btn-sm btn-outline" href="${productUrl(p.id)}">Choose</a></div>
       </div></article>`;
   }
 
@@ -149,8 +152,8 @@
     const el = document.getElementById("site-header");
     if (!el || el.dataset.ready) return;
     el.dataset.ready = "1";
-    const here = location.pathname.split("/").pop() || "index.html";
-    const cat = qs("cat");
+    const here = location.pathname.replace(/^\//, "") || "index.html";
+    const cat = window.PAGE_CAT || qs("cat");
     el.innerHTML = `
       <div class="announce">Complimentary delivery on orders over ${money(S.freeShippingOver)} · Use code <b>WELCOME10</b> for 10% off your first order</div>
       <div class="nav-wrap">
@@ -158,7 +161,7 @@
         <a href="./" class="logo">${esc(S.brand)}</a>
         <nav class="main-nav" aria-label="Main">
           <a href="shop.html" class="${here === "shop.html" && !cat ? "active" : ""}">Shop All</a>
-          ${window.CATEGORIES.map((c) => `<a href="shop.html?cat=${c.id}" class="${cat === c.id ? "active" : ""}">${esc(c.name.split(",")[0])}</a>`).join("")}
+          ${window.CATEGORIES.map((c) => `<a href="${catUrl(c.id)}" class="${cat === c.id ? "active" : ""}">${esc(c.name.split(",")[0])}</a>`).join("")}
         </nav>
         <div class="nav-actions">
           <form class="search" action="shop.html" role="search"><input name="q" type="search" placeholder="Search" aria-label="Search products" value="${esc(qs("q") || "")}"></form>
@@ -181,7 +184,7 @@
     el.innerHTML = `
       <div class="footer-grid container">
         <div><a href="./" class="logo">${esc(S.brand)}</a><p class="muted">${esc(S.tagline)}. Cruelty-free, thoughtfully formulated, made for every skin tone.</p></div>
-        <div><h2 class="foot-h">Shop</h2>${window.CATEGORIES.map((c) => `<a href="shop.html?cat=${c.id}">${esc(c.name)}</a>`).join("")}</div>
+        <div><h2 class="foot-h">Shop</h2>${window.CATEGORIES.map((c) => `<a href="${catUrl(c.id)}">${esc(c.name)}</a>`).join("")}</div>
         <div><h2 class="foot-h">Help</h2><a href="./#shipping">Shipping & returns</a><a href="./#faq">FAQ</a><a href="cart.html">Your bag</a><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><a href="tel:${esc(S.phone.replace(/[^+0-9]/g, ""))}">${esc(S.phone)}</a></div>
         <div><h2 class="foot-h">Join the inner circle</h2><p class="muted small">New launches, artistry tips and private offers.</p>
           <form class="newsletter" data-newsletter><input type="email" required placeholder="Email address" aria-label="Email address"><button class="btn btn-sm">Join</button></form></div>
@@ -202,5 +205,5 @@
     header(); footer(); updateBadge();
   });
 
-  window.Store = { header: () => { header(); updateBadge(); }, footer, seo, Cart, Promo, totals, money, esc, qs, byId, catName, priceFor, minPrice, art, card, toast, shadeHex };
+  window.Store = { header: () => { header(); updateBadge(); }, footer, seo, Cart, Promo, totals, money, esc, qs, byId, productUrl, catUrl, catName, priceFor, minPrice, art, card, toast, shadeHex };
 })();

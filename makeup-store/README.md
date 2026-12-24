@@ -7,8 +7,8 @@ Plain HTML, CSS and JavaScript: no build step, no server code. Open `index.html`
 | Page | What it does |
 |---|---|
 | `index.html` | Home: hero, shop-by-category tiles, bestsellers, brand story, new arrivals, FAQ |
-| `shop.html` | All products grouped by category, with category filter (`?cat=lips`), search (`?q=mascara`) and sorting |
-| `product.html?id=…` | Product page: choose formula/finish, shade swatches, quantity, add to bag |
+| `shop.html`, `shop/<cat>.html` | All products grouped by category, static category pages, search (`?q=mascara`) and sorting |
+| `products/<id>.html` | Product page (static, built by tools/build-pages.js; old `product.html?id=…` links redirect here): choose formula/finish, shade swatches, quantity, add to bag |
 | `cart.html` | Shopping bag: change quantities, remove items, promo code, free-delivery progress |
 | `checkout.html` | Checkout: contact, delivery address, delivery method, payment (card, Apple Pay, cash on delivery) |
 | `confirmation.html` | Order confirmation with order number and summary |
@@ -16,6 +16,7 @@ Plain HTML, CSS and JavaScript: no build step, no server code. Open `index.html`
 ## Editing
 - **Brand, currency, delivery prices, VAT, promo codes, contact details:** `assets/js/config.js`
 - **Products, prices, variants and shades:** `assets/js/products.js` (31 products across 7 categories)
+- **After editing products, prices or config:** run `node tools/build-pages.js && node tools/build-catalog.js` (and `node tools/render-images.js` first if the product art changed). Search titles and "About" copy for each page live in `tools/seo-copy.js`. This rebuilds the static product pages (`products/<id>.html`), category pages (`shop/<cat>.html`), the pre-rendered `shop.html` and `sitemap.xml`, so search engines see real content without running JavaScript.
 - **Colours and fonts:** the variables at the top of `assets/css/style.css`
 
 Product images are drawn illustrations coloured by the selected shade. Replace them with real photos when product photography is ready.

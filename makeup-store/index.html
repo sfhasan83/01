@@ -14,11 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261222a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<script src="assets/js/config.js?v=20261222a"></script>
-<script src="assets/js/products.js?v=20261222a"></script>
-<script src="assets/js/store.js?v=20261222a"></script>
+<script src="assets/js/config.js?v=20261224a"></script>
+<script src="assets/js/products.js?v=20261224a"></script>
+<script src="assets/js/store.js?v=20261224a"></script>
 <title>Silkara | Luxury Makeup</title>
 <meta name="claude:search" content="Online store for a luxury makeup brand with shop-by-category browsing, product pages with shade swatches, a shopping bag and a checkout page. Soft blush and cream design with elegant serif type and illustrated product art. Similar to a high-end beauty e-commerce site.">
 <meta name="description" content="Silkara luxury makeup: cruelty-free foundation, blush, eyeshadow, brows, lipstick, brushes and more. Shop online with fast delivery.">
@@ -133,7 +133,7 @@
   const repArt = { face: "foundation", cheeks: "blush", eyes: "eyeshadow", brows: "brow-pencil", lips: "lipstick", extras: "makeup-remover", tools: "brushes" };
   document.getElementById("cat-grid").innerHTML = CATEGORIES.map(c => {
     const n = PRODUCTS.filter(p => p.cat === c.id).length;
-    return `<a class="cat-tile" href="shop.html?cat=${c.id}">
+    return `<a class="cat-tile" href="${Store.catUrl(c.id)}">
       <div><h3>${Store.esc(c.name)}</h3><p class="muted small">${Store.esc(c.blurb)}</p></div>
       <span class="count">${n} products →</span>
       <div class="art">${art(Store.byId(repArt[c.id]))}</div></a>`;

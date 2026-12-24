@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-592PGZX1SJ');
+  addEventListener("load", function () { setTimeout(function () { var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-592PGZX1SJ"; document.head.appendChild(s); }, 0); });
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script src="assets/js/config.js?v=20261222a"></script>
+<script src="assets/js/products.js?v=20261222a"></script>
+<script src="assets/js/store.js?v=20261222a"></script>
+<title>Order confirmed | Silkara</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header id="site-header"></header>
+<script>Store.header()</script>
+<main class="container"><div class="confirm" id="confirm-root"></div></main>
+<footer id="site-footer"></footer>
+<script>Store.footer()</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { money, esc } = Store;
+  const root = document.getElementById("confirm-root");
+  const { Cart, Promo, qs } = Store;
+  const empty = () => { root.innerHTML = `<h1>No recent order</h1><p class="muted">Looks like there's nothing to show here yet.</p><a class="btn" href="shop.html">Start shopping</a>`; };
+  const num = qs("order"), key = qs("k");
+  if (num && key) {
+    root.innerHTML = `<p class="muted">Confirming your payment…</p>`;
+    const check = (tries) => fetch(`confirm.php?order=${encodeURIComponent(num)}&k=${encodeURIComponent(key)}`)
+      .then(r => r.json()).then(res => {
+        if (!res || !res.ok) return empty();
+        if (res.order.status === "paid") {
+          Cart.clear(); Promo.set("");
+          try { localStorage.setItem("silkara_last_order", JSON.stringify(res.order)); } catch (e) {}
+          return render(res.order);
+        }
+        if (tries > 0) return setTimeout(() => check(tries - 1), 2500);
+        root.innerHTML = `<h1>We're still confirming your payment</h1><p class="muted">Order ${esc(num)}. This can take a minute. Please refresh this page shortly and don't pay twice. Questions? Email ${esc(STORE.email)} or call ${esc(STORE.phone)}.</p><a class="btn" href="javascript:location.reload()">Refresh</a>`;
+      }).catch(() => { root.innerHTML = `<h1>We couldn't load your order</h1><p class="muted">Please refresh this page. Order ${esc(num)}.</p>`; });
+    check(3);
+    return;
+  }
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("silkara_last_order")); } catch (e) {}
+  if (!saved || !saved.number) return empty();
+  render(saved);
+
+  function render(o) {
+  const m = STORE.shipping[o.shipping] || STORE.shipping.standard;
+  const paid = o.status === "paid";
+  root.innerHTML = `
+    <div class="tick">✓</div>
+    <p class="eyebrow">Order ${esc(o.number)}</p>
+    <h1>Thank you, ${esc(o.name.split(" ")[0])}.</h1>
+    <p class="muted">${paid ? "Your payment has been received and we're preparing your order." : `We've received your order. Our team will call you on <b>${esc(o.phone)}</b> to confirm delivery.`} A confirmation has been sent to <b>${esc(o.email)}</b>.</p>
+    <div class="box">
+      ${o.lines.map(l => `<div class="sum-row"><span>${l.qty} × ${esc(l.name)}<br><span class="muted small">${[l.variant, l.shade].filter(Boolean).map(esc).join(" · ")}</span></span><span>${money(l.total)}</span></div>`).join("")}
+      <div class="sum-row" style="border-top:1px solid var(--line);margin-top:10px;padding-top:14px"><span>Subtotal</span><span>${money(o.totals.subtotal)}</span></div>
+      ${o.totals.discount ? `<div class="sum-row discount"><span>Discount (${esc(o.totals.code)})</span><span>−${money(o.totals.discount)}</span></div>` : ""}
+      <div class="sum-row"><span>${esc(m.label)}</span><span>${o.totals.shipping ? money(o.totals.shipping) : "Free"}</span></div>
+      <div class="sum-row total"><span>Total</span><span>${money(o.totals.total)}</span></div>
+    </div>
+    <div class="box row">
+      <div><p class="eyebrow">Delivering to</p><p>${esc(o.name)}<br>${o.address.map(esc).join("<br>")}<br>${esc(o.phone)}</p></div>
+      <div><p class="eyebrow">Delivery</p><p>${esc(m.label)}<br><span class="muted">${esc(m.eta)}</span></p><p class="eyebrow">Payment</p><p>${esc(o.payment)}</p></div>
+    </div>
+    <a class="btn" href="shop.html">Continue shopping</a>`;
+  }
+});
+</script>
+</body>
+</html>

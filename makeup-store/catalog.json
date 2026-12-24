@@ -1,0 +1,542 @@
+{
+ "currency": "AED",
+ "vatRate": 0.05,
+ "freeShippingOver": 1000,
+ "shipping": {
+  "standard": {
+   "label": "Standard delivery",
+   "eta": "2–4 business days",
+   "price": 20
+  },
+  "express": {
+   "label": "Express delivery",
+   "eta": "Next business day",
+   "price": 35
+  }
+ },
+ "promoCodes": {
+  "WELCOME10": 0.1
+ },
+ "products": [
+  {
+   "id": "face-primer",
+   "name": "Second Skin Face Primer",
+   "price": 145,
+   "variantPrices": {},
+   "variants": [
+    "Hydrating",
+    "Gripping",
+    "Blurring",
+    "Pore-Filling"
+   ],
+   "shades": []
+  },
+  {
+   "id": "color-corrector",
+   "name": "Perfect Balance Colour Corrector",
+   "price": 95,
+   "variantPrices": {},
+   "variants": [],
+   "shades": [
+    "Peach",
+    "Green",
+    "Lavender",
+    "Yellow"
+   ]
+  },
+  {
+   "id": "foundation",
+   "name": "Silk Veil Foundation",
+   "price": 185,
+   "variantPrices": {},
+   "variants": [
+    "Liquid",
+    "Cream",
+    "Stick",
+    "Serum",
+    "Powder"
+   ],
+   "shades": [
+    "Porcelain",
+    "Ivory",
+    "Sand",
+    "Honey",
+    "Caramel",
+    "Amber",
+    "Espresso",
+    "Ebony"
+   ]
+  },
+  {
+   "id": "skin-tint",
+   "name": "Glow Tint BB / CC Cream SPF 30",
+   "price": 135,
+   "variantPrices": {},
+   "variants": [
+    "Skin Tint",
+    "BB Cream",
+    "CC Cream"
+   ],
+   "shades": [
+    "Porcelain",
+    "Ivory",
+    "Sand",
+    "Honey",
+    "Caramel",
+    "Amber"
+   ]
+  },
+  {
+   "id": "concealer",
+   "name": "Bright Eyes Concealer",
+   "price": 110,
+   "variantPrices": {},
+   "variants": [
+    "Brightening Under-Eye",
+    "Spot Coverage"
+   ],
+   "shades": [
+    "Porcelain",
+    "Ivory",
+    "Sand",
+    "Honey",
+    "Caramel",
+    "Amber",
+    "Espresso",
+    "Ebony"
+   ]
+  },
+  {
+   "id": "setting-powder",
+   "name": "Airbrush Setting Powder",
+   "price": 140,
+   "variantPrices": {},
+   "variants": [
+    "Loose",
+    "Pressed"
+   ],
+   "shades": [
+    "Translucent",
+    "Light",
+    "Medium",
+    "Deep"
+   ]
+  },
+  {
+   "id": "setting-spray",
+   "name": "Lock & Glow Setting Spray",
+   "price": 120,
+   "variantPrices": {},
+   "variants": [
+    "Matte",
+    "Natural",
+    "Waterproof"
+   ],
+   "shades": []
+  },
+  {
+   "id": "blush",
+   "name": "Flush of Colour Blush",
+   "price": 125,
+   "variantPrices": {},
+   "variants": [
+    "Powder",
+    "Cream",
+    "Liquid",
+    "Stick",
+    "Multi-Use Tint"
+   ],
+   "shades": [
+    "Petal",
+    "Rosewood",
+    "Apricot",
+    "Berry",
+    "Coral"
+   ]
+  },
+  {
+   "id": "bronzer",
+   "name": "Sun Ritual Bronzer",
+   "price": 135,
+   "variantPrices": {},
+   "variants": [
+    "Matte Powder",
+    "Shimmer Powder",
+    "Cream",
+    "Liquid"
+   ],
+   "shades": [
+    "Sunkissed",
+    "Terracotta",
+    "Deep Bronze"
+   ]
+  },
+  {
+   "id": "contour",
+   "name": "Sculpt Contour",
+   "price": 125,
+   "variantPrices": {},
+   "variants": [
+    "Shadow Stick",
+    "Cream",
+    "Powder"
+   ],
+   "shades": [
+    "Light Taupe",
+    "Medium Taupe",
+    "Deep Taupe"
+   ]
+  },
+  {
+   "id": "highlighter",
+   "name": "Liquid Light Highlighter",
+   "price": 130,
+   "variantPrices": {},
+   "variants": [
+    "Powder",
+    "Liquid",
+    "Balm",
+    "Stick"
+   ],
+   "shades": [
+    "Champagne",
+    "Rose Gold",
+    "Gilded",
+    "Moonlight"
+   ]
+  },
+  {
+   "id": "eye-primer",
+   "name": "Eyeshadow Primer Base",
+   "price": 85,
+   "variantPrices": {},
+   "variants": [],
+   "shades": []
+  },
+  {
+   "id": "eyeshadow",
+   "name": "Velvet Gaze Eyeshadow",
+   "price": 95,
+   "variantPrices": {
+    "Quad": 165,
+    "Palette (12 shades)": 265,
+    "Cream Shadow": 105,
+    "Loose Pigment": 95,
+    "Glitter": 90
+   },
+   "variants": [
+    "Single",
+    "Quad",
+    "Palette (12 shades)",
+    "Cream Shadow",
+    "Loose Pigment",
+    "Glitter"
+   ],
+   "shades": [
+    "Bare Silk",
+    "Bronze Dune",
+    "Plum Velvet",
+    "Midnight",
+    "Emerald",
+    "Gold Leaf"
+   ]
+  },
+  {
+   "id": "eyeliner",
+   "name": "Precision Eyeliner",
+   "price": 90,
+   "variantPrices": {},
+   "variants": [
+    "Liquid",
+    "Gel Pot",
+    "Felt-Tip Pen",
+    "Kohl / Kajal Pencil",
+    "Retractable Pencil"
+   ],
+   "shades": [
+    "Noir",
+    "Espresso",
+    "Navy",
+    "Forest"
+   ]
+  },
+  {
+   "id": "mascara",
+   "name": "Lash Couture Mascara",
+   "price": 115,
+   "variantPrices": {},
+   "variants": [
+    "Lengthening",
+    "Volumising",
+    "Tubing",
+    "Waterproof"
+   ],
+   "shades": []
+  },
+  {
+   "id": "false-lashes",
+   "name": "Flutter False Lashes & Glue",
+   "price": 75,
+   "variantPrices": {
+    "Magnetic Lashes": 110,
+    "Lash Glue Only": 40
+   },
+   "variants": [
+    "Strip Lashes",
+    "Individual Clusters",
+    "Magnetic Lashes",
+    "Lash Glue Only"
+   ],
+   "shades": []
+  },
+  {
+   "id": "brow-pencil",
+   "name": "Defined Brow Pencil",
+   "price": 85,
+   "variantPrices": {},
+   "variants": [
+    "Micro-Tip",
+    "Angled",
+    "Sharpenable"
+   ],
+   "shades": [
+    "Blonde",
+    "Taupe",
+    "Soft Brown",
+    "Dark Brown",
+    "Soft Black"
+   ]
+  },
+  {
+   "id": "brow-gel",
+   "name": "Lift & Hold Brow Gel",
+   "price": 80,
+   "variantPrices": {},
+   "variants": [
+    "Clear Gel",
+    "Tinted Gel",
+    "Brow Wax",
+    "Brow Soap"
+   ],
+   "shades": [
+    "Clear",
+    "Blonde",
+    "Taupe",
+    "Soft Brown",
+    "Dark Brown",
+    "Soft Black"
+   ]
+  },
+  {
+   "id": "brow-pomade",
+   "name": "Brow Pomade, Powder & Tint",
+   "price": 95,
+   "variantPrices": {},
+   "variants": [
+    "Pomade",
+    "Powder",
+    "Tint"
+   ],
+   "shades": [
+    "Blonde",
+    "Taupe",
+    "Soft Brown",
+    "Dark Brown",
+    "Soft Black"
+   ]
+  },
+  {
+   "id": "lip-balm",
+   "name": "Velvet Care Lip Balm & Mask",
+   "price": 70,
+   "variantPrices": {},
+   "variants": [
+    "Lip Balm",
+    "Overnight Lip Mask"
+   ],
+   "shades": []
+  },
+  {
+   "id": "lip-liner",
+   "name": "Contour Lip Liner",
+   "price": 75,
+   "variantPrices": {},
+   "variants": [],
+   "shades": [
+    "Nude Silk",
+    "Rose Petal",
+    "Classic Red",
+    "Berry Noir",
+    "Mauve",
+    "Brick"
+   ]
+  },
+  {
+   "id": "lipstick",
+   "name": "Couture Lipstick",
+   "price": 125,
+   "variantPrices": {},
+   "variants": [
+    "Bullet",
+    "Matte",
+    "Satin",
+    "Liquid",
+    "Crayon"
+   ],
+   "shades": [
+    "Nude Silk",
+    "Rose Petal",
+    "Classic Red",
+    "Berry Noir",
+    "Mauve",
+    "Brick"
+   ]
+  },
+  {
+   "id": "lip-gloss",
+   "name": "Glass Shine Gloss & Plumper",
+   "price": 95,
+   "variantPrices": {},
+   "variants": [
+    "Lip Gloss",
+    "Lip Plumper"
+   ],
+   "shades": [
+    "Crystal",
+    "Pink Pearl",
+    "Peach Glaze",
+    "Cherry"
+   ]
+  },
+  {
+   "id": "lip-oil",
+   "name": "Rose Elixir Lip Oil, Tint & Stain",
+   "price": 90,
+   "variantPrices": {},
+   "variants": [
+    "Lip Oil",
+    "Lip Tint",
+    "Lip Stain"
+   ],
+   "shades": [
+    "Crystal",
+    "Pink Pearl",
+    "Peach Glaze",
+    "Cherry"
+   ]
+  },
+  {
+   "id": "multi-stick",
+   "name": "All-Over Multi-Use Stick",
+   "price": 115,
+   "variantPrices": {},
+   "variants": [
+    "Lip & Cheek",
+    "Face & Eye"
+   ],
+   "shades": [
+    "Petal",
+    "Rosewood",
+    "Apricot",
+    "Berry",
+    "Coral"
+   ]
+  },
+  {
+   "id": "body-makeup",
+   "name": "Gilded Body Glow",
+   "price": 160,
+   "variantPrices": {},
+   "variants": [
+    "Body Bronzer",
+    "Shimmer Oil",
+    "Leg & Body Tint"
+   ],
+   "shades": [
+    "Sunkissed",
+    "Terracotta",
+    "Deep Bronze"
+   ]
+  },
+  {
+   "id": "makeup-remover",
+   "name": "Pure Melt Makeup Remover",
+   "price": 85,
+   "variantPrices": {},
+   "variants": [
+    "Micellar Water",
+    "Cleansing Balm",
+    "Oil Cleanser",
+    "Remover Pads"
+   ],
+   "shades": []
+  },
+  {
+   "id": "brushes",
+   "name": "Artistry Brush Collection",
+   "price": 65,
+   "variantPrices": {
+    "Spoolie": 30,
+    "Full Set (9 brushes)": 450
+   },
+   "variants": [
+    "Foundation",
+    "Concealer",
+    "Powder",
+    "Blush",
+    "Contour",
+    "Eyeshadow",
+    "Angled Liner / Brow",
+    "Spoolie",
+    "Fan",
+    "Full Set (9 brushes)"
+   ],
+   "shades": []
+  },
+  {
+   "id": "sponges",
+   "name": "Cloud Blend Sponges & Puffs",
+   "price": 55,
+   "variantPrices": {
+    "Duo Set": 90
+   },
+   "variants": [
+    "Blending Sponge",
+    "Velour Powder Puff",
+    "Duo Set"
+   ],
+   "shades": []
+  },
+  {
+   "id": "lash-tools",
+   "name": "Lash Curler & Applicator",
+   "price": 70,
+   "variantPrices": {
+    "Duo Set": 115
+   },
+   "variants": [
+    "Eyelash Curler",
+    "Lash Applicator / Tweezers",
+    "Duo Set"
+   ],
+   "shades": []
+  },
+  {
+   "id": "accessories",
+   "name": "Beauty Essentials",
+   "price": 35,
+   "variantPrices": {
+    "Brush Cleaner": 60,
+    "Makeup Bag": 140,
+    "Organiser": 195
+   },
+   "variants": [
+    "Pencil Sharpener",
+    "Brush Cleaner",
+    "Makeup Bag",
+    "Organiser"
+   ],
+   "shades": []
+  }
+ ]
+}

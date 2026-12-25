@@ -12,6 +12,12 @@ module.exports = {
   delivery: DELIVERY,
 
   categories: {
+    skincare: { title: "Skincare: Cleansers, Serums & Moisturisers | Silkara UAE", intro: "Skincare from first cleanse to night cream: gentle face washes, toners, vitamin C and retinol serums, masks, eye creams and moisturisers for every skin type." },
+    hair: { title: "Hair Care: Rosemary Mint Shampoo & Oils | Silkara UAE", intro: "Hair care with rosemary and mint: shampoo, conditioner, hair mask and scalp oil, plus a root cover-up powder and a gel stick for sleek styles." },
+    body: { title: "Body Care: Body Butter, Scrubs & Hand Cream | Silkara", intro: "Body care for soft skin all over: body wash, scrubs, body butter, body milk, hand cream and after-sun lotion." },
+    personal: { title: "Personal Care: Mists & Essential Oils | Silkara UAE", intro: "Everyday personal care: calming and energising mists, essential oils and carrier oils, and gentle cleansers." },
+    tanning: { title: "Self-Tanning Mousse, Drops & Water | Silkara UAE", intro: "Self-tanning mousse, drops and water for a natural-looking glow, with a velvety mitt for an even finish. Self-tanners contain no sunscreen and do not protect against sunburn." },
+    mens: { title: "Beard Oil, Shaving Gel & Men's Grooming | Silkara UAE", intro: "Grooming for men: shaving gel and lotion, cooling after shave, and beard oil, balm, wash, comb and brush." },
     face: {
       title: "Foundation, Concealer & Primer in the UAE | Silkara",
       intro: "Build a flawless base with Silkara face makeup: a breathable foundation in five textures and eight shades, a creaseless concealer, face primers for every skin type, colour correctors, a BB and CC cream with SPF 30, setting powder and a setting spray made for UAE heat and humidity."

@@ -14,11 +14,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261225a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<script src="assets/js/config.js?v=20261224a"></script>
-<script src="assets/js/products.js?v=20261224a"></script>
-<script src="assets/js/store.js?v=20261224a"></script>
+<script src="assets/js/config.js?v=20261225a"></script>
+<script src="assets/js/products.js?v=20261225a"></script>
+<script src="assets/js/range.js?v=20261225a"></script>
+<script src="assets/js/store.js?v=20261225a"></script>
 <title>Silkara | Luxury Makeup</title>
 <meta name="claude:search" content="Online store for a luxury makeup brand with shop-by-category browsing, product pages with shade swatches, a shopping bag and a checkout page. Soft blush and cream design with elegant serif type and illustrated product art. Similar to a high-end beauty e-commerce site.">
 <meta name="description" content="Silkara luxury makeup: cruelty-free foundation, blush, eyeshadow, brows, lipstick, brushes and more. Shop online with fast delivery.">
@@ -130,7 +131,7 @@
     document.getElementById("hero-products").insertAdjacentHTML("beforeend", art(Store.byId(id)));
   });
 
-  const repArt = { face: "foundation", cheeks: "blush", eyes: "eyeshadow", brows: "brow-pencil", lips: "lipstick", extras: "makeup-remover", tools: "brushes" };
+  const repArt = { face: "foundation", cheeks: "blush", eyes: "eyeshadow", brows: "brow-pencil", lips: "lipstick", extras: "makeup-remover", tools: "brushes", skincare: "vitamin-c-serum", hair: "rosemary-mint-shampoo", body: "body-butter", personal: "essential-oils", tanning: "tanning-mousse", mens: "beard-oil" };
   document.getElementById("cat-grid").innerHTML = CATEGORIES.map(c => {
     const n = PRODUCTS.filter(p => p.cat === c.id).length;
     return `<a class="cat-tile" href="${Store.catUrl(c.id)}">
@@ -140,7 +141,7 @@
   }).join("");
 
   document.getElementById("featured").innerHTML = PRODUCTS.filter(p => p.badge === "Bestseller" || p.badge === "Signature").slice(0, 8).map(card).join("");
-  document.getElementById("new-grid").innerHTML = PRODUCTS.filter(p => p.badge === "New").concat(PRODUCTS.filter(p => ["setting-spray", "skin-tint"].includes(p.id))).slice(0, 4).map(card).join("");
+  document.getElementById("new-grid").innerHTML = ["matte-lipstick", "liquid-blush", "mid-size-eyeshadow-frost", "perfect-finish-liquid-foundation", "vitamin-c-serum", "cream-contouring-palettes", "lip-oil-classic", "body-butter"].map(Store.byId).filter(Boolean).map(card).join("");
 })();
 </script>
 </body>

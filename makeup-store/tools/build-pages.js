@@ -24,7 +24,7 @@ const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(root, f)), { recur
 const ctx = { window: {}, document: { addEventListener() {}, querySelectorAll: () => [] }, location: { search: "", pathname: "/" }, URLSearchParams };
 ctx.window.window = ctx.window;
 vm.createContext(ctx);
-for (const f of ["assets/js/config.js", "assets/js/products.js", "assets/js/store.js"]) {
+for (const f of ["assets/js/config.js", "assets/js/products.js", "assets/js/range.js", "assets/js/store.js"]) {
   vm.runInContext(read(f), ctx, { filename: f });
 }
 // store.js reads globals like `window.PRODUCTS`; expose them on the context too
@@ -35,7 +35,7 @@ const { esc, money, art, card, catName, minPrice, productUrl, catUrl } = St;
 const today = new Date().toISOString().slice(0, 10);
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 /* product pictures rendered by tools/render-images.js */
-const imageFor = (p) => (fs.existsSync(path.join(root, `assets/img/products/${p.id}.jpg`)) ? `${ORIGIN}/assets/img/products/${p.id}.jpg` : null);
+const imageFor = (p) => p.image ? `${ORIGIN}/${p.image}` : (fs.existsSync(path.join(root, `assets/img/products/${p.id}.jpg`)) ? `${ORIGIN}/assets/img/products/${p.id}.jpg` : null);
 const SHIPPING = {
   "@type": "OfferShippingDetails",
   shippingRate: { "@type": "MonetaryAmount", value: S.shipping.standard.price, currency: S.currency },
@@ -84,17 +84,19 @@ for (const p of PRODUCTS) {
   const url = `${ORIGIN}/${productUrl(p.id)}`;
   const from = minPrice(p);
   const cat = catName(p.cat);
-  const copy = COPY.products[p.id];
+  const plain = p.name.length > 34 ? `${p.name} | Silkara` : `${p.name} | Silkara UAE`;
+  const copy = COPY.products[p.id] || (p.soon && { title: plain, about: [p.desc] });
   if (!copy) throw new Error(`no search copy for ${p.id} in tools/seo-copy.js`);
-  const tail = ` From ${money(from)}, delivered across the UAE.`;
+  const tail = p.soon ? " Coming soon to Silkara." : ` From ${money(from)}, delivered across the UAE.`;
   const desc = clip(copy.about[0], 160 - tail.length) + tail;
   const image = imageFor(p);
   const ld = [{
     "@context": "https://schema.org", "@type": "Product",
     name: p.name, description: p.desc, category: cat, sku: p.id,
     brand: { "@type": "Brand", name: "Silkara" }, url, ...(image ? { image } : {}),
-    offers: { "@type": "Offer", priceCurrency: S.currency, price: from, availability: "https://schema.org/InStock", url, itemCondition: "https://schema.org/NewCondition",
-      seller: { "@type": "Organization", name: "Silkara" }, shippingDetails: SHIPPING, hasMerchantReturnPolicy: RETURNS }
+    /* no offer until the product has a price and is on sale */
+    ...(p.soon ? {} : { offers: { "@type": "Offer", priceCurrency: S.currency, price: from, availability: "https://schema.org/InStock", url, itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: "Silkara" }, shippingDetails: SHIPPING, hasMerchantReturnPolicy: RETURNS } })
   }, crumbs([["Home", `${ORIGIN}/`], ["Shop", `${ORIGIN}/shop.html`], [cat, `${ORIGIN}/${catUrl(p.cat)}`], [p.name, url]])];
 
   const variant = p.variants ? p.variants[0] : "";
@@ -102,29 +104,29 @@ for (const p of PRODUCTS) {
   const body = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> / <a href="shop.html">Shop</a> / <a href="${catUrl(p.cat)}">${esc(cat)}</a> / ${esc(p.name)}</nav>
     <div class="pdp">
-      <div class="pdp-media" id="pdp-art">${art(p, shade)}</div>
+      <div class="pdp-media${p.image ? " has-photo" : ""}" id="pdp-art">${art(p, shade)}</div>
       <div>
         <p class="eyebrow">${esc(cat)}${p.badge ? " · " + esc(p.badge) : ""}</p>
         <h1>${esc(p.name)}</h1>
         <p class="muted">${esc(p.tagline)}</p>
-        <span class="price" id="pdp-price">${money(St.priceFor(p, variant))}</span>
+        <span class="price" id="pdp-price">${p.soon ? "Coming soon" : money(St.priceFor(p, variant))}</span>
         <p>${esc(p.desc)}</p>
         ${p.variants ? `<div class="opt-label">${esc(p.variantLabel || "Option")}: <span id="v-name">${esc(variant)}</span></div>
           <div class="chips">${p.variants.map((v) => `<span class="chip">${esc(v)}</span>`).join("")}</div>` : ""}
-        ${p.shades ? `<div class="opt-label">Shade: <span id="s-name">${esc(shade)}</span></div>
-          <div class="swatches">${p.shades.map((s) => `<span class="swatch" style="background:${s.hex}" title="${esc(s.name)}"></span>`).join("")}</div>
-          <p class="muted small">Shades: ${p.shades.map((s) => esc(s.name)).join(", ")}.</p>` : ""}
+        ${p.shades ? `<div class="opt-label">${esc(p.shadeLabel || "Shade")}: <span id="s-name">${esc(shade)}</span></div>
+          <div class="swatches">${p.shades.map((s) => p.image ? `<span class="chip">${esc(s.name)}</span>` : `<span class="swatch" style="background:${s.hex}" title="${esc(s.name)}"></span>`).join("")}</div>
+          ${p.image ? "" : `<p class="muted small">Shades: ${p.shades.map((s) => esc(s.name)).join(", ")}.</p>`}` : ""}
         <div class="perks">
-          <span>✓ Free standard delivery over ${money(S.freeShippingOver)}</span>
+          ${p.soon ? "" : `<span>✓ Free standard delivery over ${money(S.freeShippingOver)}</span>`}
           <span>✓ Cruelty-free · never tested on animals</span>
-          <span>✓ 14-day returns on unopened items</span>
+          ${p.soon ? "" : "<span>✓ 14-day returns on unopened items</span>"}
         </div>
       </div>
     </div>`;
   const related = PRODUCTS.filter((x) => x.cat === p.cat && x.id !== p.id).concat(PRODUCTS.filter((x) => x.cat !== p.cat && x.badge)).slice(0, 4);
 
   let html = setHead(productTpl, head({ title: copy.title, desc, url, type: "product", ld, image }), `window.PAGE_PRODUCT=${JSON.stringify(p.id)}`);
-  html = html.replace('<section class="section" style="padding-top:0">', `<section class="container seo-copy" aria-labelledby="about-h"><h2 id="about-h">About ${esc(p.name)}</h2>${copy.about.map((t) => `<p>${esc(t)}</p>`).join("")}<p>${esc(COPY.delivery)}</p></section>\n<section class="section" style="padding-top:0">`);
+  if (!p.soon) html = html.replace('<section class="section" style="padding-top:0">', `<section class="container seo-copy" aria-labelledby="about-h"><h2 id="about-h">About ${esc(p.name)}</h2>${copy.about.map((t) => `<p>${esc(t)}</p>`).join("")}<p>${esc(COPY.delivery)}</p></section>\n<section class="section" style="padding-top:0">`);
   html = html.replace('<main class="container" id="pdp-root"></main>', `<main class="container" id="pdp-root">${body}</main>`);
   html = html.replace('<div class="grid" id="related"></div>', `<div class="grid" id="related">${related.map(card).join("")}</div>`);
   if (!html.includes(`<h1>${esc(p.name)}</h1>`) || html.includes('name="robots"')) throw new Error(`product page ${p.id} did not build`);
@@ -155,14 +157,15 @@ for (const c of CATEGORIES) {
   const url = `${ORIGIN}/${catUrl(c.id)}`;
   const cc = COPY.categories[c.id];
   if (!cc) throw new Error(`no search copy for category ${c.id} in tools/seo-copy.js`);
-  const tail = ` From ${money(Math.min(...inCat.map(minPrice)))}, delivered across the UAE.`;
+  const lowest = Math.min(...inCat.map(minPrice));
+  const tail = lowest === Infinity ? " Coming soon to Silkara." : ` From ${money(lowest)}, delivered across the UAE.`;
   const desc = clip(cc.intro, 160 - tail.length) + tail;
   const ld = [crumbs([["Home", `${ORIGIN}/`], ["Shop", `${ORIGIN}/shop.html`], [c.name, url]]), itemList(inCat)];
   let html = setHead(shopTpl, head({ title: cc.title, desc, url, type: "website", ld }), `window.PAGE_CAT=${JSON.stringify(c.id)}`);
   html = html.replace('<h1 id="shop-title">Shop All</h1>', `<h1 id="shop-title">${esc(c.name)}</h1>`);
   html = html.replace(/<p id="shop-blurb">[^<]*<\/p>/, `<p id="shop-blurb">${esc(c.blurb)}</p>`);
   html = fill(html, "filters", filters(c.id));
-  html = html.replace("</main>", `<section class="container seo-copy"><p>${esc(cc.intro)}</p><p>${esc(COPY.delivery)}</p></section>\n</main>`);
+  html = html.replace("</main>", `<section class="container seo-copy"><p>${esc(cc.intro)}</p>${lowest === Infinity ? "" : `<p>${esc(COPY.delivery)}</p>`}</section>\n</main>`);
   html = fill(html, "results", `<div class="grid">${inCat.map(card).join("")}</div>`);
   html = html.replace('<span class="muted small" id="result-count"></span>', `<span class="muted small" id="result-count">${inCat.length} products</span>`);
   if (!html.includes(`<h1 id="shop-title">${esc(c.name)}</h1>`)) throw new Error(`category page ${c.id} did not build`);

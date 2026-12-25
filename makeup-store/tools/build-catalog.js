@@ -12,7 +12,7 @@ const vm = require("vm");
 const root = path.join(__dirname, "..");
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ["assets/js/config.js", "assets/js/products.js"]) {
+for (const f of ["assets/js/config.js", "assets/js/products.js", "assets/js/range.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 const S = ctx.window.STORE;
@@ -22,7 +22,7 @@ const catalog = {
   freeShippingOver: S.freeShippingOver,
   shipping: S.shipping,
   promoCodes: S.promoCodes,
-  products: ctx.window.PRODUCTS.map((p) => ({
+  products: ctx.window.PRODUCTS.filter((p) => !p.soon).map((p) => ({
     id: p.id,
     name: p.name,
     price: p.price,

@@ -15,11 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261225a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<script src="assets/js/config.js?v=20261224a"></script>
-<script src="assets/js/products.js?v=20261224a"></script>
-<script src="assets/js/store.js?v=20261224a"></script>
+<script src="assets/js/config.js?v=20261225a"></script>
+<script src="assets/js/products.js?v=20261225a"></script>
+<script src="assets/js/range.js?v=20261225a"></script>
+<script src="assets/js/store.js?v=20261225a"></script>
 <title>Waterproof Lip Liner Pencil | Silkara UAE</title>
 <meta name="description" content="A creamy, waterproof lip liner that shapes, defines and stops lipstick from feathering. It comes in the same shades… From AED 75.00, delivered across the UAE.">
 <link rel="canonical" href="https://silkara.baatsllc.com/products/lip-liner.html">
@@ -128,7 +129,7 @@
     /* old address (product.html?id=…): point search engines at the static page */
     Store.seo({ path: Store.productUrl(p.id) });
   }
-  if (window.gtag) gtag("event", "view_item", { currency: STORE.currency, value: p.price, items: [{ item_id: p.id, item_name: p.name, item_category: catName(p.cat), price: p.price }] });
+  if (window.gtag) gtag("event", "view_item", { currency: STORE.currency, value: p.price || 0, items: [{ item_id: p.id, item_name: p.name, item_category: catName(p.cat), price: p.price || 0 }] });
 
   let variant = p.variants ? p.variants[0] : "";
   let shade = p.shades ? p.shades[0].name : "";
@@ -136,7 +137,7 @@
   root.innerHTML = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> / <a href="shop.html">Shop</a> / <a href="${Store.catUrl(p.cat)}">${esc(catName(p.cat))}</a> / ${esc(p.name)}</nav>
     <div class="pdp">
-      <div class="pdp-media" id="pdp-art">${art(p, shade)}</div>
+      <div class="pdp-media${p.image ? " has-photo" : ""}" id="pdp-art">${art(p, shade)}</div>
       <div>
         <p class="eyebrow">${esc(catName(p.cat))}${p.badge ? " · " + esc(p.badge) : ""}</p>
         <h1>${esc(p.name)}</h1>
@@ -145,27 +146,27 @@
         <p>${esc(p.desc)}</p>
         ${p.variants ? `<div class="opt-label">${esc(p.variantLabel || "Option")}: <span id="v-name"></span></div>
           <div class="chips" role="group" aria-label="${esc(p.variantLabel || "Option")}">${p.variants.map(v => `<button type="button" class="chip" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>` : ""}
-        ${p.shades ? `<div class="opt-label">Shade: <span id="s-name"></span></div>
-          <div class="swatches" role="group" aria-label="Shade">${p.shades.map(s => `<button type="button" class="swatch" data-s="${esc(s.name)}" style="background:${s.hex}" title="${esc(s.name)}" aria-label="${esc(s.name)}"></button>`).join("")}</div>` : ""}
-        <div class="buy-row">
+        ${p.shades ? `<div class="opt-label">${esc(p.shadeLabel || "Shade")}: <span id="s-name"></span></div>
+          <div class="swatches" role="group" aria-label="${esc(p.shadeLabel || "Shade")}">${p.shades.map(s => p.image ? `<button type="button" class="chip" data-s="${esc(s.name)}">${esc(s.name)}</button>` : `<button type="button" class="swatch" data-s="${esc(s.name)}" style="background:${s.hex}" title="${esc(s.name)}" aria-label="${esc(s.name)}"></button>`).join("")}</div>` : ""}
+        ${p.soon ? `<p class="soon-note"><b>Coming soon.</b> This product isn't on sale yet. Email <a href="mailto:${esc(STORE.email)}?subject=${encodeURIComponent(p.name)}">${esc(STORE.email)}</a> and we'll tell you when it arrives.</p>` : `<div class="buy-row">
           <div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="qty" type="number" min="1" max="20" value="1" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>
           <button class="btn btn-block" id="add">Add to bag</button>
-        </div>
+        </div>`}
         <div class="perks">
-          <span>✓ Free standard delivery over ${money(STORE.freeShippingOver)}</span>
+          ${p.soon ? "" : `<span>✓ Free standard delivery over ${money(STORE.freeShippingOver)}</span>`}
           <span>✓ Cruelty-free · never tested on animals</span>
-          <span>✓ 14-day returns on unopened items</span>
+          ${p.soon ? "" : "<span>✓ 14-day returns on unopened items</span>"}
         </div>
         <div class="tabs" style="margin-top:20px">
-          <details open><summary>Details</summary><p class="muted small" style="margin-top:10px">${esc(p.desc)} Available options: ${esc((p.variants || ["One size"]).join(", "))}.</p></details>
-          <details><summary>How to use</summary><p class="muted small" style="margin-top:10px">Apply to clean, prepped skin with fingertips, a brush or a damp sponge. Build in thin layers for your desired intensity.</p></details>
+          <details open><summary>Details</summary><p class="muted small" style="margin-top:10px">${esc(p.desc)} ${p.soon ? "" : `Available options: ${esc((p.variants || ["One size"]).join(", "))}.`}</p></details>
+          ${p.soon ? "" : `<details><summary>How to use</summary><p class="muted small" style="margin-top:10px">Apply to clean, prepped skin with fingertips, a brush or a damp sponge. Build in thin layers for your desired intensity.</p></details>`}
           <details><summary>Shipping & returns</summary><p class="muted small" style="margin-top:10px">${esc(STORE.shipping.standard.label)} (${esc(STORE.shipping.standard.eta)}) or ${esc(STORE.shipping.express.label.toLowerCase())} (${esc(STORE.shipping.express.eta.toLowerCase())}). Unopened items can be returned within 14 days.</p></details>
         </div>
       </div>
     </div>`;
 
   function refresh() {
-    document.getElementById("pdp-price").textContent = money(priceFor(p, variant));
+    document.getElementById("pdp-price").textContent = p.soon ? "Coming soon" : money(priceFor(p, variant));
     root.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === variant));
     root.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === shade));
     const vn = document.getElementById("v-name"); if (vn) vn.textContent = variant;
@@ -178,7 +179,7 @@
     if (s) { shade = s.dataset.s; refresh(); }
     if (q) { const i = document.getElementById("qty"); i.value = Math.max(1, Math.min(20, (+i.value || 1) + +q.dataset.q)); }
   });
-  document.getElementById("add").addEventListener("click", () => {
+  if (!p.soon) document.getElementById("add").addEventListener("click", () => {
     const qty = Math.max(1, Math.min(20, parseInt(document.getElementById("qty").value, 10) || 1));
     Cart.add(p.id, variant, shade, qty);
     if (window.gtag) gtag("event", "add_to_cart", { currency: STORE.currency, value: priceFor(p, variant) * qty, items: [{ item_id: p.id, item_name: p.name, item_category: catName(p.cat), item_variant: [variant, shade].filter(Boolean).join(" / "), price: priceFor(p, variant), quantity: qty }] });

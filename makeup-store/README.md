@@ -16,6 +16,7 @@ Plain HTML, CSS and JavaScript: no build step, no server code. Open `index.html`
 ## Editing
 - **Brand, currency, delivery prices, VAT, promo codes, contact details:** `assets/js/config.js`
 - **Products, prices, variants and shades:** `assets/js/products.js` (31 products across 7 categories)
+- **Photographed range (240 products, shown as "Coming soon"):** copy is in `tools/range-copy.txt`; `python3 tools/build-range.py <folder>` turns it and the supplier catalogue download into `assets/js/range.js` and `assets/img/range/`. "Coming soon" products have no price or offer data and are left out of `catalog.json`, so the server refuses to sell them. To sell one, give it a `price` and remove `soon`, then rebuild
 - **After editing products, prices or config:** run `node tools/build-pages.js && node tools/build-catalog.js` (and `node tools/render-images.js` first if the product art changed). Search titles and "About" copy for each page live in `tools/seo-copy.js`. This rebuilds the static product pages (`products/<id>.html`), category pages (`shop/<cat>.html`), the pre-rendered `shop.html` and `sitemap.xml`, so search engines see real content without running JavaScript.
 - **Colours and fonts:** the variables at the top of `assets/css/style.css`
 

@@ -12,7 +12,9 @@
   const byId = (id) => window.PRODUCTS.find((p) => p.id === id);
   const catName = (id) => (window.CATEGORIES.find((c) => c.id === id) || {}).name || "";
   const priceFor = (p, variant) => (p.variantPrices && variant && p.variantPrices[variant]) || p.price;
-  const minPrice = (p) => Math.min(p.price, ...Object.values(p.variantPrices || {}));
+  /* `soon: true` marks a product that is shown but has no price and can't be bought yet */
+  const minPrice = (p) => (p.soon ? Infinity : Math.min(p.price, ...Object.values(p.variantPrices || {})));
+  const priceLabel = (p) => (p.soon ? "Coming soon" : (p.variantPrices ? "From " : "") + money(minPrice(p)));
   /* static, crawlable page addresses (built by tools/build-pages.js) */
   const productUrl = (id) => `products/${encodeURIComponent(id)}.html`;
   const catUrl = (id) => `shop/${encodeURIComponent(id)}.html`;
@@ -39,7 +41,7 @@
     lines() {
       return Cart.items().map((i) => {
         const p = byId(i.id);
-        if (!p) return null;
+        if (!p || p.soon) return null;
         const unit = priceFor(p, i.variant);
         return { ...i, product: p, unit, total: unit * i.qty };
       }).filter(Boolean);
@@ -81,7 +83,12 @@
     if (p.shades && shadeName) { const s = p.shades.find((x) => x.name === shadeName); if (s) return s.hex; }
     return p.color;
   }
+  function photo(p, shadeName) {
+    const s = shadeName && (p.shades || []).find((x) => x.name === shadeName);
+    return (s && s.image) || p.image;
+  }
   function art(p, shadeName) {
+    if (p.image) return `<img class="photo" src="${esc(photo(p, shadeName))}" alt="${esc(p.name)}${shadeName ? " in " + esc(shadeName) : ""}" loading="lazy" decoding="async" width="800" height="800">`;
     const c = shadeHex(p, shadeName);
     const gold = "#c9a25a", dark = "#1d1a1a", glass = "rgba(255,255,255,.55)";
     const shapes = {
@@ -113,17 +120,16 @@
 
   /* ---------- product card ---------- */
   function card(p) {
-    const from = p.variantPrices ? "From " : "";
-    const swatches = p.shades ? `<div class="mini-swatches">${p.shades.slice(0, 6).map((s) => `<span style="background:${s.hex}" title="${esc(s.name)}"></span>`).join("")}${p.shades.length > 6 ? `<em>+${p.shades.length - 6}</em>` : ""}</div>` : "";
+    const swatches = p.shades && p.image ? `<p class="muted small shade-count">${p.shades.length} ${(p.shadeLabel || "Shade").toLowerCase()}s</p>` : p.shades ? `<div class="mini-swatches">${p.shades.slice(0, 6).map((s) => `<span style="background:${s.hex}" title="${esc(s.name)}"></span>`).join("")}${p.shades.length > 6 ? `<em>+${p.shades.length - 6}</em>` : ""}</div>` : "";
     return `<article class="card">
-      <a href="${productUrl(p.id)}" class="card-media">${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}${art(p)}</a>
+      <a href="${productUrl(p.id)}" class="card-media${p.image ? " has-photo" : ""}">${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}${art(p)}</a>
       <div class="card-body">
         <p class="eyebrow">${esc(catName(p.cat))}</p>
         <h3><a href="${productUrl(p.id)}">${esc(p.name)}</a></h3>
         <p class="muted small">${esc(p.tagline)}</p>
         ${swatches}
-        <div class="card-foot"><span class="price">${from}${money(minPrice(p))}</span>
-          <a class="btn btn-sm btn-outline" href="${productUrl(p.id)}">Choose</a></div>
+        <div class="card-foot"><span class="price">${priceLabel(p)}</span>
+          <a class="btn btn-sm btn-outline" href="${productUrl(p.id)}">${p.soon ? "View" : "Choose"}</a></div>
       </div></article>`;
   }
 
@@ -205,5 +211,5 @@
     header(); footer(); updateBadge();
   });
 
-  window.Store = { header: () => { header(); updateBadge(); }, footer, seo, Cart, Promo, totals, money, esc, qs, byId, productUrl, catUrl, catName, priceFor, minPrice, art, card, toast, shadeHex };
+  window.Store = { header: () => { header(); updateBadge(); }, footer, seo, Cart, Promo, totals, money, esc, qs, byId, productUrl, catUrl, catName, priceFor, minPrice, priceLabel, art, card, toast, shadeHex };
 })();

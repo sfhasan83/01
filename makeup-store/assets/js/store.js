@@ -37,7 +37,7 @@
     },
     remove(key) { Cart.save(Cart.items().filter((i) => i.key !== key)); },
     clear() { Cart.save([]); },
-    count() { return Cart.items().reduce((n, i) => n + i.qty, 0); },
+    count() { return Cart.lines().reduce((n, i) => n + i.qty, 0); },
     lines() {
       return Cart.items().map((i) => {
         const p = byId(i.id);
@@ -161,7 +161,7 @@
     const here = location.pathname.replace(/^\//, "") || "index.html";
     const cat = window.PAGE_CAT || qs("cat");
     el.innerHTML = `
-      <div class="announce">Complimentary delivery on orders over ${money(S.freeShippingOver)} · Use code <b>WELCOME10</b> for 10% off your first order</div>
+      <div class="announce">${S.comingSoon ? "Our collection is coming soon" : `Complimentary delivery on orders over ${money(S.freeShippingOver)} · Use code <b>WELCOME10</b> for 10% off your first order`}</div>
       <div class="nav-wrap">
         <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
         <a href="./" class="logo">${esc(S.brand)}</a>

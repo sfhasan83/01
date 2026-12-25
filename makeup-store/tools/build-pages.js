@@ -126,7 +126,7 @@ for (const p of PRODUCTS) {
   const related = PRODUCTS.filter((x) => x.cat === p.cat && x.id !== p.id).concat(PRODUCTS.filter((x) => x.cat !== p.cat && x.badge)).slice(0, 4);
 
   let html = setHead(productTpl, head({ title: copy.title, desc, url, type: "product", ld, image }), `window.PAGE_PRODUCT=${JSON.stringify(p.id)}`);
-  if (!p.soon) html = html.replace('<section class="section" style="padding-top:0">', `<section class="container seo-copy" aria-labelledby="about-h"><h2 id="about-h">About ${esc(p.name)}</h2>${copy.about.map((t) => `<p>${esc(t)}</p>`).join("")}<p>${esc(COPY.delivery)}</p></section>\n<section class="section" style="padding-top:0">`);
+  if (COPY.products[p.id]) html = html.replace('<section class="section" style="padding-top:0">', `<section class="container seo-copy" aria-labelledby="about-h"><h2 id="about-h">About ${esc(p.name)}</h2>${copy.about.map((t) => `<p>${esc(t)}</p>`).join("")}${p.soon ? "" : `<p>${esc(COPY.delivery)}</p>`}</section>\n<section class="section" style="padding-top:0">`);
   html = html.replace('<main class="container" id="pdp-root"></main>', `<main class="container" id="pdp-root">${body}</main>`);
   html = html.replace('<div class="grid" id="related"></div>', `<div class="grid" id="related">${related.map(card).join("")}</div>`);
   if (!html.includes(`<h1>${esc(p.name)}</h1>`) || html.includes('name="robots"')) throw new Error(`product page ${p.id} did not build`);

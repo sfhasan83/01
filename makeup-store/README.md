@@ -22,6 +22,8 @@ Plain HTML, CSS and JavaScript: no build step, no server code. Open `index.html`
 
 Product images are drawn illustrations coloured by the selected shade. Replace them with real photos when product photography is ready.
 
+**Whole-store switch:** `comingSoon: true` in `assets/js/config.js` shows every product as "Coming soon" and empties `catalog.json`, so nothing can be bought. Set it to `false` and rebuild to put the priced products back on sale.
+
 ## Before going live
 1. **Payments:** checkout is in demo mode. No money is taken and card details are never stored. Connect a payment provider (Stripe, PayTabs, Telr or Checkout.com work in the UAE) or move the catalogue to a hosted platform such as Shopify.
 2. **Orders:** orders are only saved in the shopper's browser. A payment provider or platform will email you each order and keep records.

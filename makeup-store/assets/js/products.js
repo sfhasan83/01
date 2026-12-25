@@ -213,4 +213,7 @@
       variantLabel: "Item", variants: ["Pencil Sharpener", "Brush Cleaner", "Makeup Bag", "Organiser"],
       variantPrices: { "Brush Cleaner": 60, "Makeup Bag": 140, "Organiser": 195 } }
   ];
+
+  /* the whole-store switch in config.js; prices above are kept for later */
+  if (window.STORE.comingSoon) window.PRODUCTS.forEach((p) => { p.soon = true; });
 })();

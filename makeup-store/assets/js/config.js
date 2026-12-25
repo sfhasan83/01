@@ -5,6 +5,7 @@
 window.STORE = {
   brand: "SILKARA",
   tagline: "Luxury colour, made to be worn",
+  comingSoon: true,                // true: every product shows "Coming soon" and nothing can be bought
   currency: "AED",                 // e.g. "AED", "SAR", "USD"
   locale: "en-AE",
   freeShippingOver: 1000,          // order value for free standard delivery

@@ -1,0 +1,21 @@
+{
+ "currency": "AED",
+ "vatRate": 0.05,
+ "freeShippingOver": 1000,
+ "shipping": {
+  "standard": {
+   "label": "Standard delivery",
+   "eta": "2–4 business days",
+   "price": 20
+  },
+  "express": {
+   "label": "Express delivery",
+   "eta": "Next business day",
+   "price": 35
+  }
+ },
+ "promoCodes": {
+  "WELCOME10": 0.1
+ },
+ "products": []
+}

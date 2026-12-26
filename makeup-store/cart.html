@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-592PGZX1SJ');
+  addEventListener("load", function () { setTimeout(function () { var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-592PGZX1SJ"; document.head.appendChild(s); }, 0); });
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261225b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1a1a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c9a25a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script src="assets/js/config.js?v=20261225b"></script>
+<script src="assets/js/products.js?v=20261225b"></script>
+<script src="assets/js/range.js?v=20261225b"></script>
+<script src="assets/js/store.js?v=20261225b"></script>
+<title>Your Bag | Silkara</title>
+</head>
+<body>
+<header id="site-header"></header>
+<script>Store.header()</script>
+<main class="container">
+  <div style="padding-top:44px"><p class="eyebrow">Shopping bag</p><h1>Your bag</h1></div>
+  <div id="cart-root"></div>
+</main>
+<footer id="site-footer"></footer>
+<script>Store.footer()</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { Cart, Promo, totals, money, esc, art, shadeHex, toast } = Store;
+  const root = document.getElementById("cart-root");
+
+  function render() {
+    const lines = Cart.lines();
+    if (!lines.length) {
+      root.innerHTML = `<div class="empty"><h2>Your bag is empty</h2><p class="muted">Discover our latest colour and complexion favourites.</p><a class="btn" href="shop.html">Start shopping</a></div>`;
+      return;
+    }
+    const t = totals("standard");
+    const left = STORE.freeShippingOver - (t.subtotal - t.discount);
+    const pct = Math.min(100, ((t.subtotal - t.discount) / STORE.freeShippingOver) * 100);
+    root.innerHTML = `<div class="cart-layout">
+      <section aria-label="Items">
+        ${lines.map(l => `<div class="line">
+          <a class="thumb" href="${Store.productUrl(l.id)}">${art(l.product, l.shade)}</a>
+          <div><h3><a href="${Store.productUrl(l.id)}">${esc(l.product.name)}</a></h3>
+            <div class="meta">${l.variant ? esc(l.variant) : ""}${l.variant && l.shade ? " · " : ""}${l.shade ? `<i style="background:${shadeHex(l.product, l.shade)}"></i>${esc(l.shade)}` : ""}</div>
+            <div class="meta">${money(l.unit)} each</div></div>
+          <div class="right">
+            <div class="qty"><button data-dec="${esc(l.key)}" aria-label="Decrease">−</button><input value="${l.qty}" data-set="${esc(l.key)}" type="number" min="1" max="20" aria-label="Quantity"><button data-inc="${esc(l.key)}" aria-label="Increase">+</button></div>
+            <b>${money(l.total)}</b>
+            <button class="link-btn" data-rm="${esc(l.key)}">Remove</button>
+          </div></div>`).join("")}
+        <p style="margin-top:22px"><a class="link-arrow" href="shop.html">Continue shopping</a></p>
+      </section>
+      <aside class="summary">
+        <h2>Order summary</h2>
+        <div class="ship-progress">${left > 0 ? `You're <b>${money(left)}</b> away from free delivery` : "You've unlocked <b>free standard delivery</b>"}<div class="bar"><i style="width:${pct}%"></i></div></div>
+        <div class="sum-row"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+        ${t.discount ? `<div class="sum-row discount"><span>Discount (${esc(t.code)})</span><span>−${money(t.discount)}</span></div>` : ""}
+        <div class="sum-row"><span>Delivery</span><span>${t.shipping ? money(t.shipping) : "Free"}</span></div>
+        <form class="promo" id="promo"><input placeholder="Promo code" aria-label="Promo code" value="${esc(t.code)}"><button class="btn btn-sm btn-outline">Apply</button></form>
+        <div class="sum-row total"><span>Total</span><span>${money(t.total)}</span></div>
+        <p class="muted small">Includes ${money(t.vat)} VAT</p>
+        <a class="btn btn-block" href="checkout.html">Secure checkout</a>
+        <div class="pay-icons"><span>CASH ON DELIVERY</span><span>CARD ON DELIVERY</span></div>
+      </aside></div>`;
+  }
+
+  root.addEventListener("click", (e) => {
+    const lines = Cart.items();
+    const get = (k) => lines.find(i => i.key === k);
+    if (e.target.dataset.inc) { const i = get(e.target.dataset.inc); Cart.setQty(i.key, i.qty + 1); render(); }
+    if (e.target.dataset.dec) { const i = get(e.target.dataset.dec); Cart.setQty(i.key, i.qty - 1); render(); }
+    if (e.target.dataset.rm) { Cart.remove(e.target.dataset.rm); render(); }
+  });
+  root.addEventListener("change", (e) => {
+    if (e.target.dataset.set) { Cart.setQty(e.target.dataset.set, parseInt(e.target.value, 10) || 0); render(); }
+  });
+  root.addEventListener("submit", (e) => {
+    if (e.target.id !== "promo") return;
+    e.preventDefault();
+    const code = e.target.querySelector("input").value.trim().toUpperCase();
+    if (!code) { Promo.set(""); render(); return; }
+    if (Promo.rate(code)) { Promo.set(code); toast(`Code ${esc(code)} applied`); }
+    else toast("That code isn't valid");
+    render();
+  });
+  render();
+});
+</script>
+</body>
+</html>

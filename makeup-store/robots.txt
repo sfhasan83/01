@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+Disallow: /confirmation.html
+Disallow: /cart.html
+Disallow: /order.php
+
+Sitemap: https://silkara.baatsllc.com/sitemap.xml

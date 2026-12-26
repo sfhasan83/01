@@ -1,0 +1,254 @@
+# id | category | name | tagline | description
+# FACE
+matte-finishing-powder|face|Matte Finishing Powder|Loose powder for a soft matte finish|A loose finishing powder that takes down shine and softens the look of imperfections. Dust it on as the last step of your base.
+waterproof-setting-powder|face|Waterproof Setting Powder|Feather-light, semi-translucent and water-resistant|A semi-translucent pressed powder that locks foundation in place through heat, humidity and the odd happy tear. Buff it over your base.
+two-way-foundation-round|face|Two-Way Powder Foundation|Use it dry for light cover, damp for more|A silky pressed powder foundation that works two ways. Sweep it on dry for a light veil, or use a damp sponge for fuller coverage.
+hd-finishing-powder|face|HD Finishing Powder|Sheer blurring powder for camera-ready skin|A fine, sheer powder that absorbs oil and softens the look of texture for a smooth matte finish in photos and in person.
+tinted-moisturizer|face|Tinted Moisturiser|Oil-free hydration with a touch of colour|An oil-free, paraben-free moisturiser with sheer coverage, hyaluronic acid and vitamins A, C and E. An easy one-step base for everyday.
+oil-free-pressed-powder|face|Oil-Free Pressed Powder|Shine control in a mirrored compact|A pressed powder that absorbs shine and evens the look of skin without oil. Made for touch-ups on the go.
+photo-chromatic-pressed-powder|face|Photo-Chromatic Pressed Powder|Silky powder that softens lines and pores|A silky pressed powder that softens the look of fine lines and large pores. Wear it alone or over foundation. Suits normal to oily skin.
+oil-control-pressed-powder|face|Oil Control Pressed Powder|Blotting powder for midday shine|A blotting powder that takes away shine and keeps makeup looking fresh. Press it onto the forehead, nose and chin when you need it.
+mineral-foundation-loose-powder|face|Mineral Loose Powder Foundation|Lightweight minerals with a natural glow|A very light loose mineral foundation with lasting coverage and a natural, radiant finish. Buff it in with a full brush.
+micro-fine-loose-powder|face|Micro-Fine Loose Powder|Finely milled setting powder|A finely milled loose powder that controls excess oil and leaves skin looking smooth. Available in shades for every skin tone.
+perfect-finish-liquid-foundation|face|Perfect Finish Liquid Foundation|Water-based, light to medium coverage|An oil-free, water-based foundation with soft-focus powders and vitamins A, C and E for a natural, even finish. Shade letters: L light, M medium, D dark, W warm, C cool.
+paramedical-kamaflage|face|Camouflage Cover Cream|Maximum coverage for marks and scars|A high-coverage cream for the marks you would rather hide, such as scars, birthmarks, age spots and visible veins. Press it on in thin layers, then set with powder.
+foundation-stick|face|Foundation Stick|Cream-to-powder foundation and concealer in one|A full-coverage stick that blends as a cream and sets to a powder finish. Use it all over as foundation or just where you need concealer.
+aloe-foundation|face|Aloe Foundation|Creamy liquid foundation rich in aloe vera|A foundation enriched with aloe vera that glides on and blends easily for a fresh, hydrated look. Recommended for normal to dry skin.
+total-corrector|face|Total Corrector|Cream corrector for stubborn discolouration|A soft cream corrector for deeper discolouration. The orange shade offsets blue tones on deeper skin, and Special Coverage offsets dark circles on lighter skin.
+perfect-finish-corrector|face|Perfect Finish Liquid Corrector|Lavender, mint and pink correctors|Liquid colour correctors with a wand. Lavender offsets yellow tones, mint offsets redness, and pink offsets purple and blue on lighter skin.
+perfect-finish-concealer|face|Perfect Finish Concealer|Smooth liquid concealer|A smooth liquid concealer that hides dark circles and evens out skin tone. Made to match the Perfect Finish Liquid Foundation shades.
+perfect-cover-plus|face|Perfect Cover Plus Pencil|Twist-up concealer and contour pencil|A light, easy-to-blend jumbo pencil to conceal, correct and contour. It twists up, so there is nothing to sharpen.
+full-coverage-concealer|face|Full Coverage Concealer|Transfer-resistant cream concealer|A little goes a long way. This transfer-resistant concealer hides the look of dark circles, age spots and redness, and mixes into foundation for extra cover.
+creme-corrector-stick|face|Crème Corrector Stick|Lemon, nectarine and peach correcting sticks|Easy-blend correcting sticks with a matte finish. Lemon offsets redness or brightens, nectarine balances deep brown discolouration, and peach offsets under-eye circles.
+creme-concealer-stick|face|Crème Concealer Stick|Creamy cover that dries matte|A blendable concealer stick that matches skin tone and dries to a smooth matte finish. Shade letters: L light, M medium, D dark, W warm, C cool.
+corrector-kit-2-part|face|Two-Part Corrector Kit|Corrector and skin-tone shade in one compact|A corrector and a matching skin-tone cream side by side, so you can neutralise and cover in two quick steps.
+corrector|face|Cream Corrector|Colour-correcting cream compact|A soft cream that evens out skin tone. Mint offsets redness, lavender offsets sallowness, alabaster covers dark circles on warm skin, and the neutral shades match skin tone.
+conceal|face|Conceal Cream Concealer|Non-greasy under-eye cover|A non-greasy cream concealer that neutralises dark circles and evens out skin tone.
+skin-smoother|face|Skin Smoother|Rich smoothing primer|A rich smoothing cream that blurs the look of fine lines and large pores. Wear it alone or under makeup.
+setting-spray|face|Long-Wear Setting Spray|Lightweight mist to lock in your look|A lightweight setting spray for every skin type that helps makeup stay fresh for hours. Mist over finished makeup and let it dry.
+mattifying-foundation-primer|face|Mattifying Foundation Primer|Oil-controlling base for smooth, matte skin|A primer that controls oil and refines the look of pores before foundation. It can also be pressed on over makeup when shine comes through.
+hydrating-spray|face|Hydrating Spray|Refreshing mist that also sets makeup|A vitamin-enriched mist with cucumber, chamomile, green tea and caffeine. Use it to refresh bare skin or to set your makeup.
+hydrating-foundation-primer|face|Hydrating Foundation Primer|Hyaluronic acid base for dry skin|A primer with hyaluronic acid and glycerin that adds moisture, softens the look of pores and helps foundation wear longer.
+foundation-primer|face|Foundation Primer|All-day grip for your base|A smoothing primer that gives foundation something to hold on to all day. Made with vitamins A and E, green tea and grape seed oil.
+bb-cream|face|Five-in-One BB Cream|Prime, moisturise, correct, brighten and perfect|An ultra-light BB cream that blends in quickly and adjusts to your skin tone for a smooth, natural finish.
+age-defying-face-primer|face|Mousse Face Primer|Silky mousse with a soft matte finish|A light, mousse-like primer that glides on and leaves skin feeling silky while softening the look of pores and fine lines.
+cooling-stick|face|Cooling Under-Eye Stick|Caffeine stick to wake up tired eyes|A cooling stick with caffeine that hydrates and freshens the under-eye area. Tap it on gently before concealer.
+rose-balm|face|Rose Balm|Pearlescent balm for a dewy glow|A whipped, pearly face balm that melts in for a soft, dewy glow. Wear it alone or under makeup.
+# CHEEKS
+matte-bronzing-powder|cheeks|Matte Bronzing Powder|Shimmer-free warmth that doubles as contour|A pressed bronzer with no shimmer, for natural warmth or a more sculpted look. Sweep it where the sun would catch your face.
+cream-contouring-palettes|cheeks|Cream Contouring Palette|Ten creams to sculpt and define|A palette of blendable creams to sculpt, define and highlight, with a mirror and brush included. Four palettes for different skin tones.
+creme-bronzer|cheeks|Crème Bronzer|Non-greasy cream bronzer|A blendable cream bronzer that melts into skin for a natural, sun-kissed glow without feeling greasy.
+shimmer-powder|cheeks|Mineral Shimmer Powder|Light-reflecting loose powder|A light-reflecting loose mineral powder for face and body. Dust it over shoulders, collarbones and cheekbones.
+liquid-highlighter|cheeks|Liquid Highlighter|Concentrated liquid glow|A concentrated liquid highlighter to wear alone, layer under or over makeup, or mix into your favourite moisturiser.
+indispensable-glow|cheeks|Brush-On Shimmer|Shimmer dust with a built-in brush|Shimmer powder and brush in one, for quick sparkle on the go. Tap, sweep and close.
+illuminating-powder|cheeks|Illuminating Pressed Powder|Velvety pressed highlighter|A velvety pressed powder that reflects light for a soft, luminous glow on the high points of the face.
+illuminating-loose-powder|cheeks|Illuminating Loose Powder|Ultra-fine loose highlighter|An ultra-fine loose powder that adds a pop of radiance. Dust it lightly over the bridge of the nose, cheekbones and Cupid's bow.
+highlighting-powder|cheeks|Highlighting Powder|Sparkling powder to highlight and bronze|A sparkling pressed powder for a fresh glow. Use it to highlight, or all over for a hint of bronze.
+highlighter-stix|cheeks|Highlighter Stick|Creamy stick for a luminous sheen|A smooth highlighter stick that glides over cheekbones for an instant sheen. No brush needed.
+matte-blush|cheeks|Matte Powder Blush|Soft matte colour that builds|A light matte blush for colour and contour that never looks flat. Layer it for a stronger flush.
+liquid-blush|cheeks|Liquid Blush|Blendable colour with a soft glow|A very blendable liquid blush with light-reflecting pigments. Dot onto cheeks and blend with fingertips.
+creme-blush|cheeks|Crème Blush|Melts in for a natural wash of colour|A non-greasy cream blush that melts into skin for a fresh, natural flush.
+color-lines|cheeks|Colour Lines Palette|Striped powders to blend together|Coordinated stripes of powder in one compact. Swirl them together for an even glow or use each shade on its own.
+bronzer-blush-duo|cheeks|Bronzer & Blush Duo|Bronzer and shimmer blush in one compact|One side warms, the other adds a touch of shimmery colour. An easy two-step cheek for every day.
+blush-perfect|cheeks|Perfect Blush|Rich colour to brighten and define|A richly coloured pressed blush that glides on softly. Use it to brighten, shade and define the shape of your face.
+blush-glows|cheeks|Glow Blush|Shimmering powder blush|A shimmering powder blush that brings colour and glow in one sweep.
+face-body-bronzer|cheeks|Face & Body Bronzer|Hydrating liquid bronzer|A hydrating bronzer with coconut oil and aloe vera for a streak-free, dewy, golden glow on face and body.
+# EYES
+matte-eye-shadow|eyes|Matte Eyeshadow|High-pigment matte singles|Finely milled matte eyeshadows with strong, lasting colour. Use them dry for a soft wash or damp for more intensity.
+eye-shadow-drop-kit|eyes|Eyeshadow Quad|Four coordinated shadows in a compact|Four coordinated eyeshadows in a mirrored compact, mixing matte and frosted finishes. Pick the combination that suits your eyes.
+5-pan-eye-palettes|eyes|Five-Pan Eyeshadow Palette|Five coordinated shadows, day to night|Five coordinated shadows in a slim mirrored palette, for everything from an easy daytime look to a full evening eye.
+super-silky-shadow-matte|eyes|Super Silky Eyeshadow, Matte|Smooth matte shadow with rich payoff|A silky matte eyeshadow that glides on with rich, lasting colour.
+ss|eyes|Super Silky Eyeshadow, Frosted|Smooth frosted shadow with rich payoff|A silky frosted eyeshadow that glides on with rich, light-catching colour.
+mid-size-eyeshadow-matte|eyes|Velvet Matte Eyeshadow|Velvety single shadows in every tone|Velvety, high-pigment matte singles in a wide choice of shades, from soft nudes to statement colour.
+mid-size-eyeshadow-frost|eyes|Satin Frost Eyeshadow|Shimmering single shadows|Light-reflecting singles with a smooth, satiny shimmer, in shades from barely there to jewel-bright.
+metallic-velvet-shadow|eyes|Metallic Velvet Eyeshadow|Soft texture, metallic shine|A soft, velvety eyeshadow that delivers metallic shine in one swipe.
+liquid-metal-shadow|eyes|Liquid Metal Eyeshadow|High-shine liquid glitter shadow|An ultra-sparkling liquid eyeshadow with a wand. Dab it on the centre of the lid, or on the lips for extra shine.
+indelible-creme-eye-shadow|eyes|Waterproof Crème Eyeshadow|Creaseless, long-wearing cream colour|A highly pigmented cream shadow that glides on, dries quickly and stays put. Waterproof and crease-resistant.
+eye-lights|eyes|Loose Shimmer Pigment|Loose shimmer for lids and highlights|Intense loose shimmer for sparkling lids. Use it to highlight, or blend it with Mixing Medium to turn it into eyeliner.
+bold-effect-shadow|eyes|Bold Effect Eyeshadow|Vivid colour, maximum impact|Intensely bright eyeshadows for looks that are meant to be noticed.
+shadow-base|eyes|Eyeshadow Base Compact|Cream base for stronger colour|A cream base that evens out the lid so eyeshadow grips and shows its true colour. Choose the shade closest to your skin.
+eye-primer|eyes|Eye & Lip Primer|Waterproof primer for eyes and lips|A silky, waterproof primer that evens out the lid and helps prevent creasing, so colour stays true.
+age-defying-eye-primer|eyes|Lightweight Eye Primer|Invisible, crease-resistant base|A lightweight primer that dries invisibly and preps lids for long-wearing, crease-resistant shadow.
+ultimate-eye-liner|eyes|Waterproof Eyeliner Pencil|Soft, smooth, long-lasting pencil|A soft, waterproof eyeliner pencil that glides on for a precise line that lasts.
+mixing-medium|eyes|Mixing Medium|Turns pigments into liquid colour|A clear liquid that turns loose pigments and shimmer into bold, paint-like colour for eyes and body.
+liquid-liner-3|eyes|Waterproof Liquid Eyeliner|Fine brush, precise line|A long-lasting, waterproof liquid eyeliner with a fine brush tip for a clean, precise line.
+indelible-gel-eyeliner|eyes|Waterproof Gel Eyeliner|Long-wearing gel pot|A waterproof gel eyeliner with strong pigment and all-day wear. Apply with a fine angled brush.
+indelible-eyes-waterproof-automatic-pencil|eyes|Waterproof Automatic Eyeliner|Twist-up pencil with a smudging sponge|A smooth twist-up eyeliner that stays on all day, with a sponge tip for easy smudging.
+felt-tip-liquid-liner|eyes|Felt-Tip Eyeliner Pen|From fine lines to bold wings|A smudge-proof felt-tip pen for everything from a fine line to a bold wing. Vegan formula.
+cake-eyeliner|eyes|Cake Eyeliner|Pressed liner with strong staying power|A richly pigmented pressed eyeliner. Apply with a damp fine brush for a crisp, defined line.
+lash-glue|eyes|Latex-Free Lash Glue|Fast-drying, in clear or black|A fast-drying, latex-free lash adhesive that holds strips securely and comfortably. Choose clear or black.
+eyelashes|eyes|False Eyelashes|Natural to dramatic strip lashes|Strip lashes in styles from soft and natural to full drama, made with synthetic and human hair fibres.
+ultimate-volume-mascara|eyes|Ultimate Volume Mascara|Lash-extending fibres for fullness|A volumising mascara with lash-extending fibres for plush, full-looking lashes.
+tinted-mascara|eyes|Tinted Mascara|Light, feathery definition|A light mascara for soft, feathery definition that still looks like your own lashes.
+keratin-mascara|eyes|Keratin Mascara|Flake-free and smudge-proof|A vitamin-enriched mascara that wears for hours without flaking or smudging.
+lash-shield|eyes|Lash Shield Top Coat|Clear water-resistant seal|A clear top coat that seals mascara or brow colour against water, tears and sweat until you take it off.
+lash-primer|eyes|Lash Primer|Conditioning base for more volume|A primer that smooths and boosts lashes before mascara. It goes on white and dries almost clear.
+lash-excellence-mascara|eyes|Defining Mascara|Flexible silicone brush, oil-free|An oil-free mascara with a flexible silicone brush for long, defined lashes. The waterproof version is not recommended for lash extensions.
+full-fabulous-mascara|eyes|Full & Fabulous Mascara|Extra-dark length and fullness|An extra-dark, all-in-one mascara for long, full lashes without clumps. The shaped brush reaches every lash.
+# BROWS
+brow-duos|brows|Brow Powder Duo|Two coordinated powders to blend|Two coordinated brow powders in one compact. Blend them to match your natural colour or to build more definition.
+brush-on-brow|brows|Brush-On Brow Powder|Easy powder colour for all-day wear|A pressed brow powder that brushes on easily and stays all day. Fill sparse areas with a fine angled brush.
+brow-gel|brows|Tinted Brow Gel|Shape, tint and hold|A tinted gel that shapes brows and holds them in place without rubbing off. The small brush keeps application neat.
+refine-brow|brows|Ultra-Fine Brow Pencil|Hair-like strokes, waterproof|An ultra-thin pencil for filling and defining with fine, hair-like strokes. Waterproof and smudge-proof.
+indelible-brow-water-resistant-automatic-pencil|brows|Automatic Brow Pencil|Self-sharpening, with a blending brush|A water-resistant, self-sharpening brow pencil with a smooth matte finish and a brush for blending.
+indelible-brow-liner|brows|Waterproof Brow Gel Pot|Long-wearing pigment for sculpted brows|A highly pigmented, waterproof gel for precisely shaped brows. Apply with a fine angled brush.
+brow-quad|brows|Brow Kit|Wax, highlighter and two powders|Everything for a finished brow in one compact: shaping wax, a highlighter and two brow powders.
+brow-wax|brows|Clear Brow Wax|Soft hold that conditions|A soft, clear shaping wax that holds brows in place and conditions them too.
+# LIPS
+ultimate-lip-liner|lips|Waterproof Lip Liner|Creamy pencil that won't feather|A soft, creamy, waterproof lip liner with rich colour that resists feathering and bleeding.
+sugar-lip-scrubs|lips|Sugar Lip Scrub|Gentle exfoliation before lipstick|A sugar scrub that gently buffs lips so they feel soft and ready for colour.
+lip-treatment-sticks|lips|Lip Treatment Stick|Vitamin C and E lip care|A nourishing lip stick with vitamins C and E to soften lips and help keep moisture in.
+age-defying-lip-primer|lips|Lip Primer|Helps stop feathering and fading|A creamy, vitamin E-enriched primer that smooths lips and helps lip colour stay where you put it.
+lip-balm|lips|Everyday Lip Balm|Simple daily moisture|A moisturising lip balm for soft, supple lips. Apply as often as you like.
+tinted-lip-balm|lips|Tinted Lip Balm|Sheer colour, vitamin-rich care|A vitamin-rich balm with a sheer hint of colour, for soft lips with no mirror needed.
+matte-reverse|lips|Matte-to-Gloss Top Coat|Turns matte lipstick glossy|A top coat that takes matte lips to a glossy shine without changing the colour underneath.
+luminous-lips|lips|Clear Gloss Top Coat|Clear shine over any lipstick|A clear, glossy top coat to wear alone or over your favourite lipstick.
+lip-sparkle|lips|Sparkle Gloss Top Coat|Clear gloss with fine sparkle|A clear, sparkling top coat to wear alone or over any lip colour.
+lip-oil|lips|Nourishing Lip Oil|Deep hydration with a natural gloss|A lip oil that deeply hydrates and leaves a natural, glossy finish.
+lip-butter|lips|Lip Butter|Silky lip mask with a wash of colour|A silky lip mask that softens dry lips and leaves a wash of colour and shine.
+ll-cream-shimmer-matte|lips|Shimmer Matte Liquid Lipstick|High-impact metallic shimmer|A pigment-packed liquid lipstick that goes on wet and sets to a bold, shimmering finish. Layer shades for an ombré lip.
+indelible-lip|lips|Two-Step Long-Wear Lip Colour|Colour plus sealing top coat|Lasting colour on one end, a comfortable top coat on the other. Apply the colour, then seal it for all-day wear.
+vo-lip-tuous-lip-gloss|lips|Tingling Plumping Gloss|Tinted gloss with a warm tingle|A tinted, moisturising gloss that gives lips a fuller look. A slight warm tingle is normal.
+lumi-shine|lips|Pearl Shine Lip Gloss|Sparkling pearls, velvety feel|A velvety gloss with fine, sparkling pearls for a high-powered shine.
+lumi-creme|lips|Crème Lip Gloss|Non-sticky colour and shine|An ultra-smooth, non-sticky lip gloss with real pigment and shine.
+ll-cream-metallic|lips|Metallic Liquid Lipstick|Bold sparkle, moisturised feel|A metallic liquid lipstick with bold, sparkling colour that leaves lips shiny and moisturised.
+ll-cream|lips|Crème Liquid Lipstick|Vibrant, comfortable colour|A vibrant liquid lipstick with moisturising ingredients for smooth, long-lasting colour.
+liquid-lips|lips|High-Shine Lip Gloss|Vitamin E gloss in a wide shade range|A high-shine gloss enriched with vitamin E that leaves lips feeling soft and hydrated.
+lip-stain|lips|Lip Stain|Smudge-proof, all-day tint|A silky lip stain that glides on and wears all day without smudging.
+lip-plumping-gloss|lips|Lip Plumping Gloss|Ultra-high shine, fuller look|An ultra-shiny gloss that gives lips a fuller look.
+hd-sheer-lip-gloss|lips|HD Sheer Lip Gloss|A shiny hint of colour|A sheer, lightly flavoured gloss to wear alone or over lipstick.
+ultimate-lipstick|lips|Sheer Lustre Lipstick|Moisturising sheer colour|A smooth lipstick with moisturising ingredients and a sheer, lustrous finish.
+pearl-lipstick|lips|Pearl Lipstick|Frosted colour with vitamin E|A frosted lipstick with vitamin E and castor oil for soft, shimmering lips.
+matte-lipstick|lips|Matte Lipstick|Opaque, long-lasting matte|A full-coverage lipstick with a smooth, long-lasting matte finish, in our widest choice of shades.
+luxury-creme-lipstick|lips|Luxury Crème Lipstick|Rich colour, high-shine finish|A luxurious cream lipstick that glides on and leaves a hydrating, high-shine finish.
+ll-cream-matte|lips|Matte Liquid Lipstick|Full coverage, velvety finish|A highly saturated liquid lipstick that glides on and dries to a velvety, long-lasting matte.
+creme-lipstick|lips|Crème Lipstick|Creamy colour that resists feathering|A creamy, smooth lipstick with antioxidants and rich colour that resists feathering and fading.
+bold-effect-lipstick|lips|Bold Effect Lipstick|Vivid, high-intensity colour|A high-intensity lipstick with vivid, long-lasting colour, from bright reds to unexpected blues.
+# EXTRAS
+color-sticks|extras|Lip & Cheek Colour Stick|One stick for lips and cheeks|A two-in-one stick that adds a pop of colour to cheeks or lips. Blend it in with fingertips.
+lip-cheek-balm|extras|Lip & Cheek Balm|Sheer cream colour for both|A sheer, creamy balm that brings a touch of colour to cheeks and lips.
+micro-body-glitter|extras|Micro Body Glitter|Ultra-fine sparkle for skin|Ultra-fine glitter for just the right amount of sparkle on the body. Not for use around the eyes.
+body-glitter|extras|Body Glitter|Metallic sparkle for special looks|Metallic glitter for highlights and special effects on skin. Not for use around the eyes.
+paint|extras|Body & Face Paint|Vibrant pressed colour|Vibrant pressed colour for creative looks on the body. Some colours are not suitable for the eye area.
+glow-lotion|extras|Glow Lotion|Hydrating head-to-toe sheen|A hydrating lotion with a radiant, sun-kissed sheen for face, collarbones, shoulders and legs.
+oil-free-eye-makeup-remover|extras|Oil-Free Eye Makeup Remover|Gentle on the eye area|An oil-free remover with aloe and chamomile that takes off eye makeup without leaving residue.
+micellar-water-glycerin|extras|Micellar Water with Glycerin|One-step makeup removal|A micellar water with glycerin that lifts away dirt and makeup. Sweep it on with a cotton pad.
+micellar-water-coconut-oil|extras|Micellar Water with Coconut Oil|One-step makeup removal|A micellar water with coconut oil that lifts away dirt and makeup while leaving skin soft.
+makeup-remover-cream|extras|Makeup Remover Cream|Dissolves long-wear makeup|A cream that gently dissolves long-wear makeup and leaves skin clean and soft, with no greasy feel.
+lash-shampoo|extras|Lash Shampoo|Foaming cleanser for lids and lashes|A gentle foaming cleanser that lifts makeup and lash-glue residue from lids and lashes. Safe with lash extensions.
+indelible-makeup-remover|extras|Oil-Based Makeup Remover|For waterproof and long-wear formulas|A gentle, oil-based remover with olive, jojoba and vitamin E for the most stubborn makeup. Massage over dry skin, then rinse.
+cleansing-oil|extras|Cleansing Oil|Melts makeup and sunscreen|A cleansing oil that melts away makeup, sunscreen and excess oil and leaves skin feeling fresh.
+# TOOLS
+lightweight-magnetic-palette|tools|Empty Magnetic Palette|Build your own eyeshadow palette|A lightweight magnetic palette with a clear window. Sold empty, ready for the shades you choose.
+makeup-brush-cleaner|tools|Makeup Brush Cleaner|Spray cleaner for all brushes|A cleaning spray for every brush in your kit. Spritz, wipe and let the bristles dry.
+natural-lip-brush|tools|Capped Lip Brush|Natural bristle, travel cap|A fine natural-bristle lip brush with a metal cap that keeps it clean in your bag.
+natural-face-brushes|tools|Natural Bristle Face Brushes|Fan and contour shapes|Natural-bristle face brushes: a fan for light dusting and a long-handled angled brush for contour.
+natural-eye-brushes|tools|Natural Bristle Eye Brush|Large angled crease brush|A large, angled natural-bristle brush for blending shadow through the crease.
+finishing-brush|tools|Finishing Brush|Compact brush for powder touch-ups|A soft, compact brush for finishing powder and touch-ups.
+synthetic-kabuki-brushes|tools|Vegan Kabuki Brush|Dense brush for powder|A dense, soft kabuki brush with synthetic bristles for buffing powder into skin. Vegan.
+synthetic-lip-brushes|tools|Vegan Lip Brush|Precise synthetic lip brush|A fine synthetic brush for precise lip colour.
+synthetic-face-brushes|tools|Vegan Face Brushes|Powder, contour, blend and conceal|Soft synthetic face brushes that cover, blend and layer without streaks. Choose from powder, contour, blender, fan, concealer and blush. Vegan.
+synthetic-eye-brushes|tools|Vegan Eye Brushes|Ten shapes for shadow, liner and brows|Soft synthetic eye brushes in ten shapes, for creases, lids, liner, brows and detail. Vegan.
+# SKINCARE
+squalane|skincare|Squalane Oil|Pure squalane for dry skin|Pure squalane that softens dry skin and eases tightness. Smooth a drop through hair for moisture and shine.
+miracle-beauty-oil|skincare|Miracle Beauty Oil|Lightweight multi-purpose face oil|A light blend of plant oils for all skin types that absorbs quickly and leaves skin soft. Press in one or two drops morning or night.
+marula-oil|skincare|Marula Oil|Antioxidant-rich facial oil|A facial oil rich in antioxidants and omegas 6 and 9. Use it on skin, or on wet or dry hair for moisture and shine.
+argan-oil|skincare|Argan Oil|Fast-absorbing nourishment|A nourishing oil that absorbs quickly for a boost of moisture on skin or hair.
+instant-action-wrinkle-smoother|skincare|Instant Smoothing Cream|Quick smoothing for lines and under-eyes|A cream that tightens and smooths the look of skin as it dries. Tap on a small amount and leave for a minute or two.
+drying-lotion|skincare|Drying Lotion|Overnight care for oily spots|A lotion with calamine and salicylic acid that helps dry the look of oily spots.
+dark-spot-eraser|skincare|Dark Spot Cream|For a more even-looking tone|A targeted cream that helps reduce the look of dark spots for more even-looking skin.
+age-defying-neck-cream|skincare|Neck Cream|Hyaluronic acid and shea butter|A cream for the delicate skin of the neck with hyaluronic acid, shea butter, glycolic acid and green tea.
+blemish-gel|skincare|Blemish Gel|Aloe and glycolic acid for oily skin|A gel with aloe, glycolic acid, willow bark and witch hazel that helps control the look of oil and redness.
+sulfur-masque|skincare|Sulphur Mask|Deep cleansing for oily skin|A clay mask with sulphur and glycerin that deeply cleanses oily skin and clogged pores.
+sleep-masque|skincare|Overnight Sleep Mask|Leave-on hydration with niacinamide|A light overnight mask with niacinamide and lavender. It sinks in without residue, and there is no need to rinse.
+pumpkin-enzyme-masque|skincare|Pumpkin Enzyme Mask|Exfoliate, resurface and polish|A three-in-one face mask that exfoliates and polishes for smoother-looking skin.
+multi-active-mud-masque-scrub|skincare|Mud Mask & Scrub|Two steps in one|A mask and scrub in one with almond seed meal and glycerin that lifts away dead skin cells.
+luminizing-peel-off-masque|skincare|Peel-Off Glow Mask|Vitamin C peel-off mask|A peel-off mask with vitamin C and jojoba that absorbs excess oil and leaves skin looking brighter.
+hydra-boost-moisture-masque|skincare|Moisture Boost Mask|Chamomile and vitamins A, C and E|A refreshing, vitamin-enriched mask that brings thirsty skin back to life.
+energizing-mud-masque|skincare|Energising Mud Mask|Mineral mud for face and body|A mineral-rich mud mask with avocado and lavender oils and sea salt that cleanses and softens face and body.
+detoxifying-charcoal-masque|skincare|Charcoal Clay Mask|Binchotan charcoal, kaolin and bentonite|A charcoal and clay mask that draws out dirt and excess oil for a smooth, clean feel.
+vitamin-e-creme|skincare|Vitamin E Crème|Soothing cream with aloe|A smooth cream with vitamin E, aloe vera and sesame seed oil that sinks in quickly and replenishes moisture.
+vitamin-c-moisturizer|skincare|Vitamin C Moisturiser|Light moisture with acerola|A lightweight moisturiser with vitamin C-rich acerola fruit extract for brighter, more even-looking skin.
+super-hydrating-moisture-lotion|skincare|Super Hydrating Lotion|Rich moisture for dry skin|A rich lotion with white tea and hyaluronic acid that hydrates dry skin.
+oil-free-moisturizer|skincare|Oil-Free Moisturiser|For oily and combination skin|A lightweight, oil-free moisturiser with ginseng and grape seed extract.
+night-time-renewal-cream|skincare|Night Renewal Cream|Retinol and ceramides overnight|A rich night cream with retinol, ceramides and plant extracts. Use sunscreen during the day while using retinol.
+mineral-infused-moisture-gel|skincare|Mineral Moisture Gel|Light gel hydration|A lightweight mineral gel that absorbs easily and leaves skin soft and radiant.
+luxury-skin-cream|skincare|Peptide Skin Cream|Peptides, collagen and hyaluronic acid|A lightweight moisturising cream with peptides, collagen and hyaluronic acid that helps soften the look of lines.
+calming-night-time-moisturizer|skincare|Calming Night Moisturiser|Pomegranate, algae and green tea|A creamy overnight moisturiser that calms the look of redness and leaves skin hydrated by morning.
+anti-aging-moisturizer|skincare|Peptide Moisturiser|With green and white tea|A lotion with peptides and tea extracts that helps soften the look of fine lines.
+all-day-moisture|skincare|All-Day Moisture Lotion|Lightweight daily hydration|A light daily lotion with copper peptides that keeps skin hydrated and looking firmer.
+revitalizing-eye-gel|skincare|Refreshing Eye Gel|Green tea, chamomile and cucumber|A fast-absorbing, non-greasy gel that refreshes the look of tired, puffy eyes.
+eye-renewal-cream|skincare|Eye Renewal Cream|Peptides and cucumber|A lightweight eye cream with peptides, cucumber and vitamins A, C and E for tired-looking eyes.
+eye-and-lip-wrinkle-smoother|skincare|Eye & Lip Smoothing Cream|Softens the look of fine lines|A rich cream for the eye and lip area with ginseng that helps soften the look of fine lines.
+age-defying-eye-cream|skincare|Hyaluronic Eye Cream|Rich moisture for delicate skin|A rich eye cream with hyaluronic acid and aloe vera. Pat on gently morning and night, avoiding the eyes.
+vitamin-c-serum|skincare|Vitamin C Serum|Acerola serum for brighter-looking skin|A serum with acerola fruit extract, a natural source of vitamin C, for brighter, more even-looking skin.
+soothing-barrier-serum|skincare|Soothing Barrier Serum|Comfort for stressed skin|A serum made to comfort the skin barrier and calm the look of irritated skin.
+retinol-0-5-serum|skincare|Retinol 0.5% Serum|Vitamin A for texture and tone|A retinol serum that improves the look of fine lines, texture and tone. Use at night, and wear sunscreen by day.
+red-tea-moisturizing-serum|skincare|Red Tea Serum|Antioxidant hydration|A lightweight serum with red tea and sodium hyaluronate that leaves skin feeling soft and hydrated.
+hydrating-serum|skincare|Hydrating Serum|Hyaluronic acid for all skin types|A lightweight serum with hyaluronic acid that helps skin hold on to moisture. Use after cleansing and toning.
+glycolic-acid-10-serum|skincare|Glycolic Acid 10% Serum|Exfoliating serum with aloe|A 10% glycolic acid serum that lifts away dull surface skin. It can increase sun sensitivity, so wear sunscreen.
+bakuchiol-serum|skincare|Bakuchiol Serum|Plant-based alternative to retinol|A gentle, plant-based alternative to retinol that helps soften the look of fine lines.
+vitamin-c-toner|skincare|Vitamin C Toner|Fresh citrus toner|A vitamin C toner with lemon and grapefruit oils that leaves skin feeling cool, clean and ready for moisturiser.
+pomegranate-green-tea-toner|skincare|Pomegranate Green Tea Toner|With rosewater and chamomile|A gentle toner with pomegranate, green tea, rosewater and chamomile that refreshes skin.
+lavender-chamomile-toner|skincare|Lavender Chamomile Toner|Balancing toner for all skin types|A balanced toner with lavender, chamomile, witch hazel and aloe that removes residue and comforts skin.
+glycolic-exfoliating-toner|skincare|Glycolic Exfoliating Toner|Smooths and brightens|A paraben-free toner with glycolic acid, aloe and chamomile. It can increase sun sensitivity, so wear sunscreen.
+essence|skincare|Hydrating Essence|The step before serum|A light essence that plumps and hydrates skin and preps it for the rest of your routine.
+cucumber-toner|skincare|Cucumber Toner|Cool and refreshing|A botanical toner with cucumber and fruit extracts that clears away residue and leaves skin smooth.
+aloe-toner|skincare|Aloe Toner|Alcohol-free and fragrance-free|A gentle, non-drying toner with aloe and chamomile, made for sensitive skin.
+microdermabrasion-exfoliator|skincare|Microdermabrasion Exfoliator|Step 2: mineral crystals and papaya|A fine crystal exfoliator with papaya extract for smoother-looking skin. Use after the Microdermabrasion Cleanser.
+facial-scrub-with-mandarin-orange-peel-oil|skincare|Mandarin Facial Scrub|Citrus scrub with vitamin C|A gentle scrub with mandarin orange peel oil, aloe and chamomile that leaves skin fresh and clean.
+exfoliating-grains|skincare|Exfoliating Grains|Mix into any cleanser|Fine buffing grains with adzuki bean powder. Mix with water or your cleanser for gentle exfoliation.
+cucumber-refining-scrub|skincare|Cucumber Refining Scrub|Mild scrub with jojoba beads|A mild scrub with jojoba beads, chamomile and cucumber for a smoother, clearer-looking complexion.
+vitamin-wash|skincare|Vitamin E Face Wash|Gentle, paraben-free cleanser|A gentle face wash with bursting vitamin E capsules, aloe and angelica root.
+sensitive-skin-cleanser|skincare|Sensitive Skin Cleanser|Mild cleanse with aloe and chamomile|A mild cleanser with aloe, chamomile and jojoba that cleans without drying.
+salicylic-acid-cleanser|skincare|Salicylic Acid Cleanser|For oily, blemish-prone skin|A cleanser with salicylic acid that helps unclog pores and control oil for a fresh glow.
+perfect-cleansing-foam|skincare|Two-in-One Cleansing Foam|Cleanser and toner together|An oil-free foam that cleanses and tones in one step, lifting dirt, oil and makeup.
+microdermabrasion-cleanser|skincare|Microdermabrasion Cleanser|Step 1: papaya enzyme cleanse|A gentle cleanser with papaya enzyme that preps skin for the Microdermabrasion Exfoliator.
+marine-therapy-facial-wash|skincare|Marine Facial Wash|Algae, rosehip and lavender|A facial wash with algae extract, rosehip oil, aloe and lavender that leaves skin soft and refreshed.
+glycolic-acid-cleanser|skincare|Glycolic Acid Cleanser|Exfoliating daily glow|A cleanser with glycolic acid that lifts dullness for a fresh, smooth complexion. Wear sunscreen by day.
+foaming-facial-cleanser|skincare|Foaming Facial Cleanser|Gentle foam for makeup and oil|A gentle foaming cleanser with willow bark and liquorice root that clears makeup residue, dirt and oil.
+detoxifying-charcoal-cleanser|skincare|Charcoal Cleanser|Deep clean with binchotan charcoal|A charcoal cleanser with liquorice root and glycolic acid that lifts surface oil and refines the look of texture.
+deep-pore-clarifying-cleanser|skincare|Deep Pore Cleanser|Non-foaming, with green, white and red tea|A non-foaming cleanser with a blend of teas that clears debris from pores.
+age-defying-milky-cleanser|skincare|Milky Cleanser|Creamy cleanse for dry skin|A creamy cleanser with safflower, sweet almond and shea butter for dry and sensitive skin.
+# HAIR
+scalp-oil|hair|Rosemary Mint Scalp Oil|Nourishing oil for dry scalps|A scalp oil with rosemary and mint. Massage in twice a week for a dry scalp or protective styles.
+rosemary-mint-shampoo|hair|Rosemary Mint Shampoo|Sulphate-free, for all hair types|A sulphate-free shampoo with rosemary and mint that gently cleanses and leaves hair soft.
+rosemary-mint-hair-masque|hair|Rosemary Mint Hair Mask|Weekly moisture for softer hair|A hydrating hair mask with rosemary and mint for softer, healthier-looking hair.
+rosemary-mint-conditioner|hair|Rosemary Mint Conditioner|Softens and detangles|A conditioner with rosemary and mint that softens and detangles for easier styling.
+root-cover-up|hair|Root Cover-Up Powder|Hides greys between colours|A hair powder that hides greys and fills in thinner-looking areas, with a puff for quick coverage.
+hair-gel-stick|hair|Hair Gel Stick|Hold for flyaways and sleek buns|A gel stick that smooths flyaways and holds a slicked-back style, with no mess on your hands.
+castor-oil|hair|Castor Oil|For hair, brows, lashes and dry skin|A rich castor oil that conditions hair, brows and lashes and softens rough, dry patches of skin.
+# BODY
+body-milk|body|Body Milk|Lightweight moisturising mist|A light, fast-absorbing body mist with squalane, jojoba, olive oil and a hint of lavender. Shake, spray and go.
+after-sun-lotion|body|After-Sun Lotion|Cooling aloe and vitamin E|A lotion with aloe and vitamin E that cools skin and restores moisture after a day in the sun.
+hand-cream|body|Rose Hand Cream|Fast-absorbing, never sticky|A nourishing hand cream that sinks in quickly, softens dry hands and leaves a subtle rosy scent.
+hand-masque|body|Hand Mask|Deep moisture for hard-working hands|A very hydrating gel mask that softens hands dried out by washing and sanitising.
+cuticle-oil|body|Cuticle Oil|Conditioning care for nails|A non-greasy oil that moisturises dry cuticles and nail beds.
+coffee-scrub|body|Coffee Body Scrub|Coffee grounds and nourishing oils|A scrub with coffee grounds and oils that buffs away dead skin and leaves it smooth.
+body-wash|body|Body Wash|Aloe and vitamin E, in seven scents|A softening body wash with aloe and vitamin E that cleanses without drying or leaving residue.
+body-scrub|body|Body Scrub|Pumice and apricot seed|A gentle scrub with pumice and apricot seed that buffs away dry skin for a soft glow all over.
+body-butter|body|Body Butter|Cocoa butter and avocado oil|A silky body butter with cocoa butter and avocado oil that absorbs quickly and leaves skin hydrated.
+# PERSONAL CARE
+energizing-spray|personal|Energising Mist|Essential oil mist to lift your mood|An essential oil mist with a fresh, uplifting scent for whenever you want a reset.
+calming-spray|personal|Calming Mist|Essential oil mist to unwind|An essential oil mist with a soft, relaxing scent for quiet evenings.
+tattoo-aftercare-lotion|personal|Tattoo Care Lotion|Moisture for inked skin|A moisturising lotion for tattooed skin and permanent makeup. Follow your artist's aftercare advice.
+tattoo-aftercare-cleanser|personal|Tattoo Care Cleanser|Gentle foaming cleanser|A gentle foaming cleanser for tattooed skin and permanent makeup. Follow your artist's aftercare advice.
+carrier-oils|personal|Carrier Oils|Pure bases for blending|Light carrier oils for diluting essential oils before they go on skin: coconut, grapeseed, jojoba, olive and sweet almond.
+essential-oils|personal|Essential Oils|Concentrated plant extracts|Concentrated plant oils for scent and home fragrance. Always dilute with a carrier oil before using on skin.
+intimate-wash|personal|Gentle Intimate Wash|Fragrance-free foam|A fragrance-free, liquid-to-foam cleanser. For external use only. Stop using it if you notice irritation.
+# MENS
+shine-reducer|mens|Shine Reducer|Clear gel for all-day shine control|A clear gel that smooths skin and absorbs oil for all-day shine control.
+shaving-lotion|mens|Shaving Lotion|Non-lathering, for sensitive skin|A creamy, non-lathering shaving lotion that moisturises and helps prevent razor irritation.
+shaving-gel|mens|Shaving Gel|Aloe, spearmint and eucalyptus|A shaving gel with aloe vera and grape seed extract for a smooth shave and a cool finish.
+cooling-after-shave|mens|Cooling After Shave|Aloe and cucumber|An after shave with aloe, cucumber and hyaluronic acid that calms and refreshes skin.
+beard-wash|mens|Beard Wash|Cleans, conditions and smooths|A gentle wash that lifts dirt and oil and leaves the beard soft.
+beard-oil|mens|Beard Oil|Softens beard and skin|A blend of botanical oils that conditions the beard and the dry skin beneath, with a healthy shine.
+beard-comb|mens|Wooden Beard Comb|Two-sided, fine and wide teeth|A two-sided wooden comb with fine and wide teeth for shaping and detangling.
+beard-brush|mens|Beard Brush|Wooden palm brush|A wooden palm brush that smooths the beard and spreads oil or balm evenly.
+beard-balm|mens|Beard Balm|Oils, wax and shea butter|A styling balm with oils, wax and shea butter that keeps facial hair tamed and hydrated.
+# TANNING
+tanning-water|tanning|Self-Tanning Water|Gradual glow for face, neck and chest|A self-tanning water that builds a natural-looking glow. It contains no sunscreen and does not protect against sunburn.
+tanning-powder|tanning|Bronzed Glow Powder|Sun-kissed colour without the sun|A pressed powder for a healthy, sun-kissed look all year round.
+tanning-mousse|tanning|Self-Tanning Mousse|Streak-free, fragrance-free|A lightweight, fragrance-free mousse for a natural-looking tan. It contains no sunscreen and does not protect against sunburn.
+tanning-mitt|tanning|Tanning Mitt|Velvety mitt for an even finish|A soft, velvety mitt that spreads tanning mousse evenly and keeps your hands stain-free.
+tanning-drops|tanning|Self-Tanning Drops|Mix into your moisturiser|Hydrating drops you mix into moisturiser, serum or body lotion. Add more drops for a deeper glow.

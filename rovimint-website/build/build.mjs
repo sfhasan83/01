@@ -139,6 +139,10 @@ async function main() {
         removeRedundantAttributes: false,
         keepClosingSlash: true,
       });
+      // 4. The site sits behind Cloudflare, whose Email Address Obfuscation rewrites every
+      //    mailto link into /cdn-cgi/l/email-protection. Search engines crawl that address
+      //    and report it as a 404, so the whole page body is marked email_off.
+      html = html.replace(/<body([^>]*)>/i, '<body$1><!--email_off-->').replace(/<\/body>/i, '<!--/email_off--></body>');
       fs.writeFileSync(target, html);
     } else if (ext === '.php') {
       // php -w: same code, no comments, no extra whitespace.

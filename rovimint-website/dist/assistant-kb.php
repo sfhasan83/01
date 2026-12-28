@@ -110,7 +110,7 @@ Coming soon Home Office
 Cable Management Kit
 Adhesive clips, reusable cable ties and a cord sleeve to tidy the cables behind your desk.
 Coming soon
-© 2026 Baats LLC, trading as Rovimint. Shipping Returns & Refunds Terms Contact
+© 2026 Baats LLC, trading as Rovimint. Shipping Returns & Refunds Terms Contact Cookie settings
 
 --- shipping-policy.html (https://rovimint.baatsllc.com/shipping-policy.html) ---
 rovimint.
@@ -139,7 +139,7 @@ Contact ceo@baatsllc.com (ceo@baatsllc.com) or call +1 (802) 965-0326 for help.
 BAATS LLC, trading as Rovimint
 Business mailing address: 1001 S Main St, Suite 500, Kalispell, MT 59901-1498, USA
 This mailing address is not a retail store or a designated returns location.
-© 2026 BAATS LLC, trading as Rovimint. Home Returns & Refunds Terms & Conditions Privacy notice
+© 2026 BAATS LLC, trading as Rovimint. Home Returns & Refunds Terms & Conditions Privacy notice Cookie settings
 
 --- refund-policy.html (https://rovimint.baatsllc.com/refund-policy.html) ---
 rovimint.

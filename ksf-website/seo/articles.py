@@ -9,6 +9,93 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="new-year-night-snacks-pakistan",
+        date="2026-12-28",
+        about="Snack ideas for a New Year's Eve family night at home in Pakistan",
+        en=dict(
+            kicker="New Year's Eve",
+            title="New Year Night Snacks: Ideas for a Family Night at Home",
+            desc="Planning New Year's Eve at home in Pakistan? Easy snack ideas, a countdown snack table, games for the family and a simple shopping list for 31 December.",
+            body="""      <p>For many Pakistani families, New Year's Eve is a night at home: cousins over, a heater on, chai going and everyone waiting up for midnight. You don't need a big party to make it fun. Here are easy snack ideas and a simple plan for 31 December.</p>
+      <h2>Set up a countdown snack table</h2>
+      <p>Put one table near the TV or the heater and fill it in stages, so there is something new to look forward to as the night goes on:</p>
+      <ol>
+        <li><strong>8 PM, dinner:</strong> keep it simple, like biryani, karahi or a pot of nihari, so the cook can enjoy the night too.</li>
+        <li><strong>10 PM, game time:</strong> bowls of <a href="/masala-chips.html">Masala Chips</a> and <a href="/bbq-chips.html">Barbecue Chips</a>, with nimko and peanuts.</li>
+        <li><strong>11 PM, chai round:</strong> doodh patti or kashmiri chai with biscuits. See our <a href="/blog/tea-time-snacks-pakistan.html">tea-time snacks</a> ideas.</li>
+        <li><strong>11:50 PM, countdown:</strong> fresh bowls of <a href="/cheese-pops.html">Cheese Pops</a> and <a href="/tomato-pops.html">Tangy Tomato Pops</a> for the children who stayed awake.</li>
+        <li><strong>Midnight:</strong> mithai or gajar ka halwa to start the year sweet.</li>
+      </ol>
+      <h2>Games that keep everyone awake</h2>
+      <ul>
+        <li><strong>Antakshari:</strong> old songs against new songs, grandparents against grandchildren.</li>
+        <li><strong>Dumb charades:</strong> act out Pakistani dramas and films.</li>
+        <li><strong>Carrom or Ludo:</strong> a mini tournament before midnight. More ideas in our <a href="/blog/winter-vacation-kids-activities-pakistan.html">winter vacation activities</a> guide.</li>
+        <li><strong>Year in review:</strong> each person shares one good memory from the year and one wish for the next.</li>
+      </ul>
+      <h2>Snack tips for a late night</h2>
+      <ul>
+        <li><strong>Mix spicy and mild:</strong> put a mild bowl of <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs Chips</a> next to the spicy ones, so everyone has a choice. Not sure which to pick? Read our <a href="/blog/chips-flavours-guide-pakistan.html">chips flavours guide</a>.</li>
+        <li><strong>Use small bowls:</strong> refill them often instead of opening everything at once, so snacks stay crunchy.</li>
+        <li><strong>Keep a few packets aside:</strong> for guests who drop in late.</li>
+        <li><strong>Light for the little ones:</strong> corn pops like <a href="/masala-pops.html">Yummy Masala Pops</a> are baked, not fried, and easy for small hands.</li>
+      </ul>
+      <h2>Simple shopping list</h2>
+      <ul>
+        <li>Chips: two or three flavours.</li>
+        <li>Corn pops: one or two flavours for the children.</li>
+        <li>Nimko, peanuts and dry fruit.</li>
+        <li>Milk, tea leaves and sugar for chai.</li>
+        <li>Mithai or ingredients for gajar ka halwa.</li>
+        <li>Kinnow and other winter fruit.</li>
+      </ul>
+      <h2>Stay safe on the night</h2>
+      <p>Celebrate at home and keep it safe: no aerial firing, which is dangerous and illegal, and keep children away from firecrackers and heaters.</p>
+      <p>Every KSF snack is made in our own factory in Lahore and is 100% vegetarian, with no artificial colours and no preservatives. See all <a href="/products.html">KSF flavours</a>, find a shop near you on our <a href="/distributors.html">distributor page</a>, or WhatsApp """ + WA_LINK + """. Happy New Year from all of us at KSF!</p>""",
+        ),
+        ur=dict(
+            kicker="نئے سال کی رات",
+            title="نئے سال کی رات کے اسنیکس: گھر پر فیملی نائٹ کے آئیڈیاز",
+            desc="پاکستان میں نئے سال کی رات گھر پر منا رہے ہیں؟ آسان اسنیک آئیڈیاز، کاؤنٹ ڈاؤن اسنیک ٹیبل، خاندان کے لیے کھیل اور 31 دسمبر کی خریداری کی آسان فہرست۔",
+            body="""      <p>بہت سے پاکستانی خاندانوں کے لیے نئے سال کی رات گھر کی رات ہوتی ہے: کزنز آئے ہوئے، ہیٹر جلتا ہوا، چائے چلتی ہوئی اور سب آدھی رات کا انتظار کرتے ہوئے۔ مزہ کرنے کے لیے بڑی پارٹی ضروری نہیں۔ یہ رہے 31 دسمبر کے لیے آسان اسنیک آئیڈیاز اور ایک سادہ پلان۔</p>
+      <h2>کاؤنٹ ڈاؤن اسنیک ٹیبل لگائیں</h2>
+      <p>ٹی وی یا ہیٹر کے پاس ایک میز رکھیں اور اسے مرحلوں میں بھریں، تاکہ رات کے ساتھ ساتھ کچھ نیا آتا رہے:</p>
+      <ol>
+        <li><strong>رات 8 بجے، کھانا:</strong> سادہ رکھیں، جیسے بریانی، کڑاہی یا نہاری، تاکہ پکانے والا بھی رات کا مزہ لے سکے۔</li>
+        <li><strong>رات 10 بجے، کھیل کا وقت:</strong> <a href="/ur/masala-chips.html">مصالحہ چپس</a> اور <a href="/ur/bbq-chips.html">باربی کیو چپس</a> کے پیالے، ساتھ نمکو اور مونگ پھلی۔</li>
+        <li><strong>رات 11 بجے، چائے کا دور:</strong> دودھ پتی یا کشمیری چائے بسکٹ کے ساتھ۔ ہمارے <a href="/ur/blog/tea-time-snacks-pakistan.html">چائے کے اسنیکس</a> کے آئیڈیاز دیکھیں۔</li>
+        <li><strong>11:50، کاؤنٹ ڈاؤن:</strong> جاگنے والے بچوں کے لیے <a href="/ur/cheese-pops.html">چیز پاپس</a> اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a> کے تازہ پیالے۔</li>
+        <li><strong>آدھی رات:</strong> نئے سال کا میٹھا آغاز مٹھائی یا گاجر کے حلوے سے۔</li>
+      </ol>
+      <h2>سب کو جگائے رکھنے والے کھیل</h2>
+      <ul>
+        <li><strong>بیت بازی یا انتاکشری:</strong> پرانے گانے بمقابلہ نئے گانے، دادا دادی بمقابلہ پوتے پوتیاں۔</li>
+        <li><strong>ڈم شیراز:</strong> پاکستانی ڈراموں اور فلموں کی اداکاری۔</li>
+        <li><strong>کیرم یا لوڈو:</strong> آدھی رات سے پہلے چھوٹا سا ٹورنامنٹ۔ مزید آئیڈیاز ہماری <a href="/ur/blog/winter-vacation-kids-activities-pakistan.html">سردیوں کی چھٹیوں کی سرگرمیاں</a> گائیڈ میں۔</li>
+        <li><strong>سال کا جائزہ:</strong> ہر کوئی سال کی ایک اچھی یاد اور اگلے سال کی ایک خواہش بتائے۔</li>
+      </ul>
+      <h2>رات دیر تک کے لیے اسنیک مشورے</h2>
+      <ul>
+        <li><strong>تیز اور ہلکا ملائیں:</strong> تیز پیالوں کے ساتھ <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز چپس</a> کا ہلکا پیالہ بھی رکھیں تاکہ سب کے پاس انتخاب ہو۔ کون سا چنیں؟ ہماری <a href="/ur/blog/chips-flavours-guide-pakistan.html">چپس کے ذائقوں کی گائیڈ</a> پڑھیں۔</li>
+        <li><strong>چھوٹے پیالے رکھیں:</strong> سب کچھ ایک ساتھ کھولنے کے بجائے بار بار بھریں تاکہ اسنیکس کرسپی رہیں۔</li>
+        <li><strong>چند پیکٹ الگ رکھیں:</strong> دیر سے آنے والے مہمانوں کے لیے۔</li>
+        <li><strong>چھوٹوں کے لیے ہلکا:</strong> <a href="/ur/masala-pops.html">یمی مصالحہ پاپس</a> جیسے کارن پاپس تلے نہیں، بیک کیے ہوئے ہیں اور چھوٹے ہاتھوں میں آسانی سے آتے ہیں۔</li>
+      </ul>
+      <h2>خریداری کی آسان فہرست</h2>
+      <ul>
+        <li>چپس: دو یا تین ذائقے۔</li>
+        <li>کارن پاپس: بچوں کے لیے ایک یا دو ذائقے۔</li>
+        <li>نمکو، مونگ پھلی اور خشک میوہ۔</li>
+        <li>چائے کے لیے دودھ، پتی اور چینی۔</li>
+        <li>مٹھائی یا گاجر کے حلوے کا سامان۔</li>
+        <li>کینو اور سردیوں کے دوسرے پھل۔</li>
+      </ul>
+      <h2>رات کو محفوظ رہیں</h2>
+      <p>گھر پر جشن منائیں اور محفوظ رہیں: ہوائی فائرنگ نہ کریں جو خطرناک اور غیر قانونی ہے، اور بچوں کو پٹاخوں اور ہیٹر سے دور رکھیں۔</p>
+      <p>KSF کا ہر اسنیک لاہور میں ہماری اپنی فیکٹری میں بنتا ہے، 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ تمام <a href="/ur/products.html">KSF ذائقے</a> دیکھیں، ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> پر قریبی دکان ڈھونڈیں، یا واٹس ایپ """ + WA_LINK + """ پر رابطہ کریں۔ KSF کی پوری ٹیم کی طرف سے نیا سال مبارک!</p>""",
+        ),
+    ),
+    dict(
         slug="chips-flavours-guide-pakistan",
         date="2026-12-22",
         about="Guide to potato chips and corn pops flavours in Pakistan",

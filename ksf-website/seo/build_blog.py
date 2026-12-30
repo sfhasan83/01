@@ -132,7 +132,7 @@ def build():
             url = f"{SITE}/{path}"
             posting = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": A["title"], "description": A["desc"],
                        "inLanguage": "en-PK" if lang == "en" else "ur-PK", "datePublished": a["date"], "dateModified": a["date"],
-                       "mainEntityOfPage": url, "image": f"{SITE}/assets/ksf-collection.jpg",
+                       "mainEntityOfPage": url, "image": f"{SITE}/assets/ksf-collection-msg.jpg",
                        "author": {"@type": "Organization", "name": "KSF Food Industries", "url": SITE + "/"},
                        "publisher": {"@type": "Organization", "name": "KSF Food Industries", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/favicon.png"}},
                        "about": a.get("about", "Snacks in Pakistan")}

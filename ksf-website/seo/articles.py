@@ -9,6 +9,81 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="how-corn-pops-are-made",
+        date="2026-12-30",
+        about="How baked corn pops (corn puffs) are made, step by step",
+        en=dict(
+            kicker="Behind the crunch",
+            title="How Corn Pops Are Made: From Corn to Crunch",
+            desc="Ever wondered how corn pops get so light and airy? A simple step-by-step look at how baked corn puffs are made, from corn grits to puffing, baking and flavouring.",
+            body="""      <p>Pick up a corn pop and it feels almost weightless, yet it crunches loudly. How does a hard grain of corn turn into something so light? Here is a simple, step-by-step look at how corn puffs like KSF corn pops are made. If you want the chips story too, read <a href="/blog/how-potato-chips-are-made.html">how potato chips are made</a>.</p>
+      <h2>Step 1: Start with quality corn</h2>
+      <p>It all begins with corn, milled into small, even pieces called corn grits. Even-sized grits matter, because they cook at the same speed and give every pop the same texture.</p>
+      <h2>Step 2: Add a little moisture</h2>
+      <p>A small, carefully measured amount of water is mixed into the grits. Too little and the pops stay hard; too much and they don't puff properly. Getting this balance right is a big part of the craft.</p>
+      <h2>Step 3: Cook and shape</h2>
+      <p>The damp grits go into a machine called an extruder. Inside, a turning screw pushes the corn forward while heat and pressure build up, and the corn turns into a hot, soft dough.</p>
+      <h2>Step 4: The puff</h2>
+      <p>At the end of the extruder, the dough is pushed out through a small opening called a die. As it leaves the high pressure inside and meets normal air, the water inside turns to steam in an instant and the dough puffs up, just like popcorn. A spinning blade cuts it into bite-sized pieces. The shape of the die decides the shape of the pop.</p>
+      <h2>Step 5: Bake, not fry</h2>
+      <p>The fresh puffs still hold some moisture, so they go into an oven to dry and bake until they are crisp all the way through. KSF corn pops are baked, not fried.</p>
+      <h2>Step 6: Flavour</h2>
+      <p>The warm pops are tumbled in a rotating drum with seasoning, so every piece gets an even coat. That's where each flavour gets its character:</p>
+      <ul>
+        <li><a href="/cheese-pops.html">Cheese Pops</a>: rich and cheesy.</li>
+        <li><a href="/tomato-pops.html">Tangy Tomato Pops</a>: sweet and sour.</li>
+        <li><a href="/masala-pops.html">Yummy Masala Pops</a>: desi masala in a light bite.</li>
+      </ul>
+      <p>Not sure which to choose? Our <a href="/blog/chips-flavours-guide-pakistan.html">flavours guide</a> helps.</p>
+      <h2>Step 7: Pack fast</h2>
+      <p>Corn pops soak up moisture from the air quickly and can go soft, so they are packed soon after flavouring in sealed packets that keep the crunch in.</p>
+      <h2>Corn pops vs cheese balls</h2>
+      <p>People in Pakistan often call all corn puffs "cheese balls", but the shape, the cooking and the flavour can all differ. Read <a href="/blog/cheese-balls-vs-corn-pops.html">cheese balls vs corn pops</a> for the full comparison.</p>
+      <h2>Store them right at home</h2>
+      <ul>
+        <li>Close an open packet with a clip, or pour leftovers into an airtight jar.</li>
+        <li>Keep packets away from the stove and from steamy kitchens.</li>
+        <li>If pops go a little soft, a few minutes in a warm (switched-off) oven can bring back some crunch.</li>
+      </ul>
+      <p>KSF corn pops are made from quality corn in our own factory in Lahore. Like all KSF snacks they are 100% vegetarian, with no artificial colours and no preservatives. See all <a href="/products.html">KSF products</a>, find a shop or distributor on our <a href="/distributors.html">distributor page</a>, or WhatsApp """ + WA_LINK + """.</p>""",
+        ),
+        ur=dict(
+            kicker="کرنچ کے پیچھے",
+            title="کارن پاپس کیسے بنتے ہیں: مکئی سے کرنچ تک",
+            desc="کبھی سوچا کارن پاپس اتنے ہلکے پھلکے کیسے ہوتے ہیں؟ بیک کیے ہوئے کارن پفس بننے کا آسان مرحلہ وار جائزہ، مکئی کے دانوں سے پھولنے، بیک ہونے اور ذائقہ لگنے تک۔",
+            body="""      <p>کارن پاپ ہاتھ میں لیں تو تقریباً وزن ہی محسوس نہیں ہوتا، پھر بھی زور سے کرنچ کرتا ہے۔ مکئی کا سخت دانہ اتنی ہلکی چیز کیسے بن جاتا ہے؟ یہ رہا KSF کارن پاپس جیسے کارن پفس بننے کا آسان مرحلہ وار جائزہ۔ چپس کی کہانی بھی پڑھنی ہو تو <a href="/ur/blog/how-potato-chips-are-made.html">آلو کے چپس کیسے بنتے ہیں</a> دیکھیں۔</p>
+      <h2>پہلا مرحلہ: معیاری مکئی</h2>
+      <p>سب کچھ مکئی سے شروع ہوتا ہے، جسے پیس کر چھوٹے برابر ٹکڑے بنائے جاتے ہیں جنہیں کارن گرٹس کہتے ہیں۔ برابر سائز ضروری ہے، تاکہ سب ایک ہی رفتار سے پکیں اور ہر پاپ کا ٹیکسچر ایک جیسا ہو۔</p>
+      <h2>دوسرا مرحلہ: تھوڑی سی نمی</h2>
+      <p>گرٹس میں ناپ تول کر تھوڑا سا پانی ملایا جاتا ہے۔ کم ہو تو پاپس سخت رہ جاتے ہیں، زیادہ ہو تو ٹھیک سے نہیں پھولتے۔ یہ توازن ہی اس کام کا بڑا ہنر ہے۔</p>
+      <h2>تیسرا مرحلہ: پکانا اور شکل دینا</h2>
+      <p>نم گرٹس ایک مشین میں جاتے ہیں جسے ایکسٹروڈر کہتے ہیں۔ اندر ایک گھومتا پیچ مکئی کو آگے دھکیلتا ہے، حرارت اور دباؤ بڑھتا ہے اور مکئی گرم نرم آٹے جیسی بن جاتی ہے۔</p>
+      <h2>چوتھا مرحلہ: پھولنا</h2>
+      <p>ایکسٹروڈر کے آخر میں یہ آٹا ایک چھوٹے سوراخ سے نکلتا ہے جسے ڈائی کہتے ہیں۔ اندر کے زیادہ دباؤ سے باہر کی عام ہوا میں آتے ہی اندر کا پانی پل بھر میں بھاپ بنتا ہے اور آٹا پاپ کارن کی طرح پھول جاتا ہے۔ گھومتا بلیڈ اسے چھوٹے ٹکڑوں میں کاٹتا ہے۔ ڈائی کی شکل ہی پاپ کی شکل طے کرتی ہے۔</p>
+      <h2>پانچواں مرحلہ: تلنا نہیں، بیک کرنا</h2>
+      <p>تازہ پفس میں ابھی کچھ نمی ہوتی ہے، اس لیے انہیں اوون میں سکھا کر بیک کیا جاتا ہے یہاں تک کہ اندر تک کرسپی ہو جائیں۔ KSF کارن پاپس تلے نہیں، بیک کیے جاتے ہیں۔</p>
+      <h2>چھٹا مرحلہ: ذائقہ</h2>
+      <p>گرم پاپس کو ایک گھومتے ڈرم میں مصالحے کے ساتھ گھمایا جاتا ہے تاکہ ہر ٹکڑے پر برابر کوٹنگ ہو۔ یہیں ہر ذائقہ اپنی پہچان پاتا ہے:</p>
+      <ul>
+        <li><a href="/ur/cheese-pops.html">چیز پاپس</a>: بھرپور چیزی۔</li>
+        <li><a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a>: کھٹا میٹھا۔</li>
+        <li><a href="/ur/masala-pops.html">یمی مصالحہ پاپس</a>: ہلکے نوالے میں دیسی مصالحہ۔</li>
+      </ul>
+      <p>کون سا چنیں؟ ہماری <a href="/ur/blog/chips-flavours-guide-pakistan.html">ذائقوں کی گائیڈ</a> مدد کرے گی۔</p>
+      <h2>ساتواں مرحلہ: جلدی پیکنگ</h2>
+      <p>کارن پاپس ہوا سے جلد نمی جذب کر کے نرم ہو سکتے ہیں، اس لیے ذائقہ لگتے ہی انہیں بند پیکٹوں میں پیک کیا جاتا ہے تاکہ کرنچ برقرار رہے۔</p>
+      <h2>کارن پاپس بمقابلہ چیز بالز</h2>
+      <p>پاکستان میں لوگ اکثر سب کارن پفس کو "چیز بالز" کہتے ہیں، لیکن شکل، پکانے کا طریقہ اور ذائقہ مختلف ہو سکتا ہے۔ پورا موازنہ <a href="/ur/blog/cheese-balls-vs-corn-pops.html">چیز بالز بمقابلہ کارن پاپس</a> میں پڑھیں۔</p>
+      <h2>گھر پر صحیح طریقے سے رکھیں</h2>
+      <ul>
+        <li>کھلا پیکٹ کلپ سے بند کریں یا بچے ہوئے پاپس ایئر ٹائٹ جار میں ڈال دیں۔</li>
+        <li>پیکٹ چولہے اور بھاپ والے کچن سے دور رکھیں۔</li>
+        <li>پاپس تھوڑے نرم ہو جائیں تو گرم (بند) اوون میں چند منٹ رکھنے سے کچھ کرنچ واپس آ سکتا ہے۔</li>
+      </ul>
+      <p>KSF کارن پاپس لاہور میں ہماری اپنی فیکٹری میں معیاری مکئی سے بنتے ہیں۔ تمام KSF اسنیکس کی طرح یہ 100 فیصد ویجیٹیرین ہیں اور ان میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ تمام <a href="/ur/products.html">KSF پراڈکٹس</a> دیکھیں، ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> پر دکان یا ڈسٹری بیوٹر ڈھونڈیں، یا واٹس ایپ """ + WA_LINK + """ پر رابطہ کریں۔</p>""",
+        ),
+    ),
+    dict(
         slug="new-year-night-snacks-pakistan",
         date="2026-12-28",
         about="Snack ideas for a New Year's Eve family night at home in Pakistan",

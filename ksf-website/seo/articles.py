@@ -406,7 +406,7 @@ ARTICLES = [
         <li>Check the dates on every carton when it arrives.</li>
       </ul>
       <h2>5. Follow school rules</h2>
-      <p>Many schools have their own canteen rules on what can be sold and at which times. Agree the snack list with the school administration before term starts, and keep the canteen clean and tidy. Every KSF snack is 100% vegetarian, with no artificial colours and no preservatives, so the ingredients are easy to explain to the school and to parents.</p>
+      <p>Many schools have their own canteen rules on what can be sold and at which times. Agree the snack list with the school administration before term starts, and keep the canteen clean and tidy. Every KSF snack is MSG-free and 100% vegetarian, with no artificial colours and no preservatives, so the ingredients are easy to explain to the school and to parents.</p>
       <h2>6. Find a reliable supplier</h2>
       <p>A canteen can't afford a missed delivery in the middle of term. Ask for a distributor who:</p>
       <ul>
@@ -452,7 +452,7 @@ ARTICLES = [
         <li>ہر کارٹن آنے پر اس کی تاریخیں چیک کریں۔</li>
       </ul>
       <h2>5. اسکول کے قوانین پر عمل کریں</h2>
-      <p>بہت سے اسکولوں کے اپنے کینٹین قوانین ہوتے ہیں کہ کیا اور کب بیچا جا سکتا ہے۔ ٹرم شروع ہونے سے پہلے اسنیکس کی فہرست اسکول انتظامیہ سے طے کر لیں اور کینٹین صاف ستھری رکھیں۔ KSF کا ہر اسنیک 100 فیصد ویجیٹیرین ہے اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں، اس لیے اسکول اور والدین کو اجزاء بتانا آسان ہے۔</p>
+      <p>بہت سے اسکولوں کے اپنے کینٹین قوانین ہوتے ہیں کہ کیا اور کب بیچا جا سکتا ہے۔ ٹرم شروع ہونے سے پہلے اسنیکس کی فہرست اسکول انتظامیہ سے طے کر لیں اور کینٹین صاف ستھری رکھیں۔ KSF کا ہر اسنیک 100 فیصد ویجیٹیرین ہے اور اس میں کوئی MSG (اجینوموتو)، مصنوعی رنگ یا پریزرویٹو نہیں، اس لیے اسکول اور والدین کو اجزاء بتانا آسان ہے۔</p>
       <h2>6. قابل اعتماد سپلائر ڈھونڈیں</h2>
       <p>ٹرم کے بیچ میں ڈیلیوری رہ جائے تو کینٹین کا نقصان ہوتا ہے۔ ایسا ڈسٹری بیوٹر ڈھونڈیں جو:</p>
       <ul>

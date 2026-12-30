@@ -458,8 +458,9 @@ form.enquiry .note { font-size: 13px; color: var(--muted-ink); margin: 0; }
 .collection-photo { width: 100%; height: auto; margin-top: 46px; border-radius: var(--radius-lg); box-shadow: 0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 1px var(--line); }
 .claims { padding: 70px 0 0; }
 .claims-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 719px) { .claims-grid .claim:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 720px) { .claims-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1100px) { .claims-grid { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 1100px) { .claims-grid { grid-template-columns: repeat(3, 1fr); } }
 .claim {
   display: flex; flex-direction: column; gap: 12px; padding: 20px 18px; border-radius: var(--radius);
   background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); font-weight: 700; font-size: 15px; line-height: 1.3;

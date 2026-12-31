@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="description" content="Review your Rovimint order, enter contact and shipping details, and pay securely by card or PayPal. Worldwide shipping, prices in USD."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0d241c"><title>Checkout | Rovimint</title><link rel="canonical" href="https://rovimint.baatsllc.com/checkout.html"><link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f8f9f5;--surface:#fff;--ink:#142d24;--muted:#53685f;--green:#174938;--mint:#a8e6cf;--soft:#e4f5ea;--line:#d9e2dc;--dark:#0d241c;--err:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid #54b58b;outline-offset:3px}
+.wrap{width:min(calc(100% - 48px),1180px);margin-inline:auto}
+.announce{background:#112f25;color:#e8f9ec;text-align:center;padding:9px 15px;font-size:11px;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
+header{background:var(--dark);color:#f5f8f1;border-bottom:1px solid #ffffff14}header .wrap{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:26px;font-weight:800;letter-spacing:-.06em}.brand b{color:var(--mint)}
+.brand svg{width:34px;height:34px;color:var(--mint)}
+.secure{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#c9dcd1}.secure svg{width:16px;height:16px}
+.back{font-size:14px;color:var(--muted);text-decoration:none;display:inline-block;margin:28px 0 6px}.back:hover{color:var(--ink);text-decoration:underline}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.05em;margin:0 0 6px}.lede{color:var(--muted);margin:0 0 30px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:0;list-style:none;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.steps li{display:flex;align-items:center;gap:8px}.steps li+li:before{content:"";width:22px;height:1px;background:var(--line)}.steps .on{color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:36px;align-items:start;padding-bottom:70px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.card h2{font-size:20px;letter-spacing:-.02em;margin:0 0 4px}.card .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px;padding:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:14px}label span.opt{color:var(--muted);font-weight:500}
+input,select{display:block;width:100%;margin-top:6px;height:48px;padding:0 14px;border:1px solid #c5d3ca;border-radius:10px;background:#fff;font-size:15px}
+input:focus,select:focus{border-color:var(--green);outline:2px solid #a8e6cf;outline-offset:0}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err)}.ferr{color:var(--err);font-size:12px;font-weight:600;margin-top:4px;display:block}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--muted)}.check input{width:18px;height:18px;margin:2px 0 0;flex:none}
+.pay{display:grid;gap:10px;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#f8f9f5;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#0f3628}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.paypal{background:#ffc439;border-color:#ffc439;color:#111}.btn.paypal:hover{background:#f2b52e}.btn.paypal b{font-style:italic;color:#003087}
+.btn.ghost{background:none;color:var(--green)}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
+.alert{border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:14px;background:#fdecea;color:#7a1c16;border:1px solid #f3c1bc}.alert.info{background:var(--soft);color:var(--green);border-color:#c4e6d2}
+aside.card{position:sticky;top:20px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--soft)}.item h3{font-size:15px;margin:0;line-height:1.3}.item .meta{font-size:13px;color:var(--muted)}.item .price{font-weight:800;font-size:15px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px}.qty button{width:28px;height:28px;border:0;background:none;font-size:16px;cursor:pointer}.qty span{min-width:20px;text-align:center;font-size:13px;font-weight:700}
+.rm{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;margin-left:10px}
+.sum{display:grid;gap:8px;padding-top:16px;font-size:14px}.sum div{display:flex;justify-content:space-between}.sum .total{font-size:18px;font-weight:800;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.sum .muted{color:var(--muted)}
+.trust{display:grid;gap:8px;margin-top:18px;font-size:13px;color:var(--muted)}.trust div{display:flex;gap:8px;align-items:flex-start}.trust svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--green)}
+.empty{text-align:center;padding:30px 10px}.empty p{color:var(--muted)}
+footer{background:#102c22;color:#e8f9ec;padding:26px 0;font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{margin-right:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}aside.card{position:static;order:-1}}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}.row,.row3{grid-template-columns:1fr;gap:0}.card{padding:20px}.secure span{display:none}}
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M11 29V10h10c5.7 0 9 3 9 7.5S27 25 21.8 25h-1l9.3 5.8h-7L16 25v4zm5-14v5.3h5c2.4 0 4-1 4-2.7S23.4 15 21 15z" fill="#0d241c"/></symbol><symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18m0-18a14 14 0 0 0 0 18"/></symbol><symbol id="return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol></defs></svg>
+<div class="announce">Shipping worldwide &nbsp;·&nbsp; Prices in USD</div>
+<header><div class="wrap"><a class="brand" href="index.html" aria-label="Rovimint home"><svg><use href="#logo"/></svg><span>rovimint<b>.</b></span></a><div class="secure"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#lock"/></svg><span>Secure checkout</span></div></div></header>
+<main class="wrap" id="main">
+<a class="back" href="index.html#shop">← Continue shopping</a>
+<h1>Checkout</h1><p class="lede">Check your order, tell us where to send it, then pay securely by card or PayPal.</p>
+<ol class="steps" aria-label="Checkout steps"><li class="on">1. Cart</li><li class="on">2. Details</li><li>3. Payment</li></ol>
+<div id="banner"></div>
+<div class="grid">
+<section class="card" aria-labelledby="detailsTitle">
+<h2 id="detailsTitle">Your details</h2><p class="sub">We use these only to deliver your order and send your receipt.</p>
+<form id="form" novalidate>
+<fieldset><legend>Contact</legend>
+<label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Phone <span class="opt">(optional, for delivery questions)</span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+</fieldset>
+<fieldset><legend>Shipping address</legend>
+<label>Country or region<select name="country" autocomplete="country" required></select></label>
+<label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Address<input name="line1" autocomplete="address-line1" required maxlength="120" placeholder="Street and house number"></label>
+<label>Apartment, suite, etc. <span class="opt">(optional)</span><input name="line2" autocomplete="address-line2" maxlength="120"></label>
+<div class="row3"><label>City<input name="city" autocomplete="address-level2" required maxlength="80"></label><label>State / province <span class="opt">(if any)</span><input name="state" autocomplete="address-level1" maxlength="80"></label><label>Postal code<input name="postal" autocomplete="postal-code" maxlength="20"></label></div>
+</fieldset>
+<fieldset><legend>Payment</legend>
+<label class="check"><input type="checkbox" name="agree" required><span>I agree to the <a href="terms-and-conditions.html" target="_blank">Terms and Conditions</a> and the <a href="refund-policy.html" target="_blank">Returns and Refund Policy</a>. Orders outside the United States may have import duties and taxes, paid on delivery.</span></label>
+<div class="pay"><button class="btn" type="submit" data-method="card"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#lock"/></svg>Pay with card</button><button class="btn paypal" type="submit" data-method="paypal">Pay with <b>PayPal</b></button></div>
+<p class="note">You will finish paying on Stripe's or PayPal's secure page. Rovimint never sees your card number.</p>
+</fieldset>
+</form>
+</section>
+<aside class="card" aria-labelledby="sumTitle"><h2 id="sumTitle">Order summary</h2><div id="items"></div><div class="sum" id="sum"></div>
+<div class="trust"><div><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#lock"/></svg>Payments processed by Stripe and PayPal.</div><div><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#globe"/></svg>We ship worldwide. <a href="shipping-policy.html">Shipping information</a></div><div><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#return"/></svg>30-day returns on eligible items. <a href="refund-policy.html">Returns policy</a></div></div></aside>
+</div></main>
+<footer><div class="wrap"><span>© <span id="year">2026</span> BAATS LLC, trading as Rovimint.</span><span><a href="shipping-policy.html">Shipping</a><a href="refund-policy.html">Returns &amp; Refunds</a><a href="terms-and-conditions.html">Terms</a><a href="index.html#contact">Contact</a></span></div></footer>
+<script>
+(function(){'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v);
+const priced=p=>p&&p.price!==''&&p.price!=null&&Number(p.price)>0;
+const placeholder='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#e4f5ea"/><g fill="none" stroke="#174938" stroke-width="3"><path d="m120 150 80-36 80 36v100l-80 36-80-36zm0 0 80 36 80-36m-80 36v100"/></g></svg>');
+const img=v=>{try{const u=new URL(v,location.href);return u.protocol==='https:'||u.protocol==='http:'?u.href:placeholder}catch{return placeholder}};
+// Countries we ship to: keep in step with RV_COUNTRIES in store-lib.php.
+const COUNTRIES=['US','CA','MX','GB','IE','FR','DE','NL','BE','LU','AT','CH','IT','ES','PT','DK','SE','NO','FI','IS','PL','CZ','SK','HU','SI','HR','RO','BG','GR','EE','LV','LT','MT','CY','AU','NZ','JP','KR','SG','HK','TW','MY','TH','PH','ID','VN','IN','PK','BD','LK','AE','SA','QA','KW','BH','OM','JO','IL','TR','EG','MA','ZA','NG','KE','BR','AR','CL','CO','PE','UY','CR','PA','DO','PR','JM','TT'];
+const FORM_KEY='rovimint-checkout';
+let products=[],bag=read('rovimint-bag',[]),qty=read('rovimint-qty',{});
+const qtyOf=id=>Math.max(1,Math.min(10,parseInt(qty[id])||1)),find=id=>products.find(p=>String(p.id)===String(id));
+function banner(msg,info){$('#banner').innerHTML=msg?`<div class="alert${info?' info':''}" role="alert">${esc(msg)}</div>`:''}
+function fillCountries(){let names;try{names=new Intl.DisplayNames(['en'],{type:'region'})}catch{names={of:c=>c}}
+ const lang=(navigator.language||'').split('-')[1],opts=COUNTRIES.map(c=>({c,n:names.of(c)||c})).sort((a,b)=>a.n.localeCompare(b.n));
+ const sel=$('select[name=country]');sel.innerHTML='<option value="">Select your country</option>'+opts.map(o=>`<option value="${o.c}">${esc(o.n)}</option>`).join('');
+ const saved=read(FORM_KEY,{});if(saved.country&&COUNTRIES.includes(saved.country))sel.value=saved.country;else if(lang&&COUNTRIES.includes(lang.toUpperCase()))sel.value=lang.toUpperCase()}
+function restore(){const s=read(FORM_KEY,{});for(const k of['email','phone','name','line1','line2','city','state','postal']){const el=$('#form [name='+k+']');if(el&&typeof s[k]==='string')el.value=s[k]}}
+function lines(){return bag.map(id=>find(id)).filter(Boolean)}
+function render(){const list=lines();const pay=document.querySelectorAll('[data-method]');
+ if(!list.length){$('#items').innerHTML='<div class="empty"><p>Your cart is empty.</p><a class="btn ghost" href="index.html#shop">Browse products</a></div>';$('#sum').innerHTML='';pay.forEach(b=>b.disabled=true);return}
+ let total=0,all=true;
+ $('#items').innerHTML=list.map(p=>{const id=String(p.id),n=qtyOf(id),ok=priced(p);if(ok)total+=Number(p.price)*n;else all=false;
+  return `<div class="item"><img src="${esc(img(p.image))}" alt="" loading="lazy"><div><h3>${esc(p.name)}</h3><div class="meta">${ok?money(Number(p.price))+' each':'Coming soon, not available yet'}</div><div class="qty" aria-label="Quantity for ${esc(p.name)}"><button type="button" data-dec="${esc(id)}" aria-label="Decrease">−</button><span>${n}</span><button type="button" data-inc="${esc(id)}" aria-label="Increase">+</button></div><button type="button" class="rm" data-rm="${esc(id)}">Remove</button></div><div class="price">${ok?money(Number(p.price)*n):'—'}</div></div>`}).join('');
+ $('#sum').innerHTML=`<div><span>Subtotal</span><span>${money(total)}</span></div><div class="muted"><span>Shipping</span><span>Shown before you pay</span></div><div class="muted"><span>Import duties (outside US)</span><span>Paid on delivery</span></div><div class="total"><span>Total today</span><span>${money(total)} + shipping</span></div>`;
+ pay.forEach(b=>b.disabled=!all);
+ if(!all)banner('Some items in your cart are not available yet. Remove them to continue.')}
+function save(){write('rovimint-bag',bag);write('rovimint-qty',qty)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.inc){qty[b.dataset.inc]=Math.min(10,qtyOf(b.dataset.inc)+1);save();render()}
+ if(b.dataset.dec){const id=b.dataset.dec;if(qtyOf(id)<=1){bag=bag.filter(x=>x!==id);delete qty[id]}else qty[id]=qtyOf(id)-1;save();render()}
+ if(b.dataset.rm){const id=b.dataset.rm;bag=bag.filter(x=>x!==id);delete qty[id];save();banner('');render()}});
+const required={email:'Enter a valid email address.',country:'Choose your country.',name:'Enter your full name.',line1:'Enter your street address.',city:'Enter your city.'};
+function validate(f){let first=null;document.querySelectorAll('.ferr').forEach(x=>x.remove());
+ for(const [k,msg] of Object.entries(required)){const el=f.elements[k],v=el.value.trim(),bad=!v||(k==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));el.setAttribute('aria-invalid',bad?'true':'false');if(bad){el.insertAdjacentHTML('afterend',`<span class="ferr">${msg}</span>`);first=first||el}}
+ const ph=f.elements.phone;if(ph.value.trim()&&!/^[0-9+().\s-]{5,30}$/.test(ph.value.trim())){ph.setAttribute('aria-invalid','true');ph.insertAdjacentHTML('afterend','<span class="ferr">Enter a valid phone number, or leave it empty.</span>');first=first||ph}
+ if(!f.elements.agree.checked){first=first||f.elements.agree;banner('Please agree to the Terms and Returns Policy to continue.')}
+ if(first){first.focus();return false}return true}
+$('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,btn=e.submitter&&e.submitter.dataset.method?e.submitter:f.querySelector('[data-method=card]');banner('');
+ if(!validate(f))return;
+ const customer={};for(const k of['email','phone','name','line1','line2','city','state','postal','country'])customer[k]=f.elements[k].value.trim();write(FORM_KEY,customer);
+ const items=lines().filter(priced).map(p=>({id:String(p.id),qty:qtyOf(String(p.id))}));if(!items.length)return;
+ const card=btn.dataset.method==='card',endpoint=card?'checkout.php':'paypal.php?action=create',ok=card?/^https:\/\/checkout\.stripe\.com\//:/^https:\/\/www\.(sandbox\.)?paypal\.com\//;
+ const all=document.querySelectorAll('[data-method]'),label=btn.innerHTML;all.forEach(b=>b.disabled=true);btn.textContent=card?'Opening secure card payment…':'Opening PayPal…';
+ try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,customer})});const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.url&&ok.test(d.url)){location.href=d.url;return}banner(d.error||'Checkout is not available right now. Please try again later.')}
+ catch{banner('Could not reach checkout. Check your connection and try again.')}
+ all.forEach(b=>b.disabled=false);btn.innerHTML=label;window.scrollTo({top:0,behavior:'smooth'})});
+$('#year').textContent=new Date().getFullYear();fillCountries();restore();
+if(new URLSearchParams(location.search).get('checkout')==='cancelled')banner('Payment cancelled. You have not been charged and your cart is still here.',true);
+fetch('index.html',{cache:'no-cache'}).then(r=>r.text()).then(t=>{const doc=new DOMParser().parseFromString(t,'text/html'),el=doc.getElementById('catalog-data');let raw=[];try{raw=JSON.parse(el?el.textContent:'[]')}catch{}
+ products=(Array.isArray(raw)?raw:[]).filter(p=>p&&p.id&&p.name);const ids=new Set(products.map(p=>String(p.id)));bag=bag.filter(x=>ids.has(String(x)));render()})
+ .catch(()=>{banner('We could not load your cart. Please refresh the page.');document.querySelectorAll('[data-method]').forEach(b=>b.disabled=true)});
+})();
+</script></body></html>

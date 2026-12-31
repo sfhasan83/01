@@ -1,0 +1,10 @@
+# Products shown on the website, in this order. Everything else stays in catalogue/.
+# After a change: node tools/build-live.js && node tools/build-pages.js && node tools/build-catalog.js
+matte-lipstick
+liquid-blush
+mid-size-eyeshadow-frost
+perfect-finish-liquid-foundation
+vitamin-c-serum
+cream-contouring-palettes
+lip-oil-classic
+body-butter

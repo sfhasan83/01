@@ -303,3 +303,6 @@ input, select, textarea { font: inherit; color: var(--ink); }
 .thumb .photo { height: auto; }
 .shade-count { margin-top: -4px; }
 .soon-note { border: 1px solid var(--line); background: #fdfaf8; padding: 16px; margin: 20px 0; }
+.shop-layout.no-filters { grid-template-columns: 1fr; }
+.hero-products .photo { width: 30%; height: auto; box-shadow: 0 18px 30px rgba(80, 40, 30, .18); }
+.hero-products .photo:nth-child(2) { width: 36%; }

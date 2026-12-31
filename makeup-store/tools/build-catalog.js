@@ -12,7 +12,7 @@ const vm = require("vm");
 const root = path.join(__dirname, "..");
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ["assets/js/config.js", "assets/js/products.js", "assets/js/range.js"]) {
+for (const f of ["assets/js/config.js", "assets/js/products.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 const S = ctx.window.STORE;

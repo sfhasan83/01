@@ -13,10 +13,14 @@ Plain HTML, CSS and JavaScript: no build step, no server code. Open `index.html`
 | `checkout.html` | Checkout: contact, delivery address, delivery method, payment (card, Apple Pay, cash on delivery) |
 | `confirmation.html` | Order confirmation with order number and summary |
 
+## What is on the site
+The website shows only the products listed in `tools/live-products.txt` (8 since 31 December 2026). The other products are kept in `catalogue/`, with their copy, prices and pictures, and are not uploaded. To bring some back, add their ids to the list and run `node tools/build-live.js && node tools/build-pages.js && node tools/build-catalog.js`. The category menu, category pages and home page category tiles were removed on the same day; they are in the git history (commit "Show every Silkara product as Coming soon").
+**Upload everything except `catalogue/`, `tools/` and `README.md`.**
+
 ## Editing
 - **Brand, currency, delivery prices, VAT, promo codes, contact details:** `assets/js/config.js`
-- **Products, prices, variants and shades:** `assets/js/products.js` (31 products across 7 categories)
-- **Photographed range (240 products, shown as "Coming soon"):** copy is in `tools/range-copy.txt`; `python3 tools/build-range.py <folder>` turns it and the supplier catalogue download into `assets/js/range.js` and `assets/img/range/`. "Coming soon" products have no price or offer data and are left out of `catalog.json`, so the server refuses to sell them. To sell one, give it a `price` and remove `soon`, then rebuild
+- **Products, prices, variants and shades:** `catalogue/products.js` (31 products across 7 categories)
+- **Photographed range (240 products, shown as "Coming soon"):** copy is in `tools/range-copy.txt`; `python3 tools/build-range.py <folder>` turns it and the supplier catalogue download into `catalogue/range.js` and `catalogue/img/range/`. "Coming soon" products have no price or offer data and are left out of `catalog.json`, so the server refuses to sell them. To sell one, give it a `price` and remove `soon`, then rebuild
 - **After editing products, prices or config:** run `node tools/build-pages.js && node tools/build-catalog.js` (and `node tools/render-images.js` first if the product art changed). Search titles and "About" copy for each page live in `tools/seo-copy.js`. This rebuilds the static product pages (`products/<id>.html`), category pages (`shop/<cat>.html`), the pre-rendered `shop.html` and `sitemap.xml`, so search engines see real content without running JavaScript.
 - **Colours and fonts:** the variables at the top of `assets/css/style.css`
 

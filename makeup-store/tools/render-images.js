@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Renders a square JPEG of each product's illustration to assets/img/products/<id>.jpg,
+ * Renders a square JPEG of each product's illustration to catalogue/img/products/<id>.jpg,
  * for search results, Google Merchant listings and social link previews.
  * Needs Playwright (Chromium). Replace with real product photos when you have them
  * (same file names), then run tools/build-pages.js.
@@ -11,13 +11,13 @@ const fs = require("fs");
 const { chromium } = require("playwright");
 
 const root = path.join(__dirname, "..");
-const out = path.join(root, "assets/img/products");
+const out = path.join(root, "catalogue/img/products");
 fs.mkdirSync(out, { recursive: true });
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 800, height: 800 }, deviceScaleFactor: 1 });
-  const js = ["assets/js/config.js", "assets/js/products.js", "assets/js/store.js"].map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n;\n");
+  const js = ["assets/js/config.js", "catalogue/products.js", "assets/js/store.js"].map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n;\n");
   await page.setContent(`<!DOCTYPE html><html><head><style>
     html,body{margin:0;width:800px;height:800px}
     body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#fbf3ef,#f1e1da)}
@@ -29,5 +29,5 @@ fs.mkdirSync(out, { recursive: true });
     await page.screenshot({ path: path.join(out, `${id}.jpg`), type: "jpeg", quality: 85 });
   }
   await browser.close();
-  console.log(`rendered ${ids.length} product images to assets/img/products/`);
+  console.log(`rendered ${ids.length} product images to catalogue/img/products/`);
 })();

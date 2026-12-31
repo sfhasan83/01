@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript: no build step, no server code. Open `index.html`
 | `confirmation.html` | Order confirmation with order number and summary |
 
 ## What is on the site
-The website shows only the products listed in `tools/live-products.txt` (8 since 31 December 2026). The other products are kept in `catalogue/`, with their copy, prices and pictures, and are not uploaded. To bring some back, add their ids to the list and run `node tools/build-live.js && node tools/build-pages.js && node tools/build-catalog.js`. The category menu, category pages and home page category tiles were removed on the same day; they are in the git history (commit "Show every Silkara product as Coming soon").
+The website shows the products listed in `tools/live-products.txt`: the 240 photographed products. The 31 original illustrated products are kept in `catalogue/products.js` and are not uploaded. To change what is live, edit the list and run `node tools/build-live.js && node tools/build-pages.js && node tools/build-catalog.js`. Categories with no live product are left out automatically.
 **Upload everything except `catalogue/`, `tools/` and `README.md`.**
 
 ## Editing

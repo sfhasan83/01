@@ -20,31 +20,31 @@ module.exports = {
     mens: { title: "Beard Oil, Shaving Gel & Men's Grooming | Silkara UAE", intro: "Grooming for men: shaving gel and lotion, cooling after shave, and beard oil, balm, wash, comb and brush." },
     face: {
       title: "Foundation, Concealer & Primer in the UAE | Silkara",
-      intro: "Build a flawless base with Silkara face makeup: a breathable foundation in five textures and eight shades, a creaseless concealer, face primers for every skin type, colour correctors, a BB and CC cream with SPF 30, setting powder and a setting spray made for UAE heat and humidity."
+      intro: "Build your base with Silkara face makeup: liquid, stick, powder and mineral foundations, BB cream, concealers and colour correctors, primers, setting powders and a long-wear setting spray."
     },
     cheeks: {
       title: "Blush, Bronzer, Contour & Highlighter UAE | Silkara",
-      intro: "Add warmth and dimension with Silkara cheek makeup: blush in powder, cream, liquid and stick, a sun-warmed bronzer, a cool-toned contour for soft sculpting and a light-reflecting highlighter, from subtle sheen to full glow."
+      intro: "Add warmth and glow with Silkara cheek makeup: powder, liquid and cream blush, matte and cream bronzers, contour palettes, and highlighters from soft sheen to full shimmer."
     },
     eyes: {
       title: "Mascara, Eyeliner & Eyeshadow Palettes UAE | Silkara",
-      intro: "Define your eyes with Silkara eye makeup: clump-free mascara including a waterproof formula, smudge-proof eyeliner from liquid wings to kohl, highly pigmented eyeshadow singles and palettes, a crease-proof eye primer and featherlight false lashes with glue."
+      intro: "Define your eyes with Silkara eye makeup: matte, frosted and liquid metal eyeshadows, palettes, waterproof eyeliners, mascaras, primers, false eyelashes and latex-free lash glue."
     },
     brows: {
       title: "Eyebrow Pencil, Brow Gel & Pomade in UAE | Silkara",
-      intro: "Shape, fill and set your brows with Silkara: a fine eyebrow pencil for hair-like strokes, a clear or tinted brow gel that holds all day, and a brow pomade, powder and tint for anything from soft to sculpted."
+      intro: "Shape, fill and set your brows with Silkara: fine and automatic brow pencils, tinted brow gel, a waterproof gel pot, brow powders, clear wax and an all-in-one brow kit."
     },
     lips: {
       title: "Lipstick, Lip Gloss, Lip Liner & Lip Balm UAE | Silkara",
-      intro: "Find your shade in Silkara lip makeup: comfortable lipstick in matte, satin, liquid and bullet finishes, non-sticky lip gloss and plumper, a waterproof lip liner, a nourishing lip balm and lip oils, tints and stains."
+      intro: "Find your shade in Silkara lip makeup: matte, cream, pearl and liquid lipsticks, lip glosses, stains and oils, a waterproof lip liner, and balms, scrubs and primers to care for your lips."
     },
     extras: {
-      title: "Makeup Remover, Body Shimmer & Multi-Sticks UAE | Silkara",
-      intro: "The finishing touches: a gentle makeup remover that dissolves even waterproof makeup, transfer-resistant body shimmer and body bronzer, and a creamy multi-use stick for lips, cheeks and eyes."
+      title: "Makeup Remover, Micellar Water & Colour Sticks | Silkara",
+      intro: "The finishing touches: micellar waters, cleansing oil and makeup removers, lip and cheek colour sticks, glow lotion, and glitter and paint for creative looks."
     },
     tools: {
-      title: "Makeup Brushes, Sponges & Makeup Bags in UAE | Silkara",
-      intro: "Professional makeup tools: a soft synthetic makeup brush set or single brushes, latex-free blending sponges and powder puffs, an eyelash curler, and a makeup bag, organiser, sharpener and brush cleaner to keep your collection in order."
+      title: "Makeup Brushes, Brush Cleaner & Palettes UAE | Silkara",
+      intro: "Makeup tools: vegan face, eye, lip and kabuki brushes, natural-bristle brushes, a brush cleaner and an empty magnetic palette to fill with your own shades."
     }
   },
 

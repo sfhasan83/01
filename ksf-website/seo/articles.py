@@ -9,6 +9,107 @@ WA_LINK = '<a href="https://wa.me/923037473217">0303-7473217</a>'
 
 ARTICLES = [
     dict(
+        slug="back-to-school-lunch-box-planner-pakistan",
+        date="2027-01-01",
+        about="A weekly lunch box planner for the new school term in Pakistan",
+        en=dict(
+            kicker="Lunchbox Heroes",
+            title="Back to School Lunch Box Planner: A Week of Ideas",
+            desc="Schools reopen in January after the winter break. A simple Monday to Saturday lunch box planner for Pakistani parents, with a Sunday prep routine, packing tips and a shopping list.",
+            body="""      <p>The winter break is ending and schools across Pakistan reopen this month. After weeks of late mornings, the early lunch box rush is back. A little planning on Sunday makes every school morning calmer. Here is a simple week of lunch box ideas, plus a prep routine that actually works. For more ideas, see our earlier <a href="/blog/lunch-box-snack-ideas-pakistan.html">lunch box snack ideas</a>.</p>
+      <h2>The lunch box formula</h2>
+      <p>Every lunch box works best with three parts:</p>
+      <ol>
+        <li><strong>Something filling:</strong> a paratha roll, sandwich, aloo tikki or leftover pulao.</li>
+        <li><strong>Something fresh:</strong> kinnow, apple, banana, guava or cucumber slices.</li>
+        <li><strong>A small crunchy treat:</strong> one small packet of chips or corn pops as the fun part.</li>
+      </ol>
+      <h2>A week of lunch boxes</h2>
+      <ul>
+        <li><strong>Monday:</strong> egg paratha roll, kinnow segments and a small packet of <a href="/cheese-pops.html">Cheese Pops</a>.</li>
+        <li><strong>Tuesday:</strong> chicken or vegetable sandwich, apple slices and <a href="/yogurt-herbs-chips.html">Yogurt &amp; Herbs Chips</a>.</li>
+        <li><strong>Wednesday:</strong> aloo tikki in a bun, guava and <a href="/tomato-pops.html">Tangy Tomato Pops</a>.</li>
+        <li><strong>Thursday:</strong> leftover pulao in a small box, cucumber sticks and <a href="/masala-pops.html">Yummy Masala Pops</a>.</li>
+        <li><strong>Friday:</strong> shami kebab roll, banana and <a href="/masala-chips.html">Masala Chips</a> for the older ones.</li>
+        <li><strong>Saturday (half day):</strong> a small cheese sandwich and a packet of <a href="/bbq-chips.html">Barbecue Chips</a>.</li>
+      </ul>
+      <p>Children have different tastes. Our <a href="/blog/chips-flavours-guide-pakistan.html">chips flavours guide</a> helps you match flavours to each child.</p>
+      <h2>Sunday prep routine (30 minutes)</h2>
+      <ol>
+        <li>Make a batch of aloo tikki or shami kebabs and freeze them.</li>
+        <li>Boil eggs for Monday and Tuesday.</li>
+        <li>Wash fruit and keep it ready in the fridge.</li>
+        <li>Put the week's snack packets in a basket by the door, one per day.</li>
+        <li>Check that every lunch box and bottle is clean and dry.</li>
+      </ol>
+      <h2>Packing tips</h2>
+      <ul>
+        <li><strong>Keep crunchy things separate:</strong> put chips and pops in their own packet, not next to wet food, so they stay crisp.</li>
+        <li><strong>Pack cool:</strong> let hot food cool before closing the box, or it will sweat and go soggy.</li>
+        <li><strong>Small portions:</strong> a small packet is enough as a treat alongside the main food.</li>
+        <li><strong>Label everything:</strong> name stickers on boxes and bottles save a lot of lost-and-found trips.</li>
+        <li><strong>Let children choose:</strong> let them pick the snack for one day a week. They eat more happily when they had a say.</li>
+      </ul>
+      <h2>Weekly shopping list</h2>
+      <ul>
+        <li>Eggs, bread, buns and flour for parathas.</li>
+        <li>Potatoes, chicken or lentils for tikki and kebabs.</li>
+        <li>Seasonal fruit: kinnow, guava, apples and bananas.</li>
+        <li>Cucumbers and carrots.</li>
+        <li>Six small snack packets, mixing chips and corn pops.</li>
+      </ul>
+      <p>Every KSF snack is made in our own factory in Lahore and is 100% vegetarian and MSG free, with no artificial colours and no preservatives. Our corn pops are baked, not fried. See all <a href="/products.html">KSF flavours</a>, find a shop near you on our <a href="/distributors.html">distributor page</a>, or WhatsApp """ + WA_LINK + """. Have a great new term!</p>""",
+        ),
+        ur=dict(
+            kicker="لنچ باکس ہیروز",
+            title="اسکول واپسی کا لنچ باکس پلانر: پورے ہفتے کے آئیڈیاز",
+            desc="سردیوں کی چھٹیوں کے بعد جنوری میں اسکول کھل رہے ہیں۔ پاکستانی والدین کے لیے پیر سے ہفتہ تک لنچ باکس کا آسان پلانر، اتوار کی تیاری، پیکنگ کے مشورے اور خریداری کی فہرست۔",
+            body="""      <p>سردیوں کی چھٹیاں ختم ہو رہی ہیں اور اس مہینے پاکستان بھر میں اسکول کھل رہے ہیں۔ ہفتوں کی دیر سے اٹھنے والی صبحوں کے بعد صبح سویرے لنچ باکس کی بھاگ دوڑ واپس آ گئی ہے۔ اتوار کو تھوڑی سی منصوبہ بندی ہر اسکول کی صبح کو آسان بنا دیتی ہے۔ یہ رہے ایک ہفتے کے لنچ باکس آئیڈیاز اور تیاری کا ایک آسان طریقہ۔ مزید آئیڈیاز کے لیے ہمارے <a href="/ur/blog/lunch-box-snack-ideas-pakistan.html">لنچ باکس اسنیک آئیڈیاز</a> دیکھیں۔</p>
+      <h2>لنچ باکس کا فارمولا</h2>
+      <p>ہر لنچ باکس تین حصوں کے ساتھ سب سے اچھا رہتا ہے:</p>
+      <ol>
+        <li><strong>پیٹ بھرنے والی چیز:</strong> پراٹھا رول، سینڈوچ، آلو ٹکی یا بچا ہوا پلاؤ۔</li>
+        <li><strong>کچھ تازہ:</strong> کینو، سیب، کیلا، امرود یا کھیرے کی قاشیں۔</li>
+        <li><strong>ایک چھوٹا کرنچی مزہ:</strong> چپس یا کارن پاپس کا ایک چھوٹا پیکٹ، مزے کے لیے۔</li>
+      </ol>
+      <h2>پورے ہفتے کے لنچ باکس</h2>
+      <ul>
+        <li><strong>پیر:</strong> انڈے والا پراٹھا رول، کینو کی قاشیں اور <a href="/ur/cheese-pops.html">چیز پاپس</a> کا چھوٹا پیکٹ۔</li>
+        <li><strong>منگل:</strong> چکن یا سبزی کا سینڈوچ، سیب کی قاشیں اور <a href="/ur/yogurt-herbs-chips.html">یوگرٹ اینڈ ہربز چپس</a>۔</li>
+        <li><strong>بدھ:</strong> بن میں آلو ٹکی، امرود اور <a href="/ur/tomato-pops.html">ٹینگی ٹماٹو پاپس</a>۔</li>
+        <li><strong>جمعرات:</strong> چھوٹے ڈبے میں بچا ہوا پلاؤ، کھیرے کی ڈنڈیاں اور <a href="/ur/masala-pops.html">یمی مصالحہ پاپس</a>۔</li>
+        <li><strong>جمعہ:</strong> شامی کباب رول، کیلا اور بڑے بچوں کے لیے <a href="/ur/masala-chips.html">مصالحہ چپس</a>۔</li>
+        <li><strong>ہفتہ (آدھا دن):</strong> چھوٹا چیز سینڈوچ اور <a href="/ur/bbq-chips.html">باربی کیو چپس</a> کا پیکٹ۔</li>
+      </ul>
+      <p>ہر بچے کا ذوق الگ ہے۔ ہماری <a href="/ur/blog/chips-flavours-guide-pakistan.html">چپس کے ذائقوں کی گائیڈ</a> ہر بچے کے لیے ذائقہ چننے میں مدد دے گی۔</p>
+      <h2>اتوار کی تیاری (30 منٹ)</h2>
+      <ol>
+        <li>آلو ٹکی یا شامی کباب ایک ساتھ بنا کر فریز کر لیں۔</li>
+        <li>پیر اور منگل کے لیے انڈے ابال لیں۔</li>
+        <li>پھل دھو کر فریج میں تیار رکھیں۔</li>
+        <li>ہفتے کے اسنیک پیکٹ دروازے کے پاس ایک ٹوکری میں رکھ دیں، ہر دن کا ایک۔</li>
+        <li>دیکھ لیں کہ ہر لنچ باکس اور بوتل صاف اور خشک ہو۔</li>
+      </ol>
+      <h2>پیکنگ کے مشورے</h2>
+      <ul>
+        <li><strong>کرنچی چیزیں الگ رکھیں:</strong> چپس اور پاپس اپنے پیکٹ میں رکھیں، گیلے کھانے کے ساتھ نہیں، تاکہ کرسپی رہیں۔</li>
+        <li><strong>ٹھنڈا کر کے پیک کریں:</strong> گرم کھانا ٹھنڈا ہونے دیں، ورنہ ڈبے میں بھاپ سے نرم ہو جائے گا۔</li>
+        <li><strong>چھوٹی مقدار:</strong> اصل کھانے کے ساتھ مزے کے لیے ایک چھوٹا پیکٹ کافی ہے۔</li>
+        <li><strong>ہر چیز پر نام:</strong> ڈبوں اور بوتلوں پر نام کے اسٹیکر گم شدہ چیزوں کی تلاش سے بچاتے ہیں۔</li>
+        <li><strong>بچوں کو چننے دیں:</strong> ہفتے میں ایک دن اسنیک بچے خود چنیں۔ اپنی مرضی شامل ہو تو شوق سے کھاتے ہیں۔</li>
+      </ul>
+      <h2>ہفتے کی خریداری کی فہرست</h2>
+      <ul>
+        <li>انڈے، ڈبل روٹی، بن اور پراٹھوں کے لیے آٹا۔</li>
+        <li>ٹکی اور کباب کے لیے آلو، چکن یا دال۔</li>
+        <li>موسمی پھل: کینو، امرود، سیب اور کیلے۔</li>
+        <li>کھیرے اور گاجریں۔</li>
+        <li>چھ چھوٹے اسنیک پیکٹ، چپس اور کارن پاپس ملا کر۔</li>
+      </ul>
+      <p>KSF کا ہر اسنیک لاہور میں ہماری اپنی فیکٹری میں بنتا ہے، 100 فیصد ویجیٹیرین اور MSG (اجینوموتو) فری ہے، اور اس میں کوئی مصنوعی رنگ یا پریزرویٹو نہیں۔ ہمارے کارن پاپس تلے نہیں، بیک کیے ہوئے ہیں۔ تمام <a href="/ur/products.html">KSF ذائقے</a> دیکھیں، ہمارے <a href="/ur/distributors.html">ڈسٹری بیوٹر پیج</a> پر قریبی دکان ڈھونڈیں، یا واٹس ایپ """ + WA_LINK + """ پر رابطہ کریں۔ نیا ٹرم مبارک!</p>""",
+        ),
+    ),
+    dict(
         slug="how-corn-pops-are-made",
         date="2026-12-30",
         about="How baked corn pops (corn puffs) are made, step by step",
